@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/chalk/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed chalk, side tile 1 of 64 (block/stone/sand/chalk/sides/N; a connected-texture set, each tile its own painting); part 1 of 3, legend set in sides/1. WHAT THE ART IS: the same drawing as andesite's and basalt's sand of this number (luminance correlation 0.94 with andesite and 0.98 with basalt), recoloured to a pale cream-grey chalk with about 2.5 times their contrast: a plain fine, loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand), no ripple crests, no crust. Read from chalk's own pixels; no other tile of the set is the same picture or a shifted crop of it. LEGEND (the same two entries as andesite and basalt sand, set by part 1 = sides/1): s = @soil.sand, the whole face, painted light and dark kept as colour (f0, no gain, no rock key); p = @soil.pebble, only the pale grains the art draws as distinct small stones, each texel its own small bump (height 5, the palest 6). @soil.sand-packed is not used (nothing is drawn as packed or crusted sand; the diagonal streaks are lie of grain) and @rock.fleck is not used (loose stones in sand, not crystal faces in a rock). RELIEF: normal_strength 0.5, the same as andesite and basalt sand; the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5, which carries the diagonal streaks the art draws), with only the pebble texels set by hand. NO LIFT: chalk is bright and the paint is left as drawn. THE GRAINS (p): 5 texels, row and column, chalk's colour, height: (22,23) ffffff h5, (22,24) ffffff h5, (23,24) ffffff h5, (24,24) ffffff h6, (24,25) ffffff h6. These are the texels andesite's sheet of the same number reads as distinct stones; checked against chalk's own pixels, every one is a clipped near-white texel standing out from chalk's cream-grey sand (so none was dropped), and pairs and runs of them are one grain (a lit top with its shade texel beside it) with the brightest top a step higher where andesite had it. PART 1 DECISIONS, which parts 2 and 3 match: (1) one body, two entries, as andesite and basalt; chalk sand is matte like any sand, so no chalk rock key and no @rock roles. (2) A grain is p only where the done sibling sheets read a distinct small stone and chalk's own pixels still show it standing out; here the five texels at rows 22 to 24, columns 23 to 25 are pure white against a cream-grey sand and sit where andesite's five and basalt's four do. Chalk clips two more neighbours of that grain to white, (21,23) and (23,22), but in the drawing itself they are ordinary pale sand texels (andesite 7f7a6f and 867f6f, no lighter than the lone specks), so they stay s. (3) Lone white texels such as (4,1) (6,17) (12,12) (13,30) (26,1) (27,19) are specks of sand, not stones, and stay s in every part; a connected cluster is not decided by brightness alone but by whether the siblings draw it as a stone. (4) Brightness: chalk is pale (mean linear 0.46, many texels clipped to 1.0) and the build raised no albedo warning, so no gain was needed. The other clipped near-white texels (30 on the tile in all, counting the grain) that are not listed are single texels, specks of the same sand: a lone white texel is a sparkle in the sand, only the grains the siblings read as stones are pebbles, and chalk's high contrast is why more of them clip to white.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose chalk sand: the whole face, grain, streak and single white specks alike
+p = @soil.pebble    # a pale grain the art draws as a distinct small stone (clipped near-white texels)
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssppsssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+33335443334444333444334545443355
+33455345443443543344444535555345
+34344444453434543454454444344555
+34554443544444543443444344453345
+35533433533554444343544444553333
+34434444433544343545544444444444
+44343454344453534554344454445555
+45554544445434435453334454444443
+43445443454444345553454443345534
+43354344454334544434354454434444
+43544355543345434344534345454434
+35444354434355334434543355534355
+35443555343455344444444545333355
+35335453444443335445435543344455
+44534343444445544345434454445543
+45445434454434554334444344354443
+44434444444445443454454434455333
+55443455444345333444433355543455
+44445544434445455555435545434443
+44345444445344444455345533434543
+44354434444544444533334434445554
+44444534455554334544443543435444
+34444444544434334443354553344335
+34444354434434455533345453345445
+44554355534544445533454366344445
+34454434544554553335545433443453
+55334434444454534444454344533444
+55344444434433545445334445533543
+33445534544533333545334434433543
+44455445434553344543344444443553
+35444544554544454553455443454454
+33554344453354455543445543455334
