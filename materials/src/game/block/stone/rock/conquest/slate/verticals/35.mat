@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/slate/verticals/35
+domain = game
+contract = 1.1
+size = 32x32
+rock = slate
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest slate, vertical-run tile 35 of 36 (part 2 of 2 of the verticals set; each tile its own painting). LEGEND, STRENGTH AND HEADER MATCH verticals/1, which matches slate sides/1: rock = slate, normal_strength 0.5, tile = wrap, no flatten (contract 1.14). b = @rock.body (the slate, height 3 to 5 in the dense three-tier grain of init --height detail), e = @stone.foliated-edge at height 3 (a PARTING: a thin dark seam where the foliation has split open), x = @stone.crevice at height 2 (the black texels inside a seam and small black pits), c = @rock.top at height 5 (a pale slab bounded by seams; used only where the art draws one). @rock.fleck is not used (its slate role repeats b). This tile is a pale rounded slab at the upper left of a large dark hollow where seams meet, with arms running out of it. THE HOLLOW IS BODY: the nearly black mass at x 16-28 rows 9-23 is wider than three texels in both directions, so it is painted shade and not a gap; it is b at the draft's low tier (the art's dark stays in the colour), and only the seams that run into it are marked, traced as lines. PARTINGS, traced: the vertical arm that rises from the hollow to the top, a ragged band at x 17-22 rows 0-8 (black at (19,5), (21,5), (19-21,7), (20-21,8)); the arm to the upper right, falling from the right edge at (31,4) down and to the left through (29-31,5-6), (26-29,7-8) toward the hollow (black at (29-31,5), (28-30,6), (27-29,7)); the arm to the left of the hollow, along rows 17-19 (x 9-16, black at (8,18), (9-10,20), (10,21)) and down x 9-12 rows 20-26 (black at (9-11,25), (10,26)); the vertical at the top left, a line at x 5-6 rows 0-3 (black at (6,0), (5,2-3)), with the seam that falls from it down and to the left through (3-4,4), (2-3,5), (1-2,6) to (0-1,7-9) at the left edge. BODY: the hollow itself, the pale slab at x 8-17 rows 2-16, the grey ground around it, and the single dark texels with no seam to join. NO c: no distinct pale slab is bounded by seams on all sides. NO IDENTICAL OR OVERLAPPING TILE: no other slate side or vertical tile matches it whole or at a shift of six or more rows or columns. HOW THE GRIDS WERE MADE: init --height detail --surface height gave the draft heights, which are kept for every body texel. The surface was rewritten by hand: all b, then partings marked texel by texel along the painted dark seams. I started from a printed map of the darkest texels (luminance digits 0 and 1 of the inspect scale) as a reading aid, then deleted the isolated texels and the broad shade, and added by coordinate the half-tone texels that carry a seam across a gap, checking every choice on an overlay of the marks drawn over the upscaled art (a small coordinate-list editor applied the lists; it decides nothing). Heights of e and x were then set to 3 and 2. Painted sheen and shade are colour, not finish. A BROAD DARK AREA IS BODY, a crevice only a seam you can see as one.
+
+[legend]
+b = @rock.body    # the slate itself: fine, dense, foliated groundmass; height 3-5 grain from the art
+c = @rock.top     # raised lamina slab the art draws between two partings, a little worn smooth: height 5, flat topped
+e = @stone.foliated-edge   # a parting: the foliation split open, a thin dark seam, height 3
+x = @stone.crevice   # the deepest dark of a parting, and small black pits: height 2
+
+[surface]
+bbbbbbxbbbbbbbbbbxbbbbbbbbbbbbbb
+bbbbbxebbbbbbbbbbebbbbbbbbbbbbbb
+bbbbbxbbbbbbbbbbbbebbbbbbbbbbbbb
+bbbbbxbbbbbbbbbbbbebbbbbbbbbbbbb
+bbbeebbbbbbbbbbbbbebbbbbbbbbbbbx
+bbeebbbbbbbbbbbbbbbxbbbbbbbbbxxx
+bexbbbbbbbbbbbbbbbbeexbbbbbexxxe
+bxbbbxebbbbbbbbbbbbexebbbbexxxbb
+xxbbbbbbbbbbbbbbbbbbxebbbbxeebbb
+xebebbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbxbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbxbbbbbbbbbbbbbbb
+bbbbbbbbbebbbeebxbbbbbbbbbbbbbbb
+bbbbbbbbxeebbeeexbbbbbbbbbbbbbbb
+bbbbbbbbbbebbbbxxbbbbbbbbbbbbbbb
+bbbbbbbbbxxbbbexbbbbbbbbbbbbbbbb
+bbbbbbbbbbxebxxebbbbbbbbbbbbbbbb
+bbbbbbbbbbebbbxbbbbbbbbbbbbbbbbb
+bbbbbbbbbbebbexbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbebbbbbbbbbbbbbbbbb
+bbbbbbbbbxxxebbbbbbbbbbbbbbbbbbb
+bbbbbbbbbexeebbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbebbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+33455324554334444244344333333333
+43555234544444454345553433333444
+44443234444444344435553554344555
+44433234444444455435533555355555
+55433444444544345433534554355532
+55334544344443445532434455344222
+53245544435555444553323555332223
+42455234434555445553233454322245
+22554344443444434544234553233555
+23433334443434535543344433434554
+35423444454333544443443445435555
+54434534445333555534444545444554
+44553344455535544434444455454434
+44555444554553555434444354444434
+45544433353554455434444444444434
+55543343354353544344444444434344
+55334453444444342444444444445553
+55334444434443342444444444555433
+55434555233443332544444444433355
+35334555433455422444444443333443
+44334444422444324544444444454443
+44434554442352235444444444444443
+35454434453344244434444444445443
+55445344553353244344454543444443
+54443355455454355444445544444454
+44444344322234453335434455443355
+54444434432334554355544433444334
+54435435534453444454544444444433
+55344555543443354544354433454543
+54455345555455445333343544555533
+55444444444455434444455454354533
+53434345344454444345455553435534

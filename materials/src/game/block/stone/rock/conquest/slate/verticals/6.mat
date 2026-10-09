@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/slate/verticals/6
+domain = game
+contract = 1.1
+size = 32x32
+rock = slate
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest slate, vertical-run tile 6 of 36 (part 2 of 2 of the verticals set; each tile its own painting). LEGEND, STRENGTH AND HEADER MATCH verticals/1, which matches slate sides/1: rock = slate, normal_strength 0.5, tile = wrap, no flatten (contract 1.14). b = @rock.body (the slate, height 3 to 5 in the dense three-tier grain of init --height detail), e = @stone.foliated-edge at height 3 (a PARTING: a thin dark seam where the foliation has split open), x = @stone.crevice at height 2 (the black texels inside a seam and small black pits), c = @rock.top at height 5 (a pale slab bounded by seams; used only where the art draws one). @rock.fleck is not used (its slate role repeats b). This tile is a lumpy, mottled slate face with few long seams. PARTINGS, traced: the vertical seam at the top left, x 7-9 rows 0-10 (black at (8-9,0), (8,1), (7-8,2), (8-9,3), (8,6), (7-8,7), (8,8)), which turns left along row 10-11 (x 1-8) into the dark strip on the left edge, x 0-2 rows 11-20 (black at (1-2,11), (1,12), (0,13), (3,13), (0,14), (0-1,14), (0,17)); the horizontal seam on rows 19-21 x 3-12 with the vertical seam that falls from it, x 10-11 rows 19-25 (black at (10,20), (10,23), (10,24)); the seam on row 24 at the lower right, x 19-27 (black at (20-25,24), (19-20,25), (18,26)), which falls down and to the left through (15-17,26-27), (12-16,28), (9-11,29) to (8,30), (7,31) and crosses the wrap into the top-left vertical seam, so the two are one seam; the short vertical seam at x 23-25 rows 2-9 on the right (black at (23,6), (23,7), (23,8), (23,9), (20,9)). SMALL PITS (x): (17-18,12), (17,13) and (24,18-19), each two or three black texels with no seam to join. BODY, not partings: the lumpy dark mottle of the whole face (the art here is dark grain, not seams), the scatter of single dark texels at the top left and right edge ((4,0), (5,0), (10,0), (13,0), (22,0), (0-2,1), (5,1), (30,2)), the stub at (4-5,15-16), and the dim shade at the bottom, x 8-16 rows 28-31, beyond the seam line. NO c: no pale slab is bounded by seams on both sides. NO IDENTICAL OR OVERLAPPING TILE: no other slate side or vertical tile matches it whole or at a shift of six or more rows or columns. HOW THE GRIDS WERE MADE: init --height detail --surface height gave the draft heights, which are kept for every body texel. The surface was rewritten by hand: all b, then partings marked texel by texel along the painted dark seams. I started from a printed map of the darkest texels (luminance digits 0 and 1 of the inspect scale) as a reading aid, then deleted the isolated texels and the broad shade, and added by coordinate the half-tone texels that carry a seam across a gap, checking every choice on an overlay of the marks drawn over the upscaled art (a small coordinate-list editor applied the lists; it decides nothing). Heights of e and x were then set to 3 and 2. Painted sheen and shade are colour, not finish. A BROAD DARK AREA IS BODY, a crevice only a seam you can see as one.
+
+[legend]
+b = @rock.body    # the slate itself: fine, dense, foliated groundmass; height 3-5 grain from the art
+c = @rock.top     # raised lamina slab the art draws between two partings, a little worn smooth: height 5, flat topped
+e = @stone.foliated-edge   # a parting: the foliation split open, a thin dark seam, height 3
+x = @stone.crevice   # the deepest dark of a parting, and small black pits: height 2
+
+[surface]
+bbbbbbbbxxbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbxebbbbbbbbbbbbbbbbbbbbbb
+bbbbbbexxbbbbbbbbbbbbbbbbeebbbbb
+bbbbbbbexxbbbbbbbbbbbbbbbebbbbbb
+bbbbbbbbeebbbbbbbbbbbbbbeebbbbbb
+bbbbbeebbebbbbbbbbbbbbbbebbbbbbb
+bbbbbebexbbbbbbbbbbbbbbxebbbbbbb
+bbbbbbexxbbbbbbbbbbbbbbxbbbbbbbb
+bbbbbbbexbbbbbbbbbbbbbbxbbbbbbbb
+bbbbbbbeebbbbbbbbbbexeexebbbbbbb
+bbbbeeeeebbbbbbbbbbbbbbbbbbbbbbb
+bxxeebebbbbbbbbbbbbbbbbbbbbbbbbb
+exbeebbbbbbbbbbbbxxbbbbbbbbbbbbb
+xeexebbbbbbbbbbbbxbbbbbbbbbbbbbb
+xxbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+xebbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+eebbbbbbbbbbbbbbbbbbbbbbxbbbbbbb
+ebbbeeeeeeeebbbbbbbbbbbbxbbbbbbb
+ebbeeeeeeexebbbbbbbbbbbbbbbbbbbb
+bbbbbbbbeebebbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbeebbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbxbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbxbbbbbbbbbxxxxxxeebbbb
+bbbbbbbbbbeebbbbbbbxxbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbexbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbeebbbbbbbbbbbbbbb
+bbbbbbbbbbbbeeeeebbbbbbbbbbbbbbb
+bbbbbbbbexeeeeebbbbbbbbbbbbbbbbb
+bbbbbbbbxebbbeebbbbbbbbbbbbbbbbb
+bbbbbbbebbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+43433345223443444445443344334443
+33333345234454444343343453334544
+34554532244444444444444453343334
+55555453225444444444444453455344
+45554454335534444433454433555443
+44534334434544544533555333544354
+54353343244344444543455233453444
+43444432244334444553554245545454
+55554453254543344555534245454444
+54444453355553434543233234333344
+35543333354555553333544444433444
+42233533444445554334345444544545
+32433444343433454224355555443554
+23323554444444345244544454433445
+22455444444455345345554334534554
+24554344434543445455444434344455
+23553344444544444454343444344455
+24544454455444443344444553443345
+33554545444554453344444523444445
+33543333333344544544444423444455
+33433333332355434544445334555444
+45443444334344334444455454455433
+44544444443345544454454534444544
+44554334542455533444444334455344
+45543445542344544455222222333345
+55433455443343455542235445444454
+43443444454454553323455545554444
+43444444354455433544444533334333
+33554455544433333444555533454434
+55445555323333355545533445554345
+54455443234543345544443455445344
+45544443455443544434543455554444
