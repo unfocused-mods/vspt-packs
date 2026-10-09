@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/phyllite/sides/33
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed phyllite, side tile 33 of 64 (block/stone/sand/phyllite/sides/N; a connected-texture set, each tile its own painting); part 2 of 3 (tiles 3, 4, 30 to 49). LEGEND AND READING MATCH THE SHEET THAT SET THEM, phyllite sides/1 (part 1), and the ten done sand blocks. WHAT THE ART IS: the same drawing as the same-numbered tile of those blocks (luminance correlation of sides/33 with andesite 0.992, basalt 0.997, bauxite 0.987, chalk 0.989, chert 0.997, claystone 0.996, conglomerate 0.993, granite 0.996, limestone 0.996, peridotite 0.998), recoloured to phyllite's grey-brown (mean sRGB about #7c786f, luminance mean 120 and spread 20 of 255): plain fine loose sand with faint streaks of lighter and darker grain (the lie of wind-blown sand) and, now and then, a pale or grey 1 to 3 texel grain drawn as a small stone. No ripple crests, no crust, no packed or baked sand, no gravel: one body. LEGEND (as phyllite sides/1, which is the same as the done sand blocks): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no flatten, no rock key); p = @soil.pebble only on pale or grey grains drawn as distinct small stones, each texel its own small bump: height 5, height 6 on the palest texel (luminance 170 or more of 255), and the sand touching a stone (all eight neighbours, wrapping at the tile edge) held at 4 so the stone stands out of a flat collar. @soil.sand-packed and @rock.fleck are not used and there is no rock key, as in sides/1: nothing is drawn as packed sand, and the grains are loose stones in sand, not crystal faces. Strength 0.5, as in sides/1 and the other sand blocks (single-texel grain; above 0.6 the grazing-light panel reads as static). STONES (p), as (x,y) with x the column and y the row from 0: (21,4) bcbab4 lum 186 read by 9 of 10 (height 6); (17,6) c7c3be lum 195 read by 9 of 10 (height 6); (13,9) c9c9c9 lum 201 read by 9 of 10 (height 6); (30,12) c7c3be lum 195 read by 10 of 10 (height 6); (31,12) bab7ac lum 183 read by 10 of 10 (height 6); (23,21) 9f9e96 lum 158 read by 1 of 10 (height 5); (24,22) 9f9c98 lum 156 read by 9 of 10 (height 5); (25,22) 989692 lum 150 read by 9 of 10 (height 5); (24,23) c9c9c9 lum 201 read by 10 of 10 (height 6); (25,23) c9c9c9 lum 201 read by 10 of 10 (height 6); (2,26) bab7ac lum 183 read by 7 of 10 (height 6); (26,26) bcbab4 lum 186 read by 9 of 10 (height 6). Each is read from phyllite's own pixels: a texel clearly paler than the grey-brown sand around it (luminance 150 to 201 against a tile mean of 120) and drawn grey or near-grey, or a texel beside such a one that belongs to the same grain; where several sit together (adjacent or diagonal) they are one grain, a lit top with its shade texel beside it. The single dark texels of tile 33 are dark grains of the same sand, a darker colour and not a different finish: they stay s and keep the detail grid's height. HOW THE GRIDS WERE MADE: the height grid is init --height detail on tile 33's own pixels (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down; it carries the faint streaks), edited only at the stones and the sand touching them; the surface grid is all s with the stone texels p. The stone texels are my reading of phyllite's tile 33 pixels against the ten done siblings of this number, viewed at 20x with their readings marked, by the rule phyllite sides/1 states: a texel is p where at least five siblings read it and phyllite's pixel stands out, or two to four do and phyllite's own pixel is clearly pale (luminance 170 or more) or grey, or it is a grey texel attached to a grain they read; a lone texel with no grain around it stays s. I applied that rule to the siblings' marked texels and phyllite's pixels to get the list, then checked the list against the image; the sheet was written from the list by a small script that only sets those texels to p and applies the 5, 6 and 4 heights (my decisions, applied). No threshold readout is kept as a grid, and no lift was added. CHECKED: tile 33 is not the same picture as any other phyllite sand tile, nor a shifted crop of one (compared with all 63 others at every offset up to 20 texels with 100 or more overlapping texels; the best match is 8 percent of texels, chance level for this palette). Read from phyllite's own pixels.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose phyllite sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssspssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssspssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssspssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssspp
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssspssssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sspssssssssssssssssssssssspsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+45553343434544433345543443444453
+34543434433455533455433434433354
+44433454544434344534443553435434
+43444435345534443444444444455444
+44445335354455544443464434544444
+34333444544445444443444355444355
+44355344344444334643553453345355
+34444455345434434444334444454445
+53445554455444455443355544454455
+44545433444346444444453344444333
+33444335543344434345543445543335
+44355545443444434535544445533444
+44344454444454344543434445443466
+44433444434434435344334444345444
+43555344454434554345544444444553
+44455444445345554435444434455334
+34344343444455343444533444453355
+45554345534344434335433454434553
+44444444445444355555544454444444
+44335455435335444444444554434543
+44544434434444445554544444435433
+45334444555554334443354544444434
+55344554334434455433454455435545
+53344444544434445543454466434453
+53545554454454555444554444443433
+44444533534554444334544334444444
+34643345544433543345533344643444
+44443434443454434445434544443343
+55334354344553344553334544344554
+55434454445444345554354544444533
+54333543454344445543434543444533
+54335544454345445433345545555433
