@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/claystone/verticals/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = claystone
+tile = wrap
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = LEGEND AND HEADER FOR THE WHOLE CLAYSTONE VERTICALS SET (set here, in part 1 of 3; later parts match it), and the same legend as claystone/sides (read sides/1 for its reasons). Conquest's claystone on vertical runs, tile 1 of 64: the same red-brown to tan fissile mudstone as the sides but drawn as a mottled face, laminae running left to right in short pale streaks and darker brown smears, with a few thin dark seams that on other verticals tilt diagonally; here it is mostly mottle. THE LEGEND: rock = claystone, so @rock.body and @rock.top resolve to stone.mudrock and stone.mudrock-worn (r0.90 and r0.85, matte, the shale finish). a = @rock.body at height 3 (the groundmass in the shadow of the grain, the dark smears and the lip beside a seam), b = @rock.body at height 4 (the face), c = @rock.top at height 5 (the raised, paler grain of a lamina, a little worn smooth), x = @stone.crevice at height 2 (the thin dark seams and pits), with the lip beside a seam at 3. Same four keys and the same a/b/c height tiers as the sides. No @rock.fleck: claystone's fleck role is mudrock again and the art draws no distinct glossy grains. THE STRENGTH: normal_strength 0.7 like the sides (claystone row of rock-kinds.tbl), no flatten: the painted mottle is the texture. WHAT IS A SEAM: only the thin, dark, coherent marks are @stone.crevice; here a short dark pair at (22-23,10), a three-texel strip at (17-19,11) and a diagonal seam running from (20,19) down and left to (16,24), whose end at row 24 is a dark horizontal strip. The broader dark mass around the seam (x 14-19, rows 17-26) and the dark smear at (8-10,10) are the same rock in shade, so they stay @rock.body at height 3, never crevice: a smear is not a gap. Tiers started from init --height detail --surface height and were corrected by hand at the seams.
+
+[legend]
+a = @rock.body    # groundmass in the shadow of the grain, the dark laminae and the shaded lip beside a seam: lowest tier
+b = @rock.body    # groundmass: the face
+c = @rock.top     # raised, paler grain of a lamina, a little worn
+x = @stone.crevice   # the thin dark bedding seams and pits
+
+[surface]
+ccbaacbbccccccbbbbbbaaabaaccbbbb
+cbbabccbcccccbabbbaabbabcccbbaab
+cbcccccccaabbbabbbbcccbcccbabbbb
+cccbbaaaababaaabbbbbbbbbbbbbcbcb
+caaaabbcbbababbbbcbbbbbaaaabccaa
+bbbbbbbbaaabcbbbcabbcbbaaabbbbbb
+bbaabbbbbbbcbbcbbcccbbcccccbbbbb
+baacccbcbbcbcbbbccbbaacbbbbbbbba
+bcbccccbbbbbababcaabbabbbbababbc
+babcabbababbccbabbcbabaaaaabccba
+aaabaaaaaaabcbabcaaabaxxabccbabc
+cccaaabbbbbbbaaaaxxxabaacbbaabcb
+ccccbbcbbabaabbbaaaaccccbaaabbba
+bcccbaabbbbbcbccccbccbaaabcccbaa
+abcbaaabbbcccbccbbbbabbbbbccbbaa
+cbcbbbbcccccbbcaaaabbcbbbaabbbbb
+baccbcbcccbbaaaaabccccccaabcbabc
+aacbbbbcaabaaaabbbcccbaacbbcbcba
+bbcbaabaaaaabaaccbaaabaacbbbbccc
+cbabbaaaabbcbbaccaxxacbaccbbbaaa
+bbbccbbccbbbaccbbbaxxabbccbbbaaa
+bbcaabbccbbbbbbabaxaabbbcbbbbbba
+bbaabcbcbbbbcbabaaxabcbbbbbcbbcb
+aabccccccbabcbbaxxabbbccbbbbbbbb
+cbbaaccbbbcccbaaxxxabbbbbbbbbbbb
+ccbaabaaabbbcaabaaacbabccbbbbaab
+cbabcbaaabbabaabbbbcccccbcbbbbab
+cbbcccccbbbbabbbbbbbbbbabbbbcccc
+cbbbaacbbbbabcbaabcbaaaabbbbbcaa
+bbabbbbcbbbccccccccbbcccbbbabaaa
+abcbaabbaaaabaacbbbbabbbbbbbabab
+abababbaaaaaaaacbbccccbbbbaabcbb
+
+[height]
+55433544555555444444333433554444
+54434554555554344433443455544334
+54555555533444344445554555434444
+55544333343433344444444444445454
+53333445443434444544444333345533
+44444444333454445344544333444444
+44334444444544544555445555544444
+43355545445454445544335444444443
+45455554444434345334434444343445
+43453443434455434454343333345543
+33343333333454345333432234554345
+55533344444443333222343354433454
+55554454434334443333555543334443
+45554334444454555545543334555433
+34543334445554554444344444554433
+54544445555544533334454443344444
+43554545554433333455555533454345
+33544445334333344455543354454543
+44543343333343355433343354444555
+54344333344544355322354355444333
+44455445544435544432234455444333
+44533445544444434323344454444443
+44334545444454343323454444454454
+33455555543454432234445544444444
+54433554445554332223444444444444
+55433433344453343335434554444334
+54345433344343344445555545444434
+54455555444434444444444344445555
+54443354444345433454333344444533
+44344445444555555554455544434333
+34543344333343354444344444443434
+34343443333333354455554444334544
