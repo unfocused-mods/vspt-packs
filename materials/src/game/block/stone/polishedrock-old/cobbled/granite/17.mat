@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/polishedrock-old/cobbled/granite/17
+domain = game
+contract = 1.1
+size = 32x32
+rock = granite
+tile = wrap
+normal_strength = 0.6
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest "old polished rock, cobbled" granite, side tile 17 of 18. WHAT IT IS: A rough, speckled face with long faint joints along rows 4, 13, 17, 19, 29 and 30 and short verticals at columns 6, 12, 18, 21 and 29. The remaining dark is speckle in the stone. LONGEST CHANNELS in this sheet: row 13 columns 15-31; row 30 columns 0-15; row 29 columns 0-13; row 4 columns 15-26; row 4 columns 0-11; row 19 columns 20-28; row 17 columns 0-8. Vertical: column 12 rows 17-30; column 18 rows 4-16; column 21 rows 19-26; column 6 rows 3-8; column 29 rows 13-18. READING: this is the same drawing as andesite side tile 17, recoloured (luminance correlation above 0.98). Its joint grid (242 texels) was carried and every texel checked against granite's own art; I had also traced this tile independently before comparing: 99 of my 113 texels fall in their grid, which marks 242, so my trace was the sparser reading overall of the same low-contrast channels. Added from my own reading because granite's art draws a dark channel there that the andesite grid does not mark: (3,6), (3,7), (4,0), (4,1), (8,6), (8,25), (9,24), (9,25), (9,26), (13,17), (13,21), (13,22), (13,27), (19,0). FINISH: the stone faces are s = @rock.body (rock = granite): these are hewn, not honed, blocks, drawn as a stipple of two or three tones with scattered bright flecks and no sheen gradient or streak, the same reading the andesite block of this cut takes and the same finish the granite cobblestone and drystone stones take. A second finish needs visible structure, and the art draws none (no mortar, no pointing, no moss), so the joints are the only other entry, j = @stone.crevice, the shaded recess. The joints are only the painted dark channel, no rectangles from a grid and no threshold readout: they are one to three texels thick and jog where the painting jogs. The painted shaded rim of a stone next to a joint stays stone, and so do dark flecks and stains: stones run out to their painted outline. RELIEF: init --height detail (3-5) for the grain, joints at height 2, the texel beside a joint held at 4 so no stone gets a lip. normal_strength 0.6: the andesite block uses 0.5 against the rock-kinds value of 0.8 (worked faces are flatter and finer than a fieldstone), and the same proportion on granite's table value of 1.0 gives 0.6. The painted light and dark stay in the colour (f0); no lift, no flatten. Checked for identical or shifted-crop art against the other 25 tiles of this block: none identical and no overlap of 100 or more texels that matches above 80%.
+
+[legend]
+s = @rock.body       # hewn granite faces (rock = granite)
+j = @stone.crevice   # the dark recessed joints
+
+[surface]
+ssssssssssssssssjssssssssjssssss
+sssssssssssssssjsssssssssjssssss
+sssssssssssssssjjsssssssjsssssss
+ssssssjjsssssssjssssssssjsssssss
+jjjjjjjjjjjjsssjjjjjjjjjjjjsssss
+sjjjjjjjssssssjsssjssssssjjjjjjj
+ssssssjjssssssssssjssssssssjjsss
+ssssssjsssssssssssjsssssssssjsss
+ssssssjsssssssssssjssssssjssssss
+ssssssssssssssssssjsssssjjjsssss
+ssssssssssssssssssjsssssssssssss
+ssssssssssssssssjjjsssssssssssss
+ssjssssssjsssjjsssjssssssjjjsssj
+jjsssssssjjssssjjjjjjjjjjjjjjjjj
+jjsssssssssssssssjjssssssssssjss
+sssssssssssssssssjjssssssssssjss
+ssssssssssssssssjjjssssssssssjss
+jjjjjjjjjsssjjssjsssjssssjjjjjss
+jjjjjjjsssjsjsjjjjjjjsjssjjjjjjj
+jssssssssjjjjjjjssssjjjjjjjjjsss
+ssssssssssssjssssssssjssssssssss
+ssssssssssssjssssssssjssssssssss
+ssssssssssssjssssssssjjsssssssss
+ssssssssssssjssssssssjjsssssssss
+ssssssssssssjsssjjjsjjsjssssssss
+sssssssssssjjjjsssjjjjjjssssssss
+ssssssssssjjjssssssssjjsssssssss
+ssssssssssjjjsssssssssjsssssssss
+ssssssssssssjsssssssssjsssssssss
+jjjjjjjjjjjjjjsssssjjjjsjjssjjss
+jjjjjjjjjjjjjjjjssjsjjssjsssjjjj
+ssssssssssssssssssssjsssssssssss
+
+[height]
+44445555555444542443455442443455
+44444455534555423353344542443444
+44444443334554422354455424554455
+34444422333355424444344424455555
+22222222222243422222222222244333
+42222222444333234424444442222222
+54444422455555455424455554422444
+44445424444554355423345544442445
+44444324533434554424534542444435
+43345443443545455424544322245444
+34443444435454444424445334444444
+45444334545444342224555454444454
+44244355424542244424444442224442
+22455544322454422222222222222222
+22455544444444344224443334444244
+44444444455335444224454534554245
+44344443343334442224345544444244
+22222222244422442444244542222244
+22222224442424222222242442222222
+24444445422222224444222222222443
+45555434444424445545424433444434
+43444454444424545545424555544345
+44444445544424344344422454554433
+44554344445424544444422454543345
+53344444345424442224224244443544
+54433444444222244422222244444444
+35554544542224444434422444435543
+45545554442224445444542444444553
+44444444444424535534442444433444
+22222222222222433442222422442244
+22222222222222224424224424542222
+44444434444434444544244434534344
