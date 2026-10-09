@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/phyllite/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = phyllite
+tile = wrap
+normal_strength = 0.45
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = LEGEND AND HEADER FOR THE WHOLE PHYLLITE SIDES SET (set here, in part 1 of 3; later parts match it). Conquest's phyllite, side tile 1 of 48 (a connected-texture set, each tile its own painting): a fine-grained grey metamorphic rock with a silky, slightly warm sheen, foliated in steep, slightly curving sheets. In this tile a dark curved parting runs from the top edge (x 6-8) down and to the left to the left edge at rows 13-16, with a warm brown raised plate on its upper-left side (x 0-4, rows 0-12) and a pale lamina edge running parallel on its lower-right side (x 11-12 at the top, curving to x 5-7 at row 16). THE LEGEND: rock = phyllite, so @rock.body and @rock.top resolve to stone.phyllite-face (r0.48) and stone.phyllite-worn (r0.40) through rock-kinds.tbl: the silk is already in the finish, so the body is smoother than slate or limestone. b = @rock.body (the stone, height 3 to 5 in a dense grain from the art), c = @rock.top at height 5 (a raised foliation plate or a lamina edge the art draws as a distinct sliver or slab, flat topped, worn a little smoother), e = @stone.foliated-edge at height 3 (a PARTING: the foliation split open, the dark broken edge between two plates, r0.63, duller than the cleavage face), x = @stone.crevice at height 2 (the deepest dark of a parting, small dark pits, short dark cracks). @rock.fleck is not used: its phyllite role is phyllite-face again, so it would only repeat b. WHAT IS WHAT, for the later parts. FOLIATION is the fine streaking and the pale lamina edges: it shapes the grain (every texel is a b or c at its own height from the art's local detail, init --height detail), and a lamina edge or plate that is drawn as a pale sliver or slab bounded by a parting or by shade is c. A PARTING is a dark, coherent, line-like seam (here e, with x for its darkest texels): e is not a bed that is merely darker, only a seam the rock splits along. PAINTED SHEEN is colour, not a finish: the bright glints (about (23,7), (23,3), (24,19-20), (15,29), (29,29), (2,25)), the pale beige area at the lower left and the warm tint of the upper-left plate stay b at the grain height with no finish of their own, because a pale texel is not a different substance (the mica sheen is the body's r0.48 already). A glint inside a plate is not c; c needs the structure (a plate or a lamina edge), not the brightness. Pits and cracks: (21-22,1), (28,6-7) with (29,5), (22,9), (19-20,20-21), (18,25), (16,30-31) are x. THE STRENGTH: normal_strength 0.45 from the phyllite row of rock-kinds.tbl: a fine, silky rock with shallow relief; the grain is the art's local detail in three tiers. No flatten: the painted contrast is kept (contract 1.14). Surface and height started from init --height detail --surface height; the surface was then rewritten by hand (all b, then c, e and x placed texel by texel from the art, applied with a small coordinate-list editor, no thresholds), and the heights of c, e and x were set to 5, 3 and 2.
+
+[legend]
+b = @rock.body    # the phyllite itself: fine, silky, foliated groundmass (mica sheen is carried by the finish and the colour together); height 3-5 grain from the art
+c = @rock.top     # raised foliation plate or lamina edge that the art draws as a distinct sliver or slab, a little worn smooth: height 5, flat topped
+e = @stone.foliated-edge   # a parting: the foliation split open, a dark broken edge between plates, height 3
+x = @stone.crevice   # the deepest dark of a parting, and small dark pits and short cracks: height 2
+
+[surface]
+cccccbexxbbccbbbbbbbbbbbbbbbbbbb
+cccccbexebbccbbbbbbbbxxbbbbbbbbb
+cccccbxxebbccbbbbbbbbbbbbbbbbbbb
+cccccbeebbcccbbbbbbbbbbbbbbbbbbb
+cccccbeebbccbbbbbbbbbbbbbbbbbbbb
+cccccbeeebccbbbbbbbbbbbbbbbbbxbb
+cccccbebbbccbbbbbbbbbbbbbbbbxbbb
+cccccbebbccbbbbbbbbbbbbbbbbbxbbb
+cccccebbbcbbbbbbbbbbbbbbbbbbbbbb
+ccccexebbcbbbbbbbbbbbbxbbbbbbbbb
+ccceeebbcbbbbbbbbbbbbbbbbbbbbbbb
+ccexebbbcbbbbbbbbbbbbbbbbbbbbbbb
+cexeebbcbbbbbbbbbbbbbbbbbbbbbbbb
+exeeebbcbbbbbbbbbbbbbbbbbbbbbbbb
+xxxeebcbbbbbbbbbbbbbbbbbbbbbbbbb
+xxxebccbbbbbbbbbbbbbbbbbbbbbbbbb
+eeebbcccbbbbbbbbbbbbbbbbbbbbbbcb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbccb
+bbbbbbbbbbbbbbbbbbbbbbbbcbbbbcbb
+bbbbbbbbbbbbbbbbbbbbbbbbcbbbbbbb
+bbbbbbbbbbbbbbbbbbbbxbbbcbbbbbbb
+bbbbbbbbbbbbbbbbbbbxxbbbcbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbcbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbcbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbxbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbcccccbbbccbbbbbbbbbbbbbb
+bbbbbbbbcccccbccccbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbxbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbxebbbbbbbbbbbbbb
+
+[height]
+55555432234554345553433444434434
+55555432343555455554522334434545
+55555522334554344544434543333444
+55555433435553334454345544444443
+55555433435544344444344444555443
+55555433335533444344333333353234
+55555434345534444454443443352335
+55555434355444344455555554352335
+55555344354344444444433554454445
+55553234453444544444332335545444
+55533343554344444444343443534345
+55323444554444445544444444444435
+53233445544444445535545444554335
+32333355445444444435444344433345
+22233454345444444444444434534355
+22234554355444444444453535543455
+33344555354444454343443445343555
+33444434354444454334444344443554
+33544544544444344455534355444555
+34545554543444444555534354444455
+33455444443444444454233454444445
+34454345443445434332243454345455
+33553345444455434434544454344444
+44543455544455445544444454344444
+45545434445434445434444453443433
+45535344334434445424444453444344
+55545443334544444544444443444354
+35455533334533334554444444443453
+45443533555553455543444445343553
+55354533555554555543445545554553
+53445544553333452334455345434553
+53334344333333532335454354335533
