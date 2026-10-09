@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/bark/vertical/redwood4
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = block/wood/bark/vertical/redwood4: The vertical tile for logs on end is the horizontal tile redwood-h4 rotated 90 degrees clockwise, verified texel for texel on the PNG pixels (np.rot90(vertical, 1) == redwood-h4), so the surface and height grids are those of redwood-h4 rotated the same way and the legend is unchanged; the fissures run vertically here. Carries both bare-wood areas (entry c = @wood.raw) rotated with them. The text that follows describes redwood-h4 in its own orientation. Redwood bark, horizontal grain (the -h tiles lie on a log's side): soft fibrous orange-brown bark in long horizontal ridges, lit tan to orange on top, split by dark continuous fissures. The six -h tiles (redwood-h, h1 to h5) are one painting family with the same row rhythm (fissure bands near rows 1-2, 6-7, 12-14, 17-19, 22-24 and 26-28) but each is its own art: no two are pixel-identical, checked on the pixels including rotations and mirrors. Legend: @wood.bark-furrow for the fissures, @wood.bark for the ridges and the shaded flanks between them. Every fissure run was read by eye on the 20x enlargement (with a luminance digit sheet beside it as a reading aid) and set by hand: a dark run of three or more texels along a band, or a dark patch two rows deep, is a fissure (height 2); a single dark texel is a pit in the bark and stays @wood.bark at the grain height. Heights: the 3-5 grain is the sanctioned init --height luma --band 3-5 draft (painted dark really is deep here, as on oak and acacia), every fissure overwritten at 2 by hand, a few of the brightest orange crests at 6. normal_strength 0.9 as the done oak, acacia and pine bark. No flatten, no lift: the warm painted light and dark are kept. No lichen or moss is painted. Legend as there: a @wood.bark-furrow, b @wood.bark, c @wood.raw for the bare wood.
+
+[legend]
+a = @wood.bark-furrow   # the deep fissures between the bark ridges
+b = @wood.bark          # ridges, plates and the shaded flanks between them
+c = @wood.raw           # the pale bare-wood patch where the bark has flaked off (rows 18-25, left of centre), recessed
+
+[surface]
+bbbaaabbbabbbbabbaaabbbbabbbbabb
+bbbaaabbbabbbbabbaaabbbbabbbbabb
+bbbbabbbaabbbbabbaaabbbbabbbbabb
+bbbbabbbaabbbbabbaaabbbbaabbbbab
+bbbbabbbaabbbbabbaaabbbbaabbbbab
+bbbbabbbaabbbbabbaabbbbbaabbbbab
+bbbbabbbaabccbabbaabbbbbaabbbbab
+bbbbabbbaabccbabbaabbbbbaabbbbab
+bbbbabbbaaaccaabbababbbbaaabbbab
+bbbbabbbaaaccaabbaaabbbbaaabbbab
+bbbbabbbaaaccaabbcaabbbbaaabbbab
+bbbbabbbbaacbaacbcaabbbbaaabbbab
+bbbbabbbbabcbabcccaabbbbaaabbbab
+bbbbabbbbabcbaccccaabbbbaaabbbab
+bbbbabbbbabcbaccccbabbbbaaabbbab
+bbbbabbbbabcbaccccbabbbbaaabbbab
+bbbbabbbbabbbaccccbabbbbabbbbabb
+bbbbaabbbabbbccccbbabbbbabbbbabb
+bbbbaabbbaabbcaabbbabbbbabbbbabb
+bbbbaabbbaabbaaacbbabbbbaabbbaab
+bbbaaabbbaabbaaaccbabbbbaabbbaab
+bbbaaabbbaabbaaabcbabbbbaabbbaab
+bbbaaabbbaabbaaabcbabbbbaabbbaab
+bbbaaabbbaabbaaabbbabbbbabbbbaab
+bbbaaabbbaabbaaabababbbbbbbbbaab
+bbbaaabbbaabbaaabaaabbbbbbbbbaab
+bbbaaabbbaabbaabbaaabbbbbabbbaab
+bbbaabbbbaabbaabbaaabbbbbabbbaab
+bbbaabbbbaabbbabbaaabbbbbabbbaab
+bbbaabbbbaabbbabbaaabbbbbabbaaab
+bbbaaabbbaabbbabbaaabbbbbabbaabb
+bbbbaabbbaabbbabbaaabbbbbabbbabb
+
+[height]
+34322244423544233222434324453235
+43322244323444234222434323543234
+43332334223444244222435324453235
+44332433223533244222444322543324
+43332433223443234222443322353324
+43332433223443233224543322444425
+33332433223333233223544322353423
+33432533223333243223444322444423
+33332443222332233242544322243424
+43332533222332243222444322244324
+43332443222332244322344322253323
+43332433322332234322354322234324
+43332443323332433422333322243324
+34332343324332333422333322233324
+33332434324432334432333322233324
+34332334324432344442433322234324
+44332433324332343332444324344234
+34332233323333433432543324333244
+45342233322343224432444323443233
+53342243322452223532444322434223
+54322244322432223432434322333224
+44322244322332223432334322343223
+33322234322442224332334422433224
+34322234322442225432534424533223
+43322244322342223232434335344223
+34322244322332223222444344344223
+44422244322332244222443342444224
+44322534322542243222434342444223
+33322344322644233222443452434223
+43322434322544234222443552452223
+34322243322454233222443432442233
+33442243322543233222444342543235
