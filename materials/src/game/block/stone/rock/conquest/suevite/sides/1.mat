@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/suevite/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = suevite
+tile = wrap
+normal_strength = 1.0
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's suevite, side tile 1 of 16 (a connected-texture set, each tile its own painting; checked, no tile is identical to a sibling or shares shifted texels with one). Suevite is an impact breccia: shocked rock fragments (clasts) set in a fine, darker matrix. How the art was read, which the other 15 sheets follow. CLASTS: the large pale, warm (pink to peach) patches the artist paints as lighter, bounded shapes, usually 20 to 80 texels, edged by darker matrix; they are @rock.top and stand one height step above the matrix (the local-detail grain of the draft plus one, tiers 4/5/6). MATRIX: the darker grey-brown mottle between the clasts is @rock.body at the draft's own tiers 3/4/5. Broad dark shade (the dark bands across rows 15-19 and 27-29 here) is matrix, not a gap, so it keeps the body finish and only its painted darkness. CRACKS AND PITS: @stone.crevice (height 2, a rim of 3 on the matrix or clast texels beside it) only on texels painted near-black that form a line or a pocket you can see as a gap: here a diagonal crack from (22,20) down-left through (17-20,26) to (15-17,27), then continuing as the dark foot line along row 28 (x 2-14 in pieces), plus single-texel pits at (13,7), (9-10,9), (16,12), (4,14-16), (19,16) and a small mark on the right edge (29-31,20-21). Clasts here: top (10-19,0-5), left edge (0-3,3-12), a small pale one upper right (27-31,3-7), the big salmon one right (19-29,10-20), lower right (22-30,25-29) and the long pale band low left (0-20,21-25). Relief from init --surface height --height detail (the art's own local detail, tiers 3/4/5), then clasts +1 and crevices set texel by texel along the painted dark texels. Library: rock = suevite, so @rock.body is stone.rough and @rock.top is stone.rough-worn (the table has no distinct fleck for suevite and none is drawn: the few olive-green texels are painted colour, not a mineral grain), normal_strength 1.0 as suevite's table value. No flatten: the painted light and dark are kept.
+
+[legend]
+b = @rock.body    # matrix: the fine, grey-brown groundmass that holds the clasts
+c = @rock.top     # clasts: the pale, warm shocked fragments, raised a step above the matrix
+x = @stone.crevice   # drawn cracks and pits
+
+[surface]
+bbbccbbbbbbbbccccccbbbbbbbbbbbbb
+bbcccbbbbbbcccccccccbbbbbbbbbbbb
+bbcccbbbbbbccccccccbbbbbbbbbbbbb
+ccccbbbbbbcccccccccbbbbbbbbbccbb
+cccbbbbbbbbccccccbbbbbbbbbbbcccc
+cccbbbbbbbbccccbbbbbbbbbbbbbcccc
+ccccbbbbbbbbbbbbbbbbbbbbbbbccbbb
+cccbbbbbbbbbbxbbbbbbbbbbbbbbcbbb
+cccbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+cccbbbbbbxxbbbbbbbbbbbbbbbbbbbbb
+cccbbbbbbbbbbbbbbbbbbbcccccbbbbb
+cccbbbbbbbbbbbbbbbbbccccccccbbbb
+ccbbbbbbbbbbbbbbxbbcccccccccccbb
+bbbbbbbbbbbbbbbbbbbcccccccccbcbb
+bbbbxbbbbbbbbbbbbbbbccccccccbcbb
+bbbbxbbbbbbbbbbbbbbbbcccccccbcbb
+bbbbxbbbbbbbbbbbbbbxbbccbbbcccbb
+bbbbbbbbbbbbbbbbbbbbbbccbbbcccbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbcccbb
+bbbbbbbbbbbbbbbbbbbbbbbbcccccbbb
+bbbbbbbbbbbbbbbbbbbbbbxbbccccbxx
+cccccccccccccccbbcccbbxxbbbbbxxb
+cccccccccccccccccccccbbxxbbbbbbb
+ccccccccccccccccccccbbxxxbbbbbbb
+ccccccbcccccccccbbbbxxbbbbbbbbbb
+ccccccbbcccccccbbbbxxbccccccbbbb
+bbbbbbbbbbbbbbbbbxxxxbccccccbbbb
+xbxxbbbbbbbbbbbxxxbbbbccccccccbb
+bbxxxxbbxxxxxxxxbbbbbbbcccccccbb
+bbbbbxbbbbbbbbbbbbbbbbbccccccccb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+44455444354546566655444444434545
+43566443344465656665543345434454
+34565343554556555664454344434543
+55654445544565566543434444445643
+66543445443656654544444544445656
+55644334434556533343445444446556
+54564334445543345435344445355534
+65644443433532344344444434555344
+55544444333443444444343433344543
+66634454322354454443445434543333
+56643335533533354443455556543444
+65545454445443543544645665644444
+56454444555545432336555545556535
+44533344445444443456555655654554
+34532345544444455455665466443554
+43432354435554554333356555653453
+33532344333433443332336534466534
+43333444345433333353455433356644
+44455543445543444534354553465644
+44443433445443344434333565666533
+34344444444444434444432355565322
+65565665555556644555532235543223
+66565556555555655665553223334334
+65555555665555645466332223445433
+65455545566666553443223333345443
+54445554555566655332236665643344
+34335534454434433222235565563355
+23223344333333322233354455656533
+33222233222222223355533556666653
+34333233333333335443335646456554
+45555344443345443434443354344444
+54445444545433344333544333454343
