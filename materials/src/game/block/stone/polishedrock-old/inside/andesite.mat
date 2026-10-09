@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/polishedrock-old/inside/andesite
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+rock = andesite
+normal_strength = 0.3
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest old polished rock, inside face, andesite: tile andesite. WHAT AN INSIDE FACE IS: the variant of the block face used where polished blocks join, as block/stone/polishedrock/andesite-inside (no game references in this workspace, so this is read from that sheet and from the art). From the art it is the same cut as the old full tiles: one worked slab per tile, framed, stippled texel by texel with no sheen gradient, with its own painting. WHAT THIS TILE DRAWS: a grey-olive stippled face of pale grains and dark pits; a light sheen line along row 2 (columns 16-24), a light line down column 29 (rows 7-28) and a lit run along rows 28-29; the dark ring is column 0, column 31 (the shaded column 30 beside it stays face), row 0 and rows 30-31. FINISH: one body, f = @stone.polished-dull (r0.47), as the old full set (andesite1, claystone1, limestone2): the face is drawn as open grain, not a mirror sheen, so it reads as a rougher honed face; normal_strength 0.3 as that set. Painted sheen lines, shade and mottle stay colour on the same body (f0, no lift, no flatten): nothing is cut out of the face by brightness. e = @stone.polished-edge only on the dark ring the art draws (the unpolished sawn arris, and the joint to the next block): column 0 and column 31, row 0 and rows 30-31. Ring lines are height 3 (arris), the outermost darkest line 2 (joint). RELIEF: init --height detail kept as a fine grain at 3-5; rows 1-3 (columns 11-27), columns 28-29 (rows 5-29) and rows 28-29 held at 4 (painted sheen, not relief). Checked for identical or shifted-crop art: no tile of this batch, no old full tile and no modern polishedrock tile is pixel-identical to it or an exact shifted crop of it (exact RGB match at every offset up to 12 texels, and luminance correlation); its relatives are the conglomerate and granite inside tiles, the same painting recoloured (luminance correlation 0.98 to 0.996), and each of the three is read from its own art. The tile is not the painting of any old full andesite tile.
+
+[legend]
+f = @stone.polished-dull   # the honed old slab face, painted sheen and stipple kept in the colour
+e = @stone.polished-edge   # the sawn arris and the dark joint, only where the art draws the ring
+d = @stone.crevice   # drawn pits (limestone only)
+
+[surface]
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+
+[height]
+33333333333333333333333333333333
+34455554544444444444444444445443
+34454443445444444444444444444543
+34544434444444444444444444444443
+35544444434444454334333345344543
+34545444434444444453343453444443
+34543445555544444445555544444443
+34553454554444444444434444434433
+34545445433344454434333333334443
+34533343434454434443444334534443
+35444444354445443444555455444443
+34545453544345445455545355334433
+35554445444545553544454443354443
+34534354544454344444544443444443
+34443445343454554444544444554443
+34544444443534544435454444434433
+34544455554444444454444433334433
+34544344443544443544333344544443
+34543344445455445434454455554453
+34545555434444444454554454334443
+34445544443334443444454444434433
+34444344445554555434554434534443
+34443544444545454443543444444433
+33544444444343444444433344434443
+35553544444434435444555534434433
+34545444444445444344444453444443
+35554434444434445543344444444433
+34445454443335434433444333444433
+34444444444444444444444444444443
+34444444444444444444444444444443
+33333333333333333333333333333333
+22222222222222222222222222222222

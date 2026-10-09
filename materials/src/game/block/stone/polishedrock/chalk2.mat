@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/polishedrock/chalk2
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+rock = chalk
+normal_strength = 0.2
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest polished chalk, tile chalk2: one honed chalk slab per block face, framed. WHAT THIS TILE DRAWS: a pale slab with grey-beige specks; a bright line along rows 3-4 (columns 2-28) and a bright frame line inset from the ring: down column 2 (rows 5-25) and down columns 28-29 (rows 4-22), and a lit run along rows 27-29. The ring is thin on the sides (column 0, column 31). FINISH: one body, f = @stone.polished-satin (strength 0.2, the modern andesite set's value). Chalk is the softest rock in the game and cannot take a mirror polish; the art draws a clean pale face with a soft painted sheen, so the body is @stone.polished-satin (r0.33), the lightest polish the library gives a softer stone, at best, rather than polished-high. Matched to the chalk sheet. Painted sheen stays in the colour (f0, no lift, no flatten); nothing is cut out of the face by brightness. e = @stone.polished-edge only on the dark ring the art draws (the unpolished sawn arris and the joint to the next block): rows 0-1, rows 30-31, column 0, column 31. Ring lines are height 3 (arris), the outermost darkest line 2 (joint). RELIEF: init --height detail kept as a very fine grain at 3-5 (normal_strength 0.2); rows 2-5, columns 2-3 (rows 3-27), columns 27-29 (rows 3-28) and rows 26-29 held at 4 so the painted sheen is not read as a lip or a groove. Checked for identical or shifted-crop art: no tile of this batch, no old full tile and no modern polishedrock tile is pixel-identical to it or an exact shifted crop of it (exact RGB match at every offset up to 12 texels, and luminance correlation).
+
+[legend]
+f = @stone.polished-satin   # the honed face, painted sheen kept in the colour
+e = @stone.polished-edge   # the unpolished sawn arris and the dark joint to the next block
+
+[surface]
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+
+[height]
+22222222222222222222222222222222
+33333333333333333333333333333333
+35444444444444444444444444444443
+35444444444444444444444444444443
+35444444444444444444444444444453
+35444444444444444444444444444453
+35445444434344444554443344344443
+34444444554434444455533554544443
+35444344455443454433445545344453
+35443433554445444444444434444443
+35443444344444444444444443444453
+35444544343434444444444443444443
+35444554544433334444444445544443
+35443434443455544544433445544443
+35444434444433345534434435444443
+35444444444445444444444343344443
+34445445444444445354344444444443
+35443344444444334545444444444443
+35444444445434555544544454444443
+34444434435443553434454443444433
+35444343545344444344443335544443
+35444444535435333555435554544443
+35444444455554454444444433344453
+35444443335333444434444434344443
+34444444344434334335444443544443
+35444444444454544455555555544443
+35444444444444444444444444444443
+35444444444444444444444444444443
+35444444444444444444444444444453
+35444444444444444444444444444453
+33333333333333333333333333333333
+22222222222222222222222222222222
