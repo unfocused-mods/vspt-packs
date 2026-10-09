@@ -1,0 +1,85 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/whitemarble/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = whitemarble
+tile = wrap
+normal_strength = 0.55
+tilt = 25
+status = done
+notes = Conquest's white marble rock, side tile 1 of 64 (block/stone/rock/conquest/whitemarble/sides/N; connected-texture set, each tile its own painting; parts 1 to 3 of this block share this legend). Weathered, raw (unpolished) marble: a pale warm grey-white, finely mottled face with paler crystalline patches, grey-brown stain blotches and a few narrow dark fissures. SAME PAINTING AS GREEN AND RED MARBLE: this tile's luminance correlates 0.83 with greenmarble/sides/1 and redmarble/sides/1 (0.86 to 0.99 across the other tiles of this batch), the dark cracks, pits and blotches sit at the same texels, white is the same drawing in paler, lower-contrast paint (and without their off-hue colour speckle). So the legend, strength and the reading are carried from greenmarble/sides/1 and redmarble/sides/1; every crevice cell below was nevertheless checked against THIS art's darkest texels (about 10 to 15 on the 0-25 tens scale, against 17 to 24 around), not copied. THE LEGEND FOR THE WHOLE BLOCK: rock = whitemarble, so @rock.body is stone.marble-raw (r0.68, sugary and satin, not a polish), @rock.top is stone.marble-worn (r0.58, rubbed smoother on the raised grain), and @rock.fleck (glossy grains) is NOT used, because the art draws pale and dark mottle but no distinct glossy grains, and a fleck is never cut by brightness. @stone.crevice (r0.95, height 2) is only for the drawn fissures and pits, traced texel by texel along the painted dark texels: the crack at rows 14-17 (x 5-13: row 15 x 7-12, row 16 x 7-9 and 12-13, its left tail row 17 x 5-7, a stray (8,14)) with its leg down x 11-12 (rows 17-21), the diagonal streak at the left edge (x 0-4, rows 8-11), the short stroke on the left edge (x 0-1, row 13), the two-texel stroke at the right edge (x 31, rows 11-12, which wraps beside it), the pit at (27,9) and the diagonal fissure at the bottom (x 11-17, rows 27-30). Their neighbours sit at height 3 (a shaded rim) and are @rock.body. The broad grey-brown blotches (upper left rows 1-6, the top edge x 17-23, the right middle x 20-26 rows 9-13, the right edge rows 21-24, the lower right x 19-21 rows 27-29) are stain on the same stone, not cuts: they stay @rock.body, low (height 3) only where the art's local detail is low. Relief is the art's local detail (init --surface height --height detail: three tiers of grain, a low, b face, c raised), hand-edited only for the fissures. normal_strength 0.55 is marble's row in rock-kinds.tbl (a fine-grained, fairly even stone), the same for every tile of the block. No flatten, no gain: the painted light and dark are kept (contract 1.14), the build raises no brightness warning on this very pale art (bright texels reach 0.96 linear but the legend needs no g), and the legend has no overrides, so every marble tile reads as one rock. Later parts: use the same four keys, strength and header, and mark a dark feature @stone.crevice only when it is a narrow fissure or a pit (a stroke one or two texels wide, or a single dark texel) or a joint, never a broad stain or a flush vein; where green and red marble's tile of the same number marks a crevice, check the same texels on the white art and carry it if it is dark there too.
+
+[legend]
+a = @rock.body    # groundmass in the shadow of the grain, and the shaded rim of a fissure
+b = @rock.body    # groundmass: the face
+c = @rock.top     # raised, paler grain, rubbed a little smoother
+x = @stone.crevice   # the dark fissures and pits
+
+[surface]
+cbbbbcbcbababbccbaaaaaaaaabaaabb
+bbbcaabbbaababbcbcbbbcaabbabbbbb
+aacbbabbbbcbbbbbbccccbabbbbbbbcb
+aabbaabbaabcccbbbbbcbbccbbbbcbbb
+cccbbaaaaaacccbbbbabcbbbcabaabbb
+bcbbbaccbaaaaaaabbaaccbbcbbbbbab
+acbabcccbaaabbbbbaaabccbbccbcbac
+aaabbbbcbbbcbbbbcbcaabbbccbbbcbc
+xxxacbbbcbccbbbbbcbbaacbcccaccca
+aaxaabbbbaaccbbbbbcccacbbbaxacbc
+baxxxababaaabbbbbbbbbaabaabaaaba
+acaxabbbbbbabaabaabcaabbaabcccax
+aacabbbccccccbbbbbccbabbbaacbcax
+xxacbaacacccccbcccbcbaabbcabaaba
+aabccbbaxaaaaccbbbbaaabcbbbabcca
+abcbccaxxxxxxaabbbbabbcbbbcccccc
+abbaaaaxxxaaxxabbbcbbbcbbbbcbbcc
+abbaaxxxaaaxaacbbbbcbcbaabbbbabc
+abbbbaaabbaxxabbbabccccbabbbbbbb
+bbbbcccbccbaxabbbabbbcabbabcbcbb
+bbcbbbbbbbaxabbbbbbbcbbbbcbbbbbb
+bcbaabbabcaxabbbccbccaabbcababbb
+caaabccabccabaaabbbcbaaabbbbbbca
+bbbbbcbabbbbbbbbcbabaaabbabbbbaa
+ccbaaaaabbbbbbbcbbbbbbcbbbbbabaa
+ccccaabbbbccbbbbbccccbbbbbcbabba
+ccbccbbbbbbccaaabcccabccbbcccbaa
+ccbabcbbbabaaxxxaccaaaacbbbccbaa
+ccbaabcbbbaxxxxaaccaaabcaabbbbaa
+bccbaabcbbcaaxaxaabbaaccbbbcbbaa
+bccbbbbbbcbccaaxxxacbbcccbbccbba
+bbbcbbcbbcbcccaaaacbbbaccccbbbba
+
+[height]
+54444545434344554333333333433344
+44453344433434454544453344344444
+33544344445444444555543444444454
+33443344334555444445445544445444
+55544333333555444434544453433444
+45444355433333334433554454444434
+35434555433344444333455445545435
+33344445444544445453344455444545
+22235444545544444544335455535553
+33233444433554444455535444323545
+43222343433344444444433433433343
+35323444444343343345334433455532
+33534445555554444455434443354532
+22354335355555455545433445343343
+33455443233335544443334544434553
+34545532222223344443445444555555
+34433332223322344454445444454455
+34433222333233544445454334444345
+34444333443223444345555434444444
+44445554554323444344453443454544
+44544444443234444444544445444444
+45433443453234445545533445343444
+53334553455343334445433344444453
+44444543444444445434333443444433
+55433333444444454444445444443433
+55553344445544444555544444543443
+55455444444553334555345544555433
+55434544434332223553333544455433
+55433454443222233553334533444433
+45543345445332323344335544454433
+45544444454553322235445554455443
+44454454454555333354443555544443
