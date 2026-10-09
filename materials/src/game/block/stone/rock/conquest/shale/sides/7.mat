@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/shale/sides/7
+domain = game
+contract = 1.1
+size = 32x32
+rock = shale
+tile = wrap
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's shale rock, side tile 7 of 64, legend and strength exactly as sides/1 (rock = shale, a/b = @rock.body at heights 3/4, c = @rock.top at 5, x = @stone.crevice at 2, l = @plant.lichen at 4, normal_strength 0.7, no flatten; reasons in that sheet). A dark, damp-looking tile of grey-brown laminated mudrock with a lot of green growth: pale beds on rows 0-3, 10-13 and 16-21, a dark bed over the whole of rows 5-9, and a dark zone along the bottom (rows 28-31). Joints traced texel by texel along the painted black: the stepped top parting, row 5 x 6-19 stepping up to row 4 x 20-29 (with the black pair (30-31,5) at the wrapped end); the second one under it, row 10 x 6-17 stepping up to row 9 x 17-26 and 28-30 (and the pit (9-10,9)), with the black pools below its left end at row 11 x 2-7 and row 12 x 3-5, and the pit pair (11-12,12); the broken parting in the middle, row 15 x 6-15 with row 16 x 5-8 and row 17 x 3-8 below its left end, stepping up to row 14 x 19-22 and down to row 15 x 24-28; and the dark dashes at the bottom, row 28 x 5-9, row 29 x 1-3 and row 31 x 5-7. The broad dark beds around them (rows 6-8 and the rest of the left block, the dark brown band of row 22, the bottom rows 28-31 apart from those dashes, the shade beside each pit) are the same rock in shade, so they stay @rock.body, the lowest at height 3: a bed is not a gap, and single dark texels such as (29,8) or (15,12) are fleck or shade. Green growth is @plant.lichen, flat at 4: the green wash on row 2 x 22-25 and (29,2) and row 3 x 16-20 and (29-30,3); the dark green strip on row 5 x 20-28, which lies in the shade of the parting above it and so sits at 3; the green patch on row 19 x 25-31; and the green along row 27 x 0-13 and x 21-22 with (8,26), (11,26) and (22,28). The olive-brown tints elsewhere are shale colour and stay body. Tiers started from init --height detail --surface height; partings, lips and lichen set by hand.
+
+[legend]
+a = @rock.body    # groundmass in the shadow of the grain, the dark laminae and the shaded lip beside a parting: lowest tier
+b = @rock.body    # groundmass: the face
+c = @rock.top     # raised, paler grain of a bed, a little worn smooth
+x = @stone.crevice   # the dark bedding partings, the short cracks and pits
+l = @plant.lichen    # green lichen or algal crust lying flat on the rock
+
+[surface]
+bbbbbbccccccccbccccccccbbbcccbab
+bcbcccbbbbbbcbbbbbbbbbbcbcccccbb
+cccccbaaabaabbbbbbbbbbllllbbblbb
+bbbbbbbbccbbbbbclllllcccccbcbllb
+bbbabbcccbbbccccbbbbxxxxxxxxxxbb
+ccccccxxxxxxxxxxxxxxlllllllllbxx
+aaaaaaaaaaaaaaaaaaabbbbbcbcbbbbb
+aaaaaabbbbbbbbbbbbccccccccccbbbb
+bbbbbbbbcccbbcccccaaaaaaaaaabbbb
+bbbbbbcccxxccccbbxxxxxxxxxxbxxxc
+bbbbbbxxxxxxxxxxxxbbaaaaaaaaabbb
+bbxxxxxxbbbbbbbbaacccccccccccbbb
+baaxxxccbbbxxbaabcccccccccccccaa
+ccccbbbbcccbccccccbaaaaaaabbbbbb
+cccccbccccaaccbbbaaxxxxaaaaaaaaa
+ccccccxxxxxxxxxxaabbbbaaxxxxxaaa
+aaaaaxxxxabbbbbbbbbccccccbbbbbbb
+aaaxxxxxxaccccbccabbccbcccbcbbbb
+aaaaabbbbbaaabbbccbbbabcbbbbbbbb
+bbbbbbbbbbaabbaaaabcccbablllllll
+bbbbbcbcccccccccbbabbbcacbcccccc
+bccbbcccccccbbbbbaababbbbbbabbcc
+ccbccaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaabbaabbbbbbbbbcbbbbbbbbbaba
+bbbbbbbbbbbbbbbbbccbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbcccbbbbbbbbbbcbc
+bbbccccclcclbbbbccbcccccbbcccccc
+llllllllllllllccaabbbllbbbbbbabb
+aaaaaxxxxxbaaabbaaaaaalaaaaaaaaa
+axxxabcccccaaaaaaaaaaaaaaaaaaaaa
+bbbbbaaaaabbbbbaccbabcbbbcccccbc
+aaaaaxxxaaabbbbaaaaaaaaaaaaaaaaa
+
+[height]
+44444455555555455555555444555434
+45455544444454444444444545555544
+55555433343344444444444444444444
+44444444554444454444455555454444
+44434455544455554444222222222244
+55555522222222222222333333333422
+33333333333333333334444454544444
+33333344444444444455555555554444
+44444444555445555533333333334444
+44444455522555544222222222242225
+44444422222222222244333333333444
+44222222444444443355555555555444
+43322255444224334555555555555533
+55554444555455555543333333444444
+55555455553355444332222333333333
+55555522222222223344443322222333
+33333222234444444445555554444444
+33322222235555455344554555454444
+33333444443334445544434544444444
+44444444443344333345554344444444
+44444545555555554434445354555555
+45544555555544444334344444434455
+55455333333333333333333333333333
+33333344334444444445444444444343
+44444444444444444554444444444444
+44444444444444445554444444444545
+44455555455444445545555544555555
+44444444444444553344444444444344
+33333222224333443333334333333333
+32223455555333333333333333333333
+44444333334444435543454445555545
+33333222333444433333333333333333
