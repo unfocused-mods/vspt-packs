@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/andesite/sides/64
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed andesite, side tile 64 of 64 (block/stone/sandwavy/andesite/sides/N; part 3 of 3, authored to the legend of sides/1, each tile read from its own art). WHAT THE ART IS: the same fine, loose, dark grey-brown sand grain as plain sand/andesite/sides/64, darkened (luminance correlation with it 0.92, about 0.64 of its brightness), with wind-blown diagonal streaks of lighter and darker grain. Smoothed along the 45 degree streak direction (a viewing aid only) the streaks join into ripple crests and troughs. Ripple lines run up and to the right at 45 degrees, regularly spaced 6 texels: crests (31,14) to (12,30) (long, in two stretches), (31,20) to (27,24), (26,12) to (17,19), (14,0) to (5,10) (two texels wide), (7,31) to (0,7) wrapping and (18,2) to (9,12); troughs (21,3) to (11,13) (two texels wide), (11,14) to (4,21) and (31,22) to (22,30). Stones: three pale grains (15,5), (12,30) and (9,13) (lum 92 against 57, p, height 5). No crest is painted packed or crusted, so @soil.sand-packed is not used. The tile is not a duplicate or shifted overlap of any other tile of the plain or wavy andesite sets (checked against all 128 under every wrap shift: no pair shares even a fifth of its texels).  LEGEND (identical to sides/1): s = @soil.sand, the whole face, crest, flank and trough alike (f0, painted light and dark kept as colour, no lift); p = @soil.pebble, only pale grains the art draws as distinct small stones, each its own small bump. No rock key, as in sides/1. RELIEF: normal_strength 0.5 as sides/1, tile = wrap. HOW THE HEIGHT GRID WAS MADE: init --height detail (three tiers 3-4-5 from the art's fine light and dark, which is the grain), then I read the crest and trough lines off the art by eye, from the along-streak smoothed luminance picture and its digit grid with coordinates (a viewing aid), and wrote each as a start and end texel in a spec file; a small painter applied those lines to the draft: crest texels two steps up (5, or 6 where the draft grain was already 5 or more), trough texels two steps down (3, or 2 where the grain was already 3 or less), everything else left as the draft's grain at 3-5; stones were set to 5 or 6 with the sand touching them held at 4 unless it is part of a crest. Nothing was derived from a threshold or a luminance band; the surface grid is all s but the stones I picked by eye. The ripple lines are approximate readings, not exact crest positions.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and troughs alike
+p = @soil.pebble    # a pale grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssspssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssps
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssspssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+55433565343554345334433443544354
+45434553444555553445454433434554
+43345644434434334444333543345434
+55466454334533344443444454455333
+55663345455434455554433443555334
+45543344345535434434344344544355
+65335543455534444432553345443354
+54554434665544535424434554433455
+43555436645434444244445545454553
+44443455333355443454454335455333
+34455664433633324454444345534344
+34565454346542344545445355333344
+44654543365432444444343545433453
+45533353544235544455334444344643
+55543465442344544345555344445543
+44444545433434544445444334455334
+44555344235445433445434345453454
+44454442244454343356344355534444
+43654423434344354564355446344544
+34543325544355345553344554345544
+34443344435543345654454544434433
+45522444555544345533544643454344
+44444443434343464433455444355434
+54444444344445555434564344434344
+43445534435454654344644345432444
+33444445544445434446453455424454
+44534544444555543365333345235544
+44454334544544444564335354235434
+44444434444433544643434643445534
+44444453454533435544456424354344
+43433443543444565434465333544344
+43344355643353545433642545543345
