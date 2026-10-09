@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/granite/sides/31
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed granite, side tile 31 of 64 (block/stone/sand/granite/sides/N; a connected-texture set, each tile its own painting); part 2 of 3 (tiles 3, 4, 30 to 49). LEGEND AND READING MATCH THE SHEET THAT SET THEM, granite sides/1 (part 1), and the done sand blocks (andesite, basalt, bauxite, chalk, chert, claystone, conglomerate). WHAT THE ART IS: the same drawing as the same-numbered tile of those blocks (luminance correlation with basalt 0.996), recoloured to granite's warm light tan-brown: plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand) and now and then a pale or grey 1 to 4 texel grain drawn as a small stone. No ripple crests, no crust, no packed or baked sand, no gravel: one body. LEGEND: s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no flatten, no rock key); p = @soil.pebble only on pale or grey grains the art draws as distinct small stones, each texel its own small bump: height 5, height 6 on the palest texel (luminance 170 or more of 255, against a tile mean of about 124), and the sand touching a stone (all eight neighbours, wrapping at the tile edge) held at 4. @soil.sand-packed and @rock.fleck are not used and there is no rock key, as in sides/1: nothing is drawn as packed sand, and the grains are loose stones in sand, not crystal faces. Strength 0.5, as in sides/1. STONES (p): (22,27) a7a098; (23,24) a7a098; (31,16) aea499. The single dark texels are dark grains of the same sand, a darker colour and not a different finish: they stay s and sit a half texel down from the detail grid.  HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down; it carries the faint streaks), edited only at the stones and the sand touching them; the surface grid is all s with the stone texels p, written from my reading of granite's own pixels against the seven done siblings of this number, by the rule granite sides/1 states (a texel is p where at least five siblings read it and granite's pixel stands out, or three or four do and granite's own pixel is clearly pale (luminance 155 or more) and grey (chroma 26 or under), or it is a grey texel beside a grain they read); a texel that is only pale tan like the sand stays s. No threshold readout is kept as a grid, and no lift was added. CHECKED: this tile is not the same picture as any other granite sand tile, nor a shifted crop of one (compared at every offset up to 20 texels with 100 or more overlapping texels).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose granite sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssspssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssspsssssssssssssss
+
+[height]
+43444443454454344443444435334334
+34533543454553335534544444355544
+33444544344543344335444444344344
+45455535535533454444455453345443
+34443453454433554354333443454443
+45343434344344454344543443444443
+35455334444354443454445444454444
+34455445444455444544444444555444
+54345445533554453544543443533445
+34545543434545334544544334544344
+35545344335444544443443355454454
+44534344355454453444544455344443
+55445455343443454544443433543433
+44433353453553344435334344544444
+45444443543344454344544444534445
+54344335543554444334544445335445
+44443544434444455345543343553334
+53335545354443454454444433353554
+35543543434553543344434444434454
+44434534334453545435453455533454
+33344345343443444345434444534353
+55443535444444445454345534444354
+34345545454444345543455444454353
+43445344545345343343444454444355
+33445534445344535444445444444554
+44444434443344535445445333335434
+44455444534344553444344554444445
+43454533443544544455443544454444
+44434444455554334355443445343444
+55333443544443434334433353553443
+45454354453343544453334454555553
+43435444455455445444444553443544
