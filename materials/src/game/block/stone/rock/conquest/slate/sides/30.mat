@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/slate/sides/30
+domain = game
+contract = 1.1
+size = 32x32
+rock = slate
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Slate sides tile 30 of 36, to the legend and header of sides/1 (read its notes: rock = slate; b = @rock.body, c = @rock.top, e = @stone.foliated-edge, x = @stone.crevice; normal_strength 0.5; no flatten). Slate with black pits and a black crevice. PARTINGS (e): the one-texel seam on row 13 (x 8-23) with (21-23,14); the CREVICE on rows 17-18: row 17 is a black line from x 7 to 31 with e between its darkest texels and x at the black ones (luma down to 0), row 18 is the dark second line at x 13-23 with black (16-18,18) and (20-22,18); the black line on row 24 (e at (15,24), (22-23,24); x at x 16-21); the nicks (28-29,10), (5,27), (7-8,27), (30,27), (31,26); the line on row 29 at x 21-31. x: the black texels of row 17 and 18, the black texels on rows 0-1 (x 0-24), (14,7), the black pits on rows 21-23 ((11-12,21), (3,22), (5-8,22), (10-12,22), (23-26,22), (22-23,23)), (30,26), (6,27); they sit in broad dark masses, so the masses are body and only the black texels are x. c: the bright one-texel lamina on row 10, x 0-13, and the pale lamina at the foot, (1-5,30) and (0-7,31). BODY: the dark masses on rows 0-3, 6-9 and 19-23, the glints (the two k texels (12,5), (14,5)), the pale beds between. MARKS as coordinates, after the hand reading above. e: row 10: x 28-29; row 13: x 8-23; row 14: x 21-23; row 17: x 7-9, 12-14, 18-20, 26-27; row 18: x 17-23, 29-30; row 24: x 15, 22-23; row 26: x 31; row 27: x 5, 7-8, 30; row 29: x 21-31. x: row 0: x 0-2, 4-6, 9; row 1: x 6-7, 9, 11-15, 17-18, 24; row 7: x 14; row 17: x 15-17, 21-25, 28-31; row 18: x 16; row 21: x 11-12; row 22: x 3, 5-8, 10-12, 23-26; row 23: x 22-23; row 24: x 16-21; row 26: x 30; row 27: x 6. c: row 10: x 0-13; row 30: x 1-5; row 31: x 0-7. The grain is the draft's three tiers from the art (init --height detail --surface height), dense; the heights of c, e and x are set to 5, 3 and 2. The surface was rewritten by hand, texel by texel from the art, with an overlay of the marks checked against the picture, applied with a coordinate-list editor, no thresholds. Compared with all 35 sibling tiles (whole tile and shifted crops, wrapped and not): not identical to, and not a shifted crop of, any other slate side tile, so every texel is read from this tile's own art.
+
+[legend]
+b = @rock.body    # the slate itself: fine, dense, foliated groundmass; height 3-5 grain from the art
+c = @rock.top     # raised lamina slab the art draws between two partings, a little worn smooth: height 5, flat topped
+e = @stone.foliated-edge   # a parting: the foliation split open, a thin dark seam, height 3
+x = @stone.crevice   # the deepest dark of a parting, and small black pits: height 2
+
+[surface]
+xxxbxxxbbxbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbxxbxbxxxxxbxxbbbbbxbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbxbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ccccccccccccccbbbbbbbbbbbbbbeebb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbeeeeeeeeeeeeeeeebbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbeeebbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbeeebbeeexxxeeexxxxxeexxxx
+bbbbbbbbbbbbbbbbxeeeeeeebbbbbeeb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbxxbbbbbbbbbbbbbbbbbbb
+bbbxbxxxxbxxxbbbbbbbbbbxxxxbbbbb
+bbbbbbbbbbbbbbbbbbbbbbxxbbbbbbbb
+bbbbbbbbbbbbbbbexxxxxxeebbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbxe
+bbbbbexeebbbbbbbbbbbbbbbbbbbbbeb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbeeeeeeeeeee
+bcccccbbbbbbbbbbbbbbbbbbbbbbbbbb
+ccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+22232223324444444444444444454445
+33434322324222224224444423444344
+44444444444444444444444444433333
+34444343333333334444444444444444
+45454544554444444444444444554555
+55555555555555555555544444444545
+33343344333334344444445545555555
+44444444343333233344444444443333
+44444433333333333333333333443333
+33333333333333333333333334444444
+55555555555555555555555555333355
+44445544454444444455554554445545
+43333444455454444333444544455555
+44444443333333333333333344454544
+54544444444444444454433344433333
+55445555444444444445554555544454
+55344434444555455555555554454444
+55444433335433322233322222332222
+44345555555454442333333345544334
+44444444444444544444444444444444
+44444333334444444344444444444444
+44444444444224555445544455544445
+34423222242224455555444222244545
+34444555444434444444442234434443
+55544445445554432222223344444443
+55554444444543334444555554544544
+55554543444555555545554544455523
+44344323334443455455545555444533
+33333444545545333333333444444555
+33333444544444554344333333333333
+45555554444434444455444455444333
+55555555555555555444545455555555
