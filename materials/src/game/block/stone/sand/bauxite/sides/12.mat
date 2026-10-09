@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/bauxite/sides/12
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed bauxite, side tile 12 of 64 (block/stone/sand/bauxite/sides/N; a connected-texture set, each tile its own painting). WHAT THE ART IS: the same drawing as andesite's and basalt's sand tile 12 recoloured (luminance correlation with andesite's 12 about 0.99), in bauxite's warm rust-brown with higher contrast: plain fine loose sand with faint diagonal streaks of lighter and darker grain, with a scatter of pale single grains along the top edge. No ripple crests, crust or pebble beds: one body. LEGEND (the same as sides/1, which set it, and as andesite's and basalt's): s = @soil.sand, the whole face, painted light and dark kept as colour (f0, no gain); p = @soil.pebble, only the pale grains the art draws as distinct small stones, each texel its own small bump (height 5, the brightest 6). @soil.sand-packed is not used (nothing is drawn as packed sand) and neither is @rock.fleck (loose grains in sand, not crystal faces in a rock). READ FROM BAUXITE'S OWN PIXELS: Pale stones: the pale texels d8c3ad at row 1 cols 11 and 29, ddceb9 at row 1 col 19, ddceb9 at row 10 col 13, b9a287 under the first (row 2 col 11) and at row 28 col 17, and c3b9ad at row 6 col 7. The top-edge ones are three copies of one grain. Not p: row 6 col 8 (9e8366) beside the c3b9ad grain is marked by andesite, but in bauxite it is the same colour as the brightest ordinary sand texels; row 4 col 7 (6f665c, basalt) is dull; row 27 col 23 (ad987c) is a warm tan, not pale. RELIEF: normal_strength 0.5 as in sides/1; the height grid is the art's own fine light and dark in three tiers (3-4-5) from init --clusters 4 --height detail, checked against the art, with the stones raised to at least 5 and each stone's brightest texel one more. The surface grid was written by hand.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale mineral grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssspssssssspssssssssspss
+ssssssssssspssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssspssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssspssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssspssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+54355344343453544335434445533553
+33454353333654533346333444344653
+33554434433543444445335445333533
+34434555434433345444334554344344
+55444335334533444344444453545335
+44433345455444444444543435454354
+54454456534444444544444444443544
+44454333334435444534554554453544
+34444334445433434444435543435554
+44445544345434445444545444445333
+33454444444346453454553345433334
+34455444543444334445433455433555
+54444454444543334445543544334554
+44445454344444444445445443335533
+34444444445345444443334534455334
+44444445444344543455454443455344
+44544454344445544355453345533455
+55444445335444443345344345335444
+45444543435444434455334543354535
+44454345534444544453334534444433
+33455534435444544543545444554434
+34344334545453444533454544543445
+33554455435443345434455444534355
+45544453455543355334554334545444
+45434444433335555335543445454344
+43344554454344543345444454444444
+54344454445544544345533444444445
+43554443544545334543334533445445
+44535444445435335533434533453444
+44535344553443344533544333544444
+34454335435433455333444445544434
+44454344555334555334544554343433

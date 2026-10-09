@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/bauxite/sides/16
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed bauxite, side tile 16 of 64 (block/stone/sand/bauxite/sides/N; a connected-texture set, each tile its own painting). WHAT THE ART IS: the same drawing as andesite's and basalt's sand tile 16 recoloured (luminance correlation with andesite's 16 about 0.99), in bauxite's warm rust-brown with higher contrast: plain fine loose sand with faint diagonal streaks of lighter and darker grain, with many small pale grains. No ripple crests, crust or pebble beds: one body. LEGEND (the same as sides/1, which set it, and as andesite's and basalt's): s = @soil.sand, the whole face, painted light and dark kept as colour (f0, no gain); p = @soil.pebble, only the pale grains the art draws as distinct small stones, each texel its own small bump (height 5, the brightest 6). @soil.sand-packed is not used (nothing is drawn as packed sand) and neither is @rock.fleck (loose grains in sand, not crystal faces in a rock). READ FROM BAUXITE'S OWN PIXELS: Pale stones: the pale grains ad9887 at rows 0 and 1, col 19 (a pair), b9a691 at row 1 col 30, ceb9a6 at row 8 col 23, row 12 col 30 and row 21 col 23, b9a691 at row 28 col 29 and row 31 col 31, b9a283 at row 31 col 12, and the grey-pale pair ad9e91 over a2917c at rows 4 and 5, col 7 (the recurring grain site, drawn bright in this tile; andesite leaves it out, basalt marks it). Not p: the warm tan single texels ad947f (row 9 col 13), a2917c (row 22 col 30), 9e9178 (row 0 col 11): bright sand grains, not paler than the sand's own warm bright. Basalt's dim extras at rows 7, 11 and 20 (665c4c, 5c5248) are ordinary dim sand in bauxite. RELIEF: normal_strength 0.5 as in sides/1; the height grid is the art's own fine light and dark in three tiers (3-4-5) from init --clusters 4 --height detail, checked against the art, with the stones raised to at least 5 and each stone's brightest texel one more. The surface grid was written by hand.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale mineral grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssspssssssssssss
+ssssssssssssssssssspssssssssssps
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssspssssssssssssssssssssssss
+ssssssspssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssspssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssps
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssspssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssspss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssspssssssssssssssssssp
+
+[height]
+34543443334553433345433443544453
+33543444334545544345433443534454
+44335555443433345444334554344535
+44444543345433344444445455345433
+54444535545444444444353443545334
+34444455444455444544344344544355
+33443333345444444443553354544355
+45444445345543434443433433353455
+34445444345434445444445644454455
+34545344445345454454453334544433
+44543445443544343344543345544335
+44343454444543435535544354533345
+34445553444443444435444544433365
+34344444444435534454334454444533
+34443345444444454454544344545533
+54345445345344544344455334453345
+45445544345455433334344345533355
+44444354444444434455333345344544
+34555444434344554455345444444444
+44453344555345434544434534445535
+45545555444544444453344444444344
+55443434455533344533444643453344
+44444444433344445533454333345454
+34454553454445345334554444444535
+44444543445554554344554345533445
+44544445534454434335453455435454
+45335443444434533555334445334444
+45555444544544344453344434435433
+44545445455543344533335433435534
+54444443444433345533445434354344
+43333443543433555334455434554333
+33554554544353554433454555543335
