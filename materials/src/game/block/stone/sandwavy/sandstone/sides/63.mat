@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/sandstone/sides/63
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed sandstone, side tile 63 of 64 (block/stone/sandwavy/sandstone/sides/63; a connected-texture set, each tile its own painting); part 3 of 3, legend and header exactly as sides/1 sets them (its notes give the reasons). WHAT THE ART IS (tile 63): the same drawing as sandwavy/andesite/sides/63 and sandwavy/granite/sides/63 (luminance correlation 0.996 and 0.997), recoloured to sandstone's warm tan sand (mean sRGB about 111,98,83): a fine loose sand with faint wind-blown streaks of lighter and darker grain running up and to the right at 45 degrees. The streaks join into ripples; none is painted as packed crust, so @soil.sand-packed is not used. STONES, by sides/1's rule (a stone is a texel that has gone grey, cooler than any sand texel of its brightness; a lighter texel of the sand's warm hue stays sand): a texel counts when (r-b)/r is under 0.19 at luminance 105 or more, or under 0.24 at luminance 140 or more (the lit sand that bright is 0.246 or warmer). Here 3 texels pass: 9e8d7b ((r-b)/r 0.22, luminance 143) at (24,5), (28,7), (24,23). Each is a grain that stands apart from the sand around it, p at height 6. OVERLAP: rows 22 to 31 of this tile are rows 0 to 9 of sides/7 one texel to the right (luminance correlation of those 10 rows 0.94; the same shift on the other 22 rows correlates at -0.05), so the two tiles are crops of one larger painting. The ripple lines in those rows are the same texels in both sheets (this sheet and sides/7 were reconciled together: both read the same 14 crest and 21 foot texels there, each kept only if it lies on its streak in both tiles' art); each sheet keeps its own grain and stones because the art differs at some texels. RIPPLE LINES: carried from the done granite sheet of this number (andesite's readings of this tile and its overlap partner sit 1 to 2 texels apart in the strip; granite's two sheets already agree there): the texels where its finished height differs from its own init draft, 30 crest and 27 foot texels (stones and the dips beside them left out). Each was checked against sandstone's own art on the tile smoothed along the 45 degree streak direction (a viewing aid, never kept as a grid): a crest texel stays where the smoothed luminance is above 0.3 standard deviations over the tile mean and a foot texel where it is below -0.3 (in the overlap strip, where the mean of both tiles' values is used), and 4 crest and 0 foot texels lay off their streak in sandstone's art (or were left in a run of fewer than 3 texels) and were dropped. ADDED RUNS: 6 straight runs of the art's own streaks were found beyond the carried lines (smoothed luminance more than 1 standard deviation from the tile mean, a viewing aid only). Every one was then judged one at a time on a 22 times enlargement beside sandstone's unsmoothed art, with each texel's contrast against the two texels 2 to either side of it across the line (in luminance, 0 to 255) as a measuring aid. 3 kept whole, 0 trimmed to the length the art draws, 3 dropped because no crest or foot is drawn there that could be confirmed. KEPT: C0 crest, 7 texels from (0,31) to (31,0), mean contrast +8; C3 crest, 12 texels from (17,4) to (21,0), mean contrast +9; F0 foot, 4 texels from (28,31) to (31,29), mean contrast +13. TRIMMED: none. DROPPED: C1 crest, 11 texels from (4,5) to (10,1), mean contrast +2: weak: mean +2, 4 of 11 texels no lighter than their flanks; C2 crest, 7 texels from (13,11) to (17,7), mean contrast +6: weak: mean +6, 3 of 7 texels no lighter than their flanks, no stretch of 6 that is lit; C4 crest, 5 texels from (22,25) to (25,22), mean contrast -4: no crest: mean contrast -4, 4 of 5 texels darker than their flanks. Lines are checked to be 1 or 2 texels wide (a crest or foot is the painted streak, not a band): no cross-section of any line holds 3 touching texels (checked on the final lists). The final lines: 45 crest texels and 31 foot texels. Longest crest runs (x,y): (22,16) to (0,8), 19 texels; (17,4) to (21,30), 12 texels. Longest foot runs: (0,26) to (11,17), 21 texels; (13,29) to (18,24), 6 texels. LEGEND (as sides/1): s = @soil.sand over the whole face, crest, flank and foot alike (f0, no gain, no lift: painted light and dark kept as colour; no rock key, because wavy sand is matte whatever it was ground from); p = @soil.pebble for the stone texels above, each its own bump at 6; @soil.sand-packed and @rock.fleck unused. RELIEF: normal_strength 0.5, tile = wrap, as sides/1. HEIGHT GRID: init --height detail on sandstone's own pixels (luminance minus its local mean, three tiers 3-4-5 by rank, which is the grain), then the lines above laid over it by a small painter that applies explicit texel lists: a crest texel is raised to 5 where the grain there is 3 and to 6 where it is 4 or 5, a foot texel lowered to 2 where the grain is 3 or 4 and to 3 where it is 5 (the same rule as sides/1), the stone texels set to 6. Everything else is the draft's grain at 3 to 5. The surface grid is all s but the stone texels. No threshold readout is kept as the grid: the lines are carried readings checked by eye, and the ripple positions are approximate.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # loose sand: crests, flanks and troughs alike
+p = @soil.pebble    # a grain that stands apart from the sand (cooler grey than the sand's warm tan)
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssspsss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+55544544355433445446663435444446
+44534533443334544436633454434663
+45443335553545435456543343554443
+54334355544555444454453454454433
+43445453344543545634353453355335
+33445343344354443444533565443354
+34545554553454444443553345443555
+34434433544434335453343333336344
+53544534435534344445344534555436
+55543545334444455444344545345566
+45443454545343454334455544334663
+33344435454343553445444433436633
+34444435453555544445444444666444
+45535454444544443443434346655344
+34434444543444454544543466445454
+34443444455334543445533663544355
+54444544444444444335446644344354
+44544543342244444344344343343345
+33444444422444455444345434454444
+54443344224334444545553343445554
+44454542235543433344433544344354
+45445422445555444444435544344544
+44542223344344454344455433355444
+53422433444343344454444565554444
+53224554554444454423344434534335
+42355454544344443245443434343355
+22543554443444542355444445335444
+33554444334444424455433544335533
+44433444344553245563343554345534
+56444554455432444643444433464342
+66334543453343446434465434654323
+63335453544354465343664546432245
