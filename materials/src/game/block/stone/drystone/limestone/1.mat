@@ -1,0 +1,85 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/drystone/limestone/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = limestone
+tile = wrap
+normal_strength = 0.75
+tilt = 25
+status = done
+notes = Conquest limestone drystone, tile 1 of 16 (sets the legend for the whole block of 16 tiles; tiles 2 to 16 match it): grey-beige fieldstones laid dry in loose courses, the joints open and dark olive-grey, no mortar painted anywhere. A sprig of ivy grows over the lower middle (rows 17-27, columns 13-31) and roots in the dark hollow below it (rows 24-31, columns 14-28), its brown stem showing at rows 28-31, columns 7-13; a pale green moss patch sits on one stone (rows 8-13, columns 13-22) and is left as stone colour, as in the andesite drystone and the limestone cobblestone (a tint on the stone, not a second finish). Legend: s = the stones, @rock.body through rock = limestone (stone.rough, r0.85); j = the dark open joints and hollows between them, @stone.crevice (r0.95), height 2; l = ivy leaves, @plant.leaf with t0 (opaque here: the block has no cutout, so no translucency); t = ivy stems, @plant.stem. No @stone.mortar: nothing is painted lighter than the stones, so luminance and hue both say the joints are recesses (granite, basalt, andesite drystone and limestone cobblestone practice). No @rock.top or @rock.fleck: no worn face or glossy grain is drawn; painted edge light stays in the colour (f0 everywhere). normal_strength 0.75 as limestone cobblestone (rock-kinds says 0.7; lifted slightly for the joint steps). Heights: joints 2; stones keep init's --height detail grain clamped to 3-5, a 5 directly beside a joint is held at 4 so no stone gets a lip (that row is painted edge light); leaves and stems 5, a little proud of the stone. How the grid was made: the art was read as an enlargement (plain and brightened) beside a per-texel luminance map and a local-contrast map (texels darker than their 7x7 surroundings), then every joint run was written by hand, row by row, as the columns I could see belong to the channel between two stones; single dark flecks inside a stone, shaded stone rims and painted edge light were left as stone, and runs the maps broke were joined where the joint plainly continues. The result was checked by tinting the traced joints over the art and corrected where it did not follow what is drawn. It is not a threshold output and not rectangles. Dark neutral texels between ivy leaves were read as joint (the hollow shows through), red-brown texels as stem, green texels as leaf. Tile 13 has the same stones with the vine replaced by a bare twig, and its top rows and lower right were re-read from its own art. Corrective retrace of the diagonal and left-hand joints (rows 3-12) to one or two texels (joint share 23% before, 22% after). Unsure: where a stone's shaded rim ends and the joint begins is one texel either way along the lower left (rows 8-16); the dark pocket under the ivy (rows 24-31) was read as one wide joint, not as stone.
+
+[legend]
+s = @rock.body       # limestone drystone stones, dry-laid (rock = limestone)
+j = @stone.crevice   # the open dark joints and gaps between the stones, no mortar
+l = @plant.leaf t0   # ivy leaves growing over the wall (opaque on this block, so no translucency)
+t = @plant.stem      # ivy stems, the thin brown-red twigs
+
+[surface]
+ssssssssjjjsssssjsssssssssssssjj
+sssssssssssssssjjssssssssssssjjs
+ssssssssssssssjjjjjsssssssssssss
+sssssssssssssjssssjjssssssssssss
+sssssssssssjjsssssjjssssssssssss
+ssssssssssjjsssssssjssssssssssss
+sssssssssjjssssssssjssssssssssss
+jjjjjjjjjjsssssssssjjsssssssssss
+ssssssssssjsssssjjssssjssssjjjjj
+sssssssssssjjsssssssssssssssssss
+jsssssssssjjssssssssssssssssssss
+jssssssssssjssssssssssssssssssss
+jssssssssssjssssssssssssssssssss
+jjssssjjjjjjjjsssssssssssssssjjj
+jjjjjsssssssssjjjsssjjjsssssssss
+jjssssssssssssssjsssjjjsssssssss
+jsssssssssssssjjsssssjssssssssss
+jsssssssssssjjsssssssjljlljjjjss
+jsssssssssjjssssssssssjlllsssssj
+ssssssssssjsssllslsssjslllsstsss
+ssssssssssjjsssllljjjjlllljsjsss
+sssssssssssjjslllljjjjjjjjjjlllj
+sssssssssssjstslljjljltlljjllljj
+sssssjjjjjsssslljjllljllllsllllj
+sssssssjssssslllllllllssllslljss
+sssssssjjsssssllljjlljslssssssss
+ssssssjsssssslljljjjjjssssstssss
+sssssjsssssssjtjjjjjjlllljssssss
+ssssjsssssssttjjjsssltllljjjjjjs
+sssjjsssssssttjjsjsjsjljljjsssss
+ssjjjsssssttjjjsssjjjjjjssjsssss
+sssssjjtttjjjjjjjjjjjjjjjjjjssss
+
+[height]
+45555444222444442444444444444322
+55444444444434422444445555433224
+34334445455544222224443333454445
+44444344444442444422335455554443
+44444444454224454422455544444544
+54545554542244444442455344443344
+44444433322444554442454444444445
+22222222224544444432234454544444
+44443444442444432234442334322222
+44445444544223444455544454443344
+23554444442245444445334445544454
+24444444444244545443445444444454
+24454444443244444445554434434344
+22444422222222444355444454333222
+22222334444444222443222335455444
+22444555445445432454222455545454
+24554444333444224544424455444444
+24445454554322445554425255222244
+23333333342244554544442555444432
+45545454442454554544424555455444
+54454545442245455522225555242444
+44444454444224555522222222225552
+44444444443245555225255552255522
+33333222224454552255525555455552
+45544442445445555555554555455244
+55544442234444555225524554554453
+44453324433345525222224554554434
+43453245554442522222255552334444
+35542454444555222444555552222223
+55422454445455224242425252244444
+33222445445522244422222244245545
+54443225552222222222222222224433
