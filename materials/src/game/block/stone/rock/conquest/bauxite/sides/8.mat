@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/bauxite/sides/8
+domain = game
+contract = 1.1
+size = 32x32
+rock = bauxite
+tile = wrap
+normal_strength = 0.85
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's bauxite rock, side tile 8 of 16 (block/stone/rock/conquest/bauxite/sides/N, a connected-texture set, each tile its own painting; legend and strength as sides/1). Grey-brown laterite with a pale diagonal streak upper right to lower left and a darker mottle. Pits and cracks: the four-texel pit at the top-left corner (0-1,0-1), (1-2,7-8), the long crack along (4-9,4) rising to (10-14,2-4), (15-17,13), (4,17) and (8,17-18), the pocket (6-8,24-27), the bar (17-22,24-25), the run (14-21,31) and the pocket at the right edge (30-31,8-9). Bauxite takes the laterite finish through rock = bauxite: @rock.body (r0.90) for the groundmass, @rock.top for the lighter raised grain, and @stone.crevice at height 2 for the 59 texels of compact near-black pit or short crack the art draws (marked by eye in the surface grid). Broad dark weathering bands and stains are a darker tone of the same rock, so they stay @rock.body. Relief from the art's local detail (init --surface height --height detail), pits lowered by hand, normal_strength 0.85 as the rock-kinds table. No flatten: the painted light and dark are kept (contract 1.14).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @rock.body    # groundmass in the shadow of the grain
+b = @rock.body    # groundmass: the face
+c = @rock.top     # raised, lighter grain, a little worn
+x = @stone.crevice   # drawn pits and short cracks
+
+[surface]
+xxbbbcccbccbbbbbbbbbbbaaccacacac
+xxcbabcbbccbbbbbacbbbaaaccacbcbb
+accbabbbccbbxxxbbccbbaaacaaaaaab
+acccbbbbaaxxxxxacbbbbaacccbabcaa
+accbxxxxxxbbbxxacbacbaccccbcccca
+bbcaabbbbbcbcabccccbaaacccacccbc
+bbaabbbccccbaaccbcbbaaccbaabbaab
+bxxbbbbbbabaaacbaabcbaccccaacaab
+bxxcbbbbaaaaacccaaabbbbcccbccaxx
+bbcbabcabaaaacccbababcbaaaabbbxx
+cccbbcccbaccbbbcbbabbbaaabbcbbbc
+bbbaaacccbabcbccbbbbbbbcbbbbbbbc
+abbbaaacbaacccaabbbbbbbcaabbbbbb
+bbbbcbccbaaccaaxxxbbbabcabbbbbbb
+bbccbcbcaaccbcaabcbbbaccbbbbaabc
+bbbbbcbaabccbbbbbbbbbacbcccbbbcc
+bbaababaacccbaaaacccbabcccbbbbcc
+bbbbxbbaxbccbabaacbcbacbcbbabbba
+bbbbbbbaxcababbbbcbcbaaabaaabbaa
+cbabbbcabcaabacbbccbbaacbaaabccc
+caccaabcccbbaabbcbbbbbccabbabbcc
+bbcbbbccbcbbbcbbbabbcbccbccbbbca
+bcbcbccbabbcbbbabbbbcbbcccbcabbb
+cbcabbbbbbbaabbbbbbbbabbcbababbb
+babbabxxxbbbbabcbbxxxxxbbbbbabbc
+babbabxxxbcbcbbcbxxxbbbbbbababbb
+abbbbcbxxbcbbbccbbbcbbbaacbabacb
+bcccbbbxxbbcccccbbbbbbbbabcbabcb
+abbbbbbbcbbbabbbbbbbbbabcccaacca
+abccbbbbcacbaabbbbbbbbbccccaccaa
+bbbbbbacaabbabbbbbbbbbbcacaacbac
+cbbbaabbabcbbbxxxbxxxxcaabaccbcb
+
+[height]
+22444555455444444444443355353535
+22543454455444443544433355354544
+35543444554422244554433353333334
+35554444332222235444433555434533
+35542222224442235435435555455553
+44533444445453455554333555355545
+44334445555433554544335543344334
+42244444434333543345435555335334
+42254444333335553334444555455322
+44543453433335554343454333344422
+55544555435544454434443334454445
+44433355543454554444444544444445
+34443335433555334444444533444444
+44445455433553322244434534444444
+44554545335545334544435544443345
+44444543345544444444435455544455
+44334343355543333555434555444455
+44442443245543433545435454434443
+44444443253434444545433343334433
+54344453453343544554433543334555
+53553345554433445444445534434455
+44544455454445444344545545544453
+45454554344544434444544555453444
+54534444444334444444434454343444
+43443422244443454422222444443445
+43443422245454454222444444343444
+34444542245444554445444335434354
+45554442244555554444444434543454
+34444444544434444444443455533553
+34554444535433444444444555535533
+44444435334434444444444535335435
+54443344345444222422225334355454
