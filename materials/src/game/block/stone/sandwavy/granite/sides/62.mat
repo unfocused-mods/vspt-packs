@@ -1,0 +1,82 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/granite/sides/62
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed granite, side tile 62 of 64 (block/stone/sandwavy/granite/sides/62; part 3 of 3 of the block, authored to the legend of sides/1, which sets it; each tile is read from its own art). WHAT THE ART IS: the same drawing as sandwavy/andesite/sides/62 and the other rocks' wavy sand of the same number, recoloured (luminance correlation with andesite 0.996, basalt 0.999, chert 0.997): fine loose warm brown-grey granite sand, mean colour 90,79,68, with the wind-blown diagonal streaks of lighter and darker grain that run up and to the right at 45 degrees. Smoothed along that direction (a viewing aid only) the streaks join into ripple lines: light crests and dark feet, 1 to 2 texels wide. In the lines read here: 3 crest runs of 6 or more texels (the longest 39) and 2 foot runs of 6 or more (the longest 10). RIPPLE LINES (x,y; x is the column, y the row; lines run up and to the right and wrap at the tile edge): crests (6,17) to (29,2); (7,31) to (13,27); (19,5) to (24,0); feet (15,24) to (24,18); (22,26) to (28,21). OVERLAP: rows 22 to 31 of this tile are rows 0 to 9 of sides/6, one texel to the right (luminance correlation of those rows 0.97, 25 percent of their texels exactly equal in colour), so the two tiles are crops of one larger painting. The ripple lines in those 10 rows are the same as sides/6's: read once for both sheets (each candidate run from either carried reading was scored on the joined picture, the best-fitting runs kept, a run dropped when half of it lay within 2 texels of a better one). The grain and stones are each sheet's own. Outside this strip, no tile of the 64 shares more than about a tenth of its texels with it, whole or shifted under every wrap (chance is about 7 percent). STONES: none. The tile's palest steps are each used by a dozen or more texels along the crests, which is lit loose sand and not a grain standing apart; the andesite sheet of this number has no stone either. LEGEND (identical to sides/1): s = @soil.sand over the whole face, crest, flank and foot alike (matte whatever the rock; the painted light and dark kept as colour, f0, no gain, no lift, no rock key). @soil.sand-packed is not used: nothing is painted as hardened crust, and a pale ripple line is lit sand. @rock.fleck is not used: loose sand grains are not crystals. RELIEF: normal_strength 0.5 as sides/1, tile = wrap; the build warns of a single finish on this sheet, which is right: the tile has no stone and no structure other than sand. HOW THE HEIGHT GRID WAS MADE: init --height detail (luminance minus its local mean, tiers 3-4-5, which is the grain of granite's own pixels). The ripple lines were carried from the done andesite sheet of this number, because the drawing is the same: its crest and foot texels (where its heights differ from its own init draft) became explicit texel lists in a scratch file, leaving out the dips beside its stones, which belong to the grain, and runs of fewer than 3 texels, which are not lines. Every run was then checked against granite's own pixels on 17x enlargements and on the tile smoothed along the 45 degree streak direction (a viewing aid only): the 57 crest texels sit on pale bands (mean +1.66 standard deviations of the smoothed luminance, 1 below the tile mean) and the 21 foot texels on dark bands (-1.83, 0 above the mean); 7 crest and 0 foot texels were added where a search for bright and dark runs of 6 or more texels along the streak direction (a viewing aid) found a clear band in granite's own pixels that the andesite reading did not mark, each looked at on the overlay before it was kept. A small painter applied the lists: crest texels two steps up (6, or 5 where the grain there is low), foot texels two steps down (2, or 3 where the grain there is high), stones 6 with surface p; everything else is the draft's grain, 3 to 5, as in sides/1. It is not a threshold readout kept as the grid.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose granite sand: crests, flanks and troughs alike
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44533443535444443453555465533455
+34344454554455435445534655334554
+43334544334534444544356344336633
+43544433355454454444363354666535
+44543454434333344454654456643445
+54534444544445455456434666333354
+34454434335554545443336643434443
+33444534355333543335666434455334
+34544445544434434446654433454555
+45434553534433353465434434345554
+44443433443443356664334444544343
+54344544433544566344545454434433
+44445443554346665433544434334435
+55546454445466533354553344455444
+34464543356665454355554445555334
+35633344556444343444443543345434
+46533436663344334443333343444343
+65434565444444555343444443455344
+54444544334434544245445425444335
+53445554344344442445532234444344
+54354445454455423444423434444533
+44453334445344424542244454452433
+53454355344453344324455454324544
+53354444354554542244454334245445
+34455445444444425454343322345334
+45444334344443444554443244544445
+44454544443335543444532544544434
+43445434444446544443533534443553
+54544534545664333454343544444553
+45443444456554344444455543444433
+45343444565334445444354433554334
+54455446454344345443344343554335
