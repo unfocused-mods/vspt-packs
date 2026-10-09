@@ -1,0 +1,82 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/phyllite/sides/60
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed phyllite, side tile 60 of 64 (block/stone/sandwavy/phyllite/sides/60; part 3 of 3 of this block, matching the done sheet sides/1, which sets the legend and header; each tile is read from its own art). WHAT THE ART IS (tile 60): the same drawing as sandwavy/andesite/sides/60 and the other rocks of the block, recoloured (luminance correlation 0.993 to 0.999 with the 10 done sandwavy rocks of number 60): fine loose dark grey-brown sand grain (mean luminance 61 of 255, most common texel 3b3834) with wind-blown diagonal streaks of light and dark grain running up and to the right at 45 degrees, which join into ripple lines, a light crest and a dark foot a texel or two wide. Its bottom ten rows (22 to 31) are the top ten rows (0 to 9) of sides/4, one column shifted (texel (r,c) here is texel (r-22,c+1) there): 80 of those 320 texels have exactly the same colour in both and the rest are painted differently, so the strip is shared in structure but not texel for texel. Apart from that strip no other tile of the phyllite sandwavy set is the same picture or a shifted crop of this one (compared against all 63 others under every wrap shift; the best match is tile 4 at 10% of the whole tile's texels, the strip, and the best match outside that pair is far lower). GRAINS: none. No texel is grey against the tan or clearly paler than its surroundings: the palest texels, 5e5b53 x36 (blue over red 0.88, the sand's own is about 0.87), are the sand's tan lit on a crest, so they stay sand. No @soil.pebble on this tile and the build's one-finish warning is intended. LEGEND as sides/1: s = @soil.sand over the whole face, crest, flank and foot alike (f0, no gain, no lift, no rock key, painted light and dark kept as drawn); @soil.sand-packed and @rock.fleck are not used, for the reasons in sides/1. RELIEF: normal_strength 0.5, tile = wrap, as sides/1. HOW THE HEIGHT GRID WAS MADE: init --height detail on phyllite's own pixels (luminance minus its local mean, tiers 3-4-5, the grain). The ripple lines were carried from the done conglomerate sheet of the same number (the same drawing; its notes list its crest and foot lines as segments) and checked against phyllite's own pixels on enlargements of the art and of the tile smoothed along the 45 degree streak direction (a viewing aid only, in which each crest run sits on a pale streak and each foot run on a dark one), with a numeric check of the mean smoothed value along each line against lines a texel or two to either side; I dropped near-duplicate parallel lines (more than 60% of a shorter line within one texel of a longer one of the same kind) and runs of 3 texels or fewer, and kept the rest. Crest runs (6, as (row,column) end texels, wrapping past an edge): (16,10) to (31,-5); (16,30) to (29,17); (18,23) to (30,11); (1,18) to (10,9); (27,26) to (31,22); (0,23) to (4,19). Foot runs (9): (14,15) to (31,-2); (15,8) to (29,-6); (3,24) to (13,14); (15,28) to (23,20); (0,12) to (6,6); (2,30) to (6,26); (11,25) to (15,21); (0,6) to (4,2); (24,25) to (28,21). Of these only the texels in rows 0 to 21 are used; in rows 22 to 31 the runs are those of sides/4 rows 0 to 9, one column left (16 crest and 1 foot texels, read from that done sheet's 6s and 2s), and where this tile's colour is exactly the colour of the partner texel (80 texels) the partner's height and surface are copied, so the shared strip agrees. A small painter stamped them: crest texels two steps up (6, or 5 where the grain is low), foot texels two steps down (2, or 3 where the grain is high), everything else the draft's grain, 3 to 5. The surface grid is all s, written by hand. No threshold, luminance band or cluster colour decided any texel of the surface or height grid, and the grid is not a threshold readout. The line positions are approximate readings, good to a texel.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose phyllite sand: crests, flanks and troughs alike
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+34555423345524544344444633544454
+44543244343245533364546453433554
+43442344542454343655464434544424
+55424554425434446543643324354244
+44254543234344565336443245452444
+34354442434355655433432544424453
+44454425455446433444425455235543
+44545454455464434454243344444345
+44444544343645434442344545545454
+33443333436444345423455534444433
+34534434465453544254444334444334
+45554554444544442453345442444355
+44344553344533324444354424344555
+53334445434453254355444244334453
+54544545435453524534542445554353
+54444544235453243434523454552334
+54343432346542355334433434323464
+43345423563423455545554544235633
+55444245643243343443544642446434
+45452356542454434543446325564445
+44423465434544544434565233644444
+53244654235445544335642356553445
+43444433344444334354433364453335
+44454344444343345355443663355444
+55544444544544453453346653345434
+45443544355544544533366444455434
+43434434444444435543466333344345
+44445444344444533544664345444335
+44444554445445533445633345435455
+44444554454544444545344553333553
+43444443445434434556345554344434
+45533544554444524466335334555533
