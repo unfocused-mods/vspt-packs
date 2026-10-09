@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/slate/sides/34
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's wavy sand made of crushed slate, side tile 34 of 64 (block/stone/sandwavy/slate/sides/34; part 2 of 3 of this block, matching the done sheet sides/1, which sets the legend and header; read its notes for the reasons). WHAT THE ART IS (tile 34): the same drawing as sandwavy/andesite/sides/34 and sandwavy/phyllite/sides/34 (and the other rocks of the block), recoloured to slate's very dark warm grey-brown (luminance correlation 0.995 with andesite, 0.998 with phyllite, grain for grain; mean luminance 35 of 255): a fine loose sand with wind-blown diagonal streaks of lighter and darker grain running up and to the right at 45 degrees, which join into ripple lines. It is not a pixel copy or a shifted crop of any other tile of slate's set (checked against all 64, shifted overlaps of 8x8 texels or more, within 10 per channel). RIPPLES (x,y polylines, wrapping at the tile edges), carried from the done andesite sheet of the same number because the drawing is the same, then checked against slate's own pixels on 12x enlargements with the tile smoothed along the 45 degree streak direction beside them (a viewing aid only, never kept): every crest lies on a light streak and every trough on a dark one, within about a texel, which the painted width of two texels covers, so the sibling reading is kept whole. Light crest lines: (25,22) to (21,27) to (17,31); (7,9) to (12,3) to (15,0); (11,16) to (15,11) to (19,6); (28,19) to (31,16); (1,24) to (6,18). Dark trough (ripple foot) lines: (15,17) to (21,11); (7,19) to (10,12); (24,14) to (31,8); (27,28) to (31,22). They are streaks of lit and shadowed grain, not painted packed crust. LEGEND as sides/1: s = @soil.sand over the whole face, crest, flank and trough alike (f0, no gain, no lift, no rock key: the painted light and dark stay colour and the very dark mean is slate's own); p = @soil.pebble only for a grain that stands apart from the sand. HOW A STONE WAS TOLD FROM LIT SAND (sides/1's rule): a texel on the sand's ramp, however pale, is lit sand; a stone is a texel that leaves the ramp (a neutral or pinkish grey, blue over red 0.90 or more, or red within 3 of green) and is paler than the populous rungs (luminance 65 or more of 255). I read each pale texel's colour and judged it; the ramp colours of this tile are listed by the count of its palette, not by a cut-off left to run. p = @soil.pebble on 2 texel(s) at (7,4), (13,9): grey grain(s) of colour 494641, off the sand's ramp (red over green 3, blue over red 0.89 against 0.80 to 0.88 for the sand's rungs) and paler than the populous rungs (luminance 70 of 255); each is its own bump, raised to 6. Every other pale texel of this tile is the sand's own ramp (red over green 5 to 7, green over blue 5 to 8, blue over red 0.88 or less) lit more strongly and stays s, as in sides/1. @soil.sand-packed and @rock.fleck are not used, for the reasons in sides/1. RELIEF: normal_strength 0.5 as sides/1. HOW THE HEIGHT GRID WAS MADE: init --height detail on slate's own pixels (luminance minus its local mean, tiers 3-4-5: the grain); the crest and trough polylines above were written out by hand from the art and a small painter applied them 2 texels wide (the line and the texel to its right), as sides/1 does: a crest texel is raised two steps (grain plus 2, held to 5 or 6), a trough texel lowered two steps (grain minus 2, held to 2 or 3), a texel on both stays the draft's grain, every p texel is 6. Everything else is the draft's grain, 3 to 5. The surface grid is all s but the p texels. It is not a threshold readout kept as the grid. UNSURE: these two are the weakest stones of the set: dull greys (73,70,65) off the ramp by red over green 3, only a little paler than the populous rungs; (7,4) sits above the lit pair (7,5), (8,5) (96,89,84), which is the sand's own ramp lit (red over green 7, blue over red 0.875) and stays s even though andesite's sheet marks (7,5) as a stone.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and troughs alike
+p = @soil.pebble    # a grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssspssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssspssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+33454433554534465334334543434444
+33554344533544664435534444434445
+34335545434546534434434444444544
+55535433334566334443454545444434
+55544346533664554543455443445533
+54553345545644554444433343443443
+44333333335654444545653354454454
+34344333366533333466555444554345
+23445543565433444654354554454442
+33555435654336544564345444454322
+45543335553344545645544345444334
+55443355333555456534522444422244
+43344554342254554444223344224444
+44534544442246635542244553344444
+44444444422346655522455423443444
+54544445422555434224445433443354
+54433444225665332254444444354456
+44555345224435522454444444544566
+33355553243354344454445445445653
+34334653355445554433444335436644
+43356545444354444455544455444454
+44555544444444544544554343344443
+25565344444444443433344546633552
+34665443345554444354445466534422
+45543445544433434454445563344322
+53444455544335445344355654355224
+54453344434455455444555544452244
+33555544445435435334565334442234
+44445544354545433435653445422435
+33434335454444434346633444443545
+45534344345443445466333545434454
+45343445354553454565433555434554
