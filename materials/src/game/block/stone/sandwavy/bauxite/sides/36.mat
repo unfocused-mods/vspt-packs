@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/bauxite/sides/36
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's wavy sand made of crushed bauxite, side tile 36 of 64 (block/stone/sandwavy/bauxite/sides/N; a connected-texture set, part 2 of 3: the legend, strength and reasons are set in sides/1 and this sheet matches them, tile 36 reading its own pixels). WHAT THE ART IS: bauxite's recolour of the same painting as andesite's wavy sand tile 36 (luminance correlation 0.992 with it, 0.925 with the plain bauxite sand tile 36), in the dark rust-brown of sides/1: mean linear reflectance 0.011, kept as painted (f0, no gain, no lift). It is fine loose sand with wind-blown light and dark grain streaks running up and to the right at 45 degrees, which join into ripple crests and troughs 1 to 2 texels wide. A straight crest at exactly 45 degrees from (10,20) to (22,9), a lower-left crest (10,30) to (15,24), a right-hand crest (22,19) to (28,12) with the dark trough (21,17) to (26,10) between it and the first, and the trough (6,19) to (10,15) to the left. RIPPLES READ FROM THIS TILE'S OWN PIXELS (x,y; lines run up and to the right, and a line that leaves the tile continues from the opposite edge): crests (10,20) to (22,9); (10,30) to (12,27); (13,26) to (15,24); (18,31) to (21,24); (22,19) to (28,12); (4,15) to (7,12); (16,21) to (18,19); troughs (12,12) to (15,9); (6,19) to (10,15); (21,17) to (26,10); (2,27) to (4,25); (12,24) to (13,23); (10,3) to (13,0). LEGEND as sides/1: s = @soil.sand for the whole face, crest, flank and trough alike (f0); p = @soil.pebble only for a grain the art draws as its own stone, that is the desaturated grey (saturation 0.30 or less where the sand's own tones are 0.33 to 0.45). There is no p texel: the plain bauxite sand sheet 36 has none, and the palest tone (5c4a3a) has saturation 0.37. @soil.sand-packed is not used: no crest here is painted as packed or crusted sand, a pale streak is a lit ripple crest, not a harder one. @rock.fleck and a rock key are not used: loose grain in sand is not a rock crystal. RELIEF: normal_strength 0.5 as sides/1 (the single-texel grain would turn to static above 0.6 while the ripples, two steps high and several texels long, carry themselves at 0.5). HOW THE HEIGHT GRID WAS MADE: it began as init --clusters 4 --height detail (the fine light and dark in tiers 3-4-5, which is the grain). I then read the ripples by eye from the art, from its luminance smoothed along the 45 degree streak direction, and from a printed character map of that smoothed picture's contrast across the streaks (all three viewing aids only: the map showed me where to look and gave the coordinates, it was not kept and no line was taken from it without checking it); wrote each crest and trough as a list of corner points in a scratch file; checked them on an overlay over the smoothed picture and the art; and a small painter applied them to the draft: crest texels set to 5 (6 where the grain was already 5), trough texels set to 3 (2 where the grain was already 3), the broad crests two texels wide, everything between left as the draft's grain. There is no p texel. The surface grid was written by hand (all s). Nothing was derived from a threshold, and the sheet carries no copy of another tile's grid: no tile of this set matches another, whole or shifted by up to 24 texels, in pixels.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and troughs alike
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44454555344332433334444444444544
+44544444343324344444444444444455
+44445445444344445444444544444554
+44444444443444444445445554445434
+44444445445444544445444443545444
+44544445444444544444444443435454
+34445344444445444554544345544445
+34445355444455445454453355433545
+44545445444455444443553453553455
+33533333544444333344455453444353
+34534345434444255333553553325354
+35544455533443443545343543225555
+44344346335434435563454542256553
+44433353345444545534544322356334
+45345644343344446334533224653334
+44346434443333365445532256544455
+34344434434454553345432265333454
+54443554243556353335423563434334
+54444443433363355444346643554444
+34345423554553334464336545454434
+34554444546553345533354334335444
+33555433343335456533553533445554
+34444335453444343345443553443355
+35454545453432445335433355343534
+34543443555433565335454444443553
+45443343433333543335654555454554
+55335454345345354345545444443444
+43345444444465554455544454444444
+44443345454465533455444444445435
+43454354443553543363344553444445
+43555443345553343564344454444345
+44444355455554354553445544445445

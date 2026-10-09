@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/bauxite/sides/40
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's wavy sand made of crushed bauxite, side tile 40 of 64 (block/stone/sandwavy/bauxite/sides/N; a connected-texture set, part 2 of 3: the legend, strength and reasons are set in sides/1 and this sheet matches them, tile 40 reading its own pixels). WHAT THE ART IS: bauxite's recolour of the same painting as andesite's wavy sand tile 40 (luminance correlation 0.976 with it, 0.927 with the plain bauxite sand tile 40), in the dark rust-brown of sides/1: mean linear reflectance 0.016, kept as painted (f0, no gain, no lift). It is fine loose sand with wind-blown light and dark grain streaks running up and to the right at 45 degrees, which join into ripple crests and troughs 1 to 2 texels wide. One of the two most contrasty tiles of this part (top lightness 158), with seven bright stones; the crests are (24,19) to (31,12) on the right, a very long one from (3,12) through (10,4) over the top edge to (23,23), another from (19,2) over the top edge to (28,24), and (22,10) to (26,6); troughs (20,6) to (24,1), (26,13) to (30,10) and (15,29) to (18,27). RIPPLES READ FROM THIS TILE'S OWN PIXELS (x,y; lines run up and to the right, and a line that leaves the tile continues from the opposite edge): crests (24,19) to (31,12); (3,12) to (23,23); (19,2) to (28,24); (22,10) to (26,6); (0,31) to (2,29); (4,31) to (6,29); (12,19) to (16,15); (12,26) to (16,23); troughs (20,6) to (24,1); (15,29) to (18,27); (22,28) to (23,27); (26,13) to (30,10). LEGEND as sides/1: s = @soil.sand for the whole face, crest, flank and trough alike (f0); p = @soil.pebble only for a grain the art draws as its own stone, that is the desaturated grey (saturation 0.30 or less where the sand's own tones are 0.33 to 0.45). p is the seven pale grey texels b19e8b (saturation 0.21, lightness 158) at (10,4), (10,5), (24,8), (31,12), (28,15), (26,17), (26,26); the three 877360 texels (saturation 0.29, lightness 115) at (13,0), (13,16), (20,26) are the next tone down and lie in crest streaks, so they stay s. @soil.sand-packed is not used: no crest here is painted as packed or crusted sand, a pale streak is a lit ripple crest, not a harder one. @rock.fleck and a rock key are not used: loose grain in sand is not a rock crystal. RELIEF: normal_strength 0.5 as sides/1 (the single-texel grain would turn to static above 0.6 while the ripples, two steps high and several texels long, carry themselves at 0.5). HOW THE HEIGHT GRID WAS MADE: it began as init --clusters 4 --height detail (the fine light and dark in tiers 3-4-5, which is the grain). I then read the ripples by eye from the art, from its luminance smoothed along the 45 degree streak direction, and from a printed character map of that smoothed picture's contrast across the streaks (all three viewing aids only: the map showed me where to look and gave the coordinates, it was not kept and no line was taken from it without checking it); wrote each crest and trough as a list of corner points in a scratch file; checked them on an overlay over the smoothed picture and the art; and a small painter applied them to the draft: crest texels set to 5 (6 where the grain was already 5), trough texels set to 3 (2 where the grain was already 3), the broad crests two texels wide, everything between left as the draft's grain. The 7 pebble texels are 6 with surface p. The surface grid was written by hand (all s, 7 p texels). Nothing was derived from a threshold, and the sheet carries no copy of another tile's grid: no tile of this set matches another, whole or shifted by up to 24 texels, in pixels.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and troughs alike
+p = @soil.pebble    # a pale grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssspsssssssssssssssssssss
+sssssssssspsssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssssp
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssspsss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssspsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssspsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+34535443454445634334563343453455
+35544534543346444344653333443355
+55444445553354334455433355433533
+53345444333535344444443545545533
+44345444336334444444434444355534
+44454445356335444454434434455545
+44554444533335444444345333544335
+44444534533355334444443336334345
+44444455654455344444434563345455
+44444456333444454544444633355443
+33444653345444544444445333553322
+33456444455444544445455544443225
+53464544554455444444444454432256
+33543444444444444454443445223355
+33554444445343445554454445333663
+44445544455335336543455533336534
+44544444444345464333344333355335
+44544454444433544334553335653334
+44444445544335344554454445534445
+44544444444565454444434465335554
+44444445455545444444444443434444
+44444554444455544345444554555444
+44545444444434344455344554444545
+44445544554345346454344544544444
+54444444454445664543355533455445
+54454445445545545433363433553445
+54444454444454534533653334633444
+44444445533543443324653235333444
+44554555544554532336332445333544
+45634454444445433465334554345434
+36333643344343335653334653355334
+65336534555443364543336445554335
