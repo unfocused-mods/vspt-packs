@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/limestone/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed limestone, side tile 1 of 64 (block/stone/sand/limestone/sides/N; a connected-texture set, each tile its own painting); part 1 of 3, this sheet sets limestone's legend and parts 2 and 3 match it. WHAT THE ART IS: the same drawing as the andesite, basalt, bauxite, chalk, chert, claystone and conglomerate sands of this number (luminance correlation of sides/1 with them 0.970 to 0.996; 0.968 to 0.998 for every tile of my list, 2 and 10 to 29, against the seven), recoloured to a warm tan-brown (typical texel 77695c, about the lightness of conglomerate's neighbours but lighter and warmer): plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand) and, rarely, a pale or grey 1 to 4 texel grain. No ripple crests, no crust and no pebbles as a rule, so the block is one body. No exact copy or exact shifted copy (offsets up to 12, 60 or more overlapping texels) of this art among the other 63 limestone tiles. LEGEND (the same as the seven done sand blocks; parts 2 and 3 match it): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no rock key, no lift: the art is mid-dark and is left as drawn); p = @soil.pebble only on pale or grey grains drawn as distinct small stones, each texel its own small bump (height 5, the clearly palest texel of a multi-texel grain 6, the sand touching a stone held at 4). @soil.sand-packed is NOT used: nothing is drawn as packed or crusted sand, and the streaks are lie of grain. @rock.fleck is not used: the pale grains are loose grains in sand, not crystal faces in a rock; and no rock = key is set in the header, that is for rock cuts, sand is matte whatever it was ground from (limestone has no limestone-rock finish here). HOW THE STONES WERE PICKED (all tiles of limestone sides, from its own pixels, with the seven sibling sheets of the same number as a cross-check): the siblings are the same picture in other colours, so their readings are carried, then each grain is checked against limestone's own pixels. A texel is a stone when most siblings (four or more of seven) mark it and limestone's own texel is clearly paler than the sand around it or grey or pink-grey (red barely above blue) rather than the sand's tan, or when it is beside such a texel and belongs to the same grain; a single texel needs to be unmistakably pale (about 1.4 times the sand's median luminance or more). Texels marked by three or fewer siblings, and pale tan texels with the sand's own hue (r minus b about 30), stay s. Limestone's contrast is lower than chalk's, so no texel clips and the grain texels reach 1.4 to 2.1 times the median; chalk's extra clipped neighbours are ordinary tan in limestone. RELIEF: normal_strength 0.5, the same as the sibling sands (single-texel grain, every texel differs from its neighbours by a step; at 0.6 and above the grazing panel reads as static). The height grid is init --height detail (the art's own fine light and dark, three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down), kept because it carries the diagonal streaks the art draws; dark specks are dark grains of the same sand, colour only. It is not a threshold readout of the tile and no lift was added; the stone texels were then set by hand over it. THIS TILE: one distinct stone, four texels at rows 22 to 24, columns 24 and 25 (row,col colour height): (22,24) b1a19e h5 (pink-grey top), (23,24) 888888 h5 (neutral grey shaded side), (24,24) ada49b h5, (24,25) dcd8d6 h6 (the palest, near white). All seven siblings mark these four; basalt, bauxite, chert, claystone and conglomerate mark nothing else, andesite and chalk also (22,23). Not marked: (22,23) 94887a, which andesite and chalk mark but which in limestone is the same tan as the lone specks (12,12) 94887a and (13,30) 94887a (r-b 26, no greyer than sand), and the lone pale tan specks (4,1) 9b8b7c, (26,1) 9e8e7d, (27,19) 9b8b7c and (6,17) 948b81, none more than 1.4 times the median brightness and none grey.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+33435443344444343454344545443355
+33455335443443543354444535555345
+34444444453434543453454444344555
+34554443543444543443444344453345
+35533433533554444343443444553333
+34334544433544333545544444444444
+44343454344553534554344453445555
+45555544445434435553334444444453
+43445443454444345554454443345534
+43354344454334544434354454434444
+43544355543345434344534345554434
+35444354434355334434543355534355
+35443555343455344434444445333355
+35335453444443335444434543344455
+44534343444445544345434344345543
+45445434454434554334444343354443
+44434444445445443454453444455334
+55443455444345334444433355543355
+44445544434335454555435545434443
+44345444445344444455345544434443
+44354434444544444534434434445554
+44454534455454334444443543445444
+34444444444444334443354454334345
+34444354434434455533345454334445
+44554355534544445533454456444445
+35454434544554553335545444343454
+55334434444454534444444334433444
+55344444434434545445334445533544
+33445534544543333545334434433543
+44455445434553344543345444443553
+35444544554544454553455543454554
+33554344453354455543445533455334
