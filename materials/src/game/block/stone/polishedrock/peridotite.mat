@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/polishedrock/peridotite
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+rock = peridotite
+normal_strength = 0.2
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest polished peridotite, outer face peridotite: one honed peridotite slab per block face. Face is rows 2-29 and columns 2-29 (@stone.polished-high); unlike the andesite set this slab is framed on all four sides: a two-texel dark ring (rows 0-1 and 30-31, columns 0-1 and 30-31) is the unpolished sawn arris and the joint to the next block, @stone.polished-edge, a second finish with its own drawn structure. WHAT THE ART SHOWS: grey-olive stone speckled with small green olivine grains and a few dark brown mineral grains (near columns 11-13, row 14), a light sheen line at row 2 and column 2, a bright line down column 29 and a brighter run along rows 27-28 (columns 4-8). WHY THESE ENTRIES (this sheet sets the reasons for the peridotite block): the modern peridotite set is one honed slab per face like the andesite set, so the shape, strength 0.2 and header are andesite's, with rock = peridotite. Peridotite is a dense, hard olivine rock, so it takes the mirror polish the library names for dense stones: @stone.polished-high (r0.27), not the lighter satin of a soft rock. ONE FINISH PER BODY: the green olivine specks, the darker mineral grains and the painted sheen all stay colour at f0 (no lift, no flatten), because a crystal stays colour unless the art draws it as its own structure, and none is drawn as a pit or crack (the dark blotches are one to three texels of pigment with no recessed edge), so there is no @stone.crevice entry and no @stone.polished-dull entry. e = @stone.polished-edge only on the frame the art draws. RELIEF: init --height detail kept as a very fine grain at normal_strength 0.2 (3-5), the painted sheen lines and the face rows beside them held at 4 so the paint is not read as a lip or a groove, the arris at 3 and the joint at 2. Checked for identical or shifted-crop art against every tile of the limestone, peridotite and phyllite polished sets and, for limestone, against the old polishedrock-old/full limestone1-8 tiles, whole-tile and at every offset up to 12 texels: it is pixel-identical to peridotite-inside (every texel equal), so both carry one reading and one set of grids; no other match.
+
+[legend]
+f = @stone.polished-high   # the polished peridotite face, painted sheen and mottle kept in the colour
+e = @stone.polished-edge   # the unpolished sawn arris and the dark joint to the next block, where the art draws them
+
+[surface]
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+
+[height]
+22222222222222222222222222222222
+23333333333333333333333333333332
+23444444444444444444444444444432
+23444444444444444444444444444432
+23443334343335544434343344344432
+23444344444354434344554444434432
+23443444444434443444544444434432
+23443345545553444555434334544432
+23443445444455454545445433444432
+23443443444444444454445433344432
+23443344444344445445444444454432
+23444454545443444434435554544432
+23444544355434344434444433444432
+23444355444533445445443454434432
+23443444453354455545444544444432
+23444444444444545444554444444432
+23444454344444553443445554444432
+23443454445544544545345454444432
+23443545444444444445444434434432
+23444454344444444544444444434432
+23444544334544444434444544334432
+23443544435454444344544444434432
+23444434554434444555444444334432
+23444444544434344444444434544432
+23444444444544554443454434444432
+23444443344444555453444444434432
+23444444444344444344454444454432
+23445344333434433343544434344432
+23444444444444444444444444444432
+23444444444444444444444444444432
+23333333333333333333333333333332
+22222222222222222222222222222222
