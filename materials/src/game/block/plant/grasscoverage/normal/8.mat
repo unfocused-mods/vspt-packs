@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/grasscoverage/normal/8
+domain = game
+contract = 1.1
+size = 64x32
+tile = wrap
+overlay = true
+normal_strength = 0.6
+tilt = 25
+tinted = true
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's normal grass cover, tile 8 of 16 (64x32 atlas: side fringe left, opaque top face right). Legend, normal_strength 0.6, tinted/overlay, detail-tier relief and the strand rule exactly as normal/1 (read its notes for the reasons): b = @plant.turf is the mat, c = @plant.turf-tip only on a lit pale blade strand of the side fringe, a = @plant.turf-base only on a dark gap between hanging blades, tips next to empty texels held at height 4, no flatten, no lift. A short spiky fringe with a large dark painted shade at its right (columns 17-23, rows 9-14), which is shadow on the grass and not a form, so it stays b. Two pale blades at the left: column 7 rows 14-17 and column 1 rows 13-16 (c). Inside the shade the detail tiers all come out level (the dark texels differ by one grey step), so the visible dark crease there, column 20 rows 10-12 and column 21 row 11, is a (height 3), and the two slightly paler texels at columns 18-19 row 9 and column 18 row 13 are hand-set to 5, so the dark patch still has grain. Tiles 8 and 16 have PIXEL-IDENTICAL side halves: tile 16's sheet copies this side grid exactly; their top halves differ and are read separately. Tile 7 shares the silhouette (different art).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @plant.turf-base      # shaded creases between blades (lowest)
+b = @plant.turf           # the grass mat itself: every blade texel not picked out below
+c = @plant.turf-tip       # lit blades and tufts standing proud
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb.bbbabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb.bbbaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbb.bbbbb..bbbabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bcbbbbbbb.bbbbb..bbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bcbbbbbcb..bbbb..bbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bcbbbbbcbb.bbbbb..bbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bcbbbbbcbb...bbb..bbb..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbcbb....bb...bb...bbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbb..bbb...bb...bb..bbbb..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbb..bbb....b...bb..bbbb..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbb.bb...bb........b....bbb..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbb.bb...................bb...bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bb..bbb...................bb....bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bb..bbb.........................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bb...bb.........................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+b...............................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+b...............................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+b...............................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+b...............................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+b...............................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+3445453335533544454545334555453454543554345344333345343455443334
+3353533345343543545353334534545345544333345534455533444354554445
+3553535444534534535434345333353543433543355533443353545443455443
+3535434553444534534434555353344344445345543444343555343554533444
+4533544545355434534534443453454444535545333343543455333344543343
+5443544455345444534543434554443445443345435355343333333433553334
+5434544544344443445554445434444453353354433554333355554453434454
+3455434444344343454444445444445445344455334444344435435443454444
+3454445545455444454444444434444554554345555444354444435543544454
+4433444454455434.45544444444444454434344434344354344355534453334
+4535543344444444.44434444444443454334444433455355344454433333333
+4534534444445434.44433444454454444443545445534354545454334345555
+454443434.44454..44434444444454354444443444553454443344453555345
+353553445.44544..4544.444443455344554534444543333434444445343443
+353543454..4444..4444.444543455343535434434443545553444354343553
+3545434544.45544..444.444554444354543544444345445434433343455555
+3545444554...444..444..54544443354454454435455444335533443345543
+4454434544....44...54...4444.44355343444544544453545553544443434
+445434..444...44...44..4444..43353534455545454435454444545543435
+435444..444....4...44..4444..43444454534443333344453445544555334
+434.44...44........4....444..43453543434434443434444444445344344
+434.44...................44...4443544455455535553543443344444444
+44..444...................44....54445444454554544344433453444555
+44..445.........................43344533334534354445444544444445
+34...44.........................43445443444333354343544453554443
+4...............................53443545543555554535343445554535
+4...............................44343353553355435453543544544335
+4...............................54454544443553333543545533444334
+4...............................45533444544543445333435433444444
+4...............................34343435344333455434544444343544
+................................33435443554345455455344443445554
+................................55554544343345434555434444335544

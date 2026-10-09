@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/grasscoverage/normal-top
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+overlay = true
+normal_strength = 0.6
+tilt = 25
+tinted = true
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's grass cover seen from above: the 32x32 top-face tile of the "normal" density (the soil block's top, and breaking particles). Grey-scale grass that the game multiplies by the climate and season tint, so tinted = true; overlay = true as the rest of the grass-cover family (nothing here is empty: all 1024 texels are covered, the nine left-edge texels at alpha 0.91 count as covered). It is a soft speckled mat with light and dark blotches and no individual blade or tuft drawn, so, by the family rule (read normal/1's notes: @plant.turf entries, strength 0.6, a second finish only for a visible form), it is ONE finish, b = @plant.turf, with grain relief from init --height detail (the art's local luminance contrast in three even tiers, heights 3 to 5, one step either side of the soil, no hand edits needed: there is no silhouette and no strand). The legend keeps a (turf-base) and c (turf-tip) so every sheet of the family reads the same, but this tile draws nothing for them. The build's "one finish across the whole texture" warning is therefore left on purpose: the painted blotches are light and shade on one mat, and cutting them out by brightness into other roughness values is what the brief rules out and makes the roughness panel static. This tile wraps on its own (tile = wrap on 32x32), so unlike the top halves of the 64x32 atlases there is no seam artefact. No flatten, no lift (contract 1.14).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @plant.turf-base      # shaded creases between blades (lowest)
+b = @plant.turf           # the grass mat itself: every blade texel not picked out below
+c = @plant.turf-tip       # lit blades and tufts standing proud
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+54545444535455345334445554444334
+54445335545445444554335353533434
+53553334454544445443435353454554
+45553334553554454553354545455544
+43533453343333335544443443544444
+33433355333445544335545534334444
+44445445333455334345445555344454
+45354345535353554444334345444444
+55444454455345534444444344444333
+44344355335445343434444554433333
+54344455355333444434444533334553
+44444333355353434444443344344553
+43444555335353554453445555445543
+44343554453453344435544455345533
+53534544444555544444543544353443
+53435533433533444434443543343334
+54534445534444544434543443444444
+45543345443444443534554544553444
+53534443444454445453434444443333
+43344544444444444443444544445434
+54434554534444445433444444444444
+55335444445545454554444545454443
+55345344543443444455534453354444
+44354445443444444455533444343545
+43444344545454454344455443444444
+53453434354344343444444345444543
+54344354443354444444445555445433
+45454555443454435544333334344344
+45343454543454444535335434334444
+45443443455445443445555554444544
+43434544553334444345344544455444
+33433433333334344435344333434444
