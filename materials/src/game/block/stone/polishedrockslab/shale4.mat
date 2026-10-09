@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/polishedrockslab/shale4
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+rock = shale
+normal_strength = 0.2
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest polished shale slab, tile shale4: two half-height honed shale slabs per block face, one above the other, each framed like the full polished shale block. SHAPE: the painting is the full block's painting with the joint cut in, so every row of this tile is a row of polishedrock/shale4, read first: rows 0-11 and 18-31 are the block's own rows, and rows 12-17 repeat the block's rows 28, 29, 30, 31, 2 and 3, so the top slab ends in the block's lit lower lip (row 13) and its two-texel ring (row 14 arris, row 15 joint), and the lower slab begins at row 16 with the block's own top lip, corners rounded as in the block (corner arris texels at (16,2) and (16,29), (13,2) and (13,29)). The ring on the left and right is two texels wide (columns 0-1 and 30-31), as in the block. WHAT THE ART SHOWS: grey-brown stipple with a pale lip round each slab and faint lamination bands. WHY THESE ENTRIES: the slab is the same stone cut in two, so both faces are the one finish of the full block: @stone.polished-satin (r0.33), the lighter polish soft fissile mudrock takes (not @stone.polished-high, not the raw @stone.mudrock), f0 and no lift, rock = shale, strength 0.2. ONE FINISH PER BODY: the paler and darker lamination bands and the stipple are colour in the stone, not relief and not cracks, so there is no @stone.crevice entry and no bright or dark patch is cut out of a face by brightness; the ring (arris 3, joint and outer ring 2, @stone.polished-edge) is the only second finish, where the art draws it dark. RELIEF: the block's grids carried row for row: a very fine 3-5 grain, the painted sheen lip held at 4 so paint is not read as a ridge. SIBLINGS: checked by 6x6 block hashing at every offset with wrap against every shale, slate, sandstone, redmarble and phyllite tile of the polishedrock sets, and row by row against the block: pixel-identical row for row as above, so the block's surface and heights are carried; no shifted crop of any other tile.
+
+[legend]
+f = @stone.polished-satin   # the honed shale face of each slab, banding, stipple and the painted pale lip kept in the colour
+e = @stone.polished-edge   # the sawn arris round each slab and the dark joint between the two slabs, where the art draws them
+
+[surface]
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeffffffffffffffffffffffffffeee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeeffffffffffffffffffffffffffeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeffffffffffffffffffffffffffeee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeeffffffffffffffffffffffffffeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+
+[height]
+22222222222222222222222222222222
+23333333333333333333333333333332
+23344444444444444444444444444332
+23444444444444444444444444444432
+23444444444444444444444444444432
+23444554544444444343443444444432
+23444554444444444544444444444432
+23444444333334445544444444444432
+23444444444434334444444444444432
+23444545445545444444444444444432
+23444434444444454444444445344432
+23444544534444544554445445444432
+23444444444444444444444444444432
+23344444444444444444444444444332
+23333333333333333333333333333332
+22222222222222222222222222222222
+23344444444444444444444444444332
+23444444444444444444444444444432
+23444444345544434334344444444432
+23444544445443453343444444444432
+23444444554554454445434444544432
+23444454444344444454454454544432
+23444353453344444554554545444432
+23444554444444444543444444444432
+23444454553444444444444444444432
+23444434444444444444444444444432
+23444554334333444445444444344432
+23444444444444444444444444444432
+23444444444444444444444444444432
+23344444444444444444444444444332
+23333333333333333333333333333332
+22222222222222222222222222222222
