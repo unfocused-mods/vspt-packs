@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/conglomerate/verticals/10
+domain = game
+contract = 1.1
+size = 32x32
+rock = conglomerate
+tile = wrap
+normal_strength = 0.75
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's conglomerate, vertical-run tile 10 of 12 (block/stone/rock/conquest/conglomerate/verticals/N, the same rock as the sides set on vertical runs; each tile its own painting, none pixel-identical to a sibling or to a sides tile). Dark olive-brown, finely gritty conglomerate: a matrix of sand and small pebbles painted texel by texel, with a few blue-grey and pale pebbles and a scatter of dark texels. Legend as the other rock cuts (rock = conglomerate): @rock.body for the matrix and pebbles on the face and in the shadow of the grain, @rock.top for the raised, paler pebbles and grit, @stone.crevice for dark pockets where the art shows a pebble gone or a dark gap. Conglomerate's rock-kinds finish is stone.grit (matte, gritty) with no separate fleck, so @rock.fleck is not used, and the blue-grey pebbles stay body: they are the same finish and are painted as colour. normal_strength 0.75 is conglomerate's value in rock-kinds.tbl (sandstone, the same finish, uses 0.8; the sides set was still a draft when this was written, so it was set from the table). Relief from the art's local detail (init --surface height --height detail: three tiers, 3/4/5), so every grain and pebble is its own small plateau, with the pockets lowered by hand to height 2 and a shaded rim at 3. No flatten: painted light and dark kept (contract 1.14). Broad dark smudges and pale patches are painted tone, not relief, and stay body/top. Pockets: (12-13,6), the small cluster (25,4), (25-26,5), the scattered pairs (8,24), (10,24), (9,25), (11,25) and (24,26), (25,25).
+
+[legend]
+a = @rock.body    # matrix and small pebbles in the shadow of the grain, and the shaded rim of the pits: lowest tier
+b = @rock.body    # matrix and small pebbles: the face
+c = @rock.top     # raised, paler pebbles and grit, a little worn
+x = @stone.crevice   # dark pockets where a pebble has fallen out, filled with dust
+
+[surface]
+aabbbaabcaabbcbbbaabbacbaabbbabb
+bbbbbbbbbaabbbbabcbbbabcbbbbabba
+cbabbbbccacbcbcbcabcbbbbbbbcaacb
+cbcbcacbcbccbbbcbbcbbbbbcacbbccc
+aabbbbaccbcacbbbbbacbbbbaxabbcba
+cbbbbaaaacbbaabcabbcbbacaxxabcab
+bbbacccbbbbaxxacccbabacbbaabbcba
+caacbbbabbbbaaaabcbbcbbbbaabbbbb
+bcabccbbabbbabbbbbaabbbcbccbbbbb
+ccbbbbbbbbbbabccccabccabbcabaaaa
+caaaabbacbbcabcccbaaccbaabccbaaa
+bbbcbababaabbbaacabccabacbcaccca
+abcbbbaaccbbcbcbabbbbbcabcbbcbcc
+bbcbbbbccbbbbabbaabcbcbaacaacbbb
+bbbacbbaccccbccaabbbabbabbbbbbaa
+aabaaaaabcaacbaaaaccbabcbbbbcbac
+abbbbbbbaaabacbcaacbcaaabbabbabc
+cbabcccabbccbbccbbbabbcbbbabcccb
+ababcccacbabbbbbbbcccccbacbccbac
+bbbbcbaaaabcbabbbbcbcbaabbbacaac
+abbaaaabbbcabbbabacaaccbcbbbcaab
+bccbaacccbbabbbabccaaacbccbbbbbc
+cbbcbbbbccbaabbccbccaaabbaaaabca
+bbbababbababbaabcbbcbbbabbbbbccb
+baabbabaxaxaccbbabbbbabccacbccac
+accbaaccaxaxabbcbbabbcbbaxabacaa
+bbbbbbcccacaccabcccccbbaxaaaabcc
+acbbbabbbbabacbccbaabcbbacbabccb
+abbcbccbbbaabbbaabaabcccbcbacbab
+abbcbbbabbbbbbbacbcccbbaabcbbbbc
+bcbabbbacccabbaaccbbbbbbcbbcbaac
+bbbcbcbabcaaabaaacbaabccbbbbcbca
+
+[height]
+33444334533445444334435433444344
+44444444433444434544434544443443
+54344445535454545345444444453354
+54545354545544454454444453544555
+33444435545354444435444432344543
+54444333354433453445443532234534
+44435554444322355543435443344543
+53354443444433334544544443344444
+45345544344434444433444545544444
+55444444444434555534553445343333
+53333443544534555433554334554333
+44454343433444335345534354535553
+34544433554454543444445345445455
+44544445544443443345454335335444
+44435443555545533444344344444433
+33433333453354333355434544445435
+34444444333435453354533344344345
+54345553445544554443445444345554
+34345553543444444455555435455435
+44445433334543444454543344435335
+34433334445344434353355454445334
+45543355544344434553335455444445
+54454444554334455455333443333453
+44434344343443345445444344444554
+43344343232355443444434553545535
+35543355323234454434454432343533
+44444455535355345555544323333455
+35444344443435455433454435434554
+34454554443344433433455545435434
+34454443444444435455544334544445
+45434443555344335544444454454335
+44454543453334333543345544445453
