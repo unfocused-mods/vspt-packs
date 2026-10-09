@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/agedbrick/basalt/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = basalt
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+
+status = done
+notes = Conquest aged brick basalt, tile 1 of 8 (basalt1 is pixel-identical art and carries the same reading, grid for grid). A dark, mossy basalt wall: one-texel joints along rows 8, 19 and 30 (full width); the top course (rows 0-7) is cut by the vertical joint at column 10, the middle course (rows 9-18) by the joint at column 26 and by one at column 4 that is bare at rows 9-12 and moss-filled (n) at rows 13-18, and the lower course (rows 20-29) by a short dark joint at column 11 (rows 22-24). Moss and lichen cover the left of every course (rows 2-7 and 12-18 at columns 0-9, rows 20-29 at columns 0-14, pale lit lichen at rows 20-23). The shaded rim above the joints (rows 7, 18, 29) stays stone, so does the dark fleck at (15,3). Legend, strength and reasons follow the family set by block/stone/agedbrick/andesite/1 (done): despite the folder name this is not fired clay but aged stone ashlar, dressed basalt blocks laid in courses with dark recessed joints and moss or lichen growing in and along the joints; no mortar, no lighter pointing, no honed sheen. s = @rock.body (rock = basalt) for every block face, running out to its painted outline and including the shaded rim beside a joint (rim texels and single dark flecks stay stone); j = @stone.crevice for the painted joint channel only, continuous and jogging where the painting jogs (a lit fleck inside a channel is still channel); m = @plant.moss only where green or olive growth is drawn on a face; n = moss lying in the joint channel itself (same finish as m; it exists so the height grid can hold moss in a channel at 3, one step above the bare joint at 2). HOW THE GRID WAS MADE: typed by hand, texel by texel, from the enlarged art, a stretched per-texel luminance grid and a brightness-normalised greenness grid beside it (viewing aids only, nothing kept from them), and checked on an overlay of my letters over the art; it is not a rectangle drawn from a course grid and not a threshold readout, and where moss is dull olive on dark stone the edge of a moss patch is a judgement. RELIEF: init --height detail grain (3-5) for faces and moss, j at 2, n at 3, and the stone or moss texel beside a joint held at 4 so no block gets a lip (that last rule is applied mechanically from my letters). normal_strength 0.5 as in the family: ashlar faces are dressed flat, so the grain is finer than the 0.8 the rock-kinds table gives a fieldstone basalt face; the joints still read at 0.5. Painted light and dark stay in the colour (f0): no lift, no flatten. Identical-art check: no other tile of block/stone/agedbrick (andesite 1-16 and andesite1, basalt, bauxite) is identical to this one or a shifted or recoloured crop of it, except where stated above.
+
+[legend]
+s = @rock.body       # dressed basalt ashlar faces (rock = basalt)
+j = @stone.crevice   # the dark recessed joints between the blocks
+m = @plant.moss      # moss and lichen growing on the stone face
+n = @plant.moss      # moss grown in the joint channel itself (same finish, one step above the bare joint)
+
+[surface]
+ssssssssssjsssssssssssssssssssss
+ssssssssssjmssssssssssssssssssss
+msssmmsmsmjmmsssssssssssssssssss
+mssmmmmmmsjmmmssssssssssssssssss
+mmsmmmmmmsjmmmssssssssssssssssss
+mmsmmmmmmsjsssssssssssssssssssss
+mmsmmmmmssjsssssssssssssssssssss
+mmsssmssmmjmssssssssssssssssssss
+njjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+ssssjsssssssssssssssssssssjsssss
+ssssjssssssmssssssssssssssjsssss
+ssssjsmmsssmssssssssssssssjssssm
+smmsjsmmmsssssssssssssssssjssssm
+msmmnssssmssssssssssssssssjsssss
+mmmmnmmmssssssssssssssssssjsssss
+mmmmnmmmmsssssssssmsssssssjsssss
+mmmmnmmmmmssssssssssssssssjsssmm
+mmmmnmmmmsssssssssssssssssjsssss
+mmmmnmmsssssssssssssssssssjsssss
+jjjjjjjjjjjjnnjjjjjjjjjjjjjjjjjj
+mmmmmmsssssmmmssssssssssssssssss
+smmmmmsssmsmmmssssssssssssssssss
+mmmmmmmmmssjssssssssssssssssssss
+msmmmmmssssjssssssssssssssssssss
+ssmmmmmsmmsjsmssssssssssssssssss
+msmmmmmssmmmmmssssssssssssssssss
+smmmmmmssmmmmmssssssssssssssssss
+msmmsssssmmmmssssmssssssssssssss
+smmmmmssssmmssssssssssssssssssss
+smmsmsssmsmmmsssssssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+ssssssssssssssssssssssssssssssss
+
+[height]
+34555455542434455554554355454344
+34333443542444434554343444453455
+54444444542454343453355533443534
+54353544442445433334445343355544
+55455454442444354544333335554333
+45445544442444445545555555545544
+54454444542454444444444443444434
+44444444442444444444444444444444
+32222222222222222222222222222222
+44442444444444444444444444244444
+45442444444544454444444444245334
+44542454334544544434444454245444
+44442455544444545554444444244445
+44543443344443444434444444244344
+44443444334443555444444444244444
+34343455434444543355444544245444
+44543435544444453334454444245554
+45543435445454445444554544244444
+44443444444444444444444444244444
+22222222222233222222222222222222
+44444444444444444444444444444444
+34554544554454443453454454553334
+55555444454245343354444444353334
+53554544444244535555545444454455
+33434333454243444444334554445444
+44443454345455534333333554555344
+34444445544454434555554444544445
+44444444453354454544454444444455
+54454454443455444453444444444444
+44444444444444444444444444444444
+22222222222222222222222222222222
+44444444444444444444444444444444
