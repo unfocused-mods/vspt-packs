@@ -1,0 +1,84 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/drystone/slate/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = slate
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = LEGEND FOR ALL THE SLATE DRYSTONE TILES, SIDES AND TOP (sides 1 to 4 are authored here; top 1 to 4 must match this sheet): rock = slate, normal_strength 0.5 (slate's own, and the slate cobblestone's); s = @rock.body through rock = slate (stone.slate-face, the cleavage sheen); j = @stone.crevice at height 2 for every dark open joint, because no joint in this block is painted lighter than the slabs (the slate cobblestone is bedded in khaki mortar and is a different painting, so @stone.mortar is NOT used here); g = @plant.moss for the olive and lime-green smears the art paints on the slabs and in the joints (clearly green, a different substance from the pink-grey slate, as in the slate cobblestone). Moss that sits on the stone follows the stone grain (3-5); moss that touches a joint is held at 3, one step above the joint at 2. Faint tints and the painted edge light and shaded rim of a slab stay stone and stay in the colour (f0); dark slate bodies are not joint. This tile (sides 1 of 4): pink-grey slabs in courses at rows 0-2, 4-6, 8-10, 13-16, 19-21, 23-25 and 27-29, with dark bands at rows 3, 7, 11-13 (a three-texel hollow on the left), 17-18 (two thick), 22, 26, 30-31, and uprights at cols 14-19 (rows 0-3), cols 15-18 (rows 8-10), cols 4-5 (rows 3-6 and 13-16), cols 27-31 (rows 3-6 and 14-16), cols 16-17 (rows 19-21), cols 8-9 and 26-27 (rows 23-25) and cols 15-18 (rows 27-29). The moss is the green smear along the row 11-13 band (row 11 cols 12-21, row 12 cols 11-14 and 20-22, row 13 cols 21-22) and a small patch at cols 28-30 rows 12-13. Unsure: row 7 cols 16-20 (the grey middle of the long band) is bridged as joint; the blue-grey stone at rows 14-21 cols 0-8 is stone, not joint. Compared with its siblings and with the slate cobblestone by exact pixels at every shift and by luminance correlation: no identical or shifted copy (the cobblestone is a different painting with mortar; the closest tile anywhere was a suevite cobblestone at correlation 0.5, a different rock and different art). Stones keep init's --height detail draft clamped to 3-5, with a stone texel the draft raised to 5 directly beside a joint held at 4 (the painted edge light stays in the colour, f0, and is not a lip). HOW THE GRID WAS MADE: I read the tile on a 22x enlargement with a coordinate ruler, beside a brightness-stretched copy of the art and a per-texel luminance table (reading aids, not the grid), and decided by eye, texel by texel, which dark texels are the channel between two stones: the darkest continuous line, one texel thick where the art paints one, two or three where it opens a hollow, stepping by a row where a course bends, and bridging a texel one shade lighter where the line plainly continues. The shaded rim of a stone and dark patches that are a darker stone body stay stone. I typed the joints as row and column runs and checked them on an overlay of the traced joints beside the untouched art, fixing runs that did not follow the painted line. A small script only expands my typed runs into the surface grid and sets those texels to height 2; no texel was classified by a threshold, and the stones are not rectangles: each runs to wherever the art puts its joint.
+
+[legend]
+s = @rock.body       # slate stones, dry-laid
+j = @stone.crevice   # the open dark joints between the stones, no mortar
+g = @plant.moss      # green moss smears drawn on the stone
+
+[surface]
+ssssssssssssssjjjjjjssssssssssss
+sssssssssssssssjjjssssssssssssss
+ssssjjjjjjjjjjjjjjjsssssssssssss
+jjjjjjjjssssssssssjjjjjjjjjjjjjj
+ssjjjjssssssssssssssssssssssjjjj
+sssjjssssssssssssssssssssssssjjj
+ssjjjssssssssssssssssssssssjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+ssssssssssssssjjjjjjjjjsssssssss
+ssssssssssssssssjjjsssssssssssss
+sssssssssssssssjjjjsssssssssssss
+jjjjjjjjjjjjggggggggggjjjjjjjjjj
+jjjjjjjjjjjggggsssssgggjjjjjggjj
+jjjjjjjjjjsssssssssssggssssssggs
+ssssjjssssssssssssssssssssssjjss
+ssssjjsssssssssssssssssssssjjjss
+ssssjjsssssssssssssssssssssjjjss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+ssssssssssssssssjjssssssssssssss
+ssssssssssssssssjsssssssssssssss
+ssssssssssssssjjjsssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+ssssssssjsssssssssssssssssjsssss
+ssssssssjjssssssssssssssssjjssss
+ssssssssjjsssssssssssssssjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+sssssssssssjjjjjjjjjjsssssssssss
+sssssssssssssssjjjjsssssssssssss
+ssssssssssssssssjjjsssssssssssss
+ssssssssjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+
+[height]
+44444444444444222222444444444444
+55554444444444422244555555555555
+44442222222222222223443344444444
+22222222444444444422222222222222
+44222244455544555444444444442222
+45422444333333444444454445544222
+44222444444444444444444444422222
+22222222222222222222222222222222
+44444433444444222222222444444444
+45445555555555442224444455545545
+44444444444444422224444444444444
+22222222222233333334432222222222
+22222222222344444544443222223322
+22222222224444555555554444444334
+44442244444443444444444455542245
+54442244555555544544554554422245
+44442244444444444444444444422244
+22222222222222222222222222222222
+22222222222222222222222222222222
+44444444444444442244444444444444
+44544544444444442455545444455555
+34444444444444222444444444444444
+22222222222222222222222222222222
+44444444244444444444443444244444
+55444444224554544444444444224444
+44444444224444444444444442222222
+22222222222222222222222222222222
+44444444444222222222244444444444
+45554555455444422224444444554455
+44444455444444442224444444444444
+44443444222222222222222222222222
+22222222222222222222222222222222

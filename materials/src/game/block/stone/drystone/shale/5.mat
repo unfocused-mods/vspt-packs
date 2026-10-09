@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/drystone/shale/5
+domain = game
+contract = 1.1
+size = 32x32
+rock = shale
+tile = wrap
+normal_strength = 0.7
+tilt = 25
+status = done
+notes = Conquest shale drystone, tile 5 of 16 (legend as tile 1): brown-grey slabs in five courses; bands at rows 2 (cols 0-21), 7, 12-13, 16 (cols 4-30), 22-23 and 26, a thin lit slab at rows 5-6 cols 20-30 and three long lit slabs at rows 9-11, 18-19 and 24-25. Uprights at col 10 (rows 3-11), col 24 (rows 13-18), cols 29-31 (rows 13-22), cols 4-5 (rows 24-31) and cols 19-20 (rows 24-31). Unsure: the dark red-brown patch at rows 14-16 cols 20-24 is read as dark stone body, not joint (it is brown, not black); row 6 cols 24-31 (value one, under the lit strip) is read as shaded rim. Legend and strength as tile 1. Stones keep init's --height detail draft clamped to 3-5, with a stone texel the draft raised to 5 directly beside a joint held at 4 (the painted edge light stays in the colour, f0, and is not a lip). HOW THE GRID WAS MADE: I read the tile on a 22x enlargement with a coordinate ruler, beside a brightness-stretched copy of the art and a per-texel luminance table (reading aids, not the grid), and decided by eye, texel by texel, which dark texels are the channel between two stones: the darkest continuous line, one texel thick where the art paints one, two or three where it opens a hollow, stepping by a row where a course bends, and bridging a texel one shade lighter where the line plainly continues. The shaded rim of a stone and dark patches that are a darker stone body stay stone. I typed the joints as row and column runs and checked them on an overlay of the traced joints beside the untouched art, fixing runs that did not follow the painted line. A small script only expands my typed runs into the surface grid and sets those texels to height 2; no texel was classified by a threshold, and the stones are not rectangles: each runs to wherever the art puts its joint.
+
+[legend]
+s = @rock.body       # shale stones, dry-laid
+j = @stone.crevice   # the open dark joints between the stones, no mortar
+
+[surface]
+ssjjjjsssssssssssssssssssssssjss
+sssjjjssssssssssssssssssssssjjss
+jjjjjjjjjjjjjjjjjjjjjjssssssjjjj
+ssssssssssjjsssssssjsssssssssssj
+ssssssssssjssssssssjjjjjjjjjjjjj
+ssssssssssjssssssssjsssssssssssj
+ssssssssssjssssssssjjssssssssssj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+ssssssssssjjssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjsssjjjjjjjjjjjjjjjjjjjjjjjjj
+jsssssssssssssssssssssssjssssjjs
+ssssssssssssssssssssssssjssssjjj
+ssssssssssssssssssssssssjssssjjj
+ssssssssssssssssssssssssjssssjss
+ssssssssssssssssssssssssjssssjjj
+sssssssssssssssssssssssssssssjjj
+sssssssssssssssssssssssssssssjss
+sssssssssssssssssssssssssssssjss
+ssssssssssssssssssssssjjjjsjjjss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+ssssjsssssssssssssjjjsssssssssss
+ssssjsssssssssssssssjsssssssssss
+jjjjjjsssssssssssssjjjjjjjjjjjjj
+sjjjjjsssssssssssssjjsssssssjjjj
+ssssjjsssssssssssssjjssssssssjjs
+ssssjjssssssssssssssjssssssssjss
+ssssjjsssssssssssssjjssssssssjss
+ssssjjsssssssssssssjjssssssssjss
+
+[height]
+44222245444444445444454455444245
+44322244444444444444444455442244
+22222222222222222222224554442222
+44444444442244444442344443444432
+44444444542455455542222222222222
+44445455442455455442444444444442
+44444444442444444442244444433332
+22222222222222222222222222222222
+43343343442244444444444444444444
+55555555542454345333454555555444
+44555554442443454344444344344554
+44444444442444444444444444444444
+22222222222222222222222222222222
+22224442222222222222222222222222
+24444444444444444444444424444224
+44444444443454444444544424544222
+44434554433543333444444424454222
+54455554444553344444444424444244
+45554554445555555444454323333222
+44454444444455554455445445554222
+44444444454443454345544434554244
+45545455543444444454554444544245
+34334434444444443443342222322233
+22222222222222222222222222222222
+44442444444444444422244444444444
+44442454454444445444244444444444
+22222244433434444442222222222222
+42222245444444434442243443442222
+44442245444555444542244544454224
+44542244455545444554244554354245
+45442244444445444442244545344244
+55442245544444454442244443354234
