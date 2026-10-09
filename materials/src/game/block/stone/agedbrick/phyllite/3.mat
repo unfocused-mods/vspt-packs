@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/agedbrick/phyllite/3
+domain = game
+contract = 1.1
+size = 32x32
+rock = phyllite
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest aged phyllite ashlar, tile 3 of 11. THE TILE: a top course (rows 2-8) of grey blocks cut by a moss-filled vertical joint at columns 8-12, a joint band at rows 8-11, a pale lit phyllite slab at the left (columns 1-15, rows 11-15) over a very dark near-black deep joint band at rows 16-20 (this is bare joint, j: it is black, not a shaded stone face), a grey block at the right (columns 20-31, rows 12-18) with a mossy vertical joint at columns 16-20, a lower course (rows 21-28) cut by a mossy vertical joint at columns 3-8, and the foot band at rows 29-31. LEGEND, HEADER AND STRENGTH FOR THE PHYLLITE AGED-BRICK SET (the same as andesite agedbrick 1, which sets the family; this set is the eleven phyllite tiles and the misspelt phylite1): despite the folder name this is not fired clay but aged stone ashlar, dressed blocks in courses with dark recessed joints and moss growing in and along the joints. rock = phyllite, so s = @rock.body resolves to stone.phyllite-face (silky, r0.48): the blocks, to their painted outline including the shaded rim beside a joint and the dark flecks and shaded undersides inside a block, which are paint on stone and stay s (a dark texel inside a block is never joint). j = @stone.crevice at height 2: the dark recessed joint channel, bare, kept continuous along the course joints and the vertical joints (a lit fleck inside a channel is still channel). n = @plant.moss in the channel, height 2 to 3, where the art draws green growth in the joint; m = @plant.moss on a block face (the same finish; the two keys exist so the heights can sit moss in a channel one step above the bare joint and moss on a face at the stone's own grain). This phyllite art is much mossier than the andesite ashlar: the joint bands are three to five rows tall and mostly green, so n is the larger part of every channel and j is the dark line and the near-black pockets left in it, while the blocks are grey with a few pale lit tops. Relief: the init --height detail draft clamped to 3-5 (fine grain from the art), the stone texel beside a joint or moss held at 4 so no block gets a lip, j at 2, n at 2-3; no lift and no flatten (contract 1.14, f0), the base colour panel is the original. normal_strength 0.5 as the andesite aged brick, not the 0.45 phyllite takes in rock-kinds.tbl for its natural face: it is the same cut (dressed ashlar) so the family stays consistent block to block. HOW THE GRIDS WERE MADE: the surface grid was typed by hand, row by row as segment lists (for example 17-19j 20n), from a 26x enlargement of the tile with a hue-and-brightness aid grid beside it that I corrected by eye (stone outlines followed, single lit or dark flecks merged into the neighbouring channel or block, no rectangles from a grid); a small formatting script expands the segments and applies the height rule above to my grid; nothing is thresholded into the grid. Identical-art check: phyllite/1 to 11 and phylite1 compared for whole and shifted matches (only phylite1 = phyllite/1 pixel for pixel; phyllite/4 and /5 share just 40 texels at an offset, not a crop), and each tile against the andesite agedbrick tiles by luminance correlation under every wrap shift (best 0.35), so none is a recolour and each is read from its own art.
+
+[legend]
+s = @rock.body       # hewn phyllite ashlar faces, to their painted outline including the shaded rim (rock = phyllite)
+j = @stone.crevice   # the dark recessed joint channel between the blocks, bare and continuous
+m = @plant.moss      # moss drawn growing on a stone face
+n = @plant.moss      # moss drawn growing in the joint channel itself (same finish, one step above bare joint)
+
+[surface]
+jjnnjjjjjjjjnjjnnnjjjjnnjjnnssss
+jjnnnjjnnjjjjjjnnnjjjjnjjjjsssss
+sssssssssnnjnsssssssssssssssssss
+sssssssssnnnnsssssssssssssssssss
+sssssssssjnnssssssssssssssssssss
+ssssssssnnnjssssssssssssssssssss
+sssssssssnnjssssssssssssssssssss
+ssssssssnnjjjssmmssssssssssssssm
+nnnjjjjnnnnnnjnnnnnnsssssssnnnjj
+nnnjnnnnnnnjjnnnjjjnnnjnnjjjnnjn
+njjjnnnnnnnnnnnnjnnnjjjnnnjjjnjj
+jsssnnnjjjnjjnnjnjjjjnjnjnnjjnjs
+jsssssmsssnnnjjssssjjsssssssssss
+jsssssssssnnsnssssjnnsssssssssss
+jssssssssssssssssjjnnsssssssssss
+jsssssssssssssssjsjnnsssssssssss
+jjsssssjjjjjssjsjjjnssssssssssss
+njjjjjjjjjjjjjjjjjjjsssssssssmss
+jjjjjjjjjjjjjjjjjnnnsssssssjjjjn
+njjjjjjjjjjjnnnjjnnnnjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjnnnnnnnjjjjjjjj
+nnnssssjsssssssssssnnnnsssjnssss
+sssssssjsssssssssssssssssmssssss
+sssssssjssssssssssssssssssssssss
+sssssjnjssssssssssssssssssssssss
+sssnjjjjssssssssssssssssssssssss
+ssssnnnnssssssssssssssssssssssss
+ssssnnnjssssssssssssssssssssssss
+ssssnnjjjjjnnnnjjjssssssssssssss
+sssssjjnjnnjnjjjjjjjsssnnnnjnnss
+sssjjjnjnnnnnjjjjjjjjnjjjnjnnnns
+njjjjjnnjjnnnjnnnjjnjjjjjjjnnnjn
+
+[height]
+22332222222232233322223322334444
+22333223322222233322223222244454
+44444444433234444444444444445454
+45454434433334544354554544454444
+43554454423344444344444433434344
+44443544333244345444334444545434
+53444555433244444544445544434455
+44444444332224444444554544444444
+33322223333332333333444444433322
+33323333333223332223332332223323
+32223333333333332333222333222322
+24443332223223323222232323322324
+24554434443332244442244444444444
+24554555543343455423343555445544
+24355555444454554223344444544454
+24444554444455442423343444444444
+22444442222244242223455454435544
+32222222222222222222454554544444
+22222222222222222333444444422223
+32222222222233322333322222222222
+22222222222222222333333322222222
+33344442444444444443333444234444
+44444542455554444444444344444343
+45444442443354333433544545334334
+45544232443453433545545544555444
+34432222453543555435343545355443
+44543333455345545535553353443344
+45543332444444444455333554444444
+54443322222333322244454444444444
+44444223233232222222444333323344
+44422232333332222222232223233334
+32222233223332333223222222233323
