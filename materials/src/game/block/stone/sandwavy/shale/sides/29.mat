@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/shale/sides/29
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed shale, side tile 29 of 64 (block/stone/sandwavy/shale/sides/N; a connected-texture set, part 1 of 3: the legend and header are set by sides/1, which this sheet matches). WHAT THE ART IS: the same drawing as sandwavy/andesite/sides/29 and the other rocks of the block, recoloured: luminance correlation with andesite's tile 29 is 0.9975 and its 16 colours map one to one onto andesite's 16; it is plain shale sand darkened, fine loose dark grey-brown grain (median luminance 64 of 255, sand colours from 2e2b27 up to the lit ones) with wind-blown diagonal streaks of light and dark grain running up and to the right at 45 degrees, which join into ripple lines, a light crest and a dark foot 1 to 2 texels wide, about 6 texels apart. NO STONE: nothing in this tile stands clear of the sand. The palest texels, the 7 at 69655a (1.58 times the median luminance, blue over red 0.86), are the top step of the sand's own tan ramp, sand lit on a crest, and stay sand. So the whole face is s and the build warns of one finish, which is right for a sand. Andesite's sheet marks none either. HOW A STONE WAS TOLD FROM LIT SAND (as in sides/1): the sand's colours are one ramp from dark to light, all tan (blue over red 0.81 to 0.88, the same hue at every step) and a ripple crest is the top of that ramp; a stone is a colour off the ramp, neutral grey and well clear of the ramp's top. A texel of the sand's own hue that is only lighter stays sand. No other tile of the set is the same picture or a shifted crop of it (every 8x8 block of this tile compared with every 8x8 block of all 64 shale sandwavy sides tiles, exact). LEGEND (identical to sides/1): s = @soil.sand over the whole face, crest, flank and foot alike (f0, no gain, no lift, no rock key); p = @soil.pebble only for a stone as above. @soil.sand-packed is not used (nothing is drawn as crust; a pale ripple line is lit sand) and @rock.fleck is not used (loose sand grains are not crystals). RELIEF: normal_strength 0.5, as sides/1 and the done wavy sand of the other ten rocks: single-texel grain turns to static from 0.6, while a ripple two steps high and several texels long carries itself at 0.5. HOW THE HEIGHT GRID WAS MADE: the grain is init --height detail on shale's own pixels (luminance minus its local mean, tiers 3-4-5). The ripple lines carry the reading of the done siblings of the same number (andesite, limestone and phyllite: a raised or lowered texel counts when two of the three sheets raised or lowered it against their own detail draft, a reading aid only); a helper covered those texels with straight 45 degree segments, and I checked every segment against shale's own pixels (the tile smoothed along the 45 degree streak direction at 2x2 tiling, a viewing aid in which a crest segment sits on a pale streak and a foot segment on a dark one, and enlargements of the art). I dropped no sibling segment, and added one foot by eye where a clear dark streak had none: (12,19) to (1,31) (smoothed z -1.44). The result is a hand-checked list of 11 crest segments and 16 foot segments (endpoints in a scratch file; the longest crests: (2,3) to (16,15); (31,18) to (17,29); (31,20) to (19,29); (5,0) to (30,5); the longest feet: (19,24) to (7,1); (12,19) to (1,31); (16,25) to (8,31); (22,0) to (19,6)), and a small painter applied only those lines: crest texels two steps up (87 texels: grain 3 or 4 becomes 5 or 6, grain 5 becomes 6), foot texels two steps down (99 texels: 5 becomes 3, 4 or 3 become 2), everything between left as the draft's grain at 3 to 5. Stone texels are 6 with surface p. No grid was kept as a threshold readout; the surface grid is all s.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose shale sand: crests, flanks and troughs alike
+p = @soil.pebble    # a pale grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44346534534533554333333655444345
+44366445544545544365456544334332
+44664443344545345644364344335424
+36443344454433346445344454434234
+36433544345553363354354345452355
+65545544544443655543434456323355
+33455543443546543444335662245453
+32444434544443433433456324445454
+25535544555433435444464234322452
+25445453434342524434542454225423
+45244354534224245533524444225522
+32434344422552445453254452244225
+24545444234424434442453434542245
+45554534444244544344544224532344
+54445534442444445435532243242544
+44344444554334554435522444224243
+45433334344454465345422542222455
+45344344445345653445224433254643
+45445444453344644442245432556333
+44444425444446643453455423564644
+55422244434466453453343333565345
+34255434334466433444553335636344
+22345345334664344345444446563555
+44444655446434455443335454634544
+45446444336334445344345366432224
+43364344365345334345556663522244
+54645333655345444355466354424443
+56455325643445434455666632224443
+35553246454454434445666422255544
+34422464453454553336636434445443
+34244664453454543566664534545445
+52436633333433343666634535443445
