@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/limestone/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed limestone, side tile 1 of 64 (block/stone/sandwavy/limestone/sides/N; a connected-texture set, part 1 of 3: this sheet sets limestone sandwavy's legend, parts 2 and 3 match it). WHAT THE ART IS: wavy sand is the plain sand of the same number darkened, with ripple relief; limestone's tile 1 is the same painting as andesite sandwavy 1 (luminance correlation 0.9992; claystone 0.9989, chalk 0.9937), recoloured to a dark warm brown (typical texel 4b433a, brightest sand 736659), and it is the darkened version of plain sand/limestone 1 (correlation 0.92): the same four grey grains stand at rows 22 to 24, columns 24 and 25. It is fine loose sand with wind-blown diagonal streaks of light and dark grain running up and to the right at 45 degrees; smoothed along that direction the streaks join into ripple lines, light crests and dark troughs 1 to 2 texels wide, 3 to 20 texels long, about 6 texels apart. LEGEND (parts 2 and 3 match; the same as the seven done sandwavy blocks): s = @soil.sand over the whole face, crest, flank and trough alike, one sand body (f0, no gain, no rock key, no lift: the art is dark and is left as drawn); p = @soil.pebble only on a grain the art draws as a distinct small stone, here the four grey texels (22,24), (23,24), (24,24), (24,25) (row,col; 88817c, 1.97 times the median luminance, grey where every other bright texel is the sand's own tan 736659 at 1.55 times; the same grain that plain sand/limestone 1 marks). @soil.sand-packed is not used: nothing is drawn as crust and a streak is a lit ripple crest, not a harder one. @rock.fleck is not used: loose grains in sand are not crystals in a rock. RELIEF: normal_strength 0.5, as the plain sand and the seven done sandwavy blocks: the single-texel grain stays on top of the ripples and reads as static at 0.6 and above; the ripples carry themselves at 0.5 because they are two steps high and several texels long. HOW THE HEIGHT GRID WAS MADE: it began as init --height detail from limestone's own pixels (the fine light and dark, tiers 3-4-5, the grain; 36 of its texels differ from the andesite grid's because limestone's own palette splits the tiers a little differently, and limestone's reading is kept). I read the crest and trough lines off the art by eye, looking at the tile's luminance smoothed along the 45 degree streak direction (a viewing aid only, never kept) at 2x2 tiling to see the wrap, and carried the andesite sibling's lines where the art is the same, checking each one against limestone's own pixels: 28 crest segments and 25 trough segments, listed as endpoints in a scratch file, 81 crest texels and 66 trough texels, applied by a small painter that only draws those hand-written lines. Crest texels go two steps up (grain 3 or 4 becomes 5 or 6, grain 5 becomes 6), trough texels two steps down (5 becomes 3, 4 or 3 become 2), everything between stays the draft's grain. The chief crests: (8,29) to (14,24) and (21,18) to (31,8), which is one long bent line broken where the art breaks; (31,15) to (22,24) doubled, then (21,26) up to (12,31); (14,10) to (4,21); (17,12) to (13,16); (5,7) to (11,1); the wrap crest (31,28) to (29,30) and (27,0) to (25,2). The chief troughs: the widest, (1,19) and (1,20) down to (8,12) and (8,13), then on to (17,5); (8,20) to (13,13); (31,18) to (27,22); (31,25) to (26,29); (26,6) to (30,0); (4,4) to (8,1). The four stone texels are 6 with surface p; the sand touching them keeps its own height. The surface grid is all s but those four. Nothing else is derived from the art by a program.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and troughs alike
+p = @soil.pebble    # a pale grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+33435444344444333454344544433355
+43545335444443443352244435555445
+34444445453444543332454444344455
+34644444543444553223444344464345
+36532434543554442243463444653333
+34424546433554322546644446454444
+44243464444453224564344454345555
+44255644345432235654334444444443
+42346543354422466554254443345634
+53364344455234644422354444446434
+43643355542346434244444455564444
+36544354423465332435543355634355
+35444555323565224434445545633356
+44334454244642336445435556344465
+44544342446444565345334464224653
+45545424554334654445544332354644
+44434424444446444443455223456334
+55334255334464333345433354563355
+44455444434445445555435545633544
+44245443445344444455335534645434
+44354444444545434533334434645554
+44454544455544335464443443634444
+34344443544444334643354563335334
+34444344444434456533345663344445
+44554455544545465533456366334445
+44654434535554653345566333453444
+56334423543456533334364334443244
+64342244433433544456332445532444
+43325434544643333566324434423543
+42255445436553244663244444423563
+24444433464422456652455443244654
+33544344653244466523444532456334
