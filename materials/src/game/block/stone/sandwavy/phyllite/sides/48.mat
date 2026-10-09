@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/phyllite/sides/48
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed phyllite, side tile 48 of 64 (block/stone/sandwavy/phyllite/sides/48; part 2 of 3 of this block, matching the done sheet sides/1, which sets the legend and header). WHAT THE ART IS (tile 48): the same drawing as sandwavy/andesite/sides/48 and the other rocks of the block, recoloured (luminance correlation 0.997 or more with andesite, granite and basalt of the same number, 16 colours mapped in order of luminance): fine loose dark grey-brown sand grain (mean luminance 66 of 255) with wind-blown diagonal streaks of light and dark grain running up and to the right at 45 degrees, which join into ripple lines. No other tile of the phyllite set is the same picture or a shifted crop of it (checked for this tile against all 64, whole and shifted, 8x8 texels or more overlapping, exact and within 10 per channel). RIPPLES (x,y polylines, wrapping at the edges), carried from the done andesite sheet of the same number because the drawing is the same, then checked against phyllite's own pixels on 12x enlargements and on the tile smoothed along the 45 degree streak direction (a viewing aid only): every crest sits on a pale streak of phyllite's art and every trough on a dark one. Light crest lines: (31,11) to (27,16) to (23,21) to (20,26) to (16,31); (8,8) to (11,4) to (15,0); (26,6) to (29,3) to (31,0). Dark trough lines: (15,10) to (19,5) to (22,1); (6,24) to (9,19) to (13,13); (23,15) to (27,11) to (31,8). They are streaks of lit and shadowed grain, not painted packed crust. GRAINS: no p texel: no grain of this tile is grey against the tan (the palest colours of the tile are the sand's own warm tan, green over red 0.96, lit on a crest), so the face is all s and the build's one-finish warning is right for a sand. Andesite's sheet of this number marks (11,5), (14,0), (14,1), (20,26), (21,0), (21,1), (24,8), (24,21), (29,28), (31,12), (31,31) as p; in phyllite's own pixels those texels are the sand's tan or too faint, so they stay s. LEGEND as sides/1: s = @soil.sand over the whole face, crest, flank and trough alike (f0, no gain, no lift, no rock key, painted light and dark kept as drawn); p = @soil.pebble only for a grey grain that stands apart; @soil.sand-packed and @rock.fleck are not used, for the reasons in sides/1. RELIEF: normal_strength 0.5 as sides/1. HOW THE HEIGHT GRID WAS MADE: init --height detail (luminance minus its local mean, tiers 3-4-5, the grain of phyllite's own pixels); the crest and trough polylines above were written out by hand from the art and a small painter applied them 2 texels wide, as sides/1 does: crest texels two steps up (6, or 5 where the grain there is low), trough texels two steps down (2, or 3 where the grain there is high), the grey grains 6 with surface p; everything else is the draft's grain, 3 to 5. It is not a threshold readout kept as the grid; the grey grains were chosen by looking at the enlargements and checked on colour.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose phyllite sand: crests, flanks and troughs alike
+p = @soil.pebble    # a pale grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+63545335334433566333453334453356
+44545335434534664434452234443466
+34444453455335633344422355333466
+44533554344356433444224455545653
+45433444334665444445225444356644
+44445445436643445442243434466435
+44545334435534544422445544664335
+44454444456335434225443444334355
+24445344665445334234434554445453
+33444445533334353344545533445422
+45444444444443522444444334552224
+65454444455443544444455435422346
+33355344544445443443444454323366
+33344444445442245444533443234663
+33554444445422445544454422445663
+45445543445322435534545323456544
+45434444454225444333334344465335
+44434554443244555334543335653444
+54544345542233444544544446645444
+54555344422554343445444456534553
+34444555225544443545333465444344
+44444543234455433444344663344344
+35454532243433444453336633345455
+44545432253443344543346545444444
+44445422543455545534466434543334
+44454454454545544333466345534444
+44444443443444345335653345533454
+44433555344544333446634444433543
+45545455445455433466334543445543
+55435444444545333465345443355333
+54445434534433335663345533555334
+43355345444534546643354454553335
