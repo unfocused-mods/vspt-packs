@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/polishedrock-old/full/andesite1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+rock = andesite
+normal_strength = 0.3
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest old polished rock, full, andesite face tile andesite1 of 7 (this tile sets the legend, the strength and the reasons for the andesite block; conglomerate follows it and claystone matches it). WHAT IT IS: one worked andesite slab per tile, framed exactly like the modern block/stone/polishedrock/andesite: a face (columns 1-30, rows 0-29) with a painted light line along row 1 and down column 30 and a lit run along rows 28-29, the near-black column 0 and row 31 (the joint to the next block) and the shaded column 31 and row 30 (the sawn arris). IS IT THE SAME KIND OF THING AS THE MODERN SLAB? Same form, rougher face. The modern face is a near-smooth, low-contrast mottle with a soft sheen (@stone.polished-high, strength 0.2); this old face is stippled texel by texel between dark pits and pale grains with no sheen gradient, so I read it as a rougher honed face of the same slab. One finish for the body: f = @stone.polished-dull (r0.47), chosen because every texel of the face shows its own open grain, which is what that entry is for, and not because any dark or pale patch was cut out by brightness; dense andesite would take polished-high if the art drew it smooth, and the art says it is not. The sibling cut polishedrock-old/cobbled reads its coursed stones as hewn @rock.body; these tiles are a single framed slab with the polished block frame and sheen lines, so they stay on the honed side. Painted sheen and mottle stay colour (f0, no lift, no flatten). e = @stone.polished-edge only on the frame the art draws: column 0 and row 31 as the joint (height 2), column 31 and row 30 as the arris (height 3). The small dark pit near columns 13-15, rows 6-7 and the pale grains are stone texels of the face. RELIEF: init --height detail kept at 3-5 as a fine grain, normal_strength 0.3 (the modern slab 0.2, a little more because this grain is coarser and drawn), with rows 1-2, columns 29-30 and rows 28-29, the painted sheen lines and the texels beside them, held at 4 so the paint is not read as a lip or a groove. Checked for identical or shifted-crop art: it is not identical to, or an exact shifted crop of, any other tile of the 21 in this set (luminance compared at every offset up to 20 texels), and it is not the same painting as any modern block/stone/polishedrock tile of its rock (luminance correlation under 0.9 against all of them). andesite N and conglomerate N of this set are the same painting recoloured (luminance correlation 0.99), so conglomerate carries this reading.
+
+[legend]
+f = @stone.polished-dull   # the honed old slab face, painted sheen lines included
+e = @stone.polished-edge   # the sawn arris and the dark joint to the next block, only where the art draws the frame
+
+[surface]
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+effffffffffffffffffffffffffffffe
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+
+[height]
+24444334434444445443445444444443
+24444444444444444444444444444443
+24444444444444444444444444444443
+24433433443433333334444444333443
+24444434444444544544443343433443
+24545545443454455553444445444443
+24445444543443334545444454444443
+24444433344543355445434444444443
+24444435445454554444444444544443
+24445354553433443445444443554443
+25444443433333333334444434434443
+25354443445554555454445455354443
+25534443354453454444445443354443
+25434443354333533444335443553443
+25434554554444355444343434443443
+25444445445544544454445443454443
+24534434444544444444554544343443
+25544334534443444444445433354443
+25445354445335443454353355443443
+25443533544444434444334554434443
+25554453334444434433445555355443
+25543544454445454444533344344443
+25533454444443444545544444433443
+25434553444444444444334554443443
+25434445453444545344434343445443
+25445335444534344445544554454443
+25444345434444443444435555434443
+25543454454444555445444533354443
+24444444444444444444444444444443
+24444444444444444444444444444443
+23333333333333333333333333333333
+22222222222222222222222222222222
