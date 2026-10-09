@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/granite/sides/5
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed granite, side tile 5 of 64 (block/stone/sand/granite/sides/N; a connected-texture set, each tile its own painting); part 3 of 3 (tiles 5 to 9 and 50 to 64), authored to the legend of sides/1, which set it, each tile read from its own art. WHAT THE ART IS: the same drawing as the done sand blocks of this number (luminance correlation of this tile with basalt's 5 about 0.997), recoloured to granite's warm light tan-brown (tile mean about 125 of 255): plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand), dark single-texel specks, and now and then a pale or grey 1 to 3 texel grain drawn as a small stone. No ripple crests, no crust, no packed or baked sand, no gravel: one body. LEGEND (identical to sides/1): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no flatten, no lift, no rock key); p = @soil.pebble only on pale or grey grains drawn as distinct small stones, each texel its own small bump (height 5; 6 on a texel of luminance 170 or more; the sand touching a stone, all eight neighbours wrapping at the tile edge, held at 4 so the stone stands out of a flat collar). @soil.sand-packed is not used (nothing is drawn as packed or crusted) and @rock.fleck is not used (loose grains in sand, not crystal faces in a rock). STONES ON THIS TILE (7 p texels; x = column, y = row; colour in sRGB hex, tile mean luminance 125): (30,11) b0a198 height 5, (29,12) bab0a7 height 6, (30,12) a79d91 height 5, (24,22) 989091 height 5, (22,23) c4c4c3 height 6, (24,23) 989898 height 5, (5,24) bab0a7 height 6. Each is read from granite's own pixels: a texel clearly paler than the tan sand around it and drawn grey or pink-grey rather than tan, or a texel touching such a one that belongs to the same grain; the sibling sand tiles of this number (andesite, basalt, bauxite, chalk, chert, claystone, conglomerate) were the cross-check, a texel being p where at least five of them read it and granite's pixel stands out, or two to four do and granite's pixel is clearly pale and grey, or it is a grey texel attached to a grain they read. (30,12) a79d91 is the third texel of the diagonal pale grain at the right edge: only chalk and chert read it, but it touches both (30,11) and (29,12), is clearly paler than the sand (L158 against a mean of 125) and is as grey as they are (R-B 22), so it is part of the same grain, as chert also found. The lighter texel (22,24) a2968b under the white grain is streak-light sand (only chalk reads it, tan like the sand) and stays s; the dark shadow texel (5,25) under the single grain at (5,24) stays s. RELIEF: normal_strength 0.5, as sides/1 (the low end of the sand range; single-texel grain reads as static at 0.6 and above). The height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5, which carries the diagonal streaks), edited by hand only at the stones and the sand touching them; the surface grid is all s with the stone texels p, written from my reading of granite's pixels. No threshold readout is kept as a grid and no lift was added. CHECKED: the tile is not the same picture as, or a shifted crop of, any other granite sides tile (compared with all 64 at every non-wrapping offset up to 20 texels with 100 or more overlapping texels; the most identical texels at any offset was 4 percent, chance level).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose granite sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssps
+ssssssssssssssssssssssssssssspps
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+sssssssssssssssssssssspspsssssss
+ssssspssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+54544444444334435334443444444444
+44333445444433454445543554455545
+44455453445434355445444444434544
+34544444433444444434435433445334
+53433533444555445444535344545334
+44335554434443443334454454444444
+53454344445434434545344444344545
+34444334444554444544434444544353
+43444544444433454454444445344544
+35433455435533544543445544534543
+55444444433454433344433455533444
+35434554335545434355443555334454
+33344553345443445355454354334654
+43435444335334455353345544334444
+44443455444345443444434444435335
+54334455453355533344444345445455
+44334544334444434455334345434434
+55453543344554334554344444344344
+35554444444443555545445544455534
+34353344443443444344355434444433
+43554444554444455335543544444334
+45534344555443454435453444443345
+45543335344333444334544454535355
+35444444444344553355346454455445
+33544644444445445545344444444343
+45544445444544433455343533444343
+45344344444454434545435544444434
+54454444444543435534435433444545
+54543453345333554434434433543534
+44445445454335454344543445534445
+44334435444355553345544455343544
+43454445335355533355434554344433
