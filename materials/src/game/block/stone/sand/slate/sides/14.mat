@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/slate/sides/14
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's sand made of crushed slate, side tile 14 of 64 (block/stone/sand/slate/sides/N; a connected-texture set, each tile its own painting); part 1 of 3 (tiles 1, 2, 10 to 29), legend set in sides/1. WHAT THE ART IS: the same drawing as the done sand blocks of this number (luminance correlation of sides/14 with andesite 0.994, basalt 0.995, bauxite 0.992, chalk 0.984, chert 0.995, claystone 0.994, conglomerate 0.992, granite 0.993, limestone 0.994, peridotite 0.995, phyllite 0.995, sandstone 0.992), recoloured to slate's dark warm grey-brown (mean sRGB about #514c44, mean luminance 76 of 255, among the darkest of the sands with bauxite, with a luminance spread of about 12 of 255, like andesite's, basalt's and claystone's): plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand) and, now and then, a pale or grey 1 to 4 texel grain drawn as a small stone. No ripple crests, no crust, no packed or baked sand, no gravel: one body. Tile 14 has a faint paler rounded patch of grain left of centre: lie of the sand, one body, no height step drawn. STONES (p), as (row, column) pixel colour: (1,7) 868177; (2,7) 948f8a (height 6); (5,3) 848077; (5,17) 848077; (6,2) 98948f (height 6); (6,3) 948f8a (height 6). 6 stone texels in 3 grains (2 texels at row 1, column 7; 3 texels at row 5, column 2; 1 texel at row 5, column 17). Each is read from slate's own pixels: a texel paler than the dark grey-brown sand around it (luminance 128 to 148 of 255 against a tile mean of 76, that is +4.3 to +5.9 standard deviations) and drawn grey or grey-brown, which the sibling sheets of this number read as stones too, or a texel beside such a one that belongs to the same grain. Where several sit together (adjacent or diagonal) they are one grain, a lit top with its shade texel beside it. LEFT AS SAND (read as a stone by only some siblings, and in slate's own pixels tan like the sand around it or too faint to stand out): (4,7) 6c6a66 read by bas. LEGEND, as slate sides/1 and the done sand blocks: s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no flatten, no rock key); p = @soil.pebble only on pale or grey grains drawn as distinct small stones, height 5, height 6 on the palest (slate luminance 140 or more of 255, the same texels the siblings give 6), the sand touching a stone (all eight neighbours, wrapping at the tile edge) held at 4; normal_strength 0.5; no lift, no rock key, no packed sand (@soil.sand-packed and @rock.fleck are not used: nothing is drawn as packed or crusted sand, and the grains are loose stones in sand, not crystal faces in a rock). HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down; it carries the faint streaks), edited by hand only at the stones and the sand touching them; the surface grid is all s with the stone texels p, written from my reading of slate's pixels against the twelve done sibling sheets of tile 14 (a texel is p where at least four of them read it and slate's pixel stands out by about three standard deviations or more, or it is a grey texel attached to a grain they read); I also looked at slate's own pixels, stretched and marked, for any pale or grey grain the siblings did not read, and found none that differs from the sand around it in more than lightness. No threshold readout is kept as a grid, and no lift was added. CHECKED: no tile of slate's 64 is the same picture as tile 14 or a shifted crop of it (compared at every offset up to 20 texels with 100 or more overlapping texels). Read from slate's own pixels.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose slate sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssspssssssssssssssssssssssss
+ssssssspssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssspssssssssssssspssssssssssssss
+ssppssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+43545544454544433544445554345543
+45543345454433355334434345455344
+45533446445533355334443445344444
+53453444433453443335543355335443
+33444355333443434445454355435553
+34454544543344444543433344434454
+34664333354443354444355555444444
+34444343555455333334553344444443
+34344543453455345455354445344444
+55445533444435335444345555433545
+53345334534444335544344444434345
+34343355454445434444444444344554
+55433555434354354444444443545545
+53444553333454445444453435445343
+43535434355444454435435444444333
+55534434455434445454443445454344
+54344434445444333344445445454455
+34354354444444354435554455454344
+44454443544544544344444553543543
+44345343444434444444344544445444
+54354344455443544554434434334444
+44544533444443443345455433444455
+33445354444344345444444554344444
+44533455544544544553444453355544
+44535444444455533444544333455444
+55344443544345445344444354554344
+35444433553344334454344445543334
+43345544445455444544444534334534
+44544534344544354444345543334544
+45443354554344434433445454444444
+44443354443444544454533443355434
+44354334333344544455554335443355

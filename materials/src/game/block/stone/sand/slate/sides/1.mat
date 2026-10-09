@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/slate/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's sand made of crushed slate, side tile 1 of 64 (block/stone/sand/slate/sides/N; a connected-texture set, each tile its own painting); part 1 of 3 (tiles 1, 2, 10 to 29), and THIS SHEET SETS THE LEGEND that parts 2 and 3 match. WHAT THE ART IS: the same drawing as the done sand blocks of this number (luminance correlation of sides/1 with andesite 0.985, basalt 0.997, bauxite 0.995, chalk 0.974, chert 0.995, claystone 0.996, conglomerate 0.992, granite 0.994, limestone 0.997, peridotite 0.997, phyllite 0.991, sandstone 0.994), recoloured to slate's dark warm grey-brown (mean sRGB about #524c44, mean luminance 77 of 255, among the darkest of the sands with bauxite, with a luminance spread of about 14 of 255, like andesite's, basalt's and claystone's): plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand) and, now and then, a pale or grey 1 to 4 texel grain drawn as a small stone. No ripple crests, no crust, no packed or baked sand, no gravel: one body. STONES (p), as (row, column) pixel colour: (22,24) 999493 (height 6); (23,24) 727272; (24,24) 98948f (height 6); (24,25) c4c1c1 (height 6). 4 stone texels in 1 grain (4 texels at row 22, column 24). Each is read from slate's own pixels: a texel paler than the dark grey-brown sand around it (luminance 114 to 194 of 255 against a tile mean of 77, that is +2.6 to +8.1 standard deviations) and drawn grey or grey-brown, which the sibling sheets of this number read as stones too, or a texel beside such a one that belongs to the same grain. Where several sit together (adjacent or diagonal) they are one grain, a lit top with its shade texel beside it. LEFT AS SAND (read as a stone by only some siblings, and in slate's own pixels tan like the sand around it or too faint to stand out): (22,23) 79726a read by and,cha. LEGEND (the same as the done sand blocks of this number, set here for slate; parts 2 and 3 match it): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no flatten, no rock key); p = @soil.pebble only on pale or grey grains drawn as distinct small stones, height 5, height 6 on the palest (slate luminance 140 or more of 255, the same texels the siblings give 6), the sand touching a stone (all eight neighbours, wrapping at the tile edge) held at 4; normal_strength 0.5; no lift, no rock key, no packed sand (@soil.sand-packed and @rock.fleck are not used: nothing is drawn as packed or crusted sand, and the grains are loose stones in sand, not crystal faces in a rock). HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down; it carries the faint streaks), edited by hand only at the stones and the sand touching them; the surface grid is all s with the stone texels p, written from my reading of slate's pixels against the twelve done sibling sheets of tile 1 (a texel is p where at least four of them read it and slate's pixel stands out by about three standard deviations or more, or it is a grey texel attached to a grain they read); I also looked at slate's own pixels, stretched and marked, for any pale or grey grain the siblings did not read, and found none that differs from the sand around it in more than lightness. No threshold readout is kept as a grid, and no lift was added. CHECKED: no tile of slate's 64 is the same picture as tile 1 or a shifted crop of it (compared at every offset up to 20 texels with 100 or more overlapping texels). Read from slate's own pixels.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose slate sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+33435443344444343454334545443355
+33455435443443544354444535555345
+34344444453434543453454444344555
+34554443543444543443444344453345
+35533433533554444343543444553333
+34434544433554333545544444444444
+44343454344453434554344453445555
+45555544445434435453334454444453
+43445443454444445554454443345534
+43354344454334544434354444444444
+43544355543345434344534345554434
+35444354434355334434553355534355
+35443555343455334434444445433355
+35335453444443335444435543344455
+44534443444445544345434454445543
+45545434454434554334445344344443
+44434444445445443454453444455334
+55433455444345334444433355543455
+44445554434335444555435545434443
+44344443445344444455345544434444
+44354434444544444533334434445554
+44444534455554334444443444435444
+34444444444444334443354464334345
+34444354434434455533345454434445
+44554355534544445533453466444445
+34454534544554553335545444433453
+55334434444454534444444334433444
+55344444434434545445334445533543
+33445534544543333545334434433543
+44455445434553344543344444443553
+35444544554544454553455443454554
+33554344453354455543445543455334

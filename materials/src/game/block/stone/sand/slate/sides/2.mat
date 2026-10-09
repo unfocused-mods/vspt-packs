@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/slate/sides/2
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's sand made of crushed slate, side tile 2 of 64 (block/stone/sand/slate/sides/N; a connected-texture set, each tile its own painting); part 1 of 3 (tiles 1, 2, 10 to 29), legend set in sides/1. WHAT THE ART IS: the same drawing as the done sand blocks of this number (luminance correlation of sides/2 with andesite 0.996, basalt 0.997, bauxite 0.994, chalk 0.988, chert 0.995, claystone 0.996, conglomerate 0.993, granite 0.994, limestone 0.996, peridotite 0.996, phyllite 0.996, sandstone 0.994), recoloured to slate's dark warm grey-brown (mean sRGB about #4e4841, mean luminance 73 of 255, among the darkest of the sands with bauxite, with a luminance spread of about 14 of 255, like andesite's, basalt's and claystone's): plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand) and, now and then, a pale or grey 1 to 4 texel grain drawn as a small stone. No ripple crests, no crust, no packed or baked sand, no gravel: one body. STONES (p), as (row, column) pixel colour: (24,25) 817c77; (25,25) a4a19b (height 6); (26,7) 8a8479; (30,30) 8b8680. 4 stone texels in 3 grains (2 texels at row 24, column 25; 1 texel at row 26, column 7; 1 texel at row 30, column 30). Each is read from slate's own pixels: a texel paler than the dark grey-brown sand around it (luminance 125 to 161 of 255 against a tile mean of 73, that is +3.8 to +6.4 standard deviations) and drawn grey or grey-brown, which the sibling sheets of this number read as stones too, or a texel beside such a one that belongs to the same grain. Where several sit together (adjacent or diagonal) they are one grain, a lit top with its shade texel beside it. LEFT AS SAND: no sibling reads any other texel of this tile as a stone. LEGEND, as slate sides/1 and the done sand blocks: s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no flatten, no rock key); p = @soil.pebble only on pale or grey grains drawn as distinct small stones, height 5, height 6 on the palest (slate luminance 140 or more of 255, the same texels the siblings give 6), the sand touching a stone (all eight neighbours, wrapping at the tile edge) held at 4; normal_strength 0.5; no lift, no rock key, no packed sand (@soil.sand-packed and @rock.fleck are not used: nothing is drawn as packed or crusted sand, and the grains are loose stones in sand, not crystal faces in a rock). HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down; it carries the faint streaks), edited by hand only at the stones and the sand touching them; the surface grid is all s with the stone texels p, written from my reading of slate's pixels against the twelve done sibling sheets of tile 2 (a texel is p where at least four of them read it and slate's pixel stands out by about three standard deviations or more, or it is a grey texel attached to a grain they read); I also looked at slate's own pixels, stretched and marked, for any pale or grey grain the siblings did not read, and found none that differs from the sand around it in more than lightness. No threshold readout is kept as a grid, and no lift was added. CHECKED: no tile of slate's 64 is the same picture as tile 2 or a shifted crop of it (compared at every offset up to 20 texels with 100 or more overlapping texels). Read from slate's own pixels.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose slate sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssspssssss
+ssssssssssssssssssssssssspssssss
+ssssssspssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssps
+ssssssssssssssssssssssssssssssss
+
+[height]
+45435435534433334433354343553334
+44345545434444444434444543343344
+44344545444454444445344444444454
+55544333334443434445454444444444
+44444444444444455334554444544444
+33345445455455444444354455443434
+34444533445554444344443344445445
+44544433334544334444455344444455
+45433355444434444544345444444543
+44335553554444545545335445455443
+34555343453445544335455444433543
+54443454433454443335444445434354
+45344455344454344544534443444444
+53444553335553344444445534334455
+43343434544435544554533544444445
+45445345444444554433444434543554
+45533445435543543434443354454553
+45443544334544434544344454454455
+35544434434454435445453435554453
+33454443444334434444345444445343
+44345444454544443443343355444454
+44444434444435554453434454434453
+44544344445435543453445553344345
+34553355355444443543345344434435
+45354334344444353433355345435445
+53345444434335343445455346433354
+53334345444533435543435344443334
+43353444434444455434534334534545
+35553543334335455335533444533534
+34355433443454545345444444443444
+45455334445455333454333544454454
+35453354445555445555355554445444
