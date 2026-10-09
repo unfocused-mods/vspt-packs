@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/planks/agedacacia/top/2
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest aged acacia planks, top variant 2: four courses of horizontal boards, 7 texels tall, gaps at rows 0, 8, 16 and 24 (row 0 is the fourth gap, painted fainter at its left). Each course ends in one butt joint, a dark texel column that steps across the tile: column 29 rows 1-7 (with (28,6) and (28,7)), column 15 rows 9-15 (with (14,14) and (14,15)), column 6 rows 17-23 (with the notch texels (7,17), (7,18), (7,20), (5,19) and (5,22)), and column 24 rows 25-31 (with (23,25) and (23,28)). Each joint has the dark single texels the drawing puts two to four texels to either side: (26,2) and (27,5), (12,10) and (18,10), (9,20), (20,26) and (21,30). They are the wood's own dark brown, not iron grey, so they are read as wooden treenails (@wood.end-grain), flush at 4. The darker run along row 14 at columns 12-13 is grain and stays plank. Weathered plank body @wood.raw (an aged, unplaned, silvered surface is rougher than the planed acacia, oak, birch and pine faces, so r0.80 rather than r0.65, as in the aged plank sheets); gaps and joints @wood.plank-gap at height 2; relief is the art's grain (init --height detail, clamped 3-5), normal_strength 0.35 as in the oak, birch, pine and acacia plank sheets. f0 and no lift: the weathered brown paint is kept as drawn, and the lit top edge and shaded underside of each board stay in the colour.
+
+[legend]
+m = @wood.plank-gap # gaps, joints, grooves and splits: low and dark
+b = @wood.raw # weathered plank body (unplaned, silvered), painted dark paint kept as drawn
+e = @wood.end-grain # treenail (peg) heads, flush with their surface
+
+[surface]
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbebbmbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbebmbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbmmbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbmmbb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbebbmbbebbbbbbbbbbbbb
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbmmbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbmmbbbbbbbbbbbbbbbb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+bbbbbbmmbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbmmbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbmmbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbmmbebbbbbbbbbbbbbbbbbbbbbb
+bbbbbbmbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbmmbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbmbbbbbbbbbbbbbbbbbbbbbbbbb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+bbbbbbbbbbbbbbbbbbbbbbbmmbbbbbbb
+bbbbbbbbbbbbbbbbbbbbebbbmbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbmbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbmmbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbmbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbebbmbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbmbbbbbbb
+
+[height]
+22222222222222222222222222222222
+43434444444444444444444444454244
+54554444455555555555555555444255
+34445555444444444444544544455244
+55544443445444444434333444444234
+44333333344443333333333454444255
+44445555555555454444444444442243
+54444444444444455555555544442245
+22222222222222222222222222222222
+54445554554445424433444444445444
+54444444444444424444444555555555
+33444444444445425555544455445544
+44444444444444324434444433333333
+44455555555555424544445544444455
+44544443344333224534544455555555
+44444444554454224555555555444444
+22222222222222222222222222222222
+55555422443444445444444444444444
+44455522455545455544445545454444
+33333225544444444444444444445555
+34444322443344444444444444444444
+44555525444444334333433455554333
+55553224444445555444455434444455
+44444324454445555555545545545545
+22222222222222222222222222222222
+55555555555554444444444224444434
+55555555555454455554445425544455
+44344333333333443333344324334444
+44434434444444443444444224444434
+55555444444554555555555525544444
+44444555455444444444445525545544
+44444444444444444444434424444444
