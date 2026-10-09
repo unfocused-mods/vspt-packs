@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/dirtygravel/wetdark/cracked4
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest dirty gravel, wetdark (dark damp earth), cracked tile 4 of 9: dark damp brown earth with pale pebbles, green grass sprigs and thin shrinkage cracks drawn as near-black channels. It is dry cracked4 and wet cracked4 darkened (luminance correlation 0.96 and 0.997) and is plain 4 with shrinkage cracks painted over it (correlation 0.83 with wetdark plain4), so the dry sheet's stones, sprigs and cracks were carried and every texel was checked on an enlargement lit up 1.8x; texels the cracks darkened strongly in this art but the dry sheet had left as earth were added as crack where they continue a crack line, and not where they lie on a stone or a sprig. 168 texels of crack, 50 of small pale stone, 57 of larger painted-outline stone, 19 of grass. Legend as the dry cracked sheets set it, with one change: the earth is @soil.damp where dry takes @soil.dry (wetdark is the damp, darker earth). @soil.pebble for each small pale stone as its own bump, @stone.rough-worn for larger stones with a painted outline, @plant.grass-blade t0 for the sprigs, @stone.crevice for the cracks: only the dark channel, recessed to height 2, with the crack's own dark paint kept (f0, no lift). Earth heights keep the luma draft (2 to 5); stones stand above it. normal_strength 1.0 as the dry cracked sheets have it (the plain sets take 0.9).
+
+[legend]
+e = @soil.damp            # the earth: wetdark, dark damp brown dirt, one body
+p = @soil.pebble          # small pale stones set in the earth, each its own bump
+q = @stone.rough-worn     # large, distinct, smoother pebbles with a painted outline
+g = @plant.turf # green grass sprig, opaque art on the soil (not a cutout)  # (coordinator: turf, as the soil sheets read opaque sprigs on a block face)
+c = @stone.crevice        # drawn shrinkage crack, the channel only, recessed
+
+[surface]
+eepeeeeeeeeeeeeeeeeceeeeeeeeepcc
+eppeeeceeeqqqeeceeeeeeeeeeepepec
+epeeeeeeeeqqqqccppeeeeceeeeeeepe
+eeeeeccccceqqqceeeecceppeppeeecc
+eeeeeecceeeqqeceeeeceeeeepeeeccc
+qqeeecceeeeeeeceeeecceeeeepeeeee
+qqqeeeeeeeeeeeeecceccqqqeeecceee
+qqqccccceeepeeeeeceeeqqqeeeeccee
+qqqeeecceeeeeeeeeceeeqqqeeeeeeee
+eqeecceeecceeeeeeeceeqqqeeeeecce
+egeecccecceeeeeeeeceeeeeeeeeecee
+eeeeccccccceeeeeeeeeeeeeeeeeecee
+eeeeceeeeeeeeeeccceeeeeceeeeecee
+eepeeeeeeeeeeeeqqqeeeeeeeeeceeec
+eppeeeeeeeeeeeeqqqqeeeeeeeeeeeee
+eeeeeeceeeeppeqqqqqqeeeeeeeeeeee
+cppeeeceeeeeeeqqqqqeeeeeeeceeeee
+epeeeecceeeeepeqqqeeeeeeeeeeeeee
+eggeeeeeeeeeeeeeeeeeeppeeceeeccc
+eggeeeeeeeeeceeceeeeeecccceeeeec
+eegeeeeeeeecceeppceeeeegceppeeee
+eeeeeeeeeeecccceeeceeppeeeepcece
+eggeeeeeececceeeeeeeeeeeeeeeeccc
+eggecccecceceeeeeeeeeecceeeeccce
+eeeeeeeeceeceeeeeeceeeceeeeeeecc
+gccceeeeeeeeeeeepeeeeeceeeeeeeep
+gccceeeceeeeeeeeeeppeeceeeeeecep
+geeeeeecceeeeeeeeepeeeecceeeecep
+eeeeeeeeceeeeeeeeegegppeecceceee
+eeeeccecceeeeeeeegggpppeeeeeccep
+eeeeeeccccceeeeeecccppeeeeeeeeee
+eecceeeeeeceeeceeeecceeeeeeeeeee
+
+[height]
+33523232333222333222433332234522
+25522222226663323332322323254532
+25332222226776225532232342223353
+22233222222676232342225535554322
+23322422333663223232233335344222
+66233225332222223322243333532332
+67632233332423422232266632322443
+67622222343532332222367632332234
+67622322235322443233467643223233
+36322222222223333222366633222222
+35232222223234322322234443332232
+32242222222332233322232333443232
+22222233333433222222322233332232
+23523232235434366633232332222222
+35522422343332467763333332223223
+32222323345553677776344433233222
+25534223445322677763343422223223
+45323222333235366653355442232334
+45522232233334322222455442232222
+35532233222223222222342222322332
+32532234333223455224322523552343
+32323344352222233522355433352223
+25522233423222245322232432222222
+25532222222223334333322223232222
+23222322232232242222322224223322
+52223322432233335322332323223325
+52223332343333223355332235432225
+53222322233223333253252223232235
+22223323222332332253555332222233
+33232222224332332555565233432235
+33432322222323222222553333323222
+23222225432223222222223332223322
