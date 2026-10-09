@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/grasscoverage/inventory/top_normal
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+overlay = true
+normal_strength = 0.6
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's inventory grass cover, top_normal (block/plant/grasscoverage/inventory/top_normal). TOP, NORMAL COVER. A full opaque grass top, all 1024 texels, no soil showing. It is the pre-tinted copy of the right half of grasscoverage/normal/8 (luminance correlation 0.99, same mask in every texel), so it takes that sheet's reading exactly. That reading is one finish, b, with nothing picked out: the mat is an even blade speckle with no painted gap, crease or lit tuft, so a second finish would have to be cut from the colour, which the family rules forbid. The build's single-finish warning is therefore left, deliberately. The relief is the art's own grain at heights 3 to 5. INVENTORY OVERLAY, NOT A WORLD TEXTURE: this is the grass the soil block's inventory icon (and the held or dropped block) draws over the soil's side or top face, listed as an overlay in the Conquest soil patches (texturesInventory: horizontals take side_<cover>, up takes top_<cover>, over the soil's own fertility texture). It is a single 32x32 face of the icon, not a 64x32 atlas and not a tile, so tile = clamp and overlay = true. It is painted already in the grass's final olive colour (the world textures are grey and tinted by climate at run time; these are not), so tinted = false and the base colour is kept exactly as painted. LEGEND, STRENGTH AND HEADER follow the grass-cover family (grasscoverage/normal/1 holds the decision): @plant.turf, @plant.turf-base and @plant.turf-tip, not the free-blade @plant.grass entries, normal_strength 0.6, no flatten, no lift. a (rougher, height 3) only in a real dark crease, b the grass mat, c (a touch smoother, height 5) only on lit blades that form a shape. Every covered texel that touches an empty one is at least 4 so a blade tip or hole rim never sits below the soil. Texels the art draws below half alpha are empty and the soil shows.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @plant.turf-base      # shaded creases between blades (lowest)
+b = @plant.turf           # the grass mat itself: every blade texel not picked out below
+c = @plant.turf-tip       # lit blades and tufts standing proud
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+54543554345344333345343455443334
+45544333345534455533444354554445
+43433543355533443353545443455443
+44445345543444343555343554533444
+44535545333343543455333344543343
+45443345435355343333333433553334
+53353354433554333355554453434454
+45344455334444344435435443454444
+54554345555444354444435543544454
+54434344434344354344355534453334
+54334444433455355344454433333333
+44443545445534354545454334345555
+54444443444553454443344453555345
+44554534444543333434444445343443
+43535434434443545553444354343553
+54543544444345445434433343455555
+54454454435455444335533443345543
+55343444544544453545553544443434
+53534455545454435454444545543435
+44454534443333344453445544555334
+53543434434443434444444445344344
+43544455455535553543443344444444
+54445444454554544344433453444555
+43344533334534354445444544444445
+43445443444333354343544453554443
+53443545543555554535343445554535
+44343353553355435453543544544335
+54454544443553333543545533444334
+45533444544543445333435433444444
+34343435344333455434544444343544
+33435443554345455455344443445554
+55554544343345434555434444335544

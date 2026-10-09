@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/grasscoverage/verysparse/1
+domain = game
+contract = 1.1
+size = 64x32
+tile = wrap
+overlay = true
+normal_strength = 0.6
+tilt = 25
+tinted = true
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's very sparse grass cover, tile 1 of 16 (block/plant/grasscoverage/verysparse/1): grey-scale grass the game multiplies by the climate and season tint over the soil's top face and side, so tinted = true and overlay = true. 64x32 atlas like normal/N, two 32x32 halves. LEFT half is the side fringe, only 68 texels of grass hanging from the top edge of the face (a pale strand at columns 10 and 27 among short grey stubs), soil showing below. RIGHT half is the top face: a speckled grass mat with ragged gaps where the soil shows through, 760 of 1024 texels covered (74%). Texels the art draws below half alpha are empty and the soil shows; the soft partial-alpha rim of the tufts is not graded. LEGEND, STRENGTH AND HEADER ARE normal/1's, exactly (that sheet records the decision for the whole grass-cover family): the @plant.turf entries, not @plant.grass, because this is opaque ground cover on solid soil and not backlit free blades, so no translucency; normal_strength 0.6; no flatten, no lift; tile = wrap. FINISH FOLLOWS STRUCTURE: b (@plant.turf) is the grass mat, every covered texel not picked out; a (@plant.turf-base, rougher, height 3, 0 texels) only in the near-black creases the artist painted between tufts, groups of two or more adjacent dark texels that read as a gap; c (@plant.turf-tip, a touch smoother, height 5, 8 texels) only on pale lit blades and tufts that form a shape (pairs, strands, small tufts), never on isolated bright speckle. The pastel colour speckle in the art is the artist's own grass texture and is kept as painted. RELIEF is init --height detail (local luminance contrast in three tiers, 3 to 5 around the soil at 4) so the painted light is not turned into slope, with the picked a and c at 3 and 5, and every covered texel that touches an empty one raised to 4 (the rule the sparse sheets use) so a blade tip or a gap rim never sits below the soil. SIBLINGS: the verysparse, sparse and normal tiles reuse the same painted grass pictures under different gap masks, so a texel with the same position and identical colour in two tiles is the same texel of art. Every such texel here takes the finish and height of the finished sparse or normal sheet that covers it (and, among my verysparse tiles, one shared reading), so identical art has identical materials; this tile shares at least 20 texels with sparse/8 (755 texels), verysparse/9 (63 texels), sparse/2 (35 texels), sparse/9 (31 texels), verysparse/3 (28 texels), verysparse/8 (26 texels), verysparse/7 (21 texels).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @plant.turf-base      # shaded creases between blades (lowest)
+b = @plant.turf           # the grass mat itself: every blade texel not picked out below
+c = @plant.turf-tip       # lit blades and tufts standing proud
+
+[surface]
+bbb....bbbc.....bbb..bb.bbbcbbbbbbbbbbbbbbb...........bbbbbbb...
+b.b....bbbc.....bbb..b..bbbcbbbbbbbbbbbbbbb...........bbbbbbb...
+b......bbb......bbb.....bbbcbbbbbbbbbbbbbbb.......bbbbbbbbbbb...
+b.......bb.......bb......bb.bb.bbb...bbbb.........bbbbbbbbbbbbb.
+.........b........b.......b.b...bbb..bbbbbbb.......b.bbbbbbbbbbb
+..........................b.....b...bbbbbbbb.bbb...b.bbbbbbbbb..
+...................................bbbbbbbbbbb.bb...bbb..bb.....
+...................................bbbbbbbbbbbbbbbbbbbbbbb......
+................................bb.bbbbbbbbbbbbbbbbbbbbbbbbc....
+................................bbbbbbbbbbbbbbbbbb.bbbbbbbbbbb.b
+................................bbbbbbbb..bbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbb...bbbbbbbbbbb.bbbbbbbbbb
+................................bbbbbb...bb.bbbbbbbbbbbbb..bbbbb
+................................bbbbbbbbbbbbbb..bb.bbbbb.bbbbbbb
+................................bbbbbbbbbbbbbb..bb......bb.bbbb.
+................................bbbbbbbbbbbbbbbbbbb.......bbbbbb
+................................bbbbbbbbbbbbbbbbbbb.....bb.bbbbb
+................................bbbbbbbbbbbbbbbbb.........b.b.bb
+................................bbbbbbbbbbbbbbbbbb......b..b.bbb
+................................bbbbbbbbbbbbbbbbb.b.....bb.b.bbb
+...................................bbbbbbbbbbbbbb........bbb...b
+...................................bbbbbbbbbbbbbbb......bbbb...b
+..................................bbbbbbb.bb.bbbb....bb.bbb....b
+.................................cbbbbbbb..b.bbbb.b..b.b.bbbb..b
+.................................cbbbbbbbb...bbbbbbb.bbbbbbbbbbb
+..................................bbbbbbbbb..bbbbbbb.bb.bbbbbbbb
+..................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbb....
+................................bbbbbbbbbbbbb.....bbbbbbbbbbb...
+.................................bbbbbbbbbb........bbbbbbbbbbbbb
+..................................bbbbbbbb.........bbbbbbbbbbbbb
+
+[height]
+444....4445.....445..44.4445444444543545344...........4445444...
+4.5....4445.....435..4..5345454354434454434...........4444435...
+4......435......535.....4345354344444444344.......44445435334...
+4.......45.......44......44.44.444...4554.........4344435443355.
+.........4........4.......4.4...455..4533455.......5.44435543544
+..........................4.....5...44335444.444...5.434434454..
+...................................44455433345.44...444..54.....
+...................................55344534345555454535555......
+................................45.5543445345544544554543445....
+................................544443444444433334.45343333354.4
+................................44454535..5444443545444555345344
+................................4455434...44445444554.4344445554
+................................443435...54.4444454444435..44544
+................................53445554443554..44.44444.4534545
+................................44544333543444..44......44.4354.
+................................5443455354345444544.......443354
+................................4445453354354435454.....55.43445
+................................43333434543444444.........5.4.45
+................................444454533454444345......4..4.545
+................................44444434544454334.5.....44.4.445
+...................................53545444353455........554...4
+...................................443554555434444......4345...4
+..................................4344345.45.4534....44.444....5
+.................................55544344..4.5534.4..4.4.4445..4
+.................................545443444...4533455.45455344545
+..................................545353444..4445454.45.53345344
+..................................444543454545355445433445554444
+................................444345334534535553445343555.4444
+................................4453455543454545443534444535....
+................................5553445343444.....54435453345...
+.................................4344544345........5453345334555
+..................................43443344.........4454334334444

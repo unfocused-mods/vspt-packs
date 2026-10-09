@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/grasscoverage/inventory/top_sparse
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+overlay = true
+normal_strength = 0.6
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's inventory grass cover, top_sparse (block/plant/grasscoverage/inventory/top_sparse). TOP, SPARSE COVER. A grass top with a few holes where the soil shows through (911 texels opaque, 176 soft-edged). It is the pre-tinted copy of the right half of grasscoverage/sparse/16 (same mask in every texel, correlation 1.0), so every texel takes sparse/16's finish and height exactly; where that sheet is revised this one should follow. INVENTORY OVERLAY, NOT A WORLD TEXTURE: this is the grass the soil block's inventory icon (and the held or dropped block) draws over the soil's side or top face, listed as an overlay in the Conquest soil patches (texturesInventory: horizontals take side_<cover>, up takes top_<cover>, over the soil's own fertility texture). It is a single 32x32 face of the icon, not a 64x32 atlas and not a tile, so tile = clamp and overlay = true. It is painted already in the grass's final olive colour (the world textures are grey and tinted by climate at run time; these are not), so tinted = false and the base colour is kept exactly as painted. LEGEND, STRENGTH AND HEADER follow the grass-cover family (grasscoverage/normal/1 holds the decision): @plant.turf, @plant.turf-base and @plant.turf-tip, not the free-blade @plant.grass entries, normal_strength 0.6, no flatten, no lift. a (rougher, height 3) only in a real dark crease, b the grass mat, c (a touch smoother, height 5) only on lit blades that form a shape. Every covered texel that touches an empty one is at least 4 so a blade tip or hole rim never sits below the soil. Texels the art draws below half alpha are empty and the soil shows.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @plant.turf-base      # shaded creases between blades (lowest)
+b = @plant.turf           # the grass mat itself: every blade texel not picked out below
+c = @plant.turf-tip       # lit blades and tufts standing proud
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbb..bbbbbbbbbbbbbbbb
+bbbbbbbbbbbb...bbbbbbbbb.bbbbbbb
+bbbbbbbbbbb......bbbbbb..bbbbbbb
+.bbbbbbbbbbb.....bbbbbbb.bbbbbbb
+.bbbbbbbbbbb.....bbbbbb...bbbbbb
+..bbbbbbbbbb....bbbbbbb..bbbbbbb
+.bbbbbbbbbbbbb.bbbbbbbb..bbbbbbb
+bb..bbbbbbb.bb.bbbbbbbb.bbbbbbbb
+...bbbbbbbbbbbbbbbbbbbb..bbbbbbb
+bb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbcccbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbcccbbbbbbbbbbb
+b.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbb
+b...bbbbbbbbbbbbbbb.bbbbbbbbbbbb
+b..bbbbbbbbbbbbbbb....bb.bbbbbbb
+bbbbbbbbbbbbbbbbbb.......bbccccc
+..bbbbbbbbbbbbbbbb......bbbccccc
+.bbbbbbbbbbbbbbbbb........bccccc
+bbbbbbbbbbbbbbbbbbbb.......bbbbb
+bbbbbbbbbbbbbbbbbb..b.....bbbbbb
+bbbbbbbbbbbbbbbbb...bb..bbbbbbbb
+bbbbbbbbbbbbbbbbbb.bbbb.bbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+54445334344454544334345443355454
+554444444454445.4543555533545555
+55354545354344..4453544453555554
+544344455534...445344435.5443445
+55455545444......444444..4433343
+.54334433344.....5444345.4444345
+.53343434445.....445544...445454
+..4443344554....4444434..4443455
+.4445334533455.44343434..4544454
+44..4445445.44.54434544.45354345
+...55454334554445553444..4353344
+55.44555533443343545554444444445
+53433433444453433344344345535555
+45443434434435534534344355434444
+55445434544555535455545444444444
+45454444344335434555534433553544
+4.433443354544555433533333444454
+54334444554434443544343434343544
+4445555443435453454.444555443434
+4...444544443434454.444445333534
+4..444335444543354....44.4333444
+444344543345455345.......5555555
+..5554444434435344......44555555
+.45545354455445334........455555
+53435453533444345554.......43334
+434334444435455435..4.....433534
+44434343534554534...55..55435544
+444445443544435335.5554.45433554
+43444443443345435443334.45444334
+44354544545345544334344534554544
+45544444454444433545334454543344
+44334534453335334455334454454334
