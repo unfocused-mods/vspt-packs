@@ -6,6 +6,6 @@ Set-Location $PSScriptRoot
 python tools/vsmat/vsmat.py build --all
 if ($LASTEXITCODE -ne 0) { throw 'Some sheets did not build.' }
 $pack = if (Test-Path tools/vspt-pack/vspt-pack.exe) { 'tools/vspt-pack/vspt-pack.exe' } else { 'vspt-pack' }
-$args = @($(if ($Zip) { 'zip' } else { 'build' }), 'pack', '--with', 'conquest')
-if ($Game) { $args += @('--game', $Game) }
-& $pack @args
+$packArgs = @($(if ($Zip) { 'zip' } else { 'build' }), 'pack', '--with', 'conquest')
+if ($Game) { $packArgs += @('--game', $Game) }
+& $pack @packArgs
