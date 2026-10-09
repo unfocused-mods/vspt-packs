@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/basalt/sides/58
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand in its wavy cut, made of crushed basalt, side tile 58 of 64 (block/stone/sandwavy/basalt/sides/58; a connected-texture set, each tile its own painting; legend, strength and reasons are set in sides/1 and this sheet matches it). WHAT THE ART IS: pixel for pixel the same drawing as andesite's wavy sand tile 58 (luminance correlation 0.9979, basalt a little darker, mean 51 against 57) and a darker, re-contrasted painting of the flat sand of tile 58 (sand/basalt/sides/58, correlation 0.908, mean 94, so the same grains sit at the same texels). It is a fine loose dark warm grey-brown sand with the wind-blown streaks of lighter and darker grain running up and to the right at 45 degrees; smoothed along that direction (a viewing aid only) the streaks join into ripple crests and troughs. No sheet of andesite's wavy sand tile 58 was finished when this was written, so the ripples are read from this tile's own art. RIPPLES READ ON TILE 58: crests (4,9) to (12,1); (13,30) to (19,24). Troughs (12,20) to (22,8); (7,27) to (14,20). (Lines are given as (column,row); a line leaving one edge continues across the opposite edge, so the face tiles.) Crests and troughs are 2 texels wide where listed; none is painted packed or crusted. PEBBLES: none; the brightest texels of this tile are 74, no isolated grain stands apart, and sand/basalt/sides/58 reads none. The single-finish warning is kept for that reason: one sand body, no second structure. This is one of the lowest-contrast tiles of the block (luminance spread 9.9 against 12 to 14 for the livelier ones), so it carries few ripples: only what the smoothed view shows continuously. LEGEND (as sides/1): s = @soil.sand for the whole body, crest, flank, trough and loose grain alike (f0, painted light and dark kept as colour, no gain, no lift, no rock key: this is sand, not a rock cut); p = @soil.pebble only for the pale grains listed above. @soil.sand-packed is not used (no crest is drawn as hard crust) and @rock.fleck is not used (loose grains in sand are not crystals). normal_strength 0.5, as sides/1 and the andesite set: the grain is one step and one texel, and at 0.6 and above the grazing panels read as static, while the ripples, two steps high and many texels long, carry at 0.5. HOW THE GRID WAS MADE: init --height detail gives the grain (three tiers 3 to 5: a lighter grain half a texel up, a darker half a texel down). The crest and trough lines above were then read by eye from the smoothed view and from the art, written as a short list of line segments in a scratch file, and applied by a small painter (crest texels two steps up, to 5 or 6; trough texels two steps down, to 2 or 3; everything between left as the draft's grain; the stones set by hand to 5 or 6, surface p). That makes 20 texels at 6 or above and 33 at 2 or below in this tile (andesite's sheets 1, 2, 10 and 11 have 70 to 100 and 60 to 80; this sheet lists fewer ripples because only streaks that stay continuous over about 10 texels were taken; the same drawing in andesite may reasonably be read with more). It is not a threshold readout of the tile and has no broad lift. The surface grid is all s except the stones.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose dark basalt sand: the whole face, grain and ripple alike
+p = @soil.pebble    # a pale mineral grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+45354334455345554545554443544444
+45553343334466533444434534444444
+45444354345663444553445444444434
+54334545456635344433533433343454
+54334554366345344433553444455334
+53443355564555445344444544455334
+43533445543454334444553444343445
+44543465543433434545534543445345
+35554663554554555444532234355544
+44435654544445445335522543454533
+44534454333434335444224544443433
+54455444345444355544225554444543
+45543444455334554332244435454433
+54343433554443553322454534453443
+53334433355555554235444345434445
+44344435355435442255544444444544
+35345445544334422444444345334344
+45544434343345334345434444454444
+44445434335444323445434544455444
+43445554345442244445545444345444
+33553345344433234343444334434544
+34453335554432344443443345444454
+55353355344422344434544545543454
+53455453344224444344555533433443
+43355454442344445455544333444544
+54444333322434344466543445444444
+44444443224444553565544445443344
+33444552254554446643544554444335
+34445333345544565444433344354455
+45534334345543554444554344444543
+54334544434335645443454553545433
+43355535544335454353343444554333

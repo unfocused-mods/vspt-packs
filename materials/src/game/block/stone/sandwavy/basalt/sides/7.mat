@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/basalt/sides/7
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand in its wavy cut, made of crushed basalt, side tile 7 of 64 (block/stone/sandwavy/basalt/sides/7; a connected-texture set, each tile its own painting; legend, strength and reasons are set in sides/1 and this sheet matches it). WHAT THE ART IS: pixel for pixel the same drawing as andesite's wavy sand tile 7 (luminance correlation 0.9966, basalt a little darker, mean 55 against 61) and a darker, re-contrasted painting of the flat sand of tile 7 (sand/basalt/sides/7, correlation 0.939, mean 97, so the same grains sit at the same texels). It is a fine loose dark warm grey-brown sand with the wind-blown streaks of lighter and darker grain running up and to the right at 45 degrees; smoothed along that direction (a viewing aid only) the streaks join into ripple crests and troughs. No sheet of andesite's wavy sand tile 7 was finished when this was written, so the ripples are read from this tile's own art. RIPPLES READ ON TILE 7: crests (11,31) to (31,12). Troughs (3,22) to (12,13); (19,19) to (28,9). (Lines are given as (column,row); a line leaving one edge continues across the opposite edge, so the face tiles.) Crests and troughs are 2 texels wide where listed; none is painted packed or crusted. PEBBLES: (25,1), and a small stone of four texels, (23,21), (24,22), (23,23), (24,23) (the pair (23,23), (24,23) is the brightest, 157; the other two are 98 and 84); the two brightest and (25,1) stand 6 high, (23,21) and (24,22) 5. sand/basalt/sides/7 reads these same five texels. sand/andesite/sides/7 also reads (14,14), which is an ordinary 98 grain in this painting and stays sand. The strongest ripple of this tile is the long pale crest running from the bottom edge near column 11 to the right edge near row 12, with a dark trough above it. LEGEND (as sides/1): s = @soil.sand for the whole body, crest, flank, trough and loose grain alike (f0, painted light and dark kept as colour, no gain, no lift, no rock key: this is sand, not a rock cut); p = @soil.pebble only for the pale grains listed above. @soil.sand-packed is not used (no crest is drawn as hard crust) and @rock.fleck is not used (loose grains in sand are not crystals). normal_strength 0.5, as sides/1 and the andesite set: the grain is one step and one texel, and at 0.6 and above the grazing panels read as static, while the ripples, two steps high and many texels long, carry at 0.5. HOW THE GRID WAS MADE: init --height detail gives the grain (three tiers 3 to 5: a lighter grain half a texel up, a darker half a texel down). The crest and trough lines above were then read by eye from the smoothed view and from the art, written as a short list of line segments in a scratch file, and applied by a small painter (crest texels two steps up, to 5 or 6; trough texels two steps down, to 2 or 3; everything between left as the draft's grain; the stones set by hand to 5 or 6, surface p). That makes 33 texels at 6 or above and 41 at 2 or below in this tile (andesite's sheets 1, 2, 10 and 11 have 70 to 100 and 60 to 80; this sheet lists fewer ripples because only streaks that stay continuous over about 10 texels were taken; the same drawing in andesite may reasonably be read with more). It is not a threshold readout of the tile and has no broad lift. The surface grid is all s except the stones.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose dark basalt sand: the whole face, grain and ripple alike
+p = @soil.pebble    # a pale mineral grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssspssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssspssssssss
+sssssssssssssssssssssssspsssssss
+sssssssssssssssssssssssppsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+34454433334434445434445434335544
+55443443344434333445444346444444
+45333455454444455444434433453433
+54355445454444444334544343434444
+45455355444344454335544444544544
+43355444433444443445544444433553
+44443344444455344553444455434553
+45544455445544344454344443444434
+34533454345334354543455543455433
+55333444344435455544455454542233
+54454445433454343344433345522344
+54543553335554443444544355223354
+64533544445433344444444552233456
+53334533454322455444345422344565
+54444444444225544344444322345663
+43444454432255534444544223555645
+43354544422444333345542244465534
+55554444225544334455422455554545
+45554342244454554544223346643433
+43344323453344554442234465355534
+44554225454444544444445664455433
+45542255555443444443336533344344
+54322444354344445334665553354545
+54344355344443454436633663354544
+44354344454334543366533333344344
+44445455543454443664543334344453
+53454445344455436653334455444444
+54553443344443355553344543334533
+55543444455333565433334543345534
+44444345554436655335554443454344
+43444445444366544334554334553334
+43445555345665555335545435543355
