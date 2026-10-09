@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/limestone/sides/7
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's wavy sand made of crushed limestone, side tile 7 of 64 (block/stone/sandwavy/limestone/sides/7; a connected-texture set, part 3 of 3: sides/1 set the legend, the strength and the reasons, and this sheet matches them, each tile read from its own art). WHAT THE ART IS (tile 7): the same painting as sandwavy/andesite/sides/7 (luminance correlation 0.9969), basalt (0.9988), chalk (0.9968) and chert (0.9981), recoloured to limestone's own warm dark brown (mean rgb 72, 63, 55), and the darkened version of plain sand/limestone tile 7 (0.940): fine loose sand with wind-blown streaks of lighter and darker grain running up and to the right at 45 degrees; smoothed along that direction the streaks join into ripple lines, light crests and dark troughs one to two texels wide. RIPPLES READ ON THIS TILE (row,col; wrapping at the edges; lines run up and to the right). The done andesite sibling's lines for this number were laid over limestone's own pixels, smoothed along the 45 degree streak direction (a viewing aid only, looked at tiled so the lines wrap), and every line was checked by eye against a pale or dark band of limestone's art. Chief crests: (31,14) to (18,27); (30,6) to (24,13); (14,29) to (9,2). Chief troughs: (24,0) to (15,10); (21,19) to (15,25); (13,6) to (9,11). Where a crest line crosses a grain that limestone's draft puts below its neighbours but that is not painted dark (11 texels: (9,2), (19,25), (19,26), (21,24), (22,22), (23,21), (23,22), (24,21), (26,19), (27,19), (29,17)) the line is kept through it, so the crest stays one line. SHARED STRIP: rows 0 to 9 of this tile are the same painting as rows 22 to 31 of sides/63, one column to the right; the lines read here in those rows were carried to that tile. LEGEND as sides/1: s = @soil.sand over the whole face, crest, flank and trough alike (f0, no gain, no rock key, no lift, painted light and dark as drawn); p = @soil.pebble on 6 texel(s): (1,25), (11,30), (22,23), (22,24), (23,23), (23,24). The grain colour(s) 625c56, a49e97 (red minus blue 12, 13 where the sand at that lightness has 20, 21, 26) are grey where every other bright texel is the sand's own tan, a different mineral standing apart from the sand, the way sides/1 reads its four grey texels. Stone texels are raised to 6, and the sand touching them keeps its own height. @soil.sand-packed and @rock.fleck are not used, for sides/1's reasons: nothing is drawn as crust and a streak is a lit ripple crest, not a harder one; loose grains in sand are not crystals in a rock. RELIEF: normal_strength 0.5 as sides/1 (the single-texel grain stays on top of the ripples and reads as static at 0.6 and above; the ripples carry themselves at 0.5 because they are two steps high and several texels long), tile = wrap. HOW THE HEIGHT GRID WAS MADE: init --height detail from limestone's own pixels gave the grain (tiers 3-4-5). The crest and trough lines were then drawn on it by a small painter that only draws those hand-checked lines, as in sides/1: a crest texel goes two steps up (3 becomes 5, 4 becomes 6, 5 becomes 6), a trough texel two steps down (5 becomes 3, 4 or 3 becomes 2); everything between stays the draft's grain. 39 crest texels and 33 trough texels in all. The surface grid is all s but the stones. Nothing is a threshold readout kept as the grid: the lines were read by eye, the grain is the draft's, and the ripple lines are approximate readings, not exact crest positions.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and troughs alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssspssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssps
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssppsssssss
+sssssssssssssssssssssssppsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44454433334434445434445434335544
+55443443344434333445444346444444
+45333455454444455444434433453433
+54355545454444444334544343434334
+44454355444344454335544444544544
+43355444433444443445544454433553
+44443344434455334553344455434553
+35544455445544344454344443444434
+34533454345334354543455543455433
+55533444344235455544455454544433
+56454445432454343344433345543344
+64543553224554443444544355433364
+44533542445433344444444554433456
+54334523454333455444345444344563
+54444444444345544344444344345643
+43444454422355534444543332553445
+43354544224444333345545424443534
+55454442245544334455444245334545
+45554322444454554544432345663433
+43344225453344554444424445555534
+44552245454444544444245466455433
+45522455555443444442335653344344
+54224444354444445334545663354444
+52245355344443454444555663354544
+22354344454336553344653333334344
+44445455543465443434663334344453
+53454445344655434555335455444444
+54553443366444344565344543334533
+55543444655333355633434543345534
+44444346554435456535554443454344
+43444465444345566334554334553334
+43445555345545665435545445543355

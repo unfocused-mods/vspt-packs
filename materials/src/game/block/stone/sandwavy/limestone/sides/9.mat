@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/limestone/sides/9
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's wavy sand made of crushed limestone, side tile 9 of 64 (block/stone/sandwavy/limestone/sides/9; a connected-texture set, part 3 of 3: sides/1 set the legend, the strength and the reasons, and this sheet matches them, each tile read from its own art). WHAT THE ART IS (tile 9): the same painting as sandwavy/andesite/sides/9 (luminance correlation 0.9976), basalt (0.9989), chalk (0.9964) and chert (0.9980), recoloured to limestone's own warm dark brown (mean rgb 74, 66, 58), and the darkened version of plain sand/limestone tile 9 (0.916): fine loose sand with wind-blown streaks of lighter and darker grain running up and to the right at 45 degrees; smoothed along that direction the streaks join into ripple lines, light crests and dark troughs one to two texels wide. RIPPLES READ ON THIS TILE (row,col; wrapping at the edges; lines run up and to the right). The done andesite sibling's lines for this number were laid over limestone's own pixels, smoothed along the 45 degree streak direction (a viewing aid only, looked at tiled so the lines wrap), and every line was checked by eye against a pale or dark band of limestone's art. Chief crests: (8,5) to (21,27); (23,5) to (20,9); (1,1) to (30,4). Chief troughs: (21,0) to (10,12); (0,18) to (28,22); (24,11) to (20,15); (4,13) to (1,16); (22,20) to (19,22). Where a crest line crosses a grain that limestone's draft puts below its neighbours but that is not painted dark (4 texels: (0,14), (20,9), (23,25), (28,18)) the line is kept through it, so the crest stays one line. Where the andesite line crosses a bright grain of limestone's draft inside a trough (7 texels: (0,17), (10,13), (14,9), (15,7), (17,24), (18,4), (18,23)) the grain is left at its own height. LEGEND as sides/1: s = @soil.sand over the whole face, crest, flank and trough alike (f0, no gain, no rock key, no lift, painted light and dark as drawn). There is NO p on this tile. No grey grain stands apart from the sand: the brightest texel (0,1) is 796c60, 1.66 times the median lightness, with red minus blue 25, in the range of the sand's own lit tan (19, 24, 25), so by sides/1's rule it stays s. The build's one-finish warning is therefore expected: one sand, no second substance drawn. @soil.sand-packed and @rock.fleck are not used, for sides/1's reasons: nothing is drawn as crust and a streak is a lit ripple crest, not a harder one; loose grains in sand are not crystals in a rock. RELIEF: normal_strength 0.5 as sides/1 (the single-texel grain stays on top of the ripples and reads as static at 0.6 and above; the ripples carry themselves at 0.5 because they are two steps high and several texels long), tile = wrap. HOW THE HEIGHT GRID WAS MADE: init --height detail from limestone's own pixels gave the grain (tiers 3-4-5). The crest and trough lines were then drawn on it by a small painter that only draws those hand-checked lines, as in sides/1: a crest texel goes two steps up (3 becomes 5, 4 becomes 6, 5 becomes 6), a trough texel two steps down (5 becomes 3, 4 or 3 becomes 2); everything between stays the draft's grain. 50 crest texels and 40 trough texels in all. The surface grid is all s. Nothing is a threshold readout kept as the grid: the lines were read by eye, the grain is the draft's, and the ripple lines are approximate readings, not exact crest positions.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and troughs alike
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+45634444443456555523355443555334
+36533444433566432335543344554434
+34333544434665424345533343533445
+34444554336633234445433444433545
+44553434336542344444343355333453
+43444445665444444454355445444443
+34553446633335543444455334354533
+44444336333444543443444344454544
+43444665435554543444454344443434
+43455444545454444543344335543345
+44554343554425554554345443455345
+35443454543224455445545444444355
+34444455332244433344543454444444
+44334553322555433343554443543445
+45544444254443434554453554433445
+45544445254443554533554344454445
+34433222543544444543344452554355
+55432234343333343554444454444434
+55425445445454454444434544445433
+43224545545544433344432444533444
+52254343453355324355442453344454
+22443544644443255555324554664454
+34444466455542434434243456644444
+34555654434524444433344465334433
+44443344444244545543455665334444
+45463455343345434543546345444555
+56344543455444544533666343454553
+64344444445534544433633335543444
+43444444553444444456532434533343
+44445444443553333665524444443344
+34446535555443346654233444354455
+33465444443343666552355544345444
