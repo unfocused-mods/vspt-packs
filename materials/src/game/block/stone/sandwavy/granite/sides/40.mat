@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/granite/sides/40
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed granite, side tile 40 of 64 (block/stone/sandwavy/granite/sides/40; part 2 of 3, matching sides/1, which sets the legend and header for the block). WHAT THE ART IS (tile 40): the same drawing as sandwavy/andesite/sides/40 recoloured (luminance correlation 0.996 with andesite tile 40; the grain-for-grain positions are the same, the colours granite's own): a fine loose warm brown-grey sand grain with diagonal streaks of light and dark grain running up and to the right at about 45 degrees. Smoothed along that direction (a viewing aid only) the streaks of THIS tile join into ripple lines, a light crest and a dark foot, 1 to 2 texels wide. It is not the same picture, or a shifted crop, of any other tile of granite sandwavy (checked against all 64 tiles, whole and shifted by up to 24 texels). RIPPLES read from this tile, as (x,y) polylines: light crest lines (31,11) to (28,15) to (24,19); (9,8) to (13,3) to (15,0); (2,13) to (6,8); (24,9) to (28,3); (17,31) to (21,26) to (24,23); dark trough lines (16,12) to (19,7) to (22,2); (8,19) to (11,15) to (15,10). They were carried from the done andesite sheet of the same number (the drawing is the same) and each checked against granite's own pixels, on enlargements and on the tile smoothed along the streak direction: every one listed lies on a light ridge (crest) or a dark one (trough) of granite's own art. They are faint streaks, not painted packed crust. GRAINS: p = @soil.pebble on 10 texels: the grey-white grains (aba299, luminance 163, chroma 0.11) at (10,4), (10,5), (24,8), (31,12), (28,15), (26,17) and (26,26), and the 3 slightly warmer pale grains of the next rung (9e9283, luminance 147, chroma 0.17, still a clear step above the lit sand at 121) at (13,0), (13,16) and (20,26). LEGEND as sides/1: s = @soil.sand over the whole face, crest, flank and foot alike (f0, no gain, no lift, no rock key; painted light and dark kept as drawn); p = @soil.pebble, only a texel or compact group that stands apart from the sand. @soil.sand-packed and @rock.fleck are not used, for the reasons in sides/1. RELIEF: normal_strength 0.5 as sides/1. HOW THE HEIGHT GRID WAS MADE: init --height detail (luminance minus its local mean, tiers 3-4-5, the grain of granite's own pixels); then a small painter laid the listed crest and trough lines on it, each line 2 texels wide (the line texel and its left neighbour: over all 22 tiles of this part the carried lines sat half a texel to the right of the streaks in granite's pixels, so the band was set one texel left): crest texels 6 (5 where the grain there is low, 3), foot texels 2 (3 where the grain there is high, 5), 80 crest and 42 foot texels here, the pale grains 6 with surface p, everything else the draft's grain at 3 to 5. It is not a threshold readout kept as the grid; the lines and the grains were read by eye.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose granite sand: crests, flanks and troughs alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssspssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssspsssssssssssssssssssss
+sssssssssspsssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssssp
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssspsss
+ssssssssssssspssssssssssssssssss
+sssssssssssssssssssssssssspsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssspssssspsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+34535443454446664334553343453455
+35544534543346654344553343443455
+55444445553346533455422455333534
+53345344433366334444224545556533
+43345434436664444444224344565534
+44454445456635444452244434665545
+43553444345535444442245436634335
+44443534366355334322443466334345
+44443665664455344224434566445455
+44446655333444454323444653455443
+43466543345433322244444333554334
+33466443455442342244455544543366
+33664544554323422444344454443566
+36643343444322344454433445434664
+33544444445224445553454445446653
+44435544453245335543455533366444
+44444434422346454333344334553345
+44544454422433444334553336633344
+44444345323434344554454466445445
+34544342234555354444434664335554
+44444445455545444444434433434443
+44434553344455533345444454555444
+44545443443334344455344454444545
+44444544554345335454344664544444
+53444434454445554544456643453435
+53454445444544444443366433533445
+53444353444444534533663335633444
+43443345533543443346653334443443
+34554555544554533466333454334544
+45534434444445443466335544345434
+35433543343343433664334553355434
+55335534545443356644335455554335
