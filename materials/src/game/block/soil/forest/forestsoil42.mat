@@ -1,0 +1,91 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/forest/forestsoil42
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest forest-floor soil, forestsoil42 (pair 4, variant 2): dark reddish-brown humus soil with a scatter of small grey and beige stones (a 2x2 stone upper middle, a wide one lower left, a pale cream chip with a grey stone on the right, two smaller ones) and a few tan twig and dry-leaf fragments (a pale 4-texel strip at the upper left, an orange-brown bit at the left edge and a tan fragment lower left of centre). Soil is dark forest-floor earth (@soil.damp with the roughness raised to r0.92 to 0.84 by relief: pore floors roughest, crumb tops and crowns slightly smoother). Relief is the art's own luminance (init --height luma --surface height, tiers 2 to 6), with the few single-texel spikes pulled to within one step by hand, normal_strength 0.9 as the soil reference. Features cut out by hand from what is drawn, each with its own structure: the stones (@soil.pebble, plateaus at height 5) and the fragments (@plant.litter-dry, runs of two or more texels, one step proud of the soil); single pale or tan texels stay soil crumbs, and the faint olive tint in the dark upper left is left as soil. No flatten, no lift (contract 1.14); the painted light and dark stay. Tiles by wrap.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @soil.damp r0.92   # forest soil: pore and crack floor between crumbs
+b = @soil.damp r0.90   # low crumb
+c = @soil.damp r0.88   # crumb flank, the body of the forest soil
+d = @soil.damp r0.86   # raised crumb top
+e = @soil.damp r0.84   # crumb crown, the highest
+p = @soil.pebble       # pale grey-cream stone sitting in the soil
+l = @plant.litter-dry  # dry leaf and twig fragments lying on the soil: plant matter, drier and lighter than the earth
+
+[surface]
+aaabbabcdaabbbcababbbaabcbbcbbba
+aaaeabbcbcabbbbdcabbcbcbaaabccaa
+aaalbbabdbacbbbbbbbbbbabbaabbbaa
+aaalabaacbabbbbbdbbbaaaaaaaaaaaa
+aablbaaaaaabbbbacbaabdbababapaab
+bdcbaabaabaabaaabaadcccabbcapaac
+abdbaaaaaacbabaaaaabbabbbaaappaa
+llllbababaabbbaaaaaaaaabcbabeaaa
+acaaabaaaaabccabaabaaaaabacbabbb
+baaaababacabcbaacppaababbbbbaaba
+aabaabaaabacccbbbppaaaacdaabaaaa
+aabbccbbbcbccacbaaaaaabaaaaabbba
+abbbbbccbddccbbbaaabbaaaaaaacbba
+aabdbccccdcccdaabbbabaaaaabaabaa
+badcbcppccccdcbaabbbbcaaaabbaabb
+aabbbccbabccbcbbbacbbaaaabbbaaba
+aaabbbbbaabbbbbcbbcabbaaaapaabaa
+aaaaabababcbbbabaacbcbaapppaabbb
+aaabaabbabcbcbbbcababbbapppbcabb
+abbcbaabbacbbbabbcppbcdbaabaaabb
+acbcccabbbbaabbcbpcbbbaababbaabb
+abbbbacbbbacbaaabcaaaaabbabbbbbb
+ababbbcbbbababbbaabaaabbbbaacbab
+bbbbbcbcbbaababaaaabaaacbbbaaabb
+balbbppbbablllcbaabaaaabbbdcaaaa
+balbapppacalblbbbabbaaabbcccbaaa
+ablabppbabblbabbacbbaaabbcbbdaaa
+bbcccbbbaabaabbaccaaabbcccbbcbba
+bbbcbcaaabbaababababacbbbcbcccba
+cdbaaabaacaaabaaaabaaababbbcccab
+bccabaaabcabaaaababaaaaabbbbbbbc
+baaabaabbdabaaabbabaababbbcbbbaa
+[height]
+22233234522333423233322343343332
+22262334342333354233434322234422
+22253323532433333333332332233322
+22252322432333335333222222222222
+22353222222333324322353232325223
+35432232232232223225444233425224
+23532222224323222223323332225522
+55553232322333222222222343236222
+24222322222344232232222232432333
+32222323242343224552232333332232
+22322322232444333552222452232222
+22334433343442432222223222223332
+23333344355443332223322222224332
+22353444454445223332322222322322
+32543455444454322333342222332233
+22333443234434333243322223332232
+22233333223333343342332222522322
+22222323234333232243432255522333
+22232233234343334232333255534233
+23343223324333233455345322322233
+24344423333223343543332232332233
+23333243332432223422222332333333
+23233343332323332232223333224323
+33333434332232322223222433322233
+32533553323555432232222333542222
+32532555242535333233222334443222
+23523553233532332433222334335222
+33444333223223324422233444334332
+33343422233223232323243334344432
+45322232242223222232223233344423
+34423222342322223232222233333334
+32223223352322233232232333433322

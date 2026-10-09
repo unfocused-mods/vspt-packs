@@ -1,0 +1,91 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/forest/forestsoil81
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest forest-floor soil, forestsoil81 (pair 8, variant 1): dark brown humus soil with seven small grey stones (2x2 and diagonal clusters, spread so they do not line up) and two tan twig fragments (a diagonal one at the upper left of centre, a zigzag one at the upper right). Soil is dark forest-floor earth (@soil.damp with the roughness raised to r0.92 to 0.84 by relief: pore floors roughest, crumb tops and crowns slightly smoother). Relief is the art's own luminance (init --height luma --surface height, tiers 2 to 6), with the few single-texel spikes pulled to within one step by hand, normal_strength 0.9 as the soil reference. Features cut out by hand from what is drawn, each with its own structure: the stones (@soil.pebble, plateaus at height 5) and the twig fragments (@plant.litter-dry, one step proud; the two black gap texels inside the zigzag one are held at height 4 as soil). Single pale or tan texels stay soil crumbs. No flatten, no lift (contract 1.14); the painted light and dark stay. Tiles by wrap.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @soil.damp r0.92   # forest soil: pore and crack floor between crumbs
+b = @soil.damp r0.90   # low crumb
+c = @soil.damp r0.88   # crumb flank, the body of the forest soil
+d = @soil.damp r0.86   # raised crumb top
+e = @soil.damp r0.84   # crumb crown, the highest
+p = @soil.pebble       # pale grey-cream stone sitting in the soil
+l = @plant.litter-dry  # dry leaf and twig fragments lying on the soil: plant matter, drier and lighter than the earth
+
+[surface]
+bccbacccbaabcbbcccccbbaaaabbccbb
+baababbbbaaccbbcccccabaaaaacbcbb
+babbbaaaaaabbbbbdccbaaabbbbbbcbb
+abbbcbcaaaaababbbccbbdbabbbaabba
+bbccbccbaaaaaaaaaaaadccabbbaaaaa
+cbbdecbabaababaaaaacccbbbbbaaabb
+bbcdbbballbbbbbabbabaaaabappabbb
+abbcbbalbbldcbaabababaaaaappabbb
+abdbaaacalcdbbabbppaaabaabbaaaaa
+abdabcaaclbcababppballacbbbaaaaa
+bbbbdcbbbbbcbacbbaaacaalcaaabcba
+bbbbbbccbccbbbbbbaaballcccabcbba
+bbcebccbbcccbcbbbcbabcclcacaacaa
+bbedbcppcbbccbbbbbbbbbdcdbddaacb
+bbbbbcppabbbbcbbbacbbbaabbccaddb
+cbbbbbbaaaabbbbbbccbbbbbaaaaaccb
+bcbaacababbaabababcbcbbappbabcbc
+cbbcaabbabcabbbacccbbbbappaabacb
+bbccbaaaaacabbabcdppbcbaaaaababb
+bdcbbbabbbbaaaaccppbbaaaaabbaabb
+bcbbbabbbbbbaabcbcbaaabbcabbbbbb
+abaabbbbbbaaaabcbbabaabccbabaaab
+aabbbbbbbbaacabbbaaabadebbbaaaaa
+aaacbppbbacababbbabaaabbcbdccbaa
+abaaapppacbacbbaabppaacbbbcbbbaa
+abbbbcbaababdccaaappabbbbbbbcbba
+bbcccbbaaabcbdbabbaaaabbccbbbbba
+bbbcbcababccccbacbaaaabbbcbbbbba
+bcbbbabaabdcccbbcbbbbbabbbbcbcaa
+bcbccaaaaabcbbabcbbbaaaccbabbbbb
+bccbbbabababbbacbcbbaaaccbbbbaab
+baabbabcddccbaabbbcbcbabbacccbaa
+[height]
+34432444322343344444332222334433
+32232333322443344444232222243433
+32333222222333335443222333333433
+23334342222232333443353233322332
+33443443222222222222544233322222
+43356432322323222224443333322233
+33453332553333323323222232552333
+23343325335543223232322222552333
+23532224254533233552223223322222
+23523422453423235532552433322222
+33335433333432433222422542223432
+33333344344333333223255444234332
+33463443344434333432344542422422
+33653455433443333333335453552243
+33333455233334333243332233442553
+43333332222333333443333322222443
+34322423233223232343433255323434
+43342233234233324443333255223243
+33443222224233234555343222223233
+35433323333222244553322222332233
+34333233333322343432223342333333
+23223333332222343323223443232223
+22333333332242333222325633322222
+22243553324232333232223343544322
+23222555243243322355224333433322
+23333432232354422255233333334332
+33444332223435323322223344333332
+33343423234444324322223334333332
+34333232235444334333332333343422
+34344222223433234333222443233333
+34433323232333243433222443333223
+32233234554432233343432332444322

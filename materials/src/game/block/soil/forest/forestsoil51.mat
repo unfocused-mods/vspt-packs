@@ -1,0 +1,91 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/forest/forestsoil51
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest forest-floor soil, forestsoil51 (pair 5, variant 1): dark humus soil with a bright green leafy seedling (a rosette about eight texels across) at the right of centre, two small dark green leaf bits at the upper left, and two pale grey-tan stones (a five-texel one upper right of centre, a four-texel one lower right). Soil is dark forest-floor earth (@soil.damp with the roughness raised to r0.92 to 0.84 by relief: pore floors roughest, crumb tops and crowns slightly smoother). Relief is the art's own luminance (init --height luma --surface height, tiers 2 to 6), with the few single-texel spikes pulled to within one step by hand, normal_strength 0.9 as the soil reference. Features cut out by hand from what is drawn, each with its own structure: the seedling leaves (@plant.turf, opaque, a plateau at height 5, one to two steps proud of the soil) and the stones (@soil.pebble, plateaus at height 5). Single pale texels and the paler brown crumbs stay soil. No flatten, no lift (contract 1.14); the painted light and dark stay. Tiles by wrap.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @soil.damp r0.92   # forest soil: pore and crack floor between crumbs
+b = @soil.damp r0.90   # low crumb
+c = @soil.damp r0.88   # crumb flank, the body of the forest soil
+d = @soil.damp r0.86   # raised crumb top
+e = @soil.damp r0.84   # crumb crown, the highest
+p = @soil.pebble       # pale grey-cream stone sitting in the soil
+g = @plant.turf        # green seedling leaves, opaque
+
+[surface]
+babbcbcdecbccbcabbcbaaabccbbcbbb
+aabbabbebcbccccdbaccbbccaabccbbb
+abacbbbbcbabbbabccbcbbbbbaacbaaa
+abbbbabaabbbbbbcbbccbaadbacbaacd
+bbbcbcabbcbcdbabcabbaabcabcdbbdd
+cccbbcbcbbabbbbccbbbaacaabdcbcbc
+bbdbbbbbbcbcabcbabcbbecbbbbccccb
+bddebbcccbbbabbbcbbpbpadcccbbcbb
+acabbbbbbbaaaabbabdpppbbcdccbccb
+baaabaggbcaaabbaaabbbbacccbbbcdb
+aabaababbbbaabbbabcbbcbbbbccccbd
+ababaababbabbbbcbabbbbaacbddbbdc
+acbcaababbacccddcacabbbbdbccaaba
+bccecbbabcdcbbbcbagaacggdbcccaab
+bbdddbacbabbbacaabgggggbdbbbcbcc
+abcddccdaabbbacbaagggggggbbcbabc
+bbbcdcccaabbbbdbbgggggggabccabbc
+aacdccbaaaabcccbaaggggggbbbddbcb
+bccdcbbbaabcbbcbaaggggggcabcdbcb
+cccddcbaaaabdabbbggcggcggabcbbbb
+cccecaaaabbaccbabbbbcgcbbacccaaa
+bcbcbaaccdbaaaacabcbccbdcccdaabc
+baaaacabcbbaaabdebbdbcadbabcbbcc
+bbaaacbbaaaaabbbcdcccbaaabbbbbab
+aaacabaabbbababcbabdcbbabcaacbbb
+aacdababcbbabbbbcbbdcdcbabababbb
+aaccabbbbcbbbcbbbcdbabbbbppcabbb
+aabbbabaaabcabbbbacbbbbbppbcccdb
+aaabbbcbaccdbabbababccbbbbbbccbe
+abbabbbaadabbbabbbbaaacacccbbbed
+aacababccedcbbbbbbcbbaabbcccbbba
+bbaacbcdeecdbabbbbcbcbabbbddebbc
+[height]
+32334345643443423343222344334333
+22332336343444453244334422344333
+23243333432333234434333332243222
+23333232233333343344322532432245
+33343423343453234233223423453355
+44433434332333344333224223543434
+33533333343423432343364333344443
+35563344433323334335352544433433
+24233333332222332355553345443443
+32223255342223322233332444333453
+22322323333223332343343333444435
+23232232332333343233332243553354
+24342232332444554242333353442232
+34464332345433343252245553444223
+33555324323332422355555353334344
+23455445223332432255555553343234
+33345444223333533555555523442334
+22454432222344432255555533355343
+34454333223433432255555542345343
+44455432222352333554554552343333
+44464222233244323333454332444222
+34343224453222242343443544452234
+32222423433222356335342532343344
+33222433222223334544432223333323
+22242322333232343235433234224333
+22452323433233334335454323232333
+22442333343334333453233335542333
+22333232223423333243333355344453
+22233343244532332323443333334436
+23323332252333233332224244433365
+22423234465433333343322334443332
+33224345664532333343432333556334

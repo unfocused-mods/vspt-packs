@@ -1,0 +1,91 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/forest/forestoverlay5
+domain = game
+contract = 1.1
+size = 64x32
+tile = wrap
+overlay = true
+normal_strength = 0.6
+tilt = 25
+tinted = true
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest forest-floor grass overlay, level 5 of 7 (the soil's grass state 5), composited over forestsoil. The left half is a long fringe of blades hanging from the top edge, with soil showing only in the lower left corner; the right half is an almost unbroken mat of upright blades. Grey-scale art that the game multiplies by the climate and season tint, so the sheet is tinted = true and overlay = true: the soil below shows through wherever the art is transparent, and only the blades and tufts are authored. The finish follows relief: shaded creases are @plant.turf-base (rougher), the body of the cover is @plant.turf, the raised lighter tips are @plant.turf-tip (a touch smoother). Relief is the art's own luminance (init --overlay --height luma --surface height --band 3-6, so the lowest crease sits one step below the soil and the tips stand two steps above it), with the few single-texel spikes pulled to within one step by hand, normal_strength 0.6 as the grass-coverage sheets. Texels the art draws below half alpha are left empty (the soil shows). No flatten, no lift (contract 1.14). Tiles by wrap.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @plant.turf-base      # shaded creases and roots between blades (lowest)
+b = @plant.turf-base      # shaded, just above the lowest creases
+c = @plant.turf           # general blade mass, the body of the cover
+d = @plant.turf-tip       # raised, lighter blade tips
+e = @plant.turf-tip       # highest raised tips
+
+[surface]
+cccc.ccddcbcc..cbc.bcb..b..bccbb..cdccccbcdded.ccbcddc..ddedddcc
+ccccbccccbbddcccccbcbbcccbbbbbbbcccdedcdccccddbcbcdcccccbbeccdcb
+cccccddcbcccdcbdcccdccccccbcbbbcbcccddbdcbbbdbcbbcbcbbcbccdcdeed
+ccdccdcbbcccdcbdcccddbccdcccccdb.cccdddcdccccbbccdcccdc.ccecdcdb
+cccccecdddcccccdccdcccbcdcbcdccb.bbcccdccdbb...cccddcccbcecdccdc
+ccdccdccdbcbcdccccdcccbccccdcccb.ccbccdcdcddccccbdcddcdcbddcccdc
+ccdccddcdbbbdcdccccbbbcccccccccbcddcccedccddccddbddccccdccbcbbcb
+dcdcbdccccccccdccdbbbbccbcbcccbbdcdbbceedcdddeddcceccbccdcdcccb.
+ecdcccbbccccdbdddd.cb.cbccbbcbbbdccbbdddddccceeddceccccddeddbcbc
+cdccc..ccdcdccccdd.ccbcbbcbbdccbeedcccdbdedcbbcbedcdddcbccddcdcc
+ccccb.cddcddcccccbbbccccbccdcccbeddcddbcccbcbddbeebddbbddddd.cdd
+ccccbbbdccddcccccbbccbcccb.dbccccccbeddddcbcbdeeceeceedcbdcc..cc
+bbccbbbccbccccbcbbccccbbcbbdccccd.cbdbccdccdddcebbeeccbccccc..bb
+ccccbbbccbcdccbd..bccdcbcc..bcddcbccccdcdccccbeebbccb..cdccccccc
+cccbbbbcbbcebcbc..cbbdcbccb..cbc.cdbdccbccccbcecbdcdcdcccddddccc
+..dbbbbcbbccbb.b..cbcdcccc....bccdcbcbcbcbdbcbcbccccccd.bcdccccb
+..cbb.cbb..b.c..cbcbccbdcdb....cbdbcccbbbcccbbccddcddb..cccbcccb
+...bb...b..c....cbbbbcbcbcb....c..ccedccccb.cdddccdcccccdcccccbb
+....b...b..b...bcbb....cbcb..c.b..ccccddcdceddcdcdddeccdbbc..bbc
+...........b..b.bb.....cccbbbc...cdccdddcccdccdcbdecdcccccdbcccc
+c...c......b....cb.....c....bb..dddecddccddbcdb..bcccbdccccbccbb
+c...............bc..........b...dccdcdbbdcccdcc..bbcdccdddedcbb.
+b...............b...........b...bccbdcbbeddccdccbbbdbcbcdedccbcc
+.............................b..cccbcddcddbcccbccb.cbeddcddcbbcb
+.............................c..cdcccdcddeddbcbcbc..dbcebbcbbbbc
+................................dddcdccdbbdcbcccdcdbccedbbb....c
+................................cdcdcbcccbdccccccccdedddbcbcb.dc
+................................cccccccccbbbccdccceecdbcbccbbbdc
+................................cccccbcdbbcccdccccdeccccddeecedd
+................................cccccbdddcccdcedccdbbbbdcddc.bee
+.................................dddedcedddecdcdcccdccdcddec.ccd
+................................dddeddcdddedc..ceddcecdccccc..dd
+[height]
+4444.44554344..434.343..3..34433..454444345565.4434554..55655544
+4444344443355444443433444333333344456545444455343454444433644543
+4444455434445435444544444434333434445535433353433434334344545665
+44544543344454354445534454444453.4445554544443344544454.44645453
+44444645554444454454443454345443.33444544533...44455444346454454
+44544544534345444454443444454443.4434454545544443545545435544454
+4454455453335454444333444444444345544465445544553554444544343343
+545435444444445445333344343444335453346654555655446443445454443.
+645444334444535555.43.434433433354433555554446655464444556553434
+45444..44545444455.443433433544366544453565433436545554344554544
+44443.455455444443334444344544436554553444343553663553355555.455
+44443335445544444334434443.534444443655554343566466466543544..44
+334433344344443433444433433544445.43534454455546336644344444..33
+4444333443454435..34454344..3455434444545444436633443..454444444
+4443333433463434..433543443..434.4535443444434643545454445555444
+..533334334433.3..43454444....3445434343435343434444445.34544443
+..433.433..3.4..43434435453....43534443334443344554553..44434443
+...33...3..4....43333434343....4..446544443.45554454444454444433
+....3...3..3...3433....4343..4.3..4444554546554545556445334..334
+...........3..3.33.....4443334...4544555444544543564544444534444
+4...4......3....43.....4....33..555645544553453..344435444434433
+4...............34..........3...544545335444544..33454455565433.
+3...............3...........3...34435433655445443335343456544344
+.............................3..444345545534443443.4365545543343
+.............................4..454445455655343434..534633433334
+................................555454453354344454534465333....4
+................................45454344435444444445655534343.54
+................................44444444433344544466453434433354
+................................44444345334445444456444455664655
+................................4444435554445465445333354554.366
+.................................555654655564545444544545564.445
+................................5556554555654..4655464544444..55
