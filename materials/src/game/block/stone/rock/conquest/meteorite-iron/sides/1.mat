@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/meteorite-iron/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 1.0
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's 'meteorite-iron' rock, side tile 1 of 4 (a connected-texture set, each tile its own painting). A pink-brown and cream speckled stone with short diagonal streaks of grey and brown; black mineral grains at (10-11, y 14-15), (9-10, y 27-28) and (21-22, y 29). The painting is ROCK, not metal: a coarse speckle of peach, cream and brown-pink grains with grey grains and black mineral grains, running in short diagonal streaks, like a pink granite or gneiss. There are no drawn metal faces, no bright grey plates, no polish: the colours are those of a stone, so every texel is a dielectric (m0). Metal would only be defensible if the art drew bare iron (flat bright grey-white facets); it does not, and a metal finish on this palette would turn the peach grains into salmon-pink mirror. rock-kinds.tbl maps meteorite-iron to metal.cast, so this sheet does NOT set rock = and uses @stone entries directly: @stone.rough for the groundmass, @stone.rough-worn on the raised paler grains, @stone.fleck-glossy only on the black grains that are drawn as distinct crystals, chosen texel by texel from the enlarged tile: (13,7); (10,14); (11,14); (11,15); (9,27); (10,27); (29,27); (9,28); (10,28); (21,29); (22,29); (20,31) (12 texels; they are minerals, not holes, so no relief step). The orange-brown patches (iron-oxide staining) are painted colour and stay body. Relief from the art's local detail (three tiers of grain), normal_strength 1.0 as the table gives meteorite-iron (rough rock). No flatten: painted light and dark kept.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @stone.rough       # groundmass in the shadow of the grain
+b = @stone.rough       # groundmass: the face
+c = @stone.rough-worn  # raised, paler grain, a little worn
+f = @stone.fleck-glossy   # the black mineral grains the art paints as distinct dark crystals
+
+[surface]
+bbbbcaabcaccbaabcbbbbbbccbbcbbab
+bbbbbcabccabcbbbacbabbbbcababcbb
+bcaaacaabcabbbabcabcccabcabcbbbb
+bbbbcbbbababbcbbbcbaccbabbcbbcbb
+bcbbbcccccaacbabaaaacabbcbbcbbcb
+bbbaaacbbbbaaabbbbabccbaabcbbbbc
+bbbbaaaaabacbccbcbbbbbbaaabbbaac
+bbcbcbbbababcfcbcbaaaaccccabbbbb
+bbbbccbccbcbcbaabcababbccabbccbb
+bbbbbabbccacbaababcbbcbbbbabbcbb
+bbbbcbbbbbbbaaacabbbaaacaacbbbbb
+bbabccbcbbbcbccccbbccbaacabbcbbb
+cabaaccbcbbbcbbcbabccaccbbbcabcb
+bacbbaaabbbcacabcaabacabcaabbbba
+cbbcbbbabbffacbabaaabccacbabcbbb
+cabcbbbbbbbfabccaccabccbcbbabbbb
+babcbccbcbbaabcbbbccaacbbcbbaaab
+bbcabcbcbaabbcbcbcccabaccbbcbacb
+bbbcbbcacbcccaabbaabcbaabacccbcc
+abcbcbcbbccacaaabcbbcbbabcbcabbb
+abcbaaabacbaaabbabbaacbbabcaabbb
+aaccbacbaabcbbcbabaaccbaacbbcbab
+baaccaccbaccabcbbbcbabccccbabcca
+babbcbbacaaccbccbbbbbabaccbaabcb
+baaacbbbbaabcbbcbbbabcabbbbbbcbb
+cbbaacbcbbbaababbbaacbbabbbbbbbb
+accaabcbcbbbbaabcbaabbcbaccabbba
+accbaaabbffbccbbbbcbcbcbabbaafaa
+bbcabbaaaffbbbbbcbbcbbbaabbcbbbb
+cbbbaccbbbbabbbbbbbbaffbbcbcbccb
+aabbaccbcaccabbbbabbbbbbaaabbccc
+cbabaabbbbbbbbbbbbcafabcbbbabbcc
+
+[height]
+44445334535543345444444554454434
+44444534553454443543444453434544
+45333533453444345345553453454444
+44445444343445444543554344544544
+45444555553354343333534454454454
+44433354444333444434554334544445
+44443333343545545444444333444335
+44545444343453545433335555344444
+44445545545454334534344553445544
+44444344553543343454454444344544
+44445444444433353444333533544444
+44345545444545555445543353445444
+53433554544454454345535544453454
+43544333444535345334353453344443
+54454443443335434333455354345444
+53454444444334553553455454434444
+43454554544334544455335445443334
+44534545433445454555343554454354
+44454453545553344334543343555455
+34545454455353334544544345453444
+34543334354333443443354434533444
+33554354334544543433554335445434
+43355355435534544454345555434553
+43445443533554554444434355433454
+43335444433454454443453444444544
+54433545444334344433544344444444
+35533454544443345433445435534443
+35543334434455444454545434433333
+44534433333444445445444334454444
+54443554444344444444333445454554
+33443554535534444344444433344555
+54343344444444444453334544434455
