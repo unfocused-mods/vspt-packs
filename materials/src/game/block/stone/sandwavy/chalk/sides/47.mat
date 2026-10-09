@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/chalk/sides/47
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's wavy sand made of crushed chalk, side tile 47 of 64 (block/stone/sandwavy/chalk/sides/47; part 2 of 3, matching sides/1, which set the legend, the strength and the reasons). WHAT THE ART IS (tile 47): the same drawing as sandwavy/andesite/sides/47 (luminance correlation 0.996) and sandwavy/basalt/sides/47 (0.998), and a darker, higher-contrast variant of the plain chalk sand tile 47 (0.914), recoloured with a palette of its own for this tile, so it was read here from chalk's own pixels: fine loose sand in dark warm greys with 45 degree streaks of lighter and darker grain. Crests in the lower right and middle, with dark troughs in the upper middle and the lower middle; no white stone. RIPPLES read on tile 47: light crest lines (x,y, wrapping at the edges) (24,31) to (27,27) to (30,22); (15,18) to (19,14) to (23,10) to (27,7); (0,6) to (4,2); (29,5) to (31,1); (15,31) to (19,27) to (22,24); dark ripple-foot lines (7,16) to (10,11) to (14,8); (16,25) to (19,20) to (23,16); (21,8) to (24,3); (26,17) to (31,12). The siblings' lines for this number were laid over chalk's own pixels (smoothed along the 45 degree streak direction, a viewing aid only) and each lies on a pale or a dark band of chalk's art, so they were carried unchanged. LEGEND as sides/1: s = @soil.sand over the whole face, crest, grain and foot alike (f0, no gain, no rock key); p = @soil.pebble only on white stones: no texel of this tile is white in chalk's pixels (the palest is luminance 173, against the sand's own light tone of 150 to 180), and none is a stone's lit body or a compact pair read as a stone by the siblings, so the face is all s; p is declared as in sides/1 and not used. Andesite sides/47 reads (0,0) as stones; here those are the sand's own light tone. @soil.sand-packed and @rock.fleck are not used, for the reasons in sides/1. RELIEF: normal_strength 0.5 as sides/1. HOW THE HEIGHT GRID WAS MADE: init --height detail gave the grain (tiers 3-4-5, which carries the 45 degree streaks); the crest and foot lines above were then applied by a small painter from the segments I listed by hand: a crest texel 6 with the texel to its right raised to at least 5, a foot texel 2 with the texel to its right lowered to at most 3, as in sides/1; stones 6 (white) or 5 as listed. Nothing is a threshold readout kept as the grid: the lines were read by eye on chalk's enlarged pixels and the grain is the draft's. The surface grid is all s but the stones. WARNING LEFT ON PURPOSE: the build says one finish across the whole texture; tile 47 has no stone that stands apart in chalk's pixels, so the face is one sand body and a second finish would be invented.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose chalk sand: the whole face, grain, streak, crest and foot alike
+p = @soil.pebble    # a white or pale grey-white grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+55335444455533555344335433355343
+54344543354533543454435533355336
+33336553355343344543454444443365
+33565553355335534533553323434465
+54655343445334443553543233545565
+36543334554534543455445234433654
+65343344433434434344332345534533
+54345454445445544335432334565445
+45445454555544234544423456654554
+43433543444442354544445465355433
+44453444433223444434445654444334
+43544544442354434444346534544345
+33544444323444435444465543554452
+34543444423345445455654544433423
+35543444234345444456544534454234
+55454544235434444465455434552344
+54454442345445545653554233423443
+43543344454444436543442343233545
+44444554444544565544423454544434
+44544454543344543434234545434434
+54554444444334454442344434434544
+33433334445435445423554545444453
+34443445535545434323544554334565
+45445453434444444235434354344654
+44445553454454345234446543455654
+34353434354454442345465443456534
+44354444434544343554654434556545
+44355444443543444346553344565444
+55345434433533554365353355655544
+34354445345433554654533455654544
+44444454345434336555344356554434
+45453354355354365344355465443345
