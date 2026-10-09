@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/drystone/sandstone/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = sandstone
+tile = wrap
+normal_strength = 0.8
+tilt = 25
+status = done
+notes = Legend for all 16 sandstone drystone tiles (set in tile 1; the same keys, strength and heights in every tile): s = the stones, @rock.body through rock = sandstone (stone.grit, matte and gritty; no @rock.top, nothing reads as a worn face, and no @rock.fleck, the art draws no glossy grains); j = @stone.crevice, the open dry joints between the stones, every one of them dark brown. No mortar: nothing in these 16 tiles is a lighter filler, so @stone.mortar is not used (the sandstone cobblestone sides use it only where a red-brown thread is painted). Heights: joints 2 (one texel under the stone face), stones keep init's --height detail grain (3-5), with a stone texel directly beside a joint held at 4 (the painted edge light and shaded rim stay in the colour, f0, and are not a lip). normal_strength 0.8, sandstone's own value (the cobblestone sides, rock-kinds.tbl); the joint steps carry the drystone form. How the joints were made: traced texel by texel by hand from the art, read on a nearest and a smooth wrap-tiled enlargement beside the per-texel luminance numbers, written down as run lists of joint texels (rows and column ranges) and checked with an overlay of the traced texels on the art; no threshold or script decided a joint. Each stone runs to its painted outline including its shaded rim; a joint is only the dark channel between stones, and dark pits, flecks and stains inside a stone stay stone. Pixels were compared with the 15 siblings and with every drystone, sandstone cobblestone and conquest sandstone rock tile (whole tile and every wrap shift, by pixel match and by luminance correlation): no tile is identical to or a shifted crop of another (best sibling match 5 percent of texels, best outside correlation 0.46), so every tile is read from its own painting. Tile 1 of 16, which sets the legend. Four courses of flat, squared sandstone with horizontal joints along rows 5, 14, 22 and 29, the course joints thickening to a black pocket where they meet an upright (row 23, cols 5-9). Uprights: cols 7 and 25-26 (rows 0-4), col 2 (rows 6-13, its lighter col 1 is the stone's shaded rim), col 13 (rows 13-19, running down-left into the joint at cols 11-14, rows 20-21), col 6 (rows 23-28), col 21 (rows 23-28) and cols 9, 23, 30 (rows 30-31). The joint at the right (cols 28-31) is two texels thick at rows 5-6. Unsure: the faint dark seam at cols 22-23, rows 6-13 is read as a one-texel tight joint; the dark blotch at rows 24-25, cols 27-28 and the dark texels at (26-27, 31) are read as stone shade.
+
+[legend]
+s = @rock.body       # sandstone drystone stones, dry-laid (rock = sandstone)
+j = @stone.crevice   # the open dark dry joints between the stones, no mortar
+
+[surface]
+sssssssjssssssssssssssssssjsssss
+sssssssjssssssssssssssssssjsssss
+sssssssjsssssssssssssssssjssssss
+sssssssjsssssssssssssssssjssssss
+sssssssjsssssssssssssssssjssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjsss
+ssjjsssssssssssssssssssjssssjjjj
+ssjssssssssssssssssssssjssssssss
+ssjssssssssssssssssssssjssssssss
+ssjsssssssssssssssssssjsssssssss
+ssjsssssssssssssssssssjsssssssss
+ssjssssssssssssssssssssjssssssss
+ssjssssssssssssssssssssjssssssss
+ssjjjssssssssjsssssssssjssssssjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+sssssssssssssjssssssssssssssssss
+sssssssssssssjssssssssssssssssss
+sssssssssssssjssssssssssssssssss
+sssssssssssssjssssssssssssssssss
+sssssssssssssjssssssssssssssssss
+ssssssssssssjjjsssssssssssssssss
+sssssssssssjjjssssssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+sssssjjjjjsssssssssssjssssssssss
+ssssssjjsssssssssssssjssssssssss
+sssssjjssssssssssssssjssssssssss
+ssssssjssssssssssssssjssssssssss
+ssssssjssssssssssssssjssssssssss
+ssssssjjjssssssssssssjssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+sssssssssjssssssssssssjjssssssjs
+sssssssssjsssssssssssssjssssssjs
+
+[height]
+55554442445444443434454454245444
+44444542434444443444554454245433
+34344542444545554445444442435544
+44434442454454555444444442454554
+44444442444444444444444442444555
+22222222222222222222222222222444
+44224444444444444444444244442222
+44245444545444444544444244454444
+44244445544444444543444245555545
+44245444444445435444542445443344
+44245544455544445455442444444445
+44244554444444455445554244544455
+44244444444344444434444244554444
+44222444444442444444444244444422
+22222222222222222222222222222222
+44444444444442444444444444444444
+44454444445442455555455435544544
+33433444455442444333454345533333
+44554454445542444345454554334545
+54544444455542444544434444444444
+44444544544422244554454444554443
+44444444444222444444444444444444
+22222222222222222222222222222222
+44444222224444444444424444444444
+55555422444455554545424355333455
+54334224444444434445424454443454
+44344424444444334445424545445543
+55555424455555555555424554554443
+44444422244444444444424444444444
+22222222222222222222222222222222
+44444444424444444444442244444424
+44455454424555555554554244445424
