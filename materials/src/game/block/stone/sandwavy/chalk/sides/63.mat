@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/chalk/sides/63
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed chalk, side tile 63 of 64 (block/stone/sandwavy/chalk/sides/63; a connected-texture set, each tile its own painting); part 3 of 3, authored to the legend, strength and conventions that sides/1 set and sides/2 to 49 follow, each tile read from its own art. WHAT THE ART IS: the same drawing as sandwavy/basalt/sides/63 and sandwavy/andesite/sides/63 (luminance correlation 0.997 with basalt, 0.995 with andesite), recoloured to chalk's pale grey sand at about 1.6 times basalt's and 2 times andesite's contrast (mean luminance 95, palest texel 208): a fine loose sand with faint 45 degree streaks of lighter and darker grain, which smooth into ripple crests and feet. It was read from chalk's own pixels; no sheet was copied. OVERLAPPING CROP: rows 22 to 31 of this tile are the same painting as rows 0 to 9 of tile 7, one column over (this tile's (x,y) is tile 7's (x+1,y-22), for x from 0 to 30; 21 of those 310 texels are pixel-identical, the rest differ by a few luminance steps because chalk is recoloured per tile). For those identical texels this sheet carries sheet 7's surface and height exactly, so the same art has the same material; the ripple lines read on this tile are therefore laid only in rows 0 to 21 and meet that carried strip, and the texels that are not pixel-identical keep this tile's own reading. STONES: the three single near-white texels (luminance 208, the next rung 138) at (24,5), (28,7) and (24,23), height 6; basalt and andesite read all three, bauxite and the plain chalk sand read (28,7) and (24,23). p texels (x,y): (24,5), (28,7), (24,23). LEGEND (identical to sides/1): s = @soil.sand, the whole face, painted light and dark kept as colour (f0, no gain, no lift, no rock key: wavy sand is matte whatever it was ground from), crests and feet included, their height set by hand; p = @soil.pebble, only the stones named above, each its own small bump. @soil.sand-packed and @rock.fleck are not used, for the reasons in sides/1: nothing is painted as hard crust and loose grains are not crystals. RELIEF: normal_strength 0.5 as sides/1: the grain is one step and one texel, and at 0.6 and above the grazing panels read as static, while a ripple two steps high and many texels long carries at 0.5. HOW THE HEIGHT GRID WAS MADE: init --height detail (the art's own fine light and dark in three tiers 3-4-5, which carries the diagonal streaks and is the grain), then the ripple lines and stones laid on from hand-listed coordinates with a small painter. Candidate ripple lines were taken from the done sibling sheets' readings (basalt's, given as (column,row), and andesite's, whose notes give (row,column) as its stones show; both orders were tried) and each was checked against chalk's own pixels: laid on chalk's art smoothed along the 45 degree direction (a viewing aid only), its position was moved by at most two texels to where chalk's own light (crest) or dark (foot) lies, and a line with no clear light or dark in chalk was dropped. Of the lines that held up only the strongest were kept, to the density of tiles 1 to 49 (about 25 crest and 15 foot line texels). It is not a threshold readout kept as the grid and there is no broad lift. Crest lines (x,y; a line leaving one edge continues across the opposite one): (5,10) to (12,3); (22,17) to (30,9). Crest texels: the line and its right-hand neighbour, set to 6. Foot lines: (5,21) to (10,16) (the part in rows 0 to 21). Foot texels: the line set to 2, its left and right neighbours to 3 (only where they were higher). Stones: p texels 5, white tops 6. Everything else is the draft's grain. No crest is painted packed or crusted, and a pale ripple line is lit sand, so it stays s. NO LIFT: the paint is left exactly as drawn.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose chalk sand: the whole face, grain, streak, crest and foot alike
+p = @soil.pebble    # a white or pale grey-white grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssspsss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+55544544355433445434553435444444
+44534533443334544435533454434443
+45443335554545435435543343554443
+54334355544566344434453453454433
+43445453344663545534353453355335
+33445343346653443444533565443354
+34545554566454444443553345343455
+34434433664434335453343333336334
+33544536635534344445344534545434
+55543566334444455444344545334566
+45443664545343454334455544334663
+33344435354333553445444433436633
+34444435453555544445443434466444
+45545454444544443443434445665344
+34444444543444454544543446645454
+34444444455335543445533566544355
+54444544432344444345445664344354
+44544543323444444344346643343345
+33444443234445455444345434454444
+54443332344334444545553343445554
+44454323435543433344333544344354
+45443234445555444444435544344544
+44544443344344454344455433355444
+53434433444343444454444565554445
+53334554554444454443344434534335
+43555454544344443345443434343355
+44543554443444543355444445335444
+33554444334444434455433544335533
+44433444344553445534443554345534
+55444554455433444543444444444343
+45334543453343445434455434554333
+53335453544354455343544545464335
