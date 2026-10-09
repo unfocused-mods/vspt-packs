@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/dirtygravel/wetverydark/stoney2
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest dirty gravel, wetverydark (the darkest of the damp sets), stoney tile 2 of 9: very dark damp bare earth crowded with stones, the stoniest of the family: one large stone at upper middle, a big cluster of pale stones across the bottom and right, stones at the left, one dark green grass clump at the right and a few thin blades. It is the same drawing as wetdark stoney2 and wet stoney2 recoloured darker (luminance correlation 0.999 and 0.995 to 0.998; dry stoney2 0.95 to 0.98), so the reading the dry sets set and the wet sets carried is the reading here: the surface and height grids start from wetdark stoney2, and every texel was then checked against this tile's own art on an enlargement lit up 2.2x with the carried classes drawn over it (residual of the luminance fit against wetdark about one to two levels, no hue differences, so no texel changed class). Counts: 46 texels of small pale pebble, 168 of large painted-outline stone, 24 of grass sprig. Legend as the dry and wet sets: e = @soil.damp earth (not @soil.dry), p = @soil.pebble for each small pale stone as its own bump, q = @stone.rough-worn for the large smoother stones with a painted outline, g = @plant.turf for the sprigs (opaque sprigs on the block face, the coordinator's reading). Heights keep the luma draft of the earth (2 to 5) so grain is dense, stones stand above it, sprigs at 4 to 5. The dark paint is kept as painted (f0, no lift): wetverydark is meant to be very dark. normal_strength 0.9 as the dry, wet and wetdark stoney sheets.
+
+[legend]
+e = @soil.damp            # the earth: dark damp brown dirt, one body (dry sets take @soil.dry)
+p = @soil.pebble          # small pale stones set in the earth, each its own bump
+q = @stone.rough-worn     # large, distinct, smoother stones with a painted outline
+g = @plant.turf # green grass sprig, opaque art on the soil face (not a cutout)
+
+[surface]
+eeeeeeeepeeeeeppeeeeeeeeeeepeepe
+ppeeeeeeeeeeeppeeeeeeeeeeeepeeee
+eppeeeeeeeeeppeeeeeeeeeeeeeeeeee
+eeeepepeeeeeeeeeeeeeeeqeeeeeeeee
+eeeeppeeeeeeeeeeeeeeeqqqeeeeeeee
+eeeeppeeeeeeeeeeeeeeeqqqeeeqqeee
+eeeeeeeeeeeqqqqqqeeeeeqqeeeqqeep
+ppeeeeeeeeeeqqqqqqeeeeeeeeqqqeee
+eppeeeeeeeeeqqqqqqeeeeeeeeeeeeee
+eeeeeeeeeeeeqqqqqqeeeeeeeeeeeeee
+eeeeeeeeeeeeqqqqqqeeeppeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeppggggeeeee
+peeeeeeeeeeeeeeeeeeeeqqeeggeeeee
+eeeeeeeeeeeeeeeeeeeeqqqqeggeeeee
+eeeeeeeppeeeeeeeeeeeqqqqeggeeeee
+eeeeeeeepeeeeeeeeeeeqqqqeggeeeee
+eeeeeeeeepeepeeeeeeeeqqeegeeeeee
+eepeeeeeeeeeeepeeegeegeeeeeeeqqe
+eeeqqqeeepeeepeeeeqqqgeeeeeeqqqq
+eeqqqqqeeeeeeeeeeeqqqeegeeqqqqqe
+eeqqqqqeeeeeeeeeeeeeeeeeeeqqqqqe
+epeqqqeeeqeeepeeeeeegeeeeeeqqqqe
+eeeqqeeeeqqqqeeeeeeeeeeeeeeqqqee
+eeeeeeeeeqqqqqeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeqqqqggeeeeeeeee
+eeeeeeeeeeeeeeeeqqqqqqqeqqqqqqee
+eeeeeeeeeeeeeeeeeqqqqqqeqqqqeeee
+eeeeeeeeeeeeeeeeqqqqqqeeeeeeeeee
+eepeeeeeeeeeeeeeqqqqqeeeeeeeeeee
+eeeeeeeeeeeeeeeeqqqqqqeeeeeeeege
+eeeeeeeeeeeeeeeeqqqeqqeeeeeeeeeg
+epeeeeeeeeeeeeeeeeeeeeeeppeepegg
+
+[height]
+23332223533223553222222222353353
+55323332233225532222222223253433
+35523432333255332222222222222222
+23225352222222222323346322222232
+22235522222222222222367622222223
+32225522222244332222367632266223
+33222322222666666322236623366325
+55222222322367777632322242666223
+25522222422267777622332222333233
+24422232322367777622222222322222
+22232322322266666623355322422222
+33222322223222223322355333333222
+53234222224422222232266233322222
+22234333323332223222677633322222
+22223336532222222223677623322222
+22222242642222222224677623322332
+33332222452354222222266223323333
+32534333422344533232232224333662
+32466632253235232366632223346776
+33677762335332323366622323667763
+24677762322222323222222222677762
+25367622263235222222322322367762
+22366322266663222222222222366622
+22222222266666322222222222222222
+22222222222423222666633222222332
+22222222322322236777766266666632
+22223332222222233677776266663322
+24322322222223436777763222222222
+22532223332222226777633222222343
+32232232333222236776762332333233
+33322233333332236663662322234333
+35323323233232233333332355225333
