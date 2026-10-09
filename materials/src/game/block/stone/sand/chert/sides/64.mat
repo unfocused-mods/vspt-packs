@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/chert/sides/64
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed chert, side tile 64 of 64 (block/stone/sand/chert/sides/N; part 3 of 3, authored to the legend of sides/1, which sets chert's, and of the andesite, basalt and bauxite sands, each tile read from its own art). WHAT THE ART IS: the same drawing as the sibling sands of this number (luminance correlation with andesite's 0.994, basalt's 0.995, bauxite's 0.991) recoloured in chert's warm light brown-tan (typical texel 8c6c55): plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand), dark single-texel specks, and now and then a pale or grey grain of 1 to 3 texels. No ripple crests, no crust, no large pebbles, so the block is one body. This tile has no stone texels. THIS TILE: No stones. Basalt and andesite mark one single texel at 30,12 (b09480) and bauxite none; in chert 30,12 is pale (1.4 times the tile's mean) but tan, with R-B 48 against about 55 for the sand, i.e. the sand's own hue lightened rather than a grey grain, so it is left as sand like the other streak-light texels. The tile is one body of s with the detail grain alone. The build's 'one finish across the whole texture' warning is left on purpose, as on the sibling sands of this number: nothing in the tile is a second structure, and a finish cut out of the sand by brightness is what the brief rules out. LEGEND (identical to sides/1): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no lift, no rock key); p = @soil.pebble only on pale or grey grains drawn as distinct small stones, each texel its own small bump (height 5, the palest texel of a multi-texel grain or a near-white single grain 6, the sand touching a stone held at 4). @soil.sand-packed is not used because nothing is drawn as packed or crusted, and @rock.fleck is not used because these are loose grains in sand, not crystal faces in a rock; the dark specks are darker grains of the same sand and stay s, a half texel down in the relief. HOW THE STONES WERE PICKED: as in sides/1, from chert's own pixels with the siblings' same-numbered tiles as a cross-check: a texel is a stone when it is clearly paler than the sand AND drawn grey or pink-grey rather than tan, or beside such a one in the same grain; a single texel must be unmistakably pale (about 1.4 times the tile's mean luminance or more, with R-B well under the sand's 55). RELIEF: normal_strength 0.5, as sides/1 (single-texel grain reads as static at 0.6 and above). The height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down), kept as drawn because it carries the diagonal streaks; no broad lift and no threshold readout; the stone texels and the sand touching them were then set by hand as above. The tile does not duplicate or shift-overlap any other tile of the chert set (compared with all 64 at every offset with 144 or more overlapping texels).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey mineral grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+55533553343553344444533553544354
+55434443454555553445454533534453
+43444544433444334344333553345434
+55454454344543344443444444555333
+55453345455334355554343443555334
+44343344354334433434435344544344
+54335543434534453433553345444354
+54554434545544535544444544443554
+43455435545335445344445545453553
+54443343433355444454454335454333
+34454554334534334454444335434344
+33554554344543444535435454433355
+44543543355444344444344535433553
+44433353344345444355344444344544
+44543454443344544335554444455544
+44444555445434554445445434453334
+44544354435444433445334345443454
+44544533444444353355434455334444
+34554434444343354543355445444544
+34443445544355344443344544345534
+34554444344543345454444444434443
+45533454544544344434543543455344
+44444443534344454433554444355454
+44445444344444445434554444434544
+43445444445444554345444444433344
+43443445544444444344453455444444
+34535444444534543355333345335544
+44455344435544344554335344435433
+45445434444533544533434554445535
+44444443454443534544455434454344
+43434543543444555434455333544334
+43353354453353344433543544543335
