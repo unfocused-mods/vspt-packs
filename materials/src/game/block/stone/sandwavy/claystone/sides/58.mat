@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/claystone/sides/58
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed claystone, side tile 58 of 64 (block/stone/sandwavy/claystone/sides/N; part 3 of 3, authored to the legend, header and conventions of sides/1, which is done; each tile read from its own art). WHAT THE ART IS: fine, loose, warm clay-brown sand grain (mean sRGB 71/54/42, luminance mean 57 of 255) with wind-blown diagonal streaks of lighter and darker grain; the same painting as sandwavy/andesite/sides/58 recoloured (luminance correlation 0.997), so that reading carries where claystone's own pixels agree. RIPPLES run up and to the right at 45 degrees. Crest lines (raised two steps from the grain, held to 5 or 6), as texel runs of the height marks, ignoring wrap: (0,13) to (9,7), (7,5) to (13,0). Ripple-foot lines (lowered two steps, held to 3 or 2): (16,15) to (24,7), (6,20) to (11,16) (rows 22 to 31 not listed: they are sheet 2, see OVERLAP).  STONES: none. No texel is a pale or hue-apart grain standing apart from the sand, so the sheet has one finish; the one-finish build warning is deliberate.  OVERLAP: rows 22 to 31 of this tile are the same painting as rows 0 to 9 of tile 2 (one column shifted; luminance correlation of the strips 0.89 to 0.97 row by row, about half the texels the same pixel colour), and sheet 2 is done. So in those 10 rows the [height] is sheet 2's, texel for texel (91 texels differ from the carried andesite reading), grain and ripple lines alike; stones are judged from this tile's own colours (sheet 2 has none in the strip). @soil.sand-packed is not used: no crest is painted packed or crusted. DUPLICATE CHECK: against the other 63 wavy and 64 plain claystone side tiles under all 1024 wrap shifts, no tile shares more than 8% of its texels with this one except as OVERLAP says (chance with this quantised palette is 6 to 8%). LEGEND (as sides/1): s = @soil.sand for the whole face, crest, flank and foot alike (f0, no gain, no lift, painted light and dark kept as colour); p = @soil.pebble ONLY on grains painted in a colour the sand never uses, found as exact colours that occur in a handful of texels and are clearly paler (about 25 or more luminance above the brightest common sand colour) or clearly greyer (chroma under about 0.36 of luminance, where the sand's own colours are 0.39 and above) than the sand; height 5, or 6 where luminance is 115 or more, flat tops, no collar. A lit-grain colour the sand does use stays s. No rock key. RELIEF: normal_strength 0.5, tile = wrap, as sides/1. HOW THE GRIDS WERE MADE: not drawn afresh. The done sandwavy/andesite/sides/58 sheet reads the same drawing, and its crest and foot marks were carried over, then checked against this art: (1) init --height detail on this texture gives the grain (3 to 5) from this art; the carried height differs from that draft at 61 of 1024 texels, by one or two steps, all in runs along the 45 degree lines, round a stone or in the overlap strip; (2) outside the overlap strip, on this art smoothed along the 45 degree streak direction (a viewing aid, never kept) the crest texels sit on bright streaks (mean z-score 1.18) and the foot texels on dark ones (-1.31), and I looked at an overlay of the marks on this art; (3) I re-read the stones in this art's own colours (above) and took away the andesite sheet's hold of the touching sand at 4, since sides/1 has no collar. The surface grid is all s but the stones. No threshold or luminance band produced any grid I kept; the ripple marks are readings by eye made for the andesite sheet, which I checked but did not redraw, so they are approximate positions.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and feet alike
+p = @soil.pebble    # a grain painted in a colour the sand never uses, standing apart from the sand
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+45354434455346554545554443544444
+45554343334455533444434534444444
+45444454346643444554445444444444
+54334545465434344433433434343454
+54333554544345344433553444455334
+53443356344555445344444544455334
+43533443343454334543553444343445
+44544443553433434545534533445345
+35554455654554555444533234355534
+44433564543435445335533543454533
+44535554433434335444424544443433
+54465444345444345544335554444543
+45643444555334554332444435454433
+65443433554443553324454534453443
+53334433355555554255444345434446
+44344435355435443355544444443534
+35345445544234444444444345334344
+45544434342345554345434444454433
+34445434225444543445434544455444
+43445552345444344445545434345444
+33553335344455452343444334434544
+34453336454434534443443345444454
+54354355344333333333434544533445
+43455453344444444344445533433445
+33455454444544445453444443444544
+54444344442444444454544445444445
+44444444224444553445544445444444
+33454542444554444443544554444343
+44445224445544543444443344344453
+45522434445443344444534344444544
+54234544434334445442254554545534
+43445534544445454433344455544434

@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/claystone/sides/7
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed claystone, side tile 7 of 64 (block/stone/sandwavy/claystone/sides/N; part 3 of 3, authored to the legend, header and conventions of sides/1, which is done; each tile read from its own art). WHAT THE ART IS: fine, loose, warm clay-brown sand grain (mean sRGB 75/57/44, luminance mean 60 of 255) with wind-blown diagonal streaks of lighter and darker grain; the same painting as sandwavy/andesite/sides/7 recoloured (luminance correlation 0.998), so that reading carries where claystone's own pixels agree. RIPPLES run up and to the right at 45 degrees. Crest lines (raised two steps from the grain, held to 5 or 6), as texel runs of the height marks, ignoring wrap: (14,31) to (27,18), (16,9) to (23,2), (6,30) to (13,24). Ripple-foot lines (lowered two steps, held to 3 or 2): (0,24) to (10,15), (2,4) to (7,0), (19,21) to (25,15), (6,13) to (11,9).  STONES (p, each its own bump): (23,22) rgb 615049 lum 83 height 5; (23,23) rgb a19486 lum 150 height 6; (24,22) rgb 615049 lum 83 height 5; (24,23) rgb a19486 lum 150 height 6; (25,1) rgb a19486 lum 150 height 6; (30,11) rgb 615049 lum 83 height 5. Two kinds: the three palest texels (rgb a19486, lum 150, chroma 0.18) are pale stones at height 6, and the three greyer ones (615049, lum 83, chroma 0.29), the pair beside them and (30,11), are the grey grain at height 5. (30,11) sits inside a crest streak, but its colour is the grey one, which the sand never uses, so it is a stone (the andesite sheet left it sand). OVERLAP: rows 0 to 9 of this tile are the same painting as rows 22 to 31 of tile 63, one column to the right there (luminance correlation of the strips 0.93 to 0.97 row by row, though only about half the texels are the same pixel colour, so whole-tile and window equality checks miss it; the plain claystone sand tiles overlap the same way). Tile 63 is authored in this batch. In that strip the two readings were reconciled: a crest or foot line either tile's reading drew was drawn in both (crest set to 5 or 6, foot to 3 or 2 from each tile's own grain), and a texel the two readings marked in opposite senses was left as plain grain. @soil.sand-packed is not used: no crest is painted packed or crusted. DUPLICATE CHECK: against the other 63 wavy and 64 plain claystone side tiles under all 1024 wrap shifts, no tile shares more than 7% of its texels with this one except as OVERLAP says (chance with this quantised palette is 6 to 8%). LEGEND (as sides/1): s = @soil.sand for the whole face, crest, flank and foot alike (f0, no gain, no lift, painted light and dark kept as colour); p = @soil.pebble ONLY on grains painted in a colour the sand never uses, found as exact colours that occur in a handful of texels and are clearly paler (about 25 or more luminance above the brightest common sand colour) or clearly greyer (chroma under about 0.36 of luminance, where the sand's own colours are 0.39 and above) than the sand; height 5, or 6 where luminance is 115 or more, flat tops, no collar. A lit-grain colour the sand does use stays s. No rock key. RELIEF: normal_strength 0.5, tile = wrap, as sides/1. HOW THE GRIDS WERE MADE: not drawn afresh. The done sandwavy/andesite/sides/7 sheet reads the same drawing, and its crest and foot marks were carried over, then checked against this art: (1) init --height detail on this texture gives the grain (3 to 5) from this art; the carried height differs from that draft at 126 of 1024 texels, by one or two steps, all in runs along the 45 degree lines, round a stone or in the overlap strip; (2) outside the overlap strip, on this art smoothed along the 45 degree streak direction (a viewing aid, never kept) the crest texels sit on bright streaks (mean z-score 0.75) and the foot texels on dark ones (-1.05), and I looked at an overlay of the marks on this art; (3) I re-read the stones in this art's own colours (above) and took away the andesite sheet's hold of the touching sand at 4, since sides/1 has no collar. The surface grid is all s but the stones. No threshold or luminance band produced any grid I kept; the ripple marks are readings by eye made for the andesite sheet, which I checked but did not redraw, so they are approximate positions. Overlap reconciliation changed 31 texels from the carried reading.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and feet alike
+p = @soil.pebble    # a grain painted in a colour the sand never uses, standing apart from the sand
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssspssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssps
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssppsssssss
+sssssssssssssssssssssssppsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44454222334434445434445434335544
+55242243344434323445444346444444
+45322455455444435442434633443433
+54235545454444444324546343434434
+44254355444344454235564444544544
+43355444433444442445644454433553
+44443344434455334554464455434553
+35544455445544244464344443644434
+44553454345334354643455543455433
+55533444444355456544455454546433
+55454445432454343344433345543345
+64543553224554443444544355433454
+44533543445433344544444554433456
+54334523454333455454345444344553
+54444444444345544345444344345643
+43444454422355534444553332553444
+43354544234444333345545424443534
+55454443245544335455444345334545
+45554322444454554544432335554433
+44344235453344554444424445555534
+44553245454444544444345455455433
+45532455555443444442335653344344
+54224444354344445334545553354445
+53245455344443454444555663354544
+23354344454335543344653333334344
+44445455543464443434553334344453
+53454445344555434555544455444344
+54553443355444333565344543334533
+55543444555333355553434543345534
+44444346554434456535554443454344
+43444455444344555334554334553334
+43445555345545665435545435543355
