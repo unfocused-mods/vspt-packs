@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/claystone/sides/41
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed claystone, side tile 41 of 64 (block/stone/sand/claystone/sides/N; a connected-texture set, each tile its own painting); part 2 of 3 (tiles 3, 4 and 30 to 49). Legend, strength and header match sides/1 (part 1, which sets them; see its notes for the reasons): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no rock key); p = @soil.pebble only for a pale or grey grain the art draws as a distinct small stone, each texel its own small bump, height 5, the palest (luminance 150 or more of 255) 6, and the sand touching a stone (all eight neighbours, wrapping at the tile edge) held at 4 so the stone stands out of a flat collar. @soil.sand-packed is not used (nothing is drawn as packed or crusted sand; the streaks are lie of grain) and @rock.fleck is not used (loose grains, not crystal faces). normal_strength 0.5, tile wrap, as sides/1. WHAT THIS TILE SHOWS: a pale vertical pair at the top left (r0 and r1, c3) and a few single pale warm grains (r1 c12, r26 c2, r28 c0, r8 c6). HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5), edited only at the stones and the sand touching them; the surface grid was written by hand as all s with the stone texels p. The stones were chosen with part 1's reading: the same drawing as andesite's, basalt's, bauxite's and chalk's sand tile 41 recoloured, so each sibling's p texels were compared with claystone's pixels and each checked against claystone's own art: a texel is p where at least three of the four siblings read it as a stone, or two do and claystone's pixel is grey (chroma under about a third of luminance, against sand's two fifths) or pale (luminance about 135 or more against a tile mean of about 98), or it is a dull grey texel attached to a stone the siblings read; a lone pale or grey speck no sibling reads stays s. No threshold readout is kept as a grid. STONES (6 texels, each read from claystone's own pixels; row, column, colour, luminance of 255, relief height): (r0 c3) b5a08e lum 163 height 6; (r1 c3) b5a08e lum 163 height 6; (r1 c12) ac8d77 lum 146 height 5; (r8 c6) a1866f lum 138 height 5; (r26 c2) ac8d77 lum 146 height 5; (r28 c0) aa846e lum 138 height 5. LEFT AS SAND although a sibling reads them as stone (ordinary bright warm grains in claystone, or too dull to be pale, or a lone speck): (r0 c12) 9f8068 lum 133, read by basalt, chalk; (r0 c20) 997f64 lum 131, read by chalk; (r1 c19) 917460 lum 121, read by chalk; (r1 c20) 98775e lum 124, read by chalk; (r4 c23) a1866f lum 138, read by basalt; (r8 c5) 917460 lum 121, read by chalk; (r17 c2) 99775e lum 124, read by chalk; (r18 c2) 99775e lum 124, read by chalk; (r26 c1) a0775e lum 126, read by basalt, chalk; (r27 c1) a17a5e lum 128, read by chalk; (r29 c0) a17a5e lum 128, read by chalk; (r31 c3) a17a5e lum 128, read by chalk; (r31 c12) a1745e lum 124, read by chalk. Dark single texels are dark grains of the same sand, a colour and not a finish, so they stay s at the detail draft's height. CHECKED: this tile is not pixel-identical to any other claystone tile, nor a shifted crop of one (whole-tile and shifted overlaps of 64 texels or more compared against all 63 others).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose claystone sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+[surface]
+ssspssssssssssssssssssssssssssss
+ssspsssssssspsssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssspsssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sspsssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+psssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+33464333343444443344553333454354
+33464343443454554335554334345354
+54444355433444334544433345533345
+53434545534553334344433454553545
+34544444455534344554445533344453
+43333344553334455443345344445345
+44355434343444554444435544444435
+34434444534544443345545333345434
+53445454434444354444333435445454
+43444444445544444455444554545434
+33554333554444454454554343454435
+44355445443434443434344444435444
+43453354434554543444445445444354
+44533444444444444545545534344544
+54553434355444535545333533535543
+44455544445345445344334444444444
+33343334344444434444454454544543
+55553335435444354444444444443344
+44544545445454533434444544343544
+55333454434443444555455334554453
+55434443454435454453434443455433
+45343554345544445434445445353444
+53355443344444335444454443544343
+53355434443445354344543454445444
+44444434544454345444443444454434
+34444344454453344445343543444353
+34543445543545445445334544533454
+44444444444344445455455455443454
+54343444353534444434444334343434
+44354444445444454444433444545534
+53335444444433443555545445454434
+53444355544353355334534545445545

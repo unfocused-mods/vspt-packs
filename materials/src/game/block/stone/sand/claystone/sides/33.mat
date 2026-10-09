@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/claystone/sides/33
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed claystone, side tile 33 of 64 (block/stone/sand/claystone/sides/N; a connected-texture set, each tile its own painting); part 2 of 3 (tiles 3, 4 and 30 to 49). Legend, strength and header match sides/1 (part 1, which sets them; see its notes for the reasons): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no rock key); p = @soil.pebble only for a pale or grey grain the art draws as a distinct small stone, each texel its own small bump, height 5, the palest (luminance 150 or more of 255) 6, and the sand touching a stone (all eight neighbours, wrapping at the tile edge) held at 4 so the stone stands out of a flat collar. @soil.sand-packed is not used (nothing is drawn as packed or crusted sand; the streaks are lie of grain) and @rock.fleck is not used (loose grains, not crystal faces). normal_strength 0.5, tile wrap, as sides/1. WHAT THIS TILE SHOWS: the busiest tile of the part: single pale grey or pink-grey grains scattered over the face (r4, r6, r9, r26), a two-texel grain at the right edge (r12 c30 and c31) and a four-texel stone low right (rows 22 and 23, columns 24 and 25: dull grey above, neutral grey and near-white below). HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5), edited only at the stones and the sand touching them; the surface grid was written by hand as all s with the stone texels p. The stones were chosen with part 1's reading: the same drawing as andesite's, basalt's, bauxite's and chalk's sand tile 33 recoloured, so each sibling's p texels were compared with claystone's pixels and each checked against claystone's own art: a texel is p where at least three of the four siblings read it as a stone, or two do and claystone's pixel is grey (chroma under about a third of luminance, against sand's two fifths) or pale (luminance about 135 or more against a tile mean of about 98), or it is a dull grey texel attached to a stone the siblings read; a lone pale or grey speck no sibling reads stays s. No threshold readout is kept as a grid. STONES (11 texels, each read from claystone's own pixels; row, column, colour, luminance of 255, relief height): (r4 c21) a7917c lum 148 height 5; (r6 c17) ac9886 lum 155 height 6; (r9 c13) b2a194 lum 164 height 6; (r12 c30) ac9886 lum 155 height 6; (r12 c31) a78971 lum 142 height 5; (r22 c24) 89736c lum 119 height 5; (r22 c25) 836e66 lum 114 height 5; (r23 c24) a1a1a1 lum 161 height 6; (r23 c25) a49f98 lum 160 height 6; (r26 c2) a78971 lum 142 height 5; (r26 c26) a7917c lum 148 height 5. LEFT AS SAND although a sibling reads them as stone (ordinary bright warm grains in claystone, or too dull to be pale, or a lone speck): (r0 c2) 9f8068 lum 133, read by chalk; (r1 c2) a48369 lum 136, read by chalk; (r6 c20) a1785e lum 127, read by chalk; (r6 c21) 9f7860 lum 127, read by chalk; (r8 c5) 917764 lum 123, read by chalk; (r8 c6) 917764 lum 123, read by chalk; (r14 c14) 98775e lum 124, read by chalk; (r15 c13) a78066 lum 134, read by chalk; (r15 c14) a07a5e lum 128, read by chalk; (r16 c20) 98745c lum 122, read by chalk; (r17 c19) 9f7860 lum 127, read by chalk; (r18 c18) 98745c lum 122, read by chalk; (r21 c23) 917764 lum 123, read by chalk; (r21 c24) 9f7c66 lum 130, read by chalk; (r26 c3) 9c745b lum 123, read by chalk; (r26 c19) a78066 lum 134, read by chalk; (r26 c20) a07a5e lum 128, read by chalk; (r27 c2) 9c745b lum 123, read by chalk; (r27 c19) a1785e lum 127, read by chalk; (r28 c1) a07f64 lum 132, read by chalk; (r28 c18) 98775e lum 124, read by chalk; (r29 c1) a17c64 lum 130, read by chalk. Dark single texels are dark grains of the same sand, a colour and not a finish, so they stay s at the detail draft's height. CHECKED: this tile is not pixel-identical to any other claystone tile, nor a shifted crop of one (whole-tile and shifted overlaps of 64 texels or more compared against all 63 others).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose claystone sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssspssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssspssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssspssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssspp
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sspssssssssssssssssssssssspsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+45553344434544433445543443444453
+34544434433455533455533434433354
+44433454544433344534443553435434
+43444435345534443444444444455444
+44445335355445554443454434544444
+34333444544345444443444355444355
+44355344344444334643553453345355
+34444455335434434444334444454445
+53445554455444455443355544454455
+44545433444446444444453344454433
+33444335543344434345543445533335
+44355545343444434535544445533444
+44344453444555344543444445443465
+44433444434334435344334444344444
+43555344444434554345544444444553
+44455444445345554435444434455334
+34344343444455343444533444453355
+45554345534444433335433454434553
+44444444445444355555444454444344
+44334455435335444444444554434543
+44544434434445445554543334445433
+45334444555554334443353444444434
+55344555334434455433454455435545
+53344444544434445543444466434453
+53545554444454455444444444443433
+44444533534554444334544334444444
+34543345544433544345533344543444
+44443434443454434445434544443343
+55334354444553344453334544344554
+55435454445444345554354544444533
+54333543454344445543434543445533
+54335545454345455433345545555443

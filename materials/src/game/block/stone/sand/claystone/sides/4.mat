@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/claystone/sides/4
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed claystone, side tile 4 of 64 (block/stone/sand/claystone/sides/N; a connected-texture set, each tile its own painting); part 2 of 3 (tiles 3, 4 and 30 to 49). Legend, strength and header match sides/1 (part 1, which sets them; see its notes for the reasons): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no rock key); p = @soil.pebble only for a pale or grey grain the art draws as a distinct small stone, each texel its own small bump, height 5, the palest (luminance 150 or more of 255) 6, and the sand touching a stone (all eight neighbours, wrapping at the tile edge) held at 4 so the stone stands out of a flat collar. @soil.sand-packed is not used (nothing is drawn as packed or crusted sand; the streaks are lie of grain) and @rock.fleck is not used (loose grains, not crystal faces). normal_strength 0.5, tile wrap, as sides/1. WHAT THIS TILE SHOWS: plain sand with diagonal streaks; two pale pink-grey grains at the right edge (r12 c30, r15 c27) and a paler tan one at r9 c28; the dark specks near r11 to 13, c27 and c28 are dark grains of the same sand. HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5), edited only at the stones and the sand touching them; the surface grid was written by hand as all s with the stone texels p. The stones were chosen with part 1's reading: the same drawing as andesite's, basalt's, bauxite's and chalk's sand tile 4 recoloured, so each sibling's p texels were compared with claystone's pixels and each checked against claystone's own art: a texel is p where at least three of the four siblings read it as a stone, or two do and claystone's pixel is grey (chroma under about a third of luminance, against sand's two fifths) or pale (luminance about 135 or more against a tile mean of about 98), or it is a dull grey texel attached to a stone the siblings read; a lone pale or grey speck no sibling reads stays s. No threshold readout is kept as a grid. STONES (3 texels, each read from claystone's own pixels; row, column, colour, luminance of 255, relief height): (r9 c28) a1866f lum 138 height 5; (r12 c30) ac9989 lum 156 height 6; (r15 c27) aa8b77 lum 144 height 5. LEFT AS SAND although a sibling reads them as stone (ordinary bright warm grains in claystone, or too dull to be pale, or a lone speck): (r9 c27) 98745e lum 122, read by chalk; (r9 c29) 9f745c lum 123, read by chalk; (r12 c31) 967159 lum 119, read by chalk; (r14 c28) a78066 lum 134, read by andesite, chalk; (r14 c29) a48368 lum 136, read by andesite, chalk; (r26 c18) 98745e lum 122, read by chalk; (r26 c19) a78066 lum 134, read by chalk; (r27 c18) a48368 lum 136, read by chalk; (r28 c17) a48368 lum 136, read by chalk; (r29 c17) 9c775e lum 125, read by chalk. Dark single texels are dark grains of the same sand, a colour and not a finish, so they stay s at the detail draft's height. CHECKED: this tile is not pixel-identical to any other claystone tile, nor a shifted crop of one (whole-tile and shifted overlaps of 64 texels or more compared against all 63 others).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose claystone sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssspsss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssps
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssspssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44454544344434444335444335445333
+43434434444444334435543455435544
+45554453444544444445434445334543
+44444455444553554443434535435444
+44343443454444444444345534434534
+54444544434444454444555434444534
+54444345444444543445543434544545
+34444455445354444453334555433354
+43444444344543453455534555444433
+43553454455444453344433544445453
+55544444443454333344543445544434
+45433454333543445535444355333444
+34445553355443344335434555333464
+34434443345435545344334453344444
+44434345443345555355434454444533
+55444455344343554355555334454445
+54354543335445533333434444444443
+44445344434454434455333455343334
+33455434534344454445445454454453
+34443434545354343543445453355444
+44454445435344345453444334344435
+45543454455444344543454545444454
+45443444443344345533445444544444
+43345443444345355434343344344444
+54443543544544445335553345534444
+44453444543454544345555445344454
+34544444543444533355333355345444
+43434444443535333354344345334435
+33555434444543334543344334445334
+44454534455543355533445444443345
+44434443553544455433455434543345
+45434444453354555433554445543455
