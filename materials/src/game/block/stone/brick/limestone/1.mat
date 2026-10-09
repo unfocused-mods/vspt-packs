@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/brick/limestone/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = limestone
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest stone brick limestone, tile 1 of 8. Shape and reasons follow stone/brick/andesite/1, which sets them for the whole stone brick family. WHAT IT IS: despite the folder name and the clay-sounding "brick" it is not fired clay: it is dressed limestone ashlar, blocks laid in courses with dark recessed joints between them, the same kind of drawing as the aged brick limestone family (stone/agedbrick/limestone) without the moss and lichen. The blocks are stippled texel by texel in grey-buff, some blocks warmer and pinker than their neighbours, with a lit top edge on many; no honed sheen, no pale pointing and no mortar is painted anywhere on this tile, so nothing second is entered beyond the joints. LEGEND: s = @rock.body (rock = limestone) for every block face out to its painted outline, including the shaded rim beside a joint, dark flecks and blotches (stain, not channel); j = @stone.crevice for the dark painted joint channel, traced channel by channel by eye on the enlargement (art beside a gamma-lifted copy, with the luminance table only to settle which side of a shaded edge a texel falls), one to three texels wide, continuous, jogging where the painting jogs. No rectangles drawn from a grid and no threshold readout kept. JOINT RULE (family): this is case (2): every joint is a dark channel with no pale line beside it, so it is @stone.crevice at height 2 and the shaded rim beside it is stone held at 4; there is no @stone.mortar entry. RELIEF: fine stone grain from init --height detail (3-5), joints at 2, the stone texel beside a joint held at 4 so no block gets a lip. STRENGTH 0.5, as the andesite stone brick and the limestone aged brick: lower than the 0.7 rock-kinds.tbl gives limestone (a rough fieldstone face) because dressed ashlar has a finer grain. The painted light and dark stay in the colour (f0): no lift, no flatten. NO MOSS: this tile draws no moss or lichen (a faint olive cast on some lit edges is the stone), so there is no plant entry. IDENTICAL-ART CHECK: compared by luminance cross-correlation with circular shift against the 17 tiles of this batch, every stone brick tile of the other rocks and every aged brick tile: no pixel-identical or shifted-crop match. The closest is the aged brick limestone tile of the same composition (correlation about 0.8 to 0.88, same blocks and joints, different stipple), so every reading here is from this tile's own art and was not carried over. THIS TILE: two courses, rows 0-14 and rows 16-30, between the horizontal joints at rows 15 and 31 (full width; row 31 joins its copy across the seam). Top course: one vertical channel at columns 16-18, darkest at column 17 (columns 17-18 at rows 0 and 3, 16-17 at rows 1-2 and 12-14, 16-18 at rows 4-7, 17-18 at row 8, column 17 alone at rows 9-11); the dark foot of the top-left stone at row 14 columns 4-6 runs into the joint and is channel. Bottom course: the vertical at column 0 (rows 16-30) with a return at column 31 on rows 20-25, and the dark foot at row 30 columns 24-27. The black blotch at rows 9-11 columns 12-14 and the dark mottle at rows 11-13 columns 6-9 are dark stone (stain), not channel. Texels: 123 joint (j) of 1024.
+
+[legend]
+s = @rock.body       # dressed limestone ashlar faces, out to the painted outline including the shaded rim
+j = @stone.crevice   # the dark painted recessed joint channels between the blocks
+
+[surface]
+sssssssssssssssssjjsssssssssssss
+ssssssssssssssssjjssssssssssssss
+ssssssssssssssssjjssssssssssssss
+sssssssssssssssssjjsssssssssssss
+ssssssssssssssssjjjsssssssssssss
+ssssssssssssssssjjjsssssssssssss
+ssssssssssssssssjjjsssssssssssss
+ssssssssssssssssjjjsssssssssssss
+sssssssssssssssssjjsssssssssssss
+sssssssssssssssssjssssssssssssss
+sssssssssssssssssjssssssssssssss
+sssssssssssssssssjssssssssssssss
+ssssssssssssssssjjssssssssssssss
+ssssssssssssssssjjssssssssssssss
+ssssjjjsssssssssjjssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssssss
+jssssssssssssssssssssssssssssssj
+jssssssssssssssssssssssssssssssj
+jssssssssssssssssssssssssssssssj
+jssssssssssssssssssssssssssssssj
+jssssssssssssssssssssssssssssssj
+jssssssssssssssssssssssssssssssj
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssjjjjssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+
+[height]
+44444444444444444224444444444444
+44555545555443442245544555554354
+54443343355545342243554545555435
+44454443533354554224545334434454
+34443444453355442224554533344443
+44354344334544342224535344544444
+45454444555444442224534544344435
+54434344553343542224445534444444
+35344434343445444224433454444434
+53445545554444454244443353335343
+44434435555433354245443455344444
+53445334533343344245533543544345
+54355345544444542245455533555435
+45544445545444542245553355553555
+44442224444444442244444444444444
+22222222222222222222222222222222
+24444444444444444444444444444444
+24444444444444444444444444444454
+24443344344444344334443433444444
+24554454444444543354445444555454
+24455444344544544544454445444442
+24544444555453445444444443444442
+24454444344433554345443444343542
+24444445434435544444444454444442
+24444344444434544434444544433442
+24434544444444544444444444454542
+24454444444444354435544454444454
+24445444454444454335544455445344
+24435555544344555444554444355454
+24554455444554555444454444445344
+24444444444444444444444422224444
+22222222222222222222222222222222

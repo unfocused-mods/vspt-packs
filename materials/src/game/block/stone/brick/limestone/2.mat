@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/brick/limestone/2
+domain = game
+contract = 1.1
+size = 32x32
+rock = limestone
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest stone brick limestone, tile 2 of 8. Shape and reasons follow stone/brick/andesite/1, which sets them for the whole stone brick family. WHAT IT IS: despite the folder name and the clay-sounding "brick" it is not fired clay: it is dressed limestone ashlar, blocks laid in courses with dark recessed joints between them, the same kind of drawing as the aged brick limestone family (stone/agedbrick/limestone) without the moss and lichen. The blocks are stippled texel by texel in grey-buff, some blocks warmer and pinker than their neighbours, with a lit top edge on many; no honed sheen, no pale pointing and no mortar is painted anywhere on this tile, so nothing second is entered beyond the joints. LEGEND: s = @rock.body (rock = limestone) for every block face out to its painted outline, including the shaded rim beside a joint, dark flecks and blotches (stain, not channel); j = @stone.crevice for the dark painted joint channel, traced channel by channel by eye on the enlargement (art beside a gamma-lifted copy, with the luminance table only to settle which side of a shaded edge a texel falls), one to three texels wide, continuous, jogging where the painting jogs. No rectangles drawn from a grid and no threshold readout kept. k = @stone.crevice for one carved mark (rows 22-24, columns 24-28) cut into a block face, at height 3. JOINT RULE (family): this is case (2): every joint is a dark channel with no pale line beside it, so it is @stone.crevice at height 2 and the shaded rim beside it is stone held at 4; there is no @stone.mortar entry. RELIEF: fine stone grain from init --height detail (3-5), joints at 2, the stone texel beside a joint held at 4 so no block gets a lip. STRENGTH 0.5, as the andesite stone brick and the limestone aged brick: lower than the 0.7 rock-kinds.tbl gives limestone (a rough fieldstone face) because dressed ashlar has a finer grain. The painted light and dark stay in the colour (f0): no lift, no flatten. NO MOSS: this tile draws no moss or lichen (a faint olive cast on some lit edges is the stone), so there is no plant entry. IDENTICAL-ART CHECK: compared by luminance cross-correlation with circular shift against the 17 tiles of this batch, every stone brick tile of the other rocks and every aged brick tile: no pixel-identical or shifted-crop match. The closest is the aged brick limestone tile of the same composition (correlation about 0.8 to 0.88, same blocks and joints, different stipple), so every reading here is from this tile's own art and was not carried over. THIS TILE: two courses, rows 0-14 and 16-30, between the joints at rows 15 and 31 (full width). Top course: a vertical at column 8 (rows 0-13, widened to columns 8-9 at rows 5-6 and 13) and a dark foot along row 14 from column 6 to the right edge. Bottom course: the vertical at column 0 (rows 16-30), a vertical at column 21 (rows 16-30, with column 20 added at rows 17 and 19-29) and the dark feet at row 30 (columns 0-7 and 18-27). A small carved mark sits in the lower right block at rows 22-24, columns 24-28 (two dark bars joined by two short uprights, like an H laid on its side): it is cut into the stone face, so it has its own entry k = @stone.crevice at height 3 (shallower than a joint) rather than 2, and is the only second finish on the tile. The dark flecks at rows 4-5 columns 2-3 and elsewhere are stain and stay stone. Texels: 165 joint (j), 12 carved mark (k) of 1024.
+
+[legend]
+s = @rock.body       # dressed limestone ashlar faces, out to the painted outline including the shaded rim
+j = @stone.crevice   # the dark painted recessed joint channels between the blocks
+k = @stone.crevice   # a carved mark cut into a block face (shallower than a joint)
+
+[surface]
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjjssssssssssssssssssssss
+ssssssssjjssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjjssssssssssssssssssssss
+ssssssjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jssssssssssssssssssssjssssssssss
+jsssssssssssssssssssjjssssssssss
+jssssssssssssssssssssjssssssssss
+jsssssssssssssssssssjjssssssssss
+jsssssssssssssssssssjjssssssssss
+jsssssssssssssssssssjjssssssssss
+jsssssssssssssssssssjjsskkkkksss
+jsssssssssssssssssssjjssskskssss
+jsssssssssssssssssssjjsskkkkksss
+jsssssssssssssssssssjjssssssssss
+jsssssssssssssssssssjjssssssssss
+jsssssssssssssssssssjjssssssssss
+jsssssssssssssssssssjjssssssssss
+jsssssssssssssssssssjjssssssssss
+jjjjjjjjssssssssssjjjjjjjjjjssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+
+[height]
+44444444244444444444444444444444
+45553444245345545555545445535454
+54455544245445544555333345454545
+44534454245454545333545443445344
+35454444244545454335444555335433
+35354454224334434455434445544444
+45345544224445344344445444444455
+43435454244443444434544334545344
+34445444244444454443434455433453
+55345554244443545553444444445353
+34544554245434534445455444443355
+54334544244355454445544444543345
+54355544245445544444444455445555
+54445444224444444444444444444444
+44444422222222222222222222222222
+22222222222222222222222222222222
+24444444444444444444424444444444
+24554455445345335444224455554444
+24545433443345333333424443433544
+24535543445444335444224444434554
+24443444443444354544224444454534
+24435454444543544554224444444434
+24443545444544544434224433333454
+24444554444444334534224543434544
+24443444444444454544224433333444
+24444354444445444544224544444454
+24444355443344543344224544534444
+24444354553353444454224544554454
+24544355535544444444224555544454
+24444444444444544444224444444544
+22222222444444444422222222224444
+22222222222222222222222222222222
