@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/flooring/packeddirt2
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.8
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = block/soil/flooring/packeddirt2: first sheet of the block. This is the packed dirt floor block (tiles 2 to 6 and 1a to 1d: nine drawings of one block, authored together to one legend and one strength; drypackeddirt is the same nine drawings brightened, see its sheets). It is hard, trampled bare earth: smoother and tighter than loose farmland or forest soil, still matte. One body, e = @soil.packed-earth (r0.80), the same reading as a trodden path (materials/src/game/block/stone/path/normal.mat at strength 0.8); the painted mottle stays as colour (f0, no lift), and no patch is cut out of the body by brightness. Every tile of the block was looked at at 24x: none paints a pebble, a straw or any litter (only soft earth mottle with the odd darker or paler crumb), so there is no @soil.pebble entry and no straw entry; add them only where a tile draws one. Relief is the art's own fine detail (init --height detail: luminance minus its local mean, three tiers 3 to 5, wrapping), read as crumb-scale grain, normal_strength 0.8. Whole-tile and wrap-shifted pixel comparison of all nine tiles against each other and against the drypackeddirt tiles: no two of the nine overlap, so each is read from its own art; each drypackeddirt tile is its packeddirt twin times 1.31 in brightness to within 1.4 levels, texel-checked, so the twins share one set of grids. The build warning 'one finish across the whole texture' stays: the floor is one body and no second structure is drawn to tie a finish to. Read by eye on this tile: an even mid-brown mottle; softer darker clumps near (3-5,9-13), (16-19,4-7), (19-21,10-12) and (18-20,23-25), paler soft patches near (0-3,11-14), (14-17,23-26) and (4-5,28-30); all of it one soil, none of it pebble or straw.
+
+
+[legend]
+e = @soil.packed-earth   # trodden, compacted earth: the one body, painted mottle kept as colour
+
+[surface]
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+
+[height]
+34344554345344335534554344454434
+44443554544344454444543454445544
+44434533445344554445534454434554
+45345335443433445533444444553354
+44455355444443344444444444455344
+54454345445455353345534443345543
+44444445533454444345544443353333
+45434443344343444445333454355434
+43334444455445544434545444345444
+43333344444534445334555433345553
+33555334533353345334444345445433
+54554334443443343353334445544435
+55553345445544433453443444434345
+55353344444554544555454444544454
+55334345534333534554345435445434
+53444435554444434433544434434445
+43443434444355444445435455343444
+43453555443445335535454445445445
+45533354444334535434543334544454
+35554335444434454334454334553354
+44554445544553334333455543443444
+44334554544554444343443553553443
+44353443433444445543454434534444
+43353444333335345444454434343444
+33435544345545455355334454445435
+34545554445553455333534454444444
+45543443444354554334454544454444
+55533443353434444445343434455344
+43434553344455434344454345554343
+44344534444335333544444445444335
+44543355544544444444345444443445
+44444455354445444354445334334454

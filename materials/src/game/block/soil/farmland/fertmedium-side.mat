@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/farmland/fertmedium-side
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = block/soil/farmland/fertmedium-side: first sheet of the medium-fertility farmland block (fertmedium-side, fertmedium-side1, fertmedium-dry, fertmedium-moist: four tiles of one block, one legend, one strength; the very-low block fertverylow-* is the same four drawings about 1.33x brighter and carries these grids, see its sheets). What it is: the SIDE of a farmland block (blocktype farmland textures every face block/soil/fert{fertility} and the top fert{fertility}-dry or -moist), so it is the soil block's flank, not another material: crumbly earth, lighter loose crumbs in the top rows, broad dark vertical and horizontal bands that are soil banding (kept in the relief, not drawn as deep grooves), and fine pale root threads crossing in three X shapes (around rows 9-15 in the middle, and rows 19-25 at the left and right edges; fertmedium-side1 has them moved). Soil, one body, e = @soil.dry r0.93: the body of the done medium-fertility soil sheets (soil/fertility/medium, clod flank r0.93), painted dark and light kept as colour (f0, no lift), no patch cut out by brightness, normal_strength 0.9; relief from init --height detail on the art (three tiers 3 to 5, wrapping). Roots are a different substance: w = @plant.stem (r0.70), held at height 6 so each is a thin raised line; 60 texels, traced by eye one texel at a time along the pale lines on the enlargement. Batch 232's sheets for fertcompost (the same four drawings, luminance correlation 0.9988 or better with fertmedium, no shift) were read first and their reading is matched: grids and root mask carried over texel for texel, because identical art gets identical materials, with one correction noted below; only the body differs. Correction: in the compost sheets 11 texels that sit on pixels identical in side and side1 are roots in one tile and soil in the other ((11-13,9), (13,10), (21-23,14), (12-13,15), (21,15) in side, (10,14) in side1); they are pale orange-tan crumbs beside the strands, not strand texels, so they are soil here in both tiles. I first read the strands as straw (@plant.kindling, thinner, 33 texels) and changed to the sibling's roots and wider trace so the farmland family agrees. Unsure: roots versus sticks or straw; the difference is small.
+
+
+[legend]
+e = @soil.dry r0.93   # medium-fertility farmland side: the soil block flank, one body, painted mottle kept as colour
+w = @plant.stem   # pale root threads laid across the soil, only the strand texels, raised to 6
+
+[surface]
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeweeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeweweweeeeeeeeeeeee
+eeeeeeeeeeeeeeeeewweeeeeeeeeeeee
+eeeeeeeeeeeeeeewwweeeeeeeeeeeeee
+eeeeeeeeeeeeeewwewwweeeeweeeeeee
+eeeeeeeeeeeeeeweeeewwewwweeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeweeeeweee
+eeewweeeeweeeeeeeeeeeeewwwewweee
+eeeewwwewweeeeeeeeeeeeeeewwweeee
+eeeeeewwweeeeeeeeeeeeeeewwweeeee
+eeeeewweeeeeeeeeeeeeeeewweewweee
+eeeewweeewwweeeeeeeeeewweeeeeeee
+eeewweeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+
+[height]
+33334355335533555345555534443533
+43454455435533555435545543455334
+54444555433333543343455334455455
+44443443443434353443354433444345
+44444443455455544444445434444434
+44444444443434444444455433444444
+54533444444433555444344445544544
+55354543455554544455444345554445
+43555455545333444354444435444444
+45454344433444443354345435444443
+34433344443444363334355345444444
+55555554444544636363355455444455
+44444454444443333663333345444444
+44333344443333366633333334444444
+44454444445544663666344465444444
+44445544444544643336646665444544
+44434544454444443335333335444544
+45544544444333443434343335444544
+54434544443455544444443554333444
+45333433343455544445533633346344
+44366333463345444445433666366344
+55436663663544444444454336663355
+44333366633344454444433366633344
+44333663333344454444433663466344
+44336633466644454444456633333445
+44466333444444455444444443334434
+55444444333333455444443454435544
+54333444454453354444445344435544
+44334444445555345444444444435533
+44445544344354445444345554433353
+45445444345543345443444544434554
+45544433345443344433553344434455
