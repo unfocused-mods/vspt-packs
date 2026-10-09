@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/basalt/sides/8
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed basalt, side tile 8 of 64 (block/stone/sand/basalt/sides/N; part 3 of 3, authored to the legend of sides/1 and of andesite's sand, each tile read from its own art). WHAT THE ART IS: the same drawing as andesite's sand of this number (the luminance of the two correlates above 0.98 and the texels line up), here in basalt's warmer, slightly higher-contrast grey-brown: fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand), dark single-texel specks, and now and then a pale 1 to 3 texel mineral grain. No ripple crests, no crust and no large pebbles, so the block is one body. Two faint stones: a pale pink-grey grain at (12,30) and a light grey-tan grain at (26,25). Neither is bright, but each is a different, greyer colour than the sand around it. Everything else, including the lightest streak texels ((17,25), (26,18), (31,31)), is s. Andesite's sheet of this number was the guide to which grains to look for; each was checked against basalt's own pixels, and the grid is read from them. LEGEND (identical to sides/1): s = @soil.sand, the whole face, painted light and dark kept as colour (f0, no gain, no lift, no rock key); p = @soil.pebble, only pale or neutral grains the art draws as distinct small stones, each its own small bump. @soil.sand-packed is not used because nothing is drawn as packed or crusted, and @rock.fleck is not used because these are loose grains in sand, not crystal faces in a rock. The dark specks are darker grains of the same sand and stay s, a half texel down in the relief. RELIEF: normal_strength 0.5, as sides/1 and andesite's sand (the low end of the sand range, because single-texel grain reads as static at 0.6 and above). The height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down), kept as drawn because it carries the diagonal streaks; no broad lift and no threshold readout. Every p texel is set by hand to 5. The tile does not duplicate or shift-overlap any other tile of the basalt set (checked against all 64, every wrap-around shift).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose basalt sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or neutral mineral grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssps
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssspssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44434444343433334453345434435535
+45434444444434444543454434453443
+54344553444544455434555434443344
+54345444454443444444445345534445
+43453544444453454335533344533454
+34445434453554534455434534443544
+44543443443453354443343454444553
+34444445445453454454545544445434
+34343344354444455543445543353434
+55435335445435435543354344554334
+54544445443444333344544445543335
+45343554334544434535554444433454
+33445553345443344435443544433555
+33533444344345534444334444344543
+44444345443444445354544444535444
+54443545335344553344544434453435
+44444554345455533334444333353344
+34444344344353445455533455343453
+33544534334344454444445454354354
+34454345455344334433445544355434
+44454445545454444454455334344334
+55433443455543344543443534543454
+44434434433344545433345444554354
+53354553354344455434444444354444
+44344543454554455354554334534344
+34454444534445444435453445434554
+44435444354534533355343355443444
+44454344444444344554434334433533
+55445345355443343543335534535544
+54334443455443555543555444454344
+44334543543444455534355435554345
+43454444553454453443545445553345
