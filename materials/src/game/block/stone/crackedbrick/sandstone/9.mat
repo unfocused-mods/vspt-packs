@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/crackedbrick/sandstone/9
+domain = game
+contract = 1.1
+size = 32x32
+rock = sandstone
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest cracked stone brick sandstone, tile 9 of 9 (the 9 numbered tiles are the whole block). WHAT IT IS: despite the folder name it is not fired clay: it is dressed sandstone ashlar in courses with dark recessed joints and cracks drawn across some of the stones, the same masonry as stone brick sandstone. LEGEND: rock = sandstone; s = @rock.body for the stones out to their painted outline including the shaded rims and underside beside a joint, dark flecks and stains; j = @stone.crevice for the dark painted joint channel (channel only, continuous, recessed at height 2); c = @stone.crevice at height 3 for a drawn crack across a stone, one step shallower than the joints, only where a thin dark line is drawn. No @stone.mortar: the sandstone art paints no pale pointing anywhere (case 2 of the family rule); no moss, no green. RELIEF: init --height detail (3-5) for the grain of the stones, joints at 2, cracks at 3, every stone texel beside a joint or crack (eight neighbours, across the tile seam) held at 4. STRENGTH 0.5, as stone brick and aged brick sandstone and the cracked brick andesite. The painted light and dark stay in the colour (f0): no lift, no flatten. IDENTICAL-ART CHECK AND SOURCE: sandstone cracked brick 1-9 are the same nine drawings as cracked brick andesite 1-9 (luminance correlation 0.997 tile for tile: recolours), and 7-9 also correlate 0.99 with aged brick limestone 7-9. Identical art gets identical materials, so the grids start from the andesite sheets (done), and every joint and crack texel was checked against this art (an overlay of the grid on the art, and the luminance of each texel against the median of the stone). Changes from andesite are named in each tile; the general ones are that the doubled rows beside a one-texel channel are stone shade here where the art shows them as shaded stone (tiles 1-3), and cracks that the andesite sheets leave out but the art draws as dark lines (granite cracked brick, a different painting of the same layout, shows them too) are added as c. None of the nine tiles is a shifted crop of another sandstone tile or of a stone brick or aged brick sandstone tile (best correlation 0.44). THIS TILE (block/stone/crackedbrick/sandstone/9): two courses: a top course (rows 0-14) with a vertical at column 8, a lower course (rows 16-30) cut by a dark vertical at columns 20-21, joints along rows 15 and 31 and the left edge. This is the aged brick limestone 9 composition. Joints (j) as the andesite sheet: rows 15 and 31, column 0 (rows 16-30), column 8 (rows 0-14), column 21 (rows 16-30) and column 20 (rows 17-22). Cracks (c, 28 texels): the diagonal from (14,5) down to (11,12) through the top stone and the run along row 18 (columns 17-19) into the column 20 joint, as the andesite sheet (the first reads the same drawing); added because the art draws them (0.3 to 0.7 of the stone median) and the andesite sheet has none: a stroke at column 2, rows 11-13 with (3,13), a vertical at column 14, rows 17-20 with (15,17), and a diagonal from (3,21) to (7,19).
+
+[legend]
+s = @rock.body       # dressed sandstone ashlar faces (rock = sandstone), out to the painted outline including the shaded rim and underside beside a joint
+j = @stone.crevice    # the dark painted joint channel with no pale pointing beside it (channel only, continuous, recessed at height 2)
+c = @stone.crevice    # a crack drawn across a stone (dark line only), one step shallower than the joints, height 3
+
+[surface]
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjjsssscsssssssssssssssss
+ssssssssjjsssscsssssssssssssssss
+ssssssssjsssscssssssssssssssssss
+ssssssssjssssccsssssssssssssssss
+ssssssssjsssccssssssssssssssssss
+ssssssssjssccsssssssssssssssssss
+sscsssssjsscssssssssssssssssssss
+sscsssssjsscssssssssssssssssssss
+ssccssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jssssssssssssssssssssjssssssssss
+jsssssssssssssscssssjjssssssssss
+jssssssssssssscsscccjjssssssssss
+jsssscccsssssscsssssjjssssssssss
+jssscscssssssscsssssjjssssssssss
+jsscssssssssssssssssjjssssssssss
+jsssssssssssssssssssjjssssssssss
+jssssssssssssssssssssjssssssssss
+jssssssssssssssssssssjssssssssss
+jssssssssssssssssssssjssssssssss
+jssssssssssssssssssssjssssssssss
+jssssssssssssssssssssjssssssssss
+jssssssssssssssssssssjssssssssss
+jssssssssssssssssssssjssssssssss
+jssssssssssssssssssssjssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+
+[height]
+44444444244444444444444444444444
+45433444245345435555535535545454
+55434554245455334455333334454545
+45534554245554534333345444545345
+35443444244544444335455555345433
+35354554224334344455444434444445
+35353544224444344335445444444455
+43435454244443444435444333535444
+33445444244443344554444455333453
+44355554244433444444454444445353
+34445554244334434444344333453355
+54344544244344455445544343443345
+54344544244345544434444455545555
+54334444244444444344444555544555
+44444444244444444444444444444444
+22222222222222222222222222222222
+24444444444444444444424444444444
+24545435445344434444224455544444
+24554444443344344333224443433554
+24544333445444344444224444434554
+24443434443444344444224444344534
+24434444444444444554224435434434
+24444445444554544444224444445554
+24444454444434434434424444433354
+24453445443434454445424454334554
+24444344445445444454424454444454
+24444345543434543444424554444554
+24444355543444444444424533554454
+24543455444555444445424555544354
+24444445434444544455424444444544
+24444444444444444444424444444444
+22222222222222222222222222222222

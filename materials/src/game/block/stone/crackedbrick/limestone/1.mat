@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/crackedbrick/limestone/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = limestone
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest cracked stone brick limestone, tile 1 of 3 (the 3 numbered tiles are the whole block). WHAT IT IS: despite the folder name it is not fired clay: it is dressed limestone ashlar, big pale stones in two courses with wide dark recessed joints and thin dark cracks drawn across the stones (the crack lines are the most prominent thing in these three tiles), the same masonry as aged brick limestone (done, rock = limestone, @stone.crevice joints, strength 0.5) without the moss. LEGEND: rock = limestone; s = @rock.body for the stones out to their painted outline, including the shaded rims beside a joint, dark flecks and stains and the lit patches; j = @stone.crevice for the dark painted joint channel (channel only, continuous, recessed at height 2); c = @stone.crevice at height 3 for a drawn crack across a stone, one step shallower than the joints, only where a thin dark line is drawn (a dark patch is stone). No @stone.mortar: nothing pale is painted between the stones (case 2 of the family rule, as the andesite and sandstone cracked brick); no moss, no green. RELIEF: init --height detail (3-5) for the grain of the stones, joints at 2, cracks at 3, every stone texel beside a joint or crack (eight neighbours, across the tile seam) held at 4. STRENGTH 0.5, as aged brick limestone and the other cracked brick sheets (limestone's rock-kinds.tbl 0.7 is for the rough fieldstone face; dressed ashlar is finer and the joints still read at 0.5). The painted light and dark stay in the colour (f0): no lift, no flatten. HOW THE GRID WAS MADE: read by eye on 18x enlargements (the art, a brightened copy and a map of how much darker each texel is than its 5x5 surroundings, as a guide to where thin dark lines lie), with a table of each texel's luminance against the stone median (10 = typical stone, 0 = black) to settle individual texels; joints and cracks were written down as row and column runs and single texels and laid back over the art as boxed outlines to check against the painted lines; no rectangles from a grid and no threshold readout kept as the grid. The joints are dark 2-3 texel bands (the channel is the darkest two rows, 0 to 0.3 of the median; a shaded row each side of it stays stone), so they are two texels wide here, wider than the one-texel channels of the sandstone and andesite tiles. IDENTICAL-ART CHECK: the three tiles are all different from one another and from the other cracked brick blocks, the stone brick limestone and the aged brick limestone tiles (best wrap-around shifted luminance correlation 0.53, a shared composition and not a copy: the stipple and the cracks differ texel by texel), so every reading is from this tile's own art and nothing is carried over. THIS TILE (block/stone/crackedbrick/limestone/1): two courses, a top course (rows 0-13) cut by a vertical at column 17 with a big stone to its left and one to its right, and a lower course (rows 16-29) of a left stone and a pale mound-shaped stone at columns 14-25. Joints (j): the horizontal band at rows 14-15 across the full width, the closing band at rows 30-31 across the seam (row 0 under it is a shaded row, stone), the vertical at column 17 (rows 0-13 and, two wide with column 18, rows 16-19 below the band), the left-edge vertical at column 31 (rows 3-29) and column 0 (rows 12-29), which are the two halves of one joint across the tile seam, and in the lower right the vertical at column 24 (rows 21-28) under the short horizontal at row 22 (columns 24-30). Cracks (c, 58 texels, the main thing in this tile): a diagonal from (3,11) rising to (9,6) with a vertical at column 10 (rows 2-7) above it, forming a peak over the top-left stone; a second diagonal falling from (11,8) to (15,12); a horizontal crack along row 10 and the right-hand stone's run from (21,10) along rows 9-10 to (30,8); a diagonal from (7,20) down to (11,28) with a branch along row 28 (columns 12-16); a diagonal from (13,21) to (16,19) up to the column 17 joint. Unsure: the wide dark corner at columns 0-5 rows 12-14, and the dark patch at (19-21,7-8), are shade and stone; the width of the joint at the left edge (columns 31, 0 and 1 are all dark at rows 12-29; I took 31 and 0 as joint and 1 as shaded stone).
+
+[legend]
+s = @rock.body       # dressed limestone ashlar faces (rock = limestone), out to the painted outline including the shaded rim and underside beside a joint
+j = @stone.crevice    # the dark painted joint channel with no pale pointing beside it (channel only, continuous, recessed at height 2)
+c = @stone.crevice    # a crack drawn across a stone (dark line only), one step shallower than the joints, height 3
+
+[surface]
+sssssssssssssssssjssssssssssssss
+sssssssssssssssssjssssssssssssss
+sssssssssscssssssjssssssssssssss
+sssssssssscssssssjsssssssssssssj
+sssssssssscssssssjsssssssssssssj
+sssssssssscssssssjsssssssssssssj
+sssssssscccssssssjsssssssssssssj
+sssssssccscssssssjsssssssssssssj
+sssssscsssscsssssjsssssssssssscj
+sssscccssssscccssjssssssscccsscj
+ssscccsssssssscssjsssccccsssccsj
+ssscssssssssssscsjsssssssssssssj
+jsssssssssssssscsjsssssssssssssj
+jssssssssssssssssjsssssssssssssj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jssssssssssssssssjjssssssssssssj
+jssssssssssssssssjjssssssssssssj
+jssssssssssssssssjjssssssssssssj
+jssssssssssssssscjsssssssssssssj
+jssssssccsssssscsssssssssssssssj
+jsssssssscsssccsssssssssjssssssj
+jssssssssscsssssssssssssjjjjjjjj
+jssssssssssccsssssssssssjssssssj
+jsssssssssscssssssssssssjssssssj
+jsssssssssscssssssssssssjssssssj
+jsssssssssscssssssssssssjssssssj
+jssssssssscccsssssssssssjssssssj
+jssssssssssccccccsssssssjssssssj
+jssssssssssssssssssssssssssssssj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+
+[height]
+44444444444444444244444444444444
+45444444444444444244444545554455
+44445455443445454244555444555444
+43555445543445554244545334444542
+43555455443454454245455533344442
+43454454443443344245545344534542
+43444444333444344245544554344542
+43344443343444444243354534444442
+45344434444344444244333444444432
+44443334554433344245444443334432
+45433344434444344244433334443342
+44434444343454434244444444544442
+24444355444445434244445553455542
+24444444444444444244444444444442
+22222222222222222222222222222222
+22222222222222222222222222222222
+24444444444444444224444444444442
+24445545455445554224555555555542
+24544344444444344224543433544442
+24454344445445443244445544555342
+24355343344544434445433444555542
+24554444434443344545435424444442
+24455445443444443445454422222222
+24544445344334433443445424444442
+24355354434344544554445424554342
+24444544344344545445444424554342
+24354444444344455443444424544442
+24454544443334444433443424543442
+24355455544333333445434424453442
+24444444444444444444444444444442
+22222222222222222222222222222222
+22222222222222222222222222222222
