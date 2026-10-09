@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/bony/humanbones3
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest bony soil, humanbones3 of 4: dark brown dry earth with old human bone fragments strewn through it (long bones, ribs and joint knobs in cream, beige and lilac-grey) and no other substance. Soil is one body, one entry, @soil.dry (the earth of fertility/medium), strength 0.9 as the other Conquest soils; its relief is the `init --height luma` draft (the art's own light and dark: crumbs and crevices), capped at height 4 so the earth stays under the bones, and the finish does not vary with height. Bones are @creature.bone (r0.55, old porous bone), one finish, each a flat plateau at height 5 inside its painted outline, with the rounded top of a bone (its pale highlight ridge) at 6. How the bone grid was made: I traced every bone by hand from enlargements of this tile (36 px per texel, labelled texel by texel, four quadrants with a two-texel wrapped margin), writing the bone texels row by row as coordinate lists (299 bone texels), not from a luminance mask. A mid-grey texel is bone where it reads as the shaded flank or lower side of a bone whose cream is beside it, and soil where it is an isolated lit crumb or a soil highlight; bones that cross the tile edge continue on the other side. The crowns (91 texels) are the texels where I could see a bone's rounded top, the cream and pale highlight ridge along a bone, picked from the enlargement and listed by coordinate. f0, no lift. Tiles by wrap. humanbones3 is pixel-identical to bony/normal3 (checked: zero differing texels), so the plain-soil batch must carry this sheet's reading exactly.
+
+[legend]
+s = @soil.dry   # the earth, one body: crumbs and crevices differ only in height
+B = @creature.bone   # a bone, inside its painted outline
+
+[surface]
+BBBBBsssssssssssssBBBsssssssssBB
+BBssssssssssssssssBBBBssssssssss
+BBssssssssssssssssBBBBssssssssss
+BBBsssssssssssssssBBBBssssssssss
+BBBsssssssBBBsssssBBBBssssssssss
+sBBssssssBBBsssssBBssBBsssssssss
+sBsssssssBsssssssssssBBBsssssBBs
+sBsssssssssssssssBBsssBBssBssBss
+sBBsssssssBBBBsssBBsssBBssBBBBss
+sBBBsssssBBBBBBssBssssBBBsBBBsss
+sssBsssssBBBBBBsBBBsssBBBsBBBsss
+sssBBssssBBBBBBsBssssssBBsBBBsss
+ssssssssssssssBsssssssBBBsBBBsss
+ssssssssssssssBBssssssBBBsBBBsss
+ssssssssssssssBBBBssssBBssBBBsss
+ssssssssssssBssssBBBsBBBssBBssss
+ssBBBBBssssBBssssBBBsBBsssssssss
+ssBBBBBssssBBsssssssBBsssBssssss
+ssBBBBBsssBBsssssssBBBsBBsssssss
+ssBBBBBssBBssssssssBBBsBBsssssss
+BBsssssssBBssssssBBsssssssssBBBB
+ssssssssBBBBssssssssssssssssBBBB
+sssssssBBBBsssssssssssssssssBBBB
+sssssssBBsBBBsssssssssssssssBBBs
+sssssssssBBBsssssssssssBBsssssss
+sssssssssssssssssssssssBBsssssss
+ssssBBsBBssssssssssssssBBsssssss
+ssssssBBsssssssssssssBBBBsBBssss
+ssssBsssssssssssssssBBBBsBBBssss
+ssssssssssssBsssssBBBBBsssssssss
+BBBBsssssBBBBBBBBBBBBsssssssssss
+BsBBsssssBBBBBBBBBBsssssssssssss
+
+[height]
+55555222222222222365522222333355
+55322333222232233365562222233332
+65222222222332233356652222222333
+55522222222332233356553222222332
+56522232225652222356553322222332
+36532332256622222552255222222332
+26332332252222223333255532222552
+25332232222232223552225532523522
+25532222235555323552225522555522
+25552222356656523632225652555322
+22352222256666526552235652555222
+22255222255655525222233652555322
+22233223222333622222235652565322
+22233223222233653222225662665222
+22333223322223555622225622565222
+22233222222263333655256622652232
+22565552222553233566266223332232
+23655652222553322232653225222223
+22656662336532223225662552222232
+22555552255222223225652653222333
+55333222255222223553322222245655
+43322222655523324332222222245655
+33332336665333332222222224325665
+33322335635553322222222223325552
+22222232255533222222222563322222
+22222323233333222243222553222222
+22235535532232222233222552233222
+22223355322332222222256552652222
+22335332223322323222666525662222
+22223322333263333256665232442222
+55563322355555555566522223222222
+52553222255566666663222222222222
