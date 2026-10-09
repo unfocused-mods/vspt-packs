@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/mudbrick/light1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest mud brick, light1 (texture block/soil/mudbrick/light1): tan raw mud bricks in rough, slightly irregular courses: stepped bed joints that run on one row on the left and the next row on the right (a ribbon one or two texels thick), one-texel vertical joints, and a thicker joint in the lower half where two beds meet. Shares art with light2 and light3 in the lower courses (199 texels of identical neighbourhoods with light2, 108 with light3); those carry the same reading. Substances: b = @clay.raw, the sun-dried raw clay of the brick, one body to each painted brick outline (no tiering by brightness; the mottle of light and dark clods inside a brick is the artist's colour, kept at flatten 0, and its relief grain); m = @clay.raw with roughness 0.92, the mud mortar joint. The joints are painted as dark brown channels of the bricks' own hue with no pale line beside them, so they read as mud of the same stuff, not lime: @clay.raw, not the hue-keyed @stone.mortar and not @stone.crevice, only dustier (r0.92) because they sit deep in shade. The joint is the painted dark channel only, continuous (horizontal beds one or two texels thick, vertical joints one or two wide where the art paints them), and recessed to height 2; the brick row directly above a bed joint is the shaded underside, held at 3, and brick texels beside a vertical joint at most 4; elsewhere the brick grain is init's detail draft (init --height detail: luminance minus its local mean, so the bricks' fine mottle and not their overall light) clamped to 3 to 5. Single dark texels inside a brick are pits in the art, not joints, and stay brick. normal_strength 0.5 as the done clay brick sheets (brick faces: even but textured). No flatten, no lift (contract 1.14). Tiles by wrap. The grid was typed by hand from the 24x enlargement with the luminance digits beside it to find the dark runs: each joint texel was chosen as part of a continuous channel; no code classified the texels, a small renderer only drew my typed joint list and applied the height rules above.
+
+[legend]
+b = @clay.raw        # sun-dried raw clay brick, one body to its painted outline
+m = @clay.raw r0.92  # the mud mortar joint: the same raw clay, painted as a dark channel, recessed and dustier in the shade
+
+[surface]
+bbbbbbbbmbbbbbbbbbbbbbbbbbbbmbbb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+bbmmbbbbbbbbbmbbbbbbbbbbbmmbbbbb
+bbmbbbbbbbbbbmbbbbbbbbbbbmmbbbbb
+bbmbbbbbbbbbbmbbbbbbbbbbbmmbbbbb
+bbmbbbbbbbbbbmbbbbbbbbbbbmmbbbbb
+bmmbbbbbbbbbmmbbbbbbbbbbbmmbbbbb
+mmmmmmmmmmmmmmbbbbbbbbbbbmmbbbbb
+mmmmbbbbbbbbbmmmmmmmmmmmmmmmmmmm
+mbbbbbbbbbbbbbbmmbbbbbbbbbbbbbbm
+mbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+mbbbbbbbbbbbbbbmbbbbbbbbbbbbbbmm
+mbbbbbbbbbbbbbmmbbbbbbbbbbbbbbmm
+mbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+mmmmmmmmmmmmmmmmmmmbmmbbbbbbbbmm
+mbbbbbbmmbbbbbbbbbmmmmmmmmmmmmmm
+bbbbbbbmmmbbbbbbbbbbmbbbbbbmmbbb
+bbbbbbbmmmbbbbbbbbbmbbbbbbbmbbbb
+bbbbbbbbmbbbbbbbbbbmmbbbbbbmbbbb
+bbbbbbbmmbbbbbbbbbbmbbbbbbbmbbbb
+bbbbbbbbmmbbbbbbbbmmbbbbbbmmbbbb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+bbmmmbbbbbbbbmmbbbbbbbbmbbbbbbbb
+bbbmbbbbbbbbbmbbbbbbbbmmbbbbbbbb
+bbbmbbbbbbbbmmbbbbbbbbbmbbbbbbbb
+bbmmmbbbbbbbbmmbbbbbbbbmbbbbbbbb
+bmmmmmmmmmmmmmmmmbbbbbbbbbbbbbbb
+mmbbbbbmmbbbbbmmmmmmmmmmmmmmmmmm
+bbbbbbbmmbbbbbbbbmmmbbbbbbbmmbbb
+bbbbbbbbmbbbbbbbbmmmbbbbbbbmmbbb
+bbbbbbbbmbbbbbbbbmbbbbbbbbbbmbbb
+bbbbbbbmmbbbbbbbbbmbbbbbbbbbmbbb
+
+[height]
+33333333233333333333333333332333
+22222222222222222222222222222222
+54224455555542455455544442234445
+44244455544442455445544442245455
+44245544434442344444454442244445
+43245443354532444454454442244434
+32233333333322454455444442245545
+22222222222222333333333332233333
+22224444544442222222222222222222
+24555555555444422444434445555542
+24455545454555424555545555555532
+24444444444444324455435344434422
+24434444444454224444443334344422
+23333333333333323334334444554532
+22222222222222222223223333333322
+24444442235455444422222222222222
+55545542224445554453244455322445
+44444442224444444442355444424554
+44444453244443444442244445424444
+45445442235445445532445444324445
+33333333223333333322333333223333
+22222222222222222222222222222222
+54222455554442244554453245455555
+54424554554532455555442245545444
+45323444434422344444454244454444
+43222333333332233553544244444454
+32222222222222222333333333333333
+22455542244544222222222222222222
+55554542245445454222455554422455
+54445454245444454222454455422454
+44445453244444454235554434542445
+44445442245444455424554445442454

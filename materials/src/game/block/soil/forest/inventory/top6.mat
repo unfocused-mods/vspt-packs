@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/forest/inventory/top6
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+overlay = true
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest forest-floor inventory top, tile top6 of 7: a continuous olive leaf mat, finer and a little darker than top5, with a few single-texel gaps where the soil shows. Overlay, composited over forest soil (overlay = true): the inventory top of the forest-soil block, a cover of olive dead-leaf litter whose alpha is soft at the edges of each piece; the soil shows through wherever the art is below half of its own peak alpha (the contract's relative coverage threshold, which init applies), and only the litter is authored. Litter is one substance, @plant.litter-dry, the same entry the done forest soil tiles use for their dead-leaf patches (forestsoil31, 32, 42); its roughness steps with relief the way the soil's does (creases r0.84, body r0.78, raised leaf faces r0.72, as turf-base, turf and turf-tip step), no second material. Relief is the art's own local detail (init --overlay --height detail --surface height: the tiers are the fine light and dark of the leaves, not their overall brightness), moved up one step so the litter lies half a texel proud of the host soil at 4 instead of dipping below it; normal_strength 0.9 as the forest soil. No flatten, no lift (contract 1.14): the painted olive stays exactly as drawn. Tiles by wrap. Checked against its six siblings for identical or shifted crops: none (not identical, not shifted), each read from its own art.
+
+[legend]
+a = @plant.litter-dry r0.84   # litter: shaded creases between and under the leaves, lowest, roughest
+b = @plant.litter-dry         # litter: the body of the dead-leaf mat
+c = @plant.litter-dry r0.72   # litter: raised leaf faces and curled edges, a touch smoother
+
+[surface]
+..cbbacbabcbccabbabcab..ccbbbbbb
+bbcbbaabbbbbcbaccbaabbbaabccbbba
+bbbabcabbbbcaabbcbbacbcababcbbca
+bbbbbbbcbbabbbabbcccabb.cccabbbb
+bbbaccbcbbbabacbabcbaaaabccbaabc
+bcbbbabcbbcbccabbaabaabbaacbaabb
+babcabcbbabccbbbaaccccbbbababbcb
+ccbbbbbcbbbbbbbbbbbbbacaaabcbbbb
+babbcbabcbbbbbbcbbbabaccccbbbbcb
+ccaaabaccbbbabacbabbbcccccababbb
+bbaaccabbaabbcbacaabbbabaaaabbaa
+bbbbbcacbabcabbbccbcbcbaababccbb
+baabacaccbbbcbbbbbbbabbbcacccabb
+cabcccabcbacbbbaaaabbbbbbcababbb
+aabacbaabbabbbcbcbcbbbbbcbabaccb
+bbbbcbabbabbbbbbbaacbaaaaabccccb
+cbcccabbbbbbcbbabaacba.ababbccba
+bccabbabcba.abbcacccccccbbbbaaba
+.ababbbccabbcbbbcccbcaabbbcbabbb
+abbbbcaccaababaaabaacaaccbbccabb
+bacbbbaababbbaa..aabcbccabacbaba
+accbbbacbbccaba..ccbbbabbbbbaab.
+ccbabcaaccbcccbbaccaacaababccccb
+caabccaababcccabbcabbccbbbbcbbac
+babbcbbbbbbaaaabcaaabbcbbacabbab
+baabbbbccbbabbcbbcbaaaaabcc....c
+cbabaacabbbbccbbcbcbbbbbbbbbbbbb
+cbbccbcaabbccbbaacbacbcbbbbbbabc
+cbbbaacabbbcbabbbbaacbcbbbcbbcbb
+aaabaaabcbbbabcccbabcbabbbacacbb
+aabacccbcbcbbcccbbcbbbbbcabb.bcc
+ccccccababaaa..bbcccbbbbbbab..bb
+
+[height]
+..65546545656645545645..66555555
+55655445555565466544555445665554
+55545645555644556554656454565564
+55555556554555455666455.66645555
+55546656555454654565444456654456
+56555456556566455445445544654455
+54564565545665554466665554545565
+66555556555555555555546444565555
+54556545655555565554546666555565
+66444546655545465455566666454555
+55446645544556546445554544445544
+55555646545645556656565445456655
+54454646655565555555455564666455
+64566645654655544445555556454555
+44546544554555656565555565454665
+55556545545555555446544444566665
+6566645555556554544654.454556654
+56645545654.45564666666655554454
+.4545556645565556665644555654555
+45555646644545444544644665566455
+546555445455544..445656645465454
+466555465566454..66555455555445.
+66545644665666554664464454566665
+64456644545666455645566555565546
+54556555555444456444556554645545
+544555566554556556544444566....6
+65454464555566556565555555555555
+65566564455665544654656555555456
+65554464555654555544656555655655
+44454445655545666545654555464655
+4454666565655666556555556455.566
+6666664545444..5566655555545..55
