@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/slate/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed slate, side tile 1 of 64 (block/stone/sandwavy/slate/sides/N; a connected-texture set; tiles 2 and 10 to 29 are in the first part, 30 to 64 are parts 2 and 3, which match THIS sheet). THIS SHEET SETS THE LEGEND AND HEADER FOR SLATE'S WAVY SAND. WHAT THE ART IS: the same painting as the done andesite, basalt, phyllite and claystone wavy sand of this number, recoloured to slate's very dark warm grey-brown (16 colours, #0e0d0a to #706a6a, mean luminance 35 of 255 against 63 for andesite's tile 1; luminance correlation with sandwavy/andesite/sides/1 is 0.998, grain for grain), so it is a fine loose sand with wind-blown diagonal streaks of lighter and darker grain running up and to the right at 45 degrees. Smoothed along that direction the streaks join into ripple lines: light crest lines and dark foot lines (the trough along a ripple's lee), 1 to 2 texels wide, 3 to 25 texels long, about 6 texels apart across the rows, several of them leaving the tile and coming back on the opposite edge. LEGEND (parts 2 and 3 match): s = @soil.sand over the whole face, crest, flank and foot alike (f0, no gain, no flatten, no lift, no rock key: the painted light and dark stay colour, the base colour panel is the original, and the very dark mean is slate's own, as the done phyllite, claystone and andesite sheets keep theirs); p = @soil.pebble ONLY on a grain that stands apart from the sand. HOW A STONE WAS TOLD FROM LIT SAND: the sand's lighter rungs are the sand's own colour with the same amount added to all three channels, so they keep its hue: (61,56,51), (79,73,66), and further up the same ramp (112,106,99), (124,119,112) in other tiles, so green minus blue stays 6 or more (6 to 10) at every luminance above 65. A grain of that hue that is merely lighter is a lit grain of sand and stays s, however pale. A stone is a texel that leaves the ramp: blue within 5 of green (green minus blue 5 or less, against 6 or more for the sand), a neutral or pinkish grey, and paler than the populous sand rungs (luminance 65 or more of 255, the sand's own lit rung being 74). Here that is exactly one colour: 706a6a (112,106,106), luminance 107, green minus blue 0, blue over red 0.95 against 0.84 for the sand's lit rung, 4 texels, all of them the L at (22,24), (23,24), (24,24) and (24,25), the palest texels of the tile by far and one object with the shade row under it. Nothing else in the tile is off the ramp. Height 6 (a lit face, luminance 80 or more), flat top, no collar; the dark texels under it are painted shade and keep the grain's height. A pale ramp-hued texel that touches such a grey grain and belongs to the same object is p too (it does not occur on this tile; tiles 11, 15 and 27 use it). @soil.sand-packed is NOT used: no crest is painted as crust or packed sand, and a light streak is a lit ripple crest, not a harder one. @rock.fleck and a rock key are NOT used: loose grains in sand are not rock crystals, and sand keeps sand's matte finish whatever it was ground from. RELIEF: normal_strength 0.5, the low end of the 0.5 to 0.7 sand range and the value of the done wavy sand of the other rocks: the single-texel grain stays on top of the ripples and turns to static from 0.6, while the ripples (two steps high, several texels long) carry themselves at 0.5. HOW THE HEIGHT GRID WAS MADE (every tile of slate's part 1 the same way, each from its own art): it starts from init --height detail on slate's own pixels (luminance minus its local mean in three tiers, 3-4-5: a lighter grain half a texel up, a darker one half a texel down; that is the grain). The ripple lines are then lists of texels, each line a diagonal run of cells that wraps at the tile edge: a crest texel is raised two steps (grain height plus 2, held to 5 or 6) and a foot texel lowered two steps (grain height minus 2, held to 2 or 3); everything between stays the grain; a p texel is its own bump of 5 or 6. I took the lines from the done andesite sheet of the same number (same drawing, correlation 0.998), as a candidate list: the texels that sheet moved off its own init draft, found by recomputing that draft in memory (a viewing aid only; no sheet of another rock was opened for writing), then checked every line against slate's own pixels on 14x enlargements, with the tile smoothed along the 45 degree streak direction beside them (a viewing aid only, never kept): every crest run lies on a light streak and every foot run on a dark one, and the sibling reading was kept whole (nothing dropped or nudged); the line cells are written out in a scratch file and a small painter applied them. No threshold readout is kept as the grid and nothing else was derived from the art by a program. The surface grid is all s but the stone texels. RIPPLE LINES READ ON TILE 1 (row,column of each run's two ends, a run that leaves the tile continues on the opposite edge): crest runs (31,8) to (8,29); (14,10) to (4,21); (22,25) to (12,31); (31,15) to (23,23); (31,16) to (24,23); (31,28) to (25,2); (11,1) to (5,7); (17,12) to (13,16); (5,0) to (3,2); (5,25) to (3,27); foot runs (19,2) to (1,20); (13,13) to (8,20); (30,0) to (26,6); (8,13) to (2,19); (31,25) to (26,29); (31,18) to (27,22); (16,23) to (14,27); (8,1) to (4,4); (31,11) to (29,14). The build's warning about a single finish across the whole texture is deliberate: tile 1 is one sand body and its relief carries the ripples.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose slate sand: crests, flanks and troughs alike
+p = @soil.pebble    # a grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+33435444344444333453344544433355
+43545445444444443342244435555445
+34444445444444544422454444344455
+34644444543444554223444344464345
+36532444543554442243463444653333
+64424546433554422446654446454444
+44243464444453224564344454345555
+44255644445432235654334444444444
+42346543354422466554254443345634
+53364344455234644422354444446444
+43643355542346434244444455564434
+36544354423465332435553355634354
+35444555323565224434445545633356
+44334454244642336445435556343465
+44544442446434565345334464224653
+45545424554334654435544632354644
+44434424444446444443456223456334
+55334255444464333345463354563355
+54422444444445445555465545633444
+44245444445344444455635534644434
+44354444444545434536333433645554
+44454544455544335464443436634444
+34344443544444334633354566335334
+34444344434334356533345663345445
+44554455544545365533456666334445
+34654434535554653345566333344444
+56334423543456533334664333433244
+64342244433463544456632445532443
+43325434544643333566324434423546
+42255445436553233663244454423563
+24444533464422456652455443244654
+34544344653243466523445532456334
