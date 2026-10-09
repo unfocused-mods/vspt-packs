@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/shale/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = shale
+tile = wrap
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = LEGEND AND HEADER FOR THE WHOLE SHALE SIDES SET (set here, in part 1 of 2; part 2 matches it). Conquest's shale rock, side tile 1 of 64 (a connected-texture set, each tile its own painting): a grey-brown, olive-tinged fissile mudrock in thin horizontal laminae, with pale bedding lips (rows 7-9, 14-19 and 28-30 here, the palest at row 8 x 20-28 and row 29 x 5-10), dark partings between the beds, and two small patches of green growth. THE LEGEND: rock = shale, so @rock.body and @rock.top resolve to stone.mudrock and stone.mudrock-worn (r0.90 and r0.85, matte, fine-grained), the same finish claystone has: a = @rock.body at height 3 (groundmass in the shadow of the grain, the dark laminae and the shaded lip under a parting), b = @rock.body at height 4 (the face), c = @rock.top at height 5 (the raised, paler grain of a bed), x = @stone.crevice at height 2 (the dark partings, short cracks and pits), l = @plant.lichen at height 4 (green growth). The same a/b/c/x keys and tiers as claystone, granite, basalt, limestone, sandstone and andesite sides; l is the only addition and appears only where the art is green. Not used: @rock.fleck (shale's fleck role is mudrock again and the art draws no distinct glossy grains). THE STRENGTH: normal_strength 0.7 from the shale row of rock-kinds.tbl (0.7, the same as claystone and limestone): a fine-grained mudrock is smoother than granite but has a lamina grain, so the relief is the art's local detail in three tiers, kept shallow. No flatten: the painted contrast between the pale lips and the dark partings is the texture and stays in the colour. THE JOINTS, texel by texel along the painted seams: only thin, very dark, coherent seams are @stone.crevice. Here: the main parting, which runs the full width and is three rows deep at its darkest (row 21 x 0-19 and x 30-31, row 20 x 8-31, with row 19 x 10-14 and x 21-27 above it where the art darkens that far, and a pale lip left above it at row 20 x 0-7); the single-row dark line at row 30 x 8-25 under the lowest pale bed, which the tile below carries on; the one at row 25 x 14-31, which wraps at the tile edge; the short broken seam at row 6 x 9-15; the seam at row 13 x 8-14 with row 12 x 8-10 above it and the two-texel dark pit at (24-25,13); the broken dashes at row 16 x 6-10 with the ticks at (10,15) and (9,17); and row 1 x 28-31 at the top right. The broad dark beds around them (rows 0-4, row 7 x 0-9, rows 22-24, and the shade beside each parting) are the same rock in shade, so they stay @rock.body, the lowest ones at height 3: a bed is not a gap, and the single dark texels (e.g. (6-7,0), (30-31,3)) are fleck or shade, not cracks. The red-brown dark clump at rows 17-19 x 13-15 is an iron stain, kept as body colour. THE LICHEN: the two clearly green patches, row 10 x 22-31 with (22-23,11), and rows 18-19 x 0-2 with (3,19), are @plant.lichen, flat at height 4 (lichen is barely proud); the olive-grey tints elsewhere are shale colour and stay body. Surface and relief started from init --height detail --surface height, then the partings and lichen were set by hand and the lips under the partings lowered to 3.
+
+[legend]
+a = @rock.body    # groundmass in the shadow of the grain, the dark laminae and the shaded lip beside a parting: lowest tier
+b = @rock.body    # groundmass: the face
+c = @rock.top     # raised, paler grain of a bed, a little worn smooth
+x = @stone.crevice   # the dark bedding partings, the short cracks and pits
+l = @plant.lichen    # green lichen or algal crust lying flat on the rock
+
+[surface]
+aaaaaaaababbbaaabbbbbbccbbbbbbcc
+bbbbbbbbbbbbbbbbbbbbbbbaaabaxxxx
+bbbbcbbbbcbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbabbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbccccccbbbbbbbbbcbbbbbbbbbc
+bbbbbababxxxxxxxbbbbbbbbbbbbbbbb
+aaaaaaaaaabbbccccccccbbbbbbbbbbc
+cccccccccccccccccccccccccccccbbc
+ccccbbbbbabbabaaaaaaaaaaaaaaaaaa
+baaabbbabbbaabbbbbbbballllllllll
+bbbbbbbccbbccccccbcbcbllbcbbbbbb
+bcbbbbcbxxxbcbbbabbbabbccbbcbbbb
+baabaaaaxxxxxxxaaaabbbbaxxaaabbb
+babbcccccbbcbbbbcccccbbbbbbbabaa
+bbbcbabbcbxbccbbbaaaaaabcccccccc
+cbbbcaxxxxxbcccbcbbcbccbbbbcccbc
+ccbcbcbcaxcccbabcccccccccccccbbb
+lllbbbbcccccbaabcccccccbbbbbbbaa
+llllccccccxxxxxbbbbaaxxxxxxxbbaa
+ccccccbaxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxaaaaaaaaaaxx
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbccccc
+babbbbabbccccccbbbcccccccccaaaaa
+ccbcbcbccaaaaaxxxxxxxxxxxxxxxxxx
+ccbccccbbbaaaaaaaaabbbaaaabbbbbb
+bbaaabaaaababbcbccbbbbbccccccccc
+aaaaaabaaccccccccccccccccccccaaa
+bbbbbbcccccccbbbbbbbbbbcbaaaaaaa
+ccccccaaxxxxxxxxxxxxxxxxxxcbccaa
+ccbbacbbbabbccccccccccbcccbcbbcc
+
+[height]
+33333333434443334444445544444455
+44444444444444444444444333432222
+44445444454444444444444444444444
+44444444444444443444444444444444
+44444444444444444444444444444444
+44444455555544444444454444444445
+44444343422222224444444444444444
+33333333334445555555544444444445
+55555555555555555555555555555445
+55554444434434333333333333333333
+43334443444334444444434444444444
+44444445544555555454544445444444
+45444454222454443444344554454444
+43343333222222233334444322333444
+43445555544544445555544444443433
+44454344542455444333333455555555
+54445322222455545445455444455545
+55454545325554345555555555555444
+44444445555543345555555444444433
+44445555552222244443322222224433
+55555543222222222222222222222222
+22222222222222222222333333333322
+33333333333333333333333333333344
+44444444444444444444444444455555
+43444434455555544455555555533333
+55454545533333222222222222222222
+55455554443333333334443333444444
+44333433334344545544444555555555
+33333343355555555555555555555333
+44444455555554444444444543333333
+55555533222222222222222222545533
+55443544434455555555554555454455
