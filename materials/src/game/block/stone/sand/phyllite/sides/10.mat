@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/phyllite/sides/10
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed phyllite, side tile 10 of 64 (block/stone/sand/phyllite/sides/N; a connected-texture set, each tile its own painting); part 1 of 3 (tiles 1, 2, 10 to 29), legend set in sides/1. WHAT THE ART IS: the same drawing as the done sand blocks of this number (luminance correlation of sides/10 with andesite 0.995, basalt 0.996, bauxite 0.992, chalk 0.991, chert 0.995, claystone 0.994, conglomerate 0.992, granite 0.996, limestone 0.996, peridotite 0.997), recoloured to phyllite's grey-brown (mean sRGB about #79756c, luminance spread about 16 of 255, close to the other sands): plain fine loose sand with faint streaks of lighter and darker grain (the lie of wind-blown sand) and, now and then, a pale or grey 1 to 3 texel grain drawn as a small stone. No ripple crests, no crust, no packed or baked sand, no gravel: one body. STONES (p), as (x,y) with x the column and y the row from 0: (8,7) aca99f lum 169 (height 5), (9,7) c1beba lum 190 (height 6), (15,12) b4b3a9 lum 178 (height 6). Each is read from phyllite's own pixels: a texel clearly paler than the grey-brown sand around it (luminance 150 to 201 against a tile mean of 117) and drawn grey or near-grey (chroma well under the sand's about 12 to 17 where it is grey), or a texel beside such a one that belongs to the same grain. Where several sit together (adjacent or diagonal) they are one grain, a lit top with its shade texel beside it. LEFT AS SAND (read by some siblings, but sand-coloured in phyllite's own pixels, or a lone texel with no grain around it): (7,4) 969692 lum 150 read by bas; (8,8) 9f9e93 lum 157 read by bas, con; (9,8) a6a398 lum 163 read by bas, che, con, per. LEGEND, as sides/1 (which set it): s = @soil.sand over the whole face; p = @soil.pebble only on pale or grey grains drawn as distinct small stones, height 5 and 6 on the palest (luminance 170 or more), the sand touching a stone held at 4; normal_strength 0.5; no lift, no rock key, no packed sand. HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down; it carries the faint streaks), edited only at the stones and the sand touching them; the surface grid is all s with the stone texels p, written from my reading of phyllite's pixels (each viewed at 16x beside its siblings' readings, nine done sand blocks marked on it): a texel is p where at least five siblings read it and phyllite's pixel stands out, or two to four do and phyllite's own pixel is clearly pale (luminance 170 or more) or grey, or it is a grey texel attached to a grain they read; no threshold readout is kept as a grid, and no lift was added. The sheet was written into place from my list of stone texels by a small script that only sets those texels to p and applies the 5, 6 and 4 heights above (my decisions, applied; it classified nothing). CHECKED: no tile of phyllite's 64 is the same picture as this one or a shifted crop of it (every tile compared at every offset up to 20 texels with 100 or more overlapping texels; none shares 90 percent of its pixels). Read from phyllite's own pixels.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose phyllite sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssppssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssspssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+55433433445443345554334553345444
+53335444445334445544335554355334
+43355354445355544344443444445534
+53354445443355554333554344335455
+54433445544455443434553344444455
+34543545433443333544533345533454
+35544344444454343544335544544454
+54345444564544434344445544335444
+43443434444344554434354333345354
+33553433333344444445334333543344
+44443544444454444355434535343454
+44444455444554444444434535455455
+43545443334443464434434543344435
+44444453434334444544533543453435
+54443335543435544434445444445434
+54335455434354543334455454445444
+44454454535444433445444543434443
+44453433535544544455534344445444
+44544344444344435554444554444444
+55544455333354335554444444334443
+54354334543455344334433454444444
+43444333343444543433435544345445
+44455553354344433445545544544355
+33444454454354355345445445544434
+53353334544444555334443334545444
+54554354444435434444344445433554
+33345545334455344454445545543443
+43344445435453445433445543444544
+54444354554544344445334333344443
+34453443444444444345443444444444
+33455554345444453334554344544345
+54545533344444434443454454544355

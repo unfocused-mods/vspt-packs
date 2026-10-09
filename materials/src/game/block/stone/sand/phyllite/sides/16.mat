@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/phyllite/sides/16
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed phyllite, side tile 16 of 64 (block/stone/sand/phyllite/sides/N; a connected-texture set, each tile its own painting); part 1 of 3 (tiles 1, 2, 10 to 29), legend set in sides/1. WHAT THE ART IS: the same drawing as the done sand blocks of this number (luminance correlation of sides/16 with andesite 0.994, basalt 0.997, bauxite 0.989, chalk 0.991, chert 0.997, claystone 0.996, conglomerate 0.992, granite 0.996, limestone 0.997, peridotite 0.998), recoloured to phyllite's grey-brown (mean sRGB about #79756c, luminance spread about 19 of 255, close to the other sands): plain fine loose sand with faint streaks of lighter and darker grain (the lie of wind-blown sand) and, now and then, a pale or grey 1 to 3 texel grain drawn as a small stone. No ripple crests, no crust, no packed or baked sand, no gravel: one body. STONES (p), as (x,y) with x the column and y the row from 0: (19,0) b4b3a9 lum 178 (height 6), (19,1) b4b3a9 lum 178 (height 6), (30,1) bab7b0 lum 183 (height 6), (7,4) b4b3ac lum 179 (height 6), (7,5) b0aca6 lum 172 (height 6), (23,8) c3c1bc lum 193 (height 6), (13,9) b3b0a8 lum 176 (height 6), (30,12) c3c1bc lum 193 (height 6), (23,21) c3c1bc lum 193 (height 6), (29,28) bab7b0 lum 183 (height 6), (12,31) b7b4a9 lum 180 (height 6), (31,31) bab7b0 lum 183 (height 6). Each is read from phyllite's own pixels: a texel clearly paler than the grey-brown sand around it (luminance 150 to 201 against a tile mean of 117) and drawn grey or near-grey (chroma well under the sand's about 12 to 17 where it is grey), or a texel beside such a one that belongs to the same grain. Where several sit together (adjacent or diagonal) they are one grain, a lit top with its shade texel beside it. LEFT AS SAND (read by some siblings, but sand-coloured in phyllite's own pixels, or a lone texel with no grain around it): (23,7) 87847d lum 132 read by bas; (30,11) 7f7d77 lum 125 read by bas; (23,20) 87847d lum 132 read by bas; (30,22) b0aca6 lum 172 read by bas. LEGEND, as sides/1 (which set it): s = @soil.sand over the whole face; p = @soil.pebble only on pale or grey grains drawn as distinct small stones, height 5 and 6 on the palest (luminance 170 or more), the sand touching a stone held at 4; normal_strength 0.5; no lift, no rock key, no packed sand. HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down; it carries the faint streaks), edited only at the stones and the sand touching them; the surface grid is all s with the stone texels p, written from my reading of phyllite's pixels (each viewed at 16x beside its siblings' readings, nine done sand blocks marked on it): a texel is p where at least five siblings read it and phyllite's pixel stands out, or two to four do and phyllite's own pixel is clearly pale (luminance 170 or more) or grey, or it is a grey texel attached to a grain they read; no threshold readout is kept as a grid, and no lift was added. The sheet was written into place from my list of stone texels by a small script that only sets those texels to p and applies the 5, 6 and 4 heights above (my decisions, applied; it classified nothing). CHECKED: no tile of phyllite's 64 is the same picture as this one or a shifted crop of it (every tile compared at every offset up to 20 texels with 100 or more overlapping texels; none shares 90 percent of its pixels). Read from phyllite's own pixels.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose phyllite sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssspssssssssssss
+ssssssssssssssssssspssssssssssps
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssspssssssssssssssssssssssss
+ssssssspssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssspssssssss
+ssssssssssssspssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssps
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssspssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssspss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssspssssssssssssssssssp
+
+[height]
+44543343334444433346433443544444
+33543444334545544346433443534464
+44345555443434345444433554344444
+44444544445433334444445455345433
+54444546445344444444353343545335
+34444446444455444543344344544455
+33443344445445444443553354444355
+45444445345543433443434443353454
+34445444345444445444444644454455
+34545344445346454444454445544433
+44543444443544443344443345544335
+44343454444543434535544354533444
+34445553444443445334444544433464
+44344444444435534454334454445444
+44443345444444454454544344545543
+54345444345344544344455334453355
+45445543345455433334344345543355
+44444354333444434455333355344544
+34545434434344554455345444444444
+44453344555345434544434534445535
+44544555444444444453344445444344
+55443433455433344533444643454344
+44434434433334445433454443345454
+34454553454445345335554444444535
+44344543435554554344554345533445
+34544445534454434445443455435454
+45335443444434533555333445335444
+45455434534544344453344434434443
+44545445455543344533335433434644
+54444443344533455533445434354444
+43333443543444555434555434554344
+43554454544464554444455555543346
