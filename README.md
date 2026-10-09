@@ -36,8 +36,10 @@ python tools/vsmat/vsmat.py build block/stone/rock/granite1
                                                   compile the sheet: _n, _m, a de-lit base if needed, a review image
 python tools/vsmat/vsmat.py build --all
 python tools/vsmat/vsmat.py viewer block/stone    the browser viewer for a folder (serve materials/preview/viewer)
-tools/vspt-pack/vspt-pack.exe build pack          build and check the mod: pack/build/conquestpbr/
-tools/vspt-pack/vspt-pack.exe zip pack            and zip it for the Mod DB
+tools/vspt-pack/vspt-pack.exe build pack --with conquest
+                                                  build and check the mod: pack/build/conquestpbr/
+                                                  (--with: Conquest's own textures count, not only the game's)
+pwsh build.ps1 [-Zip]                             all sheets, then the mod (and its zip for the Mod DB)
 ```
 
 Read [docs/sheet-format.md](docs/sheet-format.md) for what a sheet says and
