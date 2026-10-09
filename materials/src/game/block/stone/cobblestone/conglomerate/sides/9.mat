@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/cobblestone/conglomerate/sides/9
+domain = game
+contract = 1.1
+size = 32x32
+rock = conglomerate
+tile = wrap
+normal_strength = 0.75
+tilt = 25
+status = done
+notes = Conquest conglomerate cobblestone, side tile 9 of 16: brown weathered conglomerate cobbles in pale lime mortar: long stones in courses (rows 4-13), a wide band of tall stones (rows 15-21) and rounded stones along the bottom (rows 22-31) with grey, clearly drawn joints. Eight texels in column 0 (rows 3, 4, 15, 22, 23, 26, 27, 28) have alpha under half in Conquest's PNG (a crop artefact); they are '.' in every grid, so they ship as in the art. Two entries: the stone (@rock.body through rock = conglomerate, which resolves to stone.grit, cemented gritty matrix, matte) and the mortar (@stone.mortar). The mortar is traced texel by texel by eye from the pale grey-white joints; it is lighter than the stone, so it is a hue and brightness reading and not a depth reading, and the grey-blue shaded texels the art paints under a stone's lower edge are mortar in shade and count as joint. Dark lower and right edges of the stones, their painted lit tops and the pale flecks inside a stone stay stone and keep their paint (f0); there is no @rock.top (nothing reads as a worn face) and no @stone.crevice (the art draws no dark gap without mortar in it). Mortar sits at height 2, the stones at 3 to 5 from init's --height detail draft, and a stone's lit top row directly under a joint is held at 4 so it does not stand as a lip along the joint. normal_strength 0.75 is conglomerate's own (rock-kinds.tbl) and matches the other cobble sheets, which take the rock's strength and let the joint steps carry the form. No pixel in this tile is identical or shifted-identical to a finished sibling sheet or to another tile of this batch, so every grid is read from its own art.
+
+[legend]
+s = @rock.body       # conglomerate cobbles
+m = @stone.mortar    # pale lime mortar joints
+
+[surface]
+sssssssssssssmsssssssssssssssmms
+ssssssssssssmmmssssssssssssssmms
+ssssssssssmmmmmssssssssssssssmmm
+.mssssssmmmmmmmmmsssssssssssmmmm
+.mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+ssmmmmmmsssssssssmmmmmmmmsssssmm
+ssssmmmmmsssssssssssssmmmsssssss
+ssssmmmssssssssssssssmmmmsssssss
+sssssmssssssssssssssssmmssssssss
+sssssmmsssssssssssssssmmssssssss
+sssssmmsssssssssssssssmmssssssss
+sssssmssssssssssssssssmsssssssss
+sssssmssssssssssssssssmsssssssss
+sssssmmmssssssssssssssmmssssssss
+ssssmmmmmmmmmmmmmmmmmmmmmsssssmm
+.mmmmmmmmmmmmmmmssssssssssssssmm
+mmmmmmmmmmmmmmmmssssssssssssssmm
+ssssssssssssmmssssssssssssssssms
+sssssssssssmmmmsssssssssssssssms
+ssssssssssmmmmmmsssssssssssssmms
+sssssssssmmmmmmmmmmmmmmmmmmmmmms
+ssssssssmmmmmmmmmmmmmmmmmmmmmmmm
+.sssssmmmssssssssssssssmmmssssss
+.mmmmmmmmmsssssssssssssmmssssssm
+mmmmsssmmssssssssssssssmmssssssm
+mmmssssmmssssssssssssssmmssssssm
+.mmssssmmssssssssssssssmmssssssm
+.msssssmmssssssssssssssmsssssssm
+.mmssssmmssssssssssssssmsssssssm
+mmmssssmmmmmssssssssssmmmssssssm
+mssmssmmmmmmmmmmmmmmmmmmmmmmmmmm
+sssmmmmmmmmmmmmmmmmmmsssssssssss
+
+[height]
+33444433333332333334344443333223
+33444444333322233333444544433223
+33444444332222233334444444333222
+.2333333222222222333333333332222
+.2222222222222222222222222222222
+33222222434343333222222224443322
+45332222244444444444442224444334
+44332223444444443344422224444444
+44433233444444444444432244444444
+54433223444444554444432244444444
+44433224444455454444442244455444
+44443243444444444444432444444444
+44443233344444444444332434444444
+34433222333333344333332234443333
+33332222222222222222222223333322
+.2222222222222224444444444554522
+22222222222222224444444445555422
+44444433433322344444444444444323
+34444444333222233333333444443324
+44444444332222223333333333333223
+34444444322222222222222222222224
+33434443222222222222222222222222
+.4444422244444344444443222444344
+.2222222224454444344443224444332
+22224432244444445544443224444332
+22234432234444444555444224444442
+.2234432234444444444443224444432
+.2334332234444444444443243444442
+.2234332233333343333333233333332
+22233332222233333333332223333332
+23323322222222222222222222222222
+44422222222222222222244444444444
