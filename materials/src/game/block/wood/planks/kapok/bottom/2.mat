@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/planks/kapok/bottom/2
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest kapok planks, bottom variant 2 (underside / ceiling view): a lit timber frame (a beam across the top, rows 0-3, and uprights at columns 0-1 and 30-31 that tile into a 4-texel post) around a recessed panel of boards, set off by a dark shadow groove one texel under the beam (row 4) and a groove down each side (columns 2 and 29). One timber, @wood.plank: frame raised one texel (draft grain +1, 4-6), panel recessed one texel (draft grain -1, 2-4); the shadow grooves, the gaps between the boards (rows 10, 21), the butt joints and the panel's own shadow grooves are @wood.plank-gap at height 1, as the pine and birch bottoms have them. The painted shadow inside the grooves (columns 3-4 and 27-28, the row beside each groove) is the artist's AO and stays in the colour (f0). Two butt joints: column 6 in the top board (rows 5-9) and column 25 in the bottom board (rows 22-31, running to the tile edge). One knot, the dark smear at (16-19,25-26) in the bottom board. Knot reading as in the kapok tops: a dark blot at least two texels tall with a halo is @wood.knot at plank height; one-texel-high dark streaks stay plank. No nails, pegs or iron are drawn. Relief is the art's grain (init --height detail, clamped 3-5, then raised or lowered by the form), normal_strength 0.35 as the pine and birch bottoms. Checked against the other planks for identical or shifted art: none of the four kapok bottoms is identical to another or to any top (they are the top boards inside the frame with its shading), so each is read from its own art.
+
+[legend]
+m = @wood.plank-gap # gaps, joints and shadow grooves, low and dark
+b = @wood.plank # planed kapok
+k = @wood.knot # knot
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbmmmmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbmbbbmbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbmbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbmbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbmbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbmbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmmmmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmmmmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbmbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbmbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbmbbbmbb
+bbmbbbbbbbbbbbbbbkkbbbbbbmbbbmbb
+bbmbbbbbbbbbbbbbkkkkbbbbbmbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbmbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbmbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbmbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbmbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbmbbbmbb
+
+[height]
+66666666666666666666666666666666
+66566556555454455556666666666655
+55565656656666656565555555555555
+55555555555555555555444445555555
+44111111111111111111111111111145
+55133313333333333333333333333156
+65133313333333333333333333333156
+65133313333333333333333333333155
+65133414333333333333434444333145
+64133414444444444344434433433145
+65111111111111111111111111111146
+65134343434434343444444344443145
+65133222334433334343444444433155
+65133444432333333233332333333155
+65133334333333333232222233233155
+65133333332333344434333333333156
+65133332233232323333444443333156
+65133334343334343443333444333156
+65133333434333333332333333333155
+65133333332323322233222333333156
+65133344444444444444444444443155
+65111111111111111111111111111156
+65133333333333333332334441333155
+65133333333333444444444431343156
+65133333333333333333322241333156
+64133344332222222222223241333155
+65133223333332222222343341332156
+64143443444443344333443441333155
+64133333333334444444433341333156
+64133444443434333333444441343156
+65123232223222223222223241432145
+64122222222223222333222221222145
