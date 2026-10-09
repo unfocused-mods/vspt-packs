@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/slate/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = slate
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = LEGEND AND HEADER FOR THE WHOLE SLATE SIDES SET (set here, in part 1 of 2; part 2 matches it). Conquest's slate, side tile 1 of 36 (a connected-texture set, each tile its own painting): a fine-grained dark grey-brown metamorphic rock, foliated in thin flat beds that run HORIZONTALLY across this tile (the phyllite set runs steeply; slate's sheets here lie flat). The art is streaked grain: pale and dark beds one or two texels thick, a pale bed at rows 17-18, a dark broad bed at rows 14-16 above it, and a smooth dark band at rows 22-24 across the whole width. THE LEGEND follows phyllite sides/1: rock = slate, so @rock.body and @rock.top resolve through rock-kinds.tbl to stone.slate-face (r0.58) and stone.slate-worn (r0.50): slate's cleavage sheen is already in the finish, so it is a little duller than phyllite and smoother than limestone. b = @rock.body (the stone, height 3 to 5 in a dense grain from the art's local detail, init --height detail), c = @rock.top at height 5 (a raised lamina slab the art draws as a distinct pale sliver bounded by partings, flat topped, worn a little smoother), e = @stone.foliated-edge at height 3 (a PARTING: a thin dark seam where the foliation has split open, r0.63, duller than the cleavage face), x = @stone.crevice at height 2 (the darkest texels of a parting and small black pits). @rock.fleck is not used: its slate role is slate-face again, so it would only repeat b. WHAT IS WHAT, for part 2. A PARTING is a thin, coherent, line-like dark seam you can see as one, traced texel by texel along the painted dark: here the seam on row 4 (x 8-9 and x 15-24, black at (21,4) and (23,4)), the stepped seam on rows 9-10 (x 5-11 on row 9, x 0-5 on row 10), the short seam at rows 11-12 (x 22-28, black at (22,12), (23,12), (25,12)), and the black crack at (3-5,14) with its ends (2,14) and (6,14). A BROAD DARKER BED OR PAINTED SHADE IS BODY, not a parting, however dark: the dark beds at rows 14-16 (x 8-28), the dark rows 30-31 and 0 at the left, the dim shade at rows 25-26, and above all the smooth flat band at rows 22-24, which is three texels thick, grainless, painted as an even dark gradient across the full width and as dark as the other dark beds; it is b at the draft's grain height 4, with only its two blackest texels (1,23) and (2,23) as x (a small black pit). If the team reads that band as an open joint, rows 22-24 are the one place to change to e. c needs structure: the slab at (23-26,13) and (22-29,14) is a pale lamina edge sitting between the dark seam above it (rows 11-12) and the dark bed below (row 15), ending on both sides. The long pale beds at rows 17-18 and 7-8 are NOT c: they are bounded by shade on one side only and grade into the grain on the other, so they are paler body, which is colour. PAINTED SHEEN is colour, not a finish: the bright glints ((4,18), (9,17), (28,17), (24-25,13) apart from the slab) stay b at the grain height. THE STRENGTH: normal_strength 0.5 from the slate row of rock-kinds.tbl, fine relief following the beds in three tiers. No flatten: the painted contrast is kept (contract 1.14). Surface and height started from init --height detail --surface height; the surface was then rewritten by hand (all b, then c, e and x placed texel by texel from the art, applied with a small coordinate-list editor, no thresholds), and the heights of c, e and x set to 5, 3 and 2. No other slate side tile is pixel-identical to this one. RULES FOR PART 2 (the same ones tiles 2-25 of part 1 follow, so the 36 tiles read alike). (1) A PARTING (e) is a dark line one or two texels thick, with lighter beds on both sides, traced texel by texel; a dark run three or more texels thick is body (a broad bed or painted shade), and where a black one-texel core sits inside such shade only the core is e when it clearly reads as a line against the shade (full-width black lines at the tile edge, for example). A black block of three or more texels in both directions is body. This is why the three-texel band on rows 22-24 of this tile is body but two-texel bands on other tiles are e. (2) x (the deepest dark, height 2) is only the black texels (inspect class a) inside a parting, in runs of about five or fewer, and isolated black pits; longer black runs stay e. (3) c (raised, height 5) is a pale one- to three-texel sliver or slab directly against a parting or between a parting and a dark bed, flat topped and the palest texels beside it; a pale bed with no parting at its edge, and every glint, stays b. (4) Grain is untouched: b texels keep the init draft heights, and only c, e, x are set to 5, 3, 2.
+
+[legend]
+b = @rock.body    # the slate itself: fine, dense, foliated groundmass; height 3-5 grain from the art
+c = @rock.top     # raised lamina slab the art draws between two partings, a little worn smooth: height 5, flat topped
+e = @stone.foliated-edge   # a parting: the foliation split open, a thin dark seam, height 3
+x = @stone.crevice   # the deepest dark of a parting, and small black pits: height 2
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbeebbbbbeeeeeexexebbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbeeeeeeebbbbbbbbbbbbbbbbbbbb
+eeeeeebbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbeeeeeebbb
+bbbbbbbbbbbbbbbbbbbbbbxxexeebbbb
+bbbbbbbbbbbbbbbbbbbbbbbccccbbbbb
+bbexxxebbbbbbbbbbbbbbbccccccccbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bxxbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+34443333335544555555555555554334
+54445555545443444555555555555555
+43455555445544443333344333333334
+44555555353435554444444443333333
+44433443334443333333323234544555
+44334444343344444444443344444445
+43434444454444344444444444333333
+55555555555444454434443545443333
+45555544444445555545555555555555
+34333333333344435444444455445544
+33333345444444344554455554443333
+44444445555555444444443333333444
+44555444444455544444442232334455
+33344445445434344454434555545434
+33322233344444444444445555555534
+55444433333333344333334333333334
+44555543344444433333333333445555
+33443555555554554554554555555554
+55555555555544555555555555333333
+54344343343444444444544433434433
+45354334444444444433343545545544
+55554444444544444444445444444443
+43333344443344444444433333334444
+32244444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444555554
+44444554444444444444444433333334
+44444444444443444445555554544334
+44444444445555454454444444445555
+44555545555555545444445455455555
+33444444333333343334334444433334
+34334434333333443333433333333333
