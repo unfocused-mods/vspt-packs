@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/cobblestone/sandstone/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = sandstone
+tile = wrap
+normal_strength = 0.8
+tilt = 25
+status = done
+notes = Legend for all 16 sandstone cobblestone side tiles (set in sides/1; the same keys, strength and heights in every tile): s = the stone, @rock.body through rock = sandstone (stone.grit, matte and gritty; no @rock.top, nothing reads as a worn face, and no @rock.fleck, the art draws no glossy grains); j = @stone.crevice, the dark brown joints and gaps between the stones; m = @stone.mortar, used only in the tiles (6, 10, 13) where the art paints a red-brown thread that is clearly lighter and redder than the black gaps beside it (hue-keyed, as in andesite's brown threads). Heights: crevice 2 (one texel under the stone face), mortar 3 (a struck-back half texel), stones 3-5 from init's --height detail draft, with a stone texel directly beside a joint held at 4 (the painted edge light stays in the colour, f0, and is not a lip). normal_strength 0.8, sandstone's own value in rock-kinds.tbl; the joint steps carry the cobble form. How the joints were made: traced texel by texel by hand from the art, read on a smooth wrap-tiled enlargement beside the per-texel luminance and redness grids, written down as run lists of joint texels and checked with an overlay of the traced texels on the art; no threshold or script produced a grid. Each stone runs to its painted outline including its shaded rim; a joint is only the channel between stones, and dark pits, flecks and stains inside a stone stay stone. Pixels were compared with the 15 siblings and with every other rock's cobblestone (whole tile and wrap-shifted, best match 0.51 luminance correlation, a different drawing): no identical or shifted art, so every tile is read from its own painting. Sides tile 1 of 16, which sets the legend. Rounded and flattish sandstone cobbles of mixed size: a big pale round stone upper middle (cols 10-24, rows 1-10), a long stone upper left (rows 5-9), a large stone in the middle (cols 6-17, rows 12-19) and rounded stones at right and below, in a network of dark brown joints one to three texels wide, widest in the dark pocket at cols 12-16, rows 21-23. Crevice only: the joints are all dark. Unsure: the lower third (rows 24-31), where small stones and joints interlock; a joint texel either way.
+
+[legend]
+s = @rock.body       # sandstone cobbles
+j = @stone.crevice   # dark brown joints and gaps between the cobbles
+
+[surface]
+sjjjjsssssjjjjjjsssssjjjjjjsssss
+jjjjjsssssjjsssssssssjjjjjjsssss
+jjjjsssssjjsssssssssssjjsssjssss
+jjjjjjjjjjjsssssssssssjjsssjjsss
+jjjjjjjjjjjsssssssssssjjsssjjsss
+jjjjsssjjjsssssssssssssjjsjjjjss
+sssssssssjsssssssssssssjjjjjjjjj
+sssssssssjjssssssssssssjjjjsssss
+sssssssssjjsssssssssssssjjssssss
+ssssssssjjjjsssssssssssjjjssssss
+jjjjjjjjjjjjjjjjjjjsssjjjjssssss
+sssjjjjjjjjjjjjjjjjjjjjjjjjsssss
+ssssjjjjjsssssssjjjjssssssjjjjjj
+ssssjjssssssssssssjjssssssjjjjjj
+ssssjjssssssssssssjsssssssjjjjss
+ssssjsssssssssssssjsssssssssjsss
+sssjjssssssssssssjjsssssssssssss
+jjjjjssssssssssssjjjssssssssssss
+jjjjjssssssssssssjjjssssjjjjjjss
+ssssjjsssssssssssjjjjjssjjjjjjjj
+sssssjjjjjjjssssjjjsjjjsssssjjjj
+sssssjjjsjjjjjjjjssssjjjjjjjjsss
+ssssjjssssssjjjjjsssjjjjjjjjssss
+ssssjjssssssjjssssssjjjjjjjsssss
+ssjjjjjsssjjjssssssssjjjjssjjjss
+jjjssjjjjjjjsssssjjjsssjjjssssss
+sssssssjjjjsssssssjjssssjjjjjjss
+sssssssssjjssssssjjjssssjjjjjjjj
+ssssssssjjjjssssjjsssjjjssjjssss
+sssssssssjjjjjjsjjssssssssssssss
+sssssssjjssssssjjsjjssssssssssss
+sssssjjsssssssssjjjjssssssssssss
+
+[height]
+42222445442222224444422222245545
+22222444542244444444422222245444
+22224444422455445444542244424454
+22222222222444444443542245422454
+22222222222445444444442245422454
+22224442224554444454454224222244
+44445554424554344444454222222222
+45554455422454444444344222244444
+55444445422455444454344422455454
+44444444222244444444554222444444
+22222222222222222224442222454544
+44422222222222222222222222244444
+45542222244444442222444444222222
+44442244455554544422454454222222
+44542244444554555424444454222244
+44542454434444345424545444442455
+44422444443333344224544444443555
+22222344444444444222444444444454
+22222455544555444222444422222244
+34442244444454544222224422222222
+44554222222244442224222444442222
+44554222422222222445422222222444
+44442244544422222444222222224444
+44442245544422444454222222244454
+44222224442224555444322224422244
+22244222222245444222444222444444
+44455442222454344422444422222244
+45445444422454454222443322222222
+55444454222244442244422244224433
+45345454422222242244434444444543
+45444432244444322422455544444554
+44444224444444442222444444453433
