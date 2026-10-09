@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/chalk/sides/50
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed chalk, side tile 50 of 64 (block/stone/sand/chalk/sides/N; part 3 of 3, authored to the legend of sides/1, which set it, and of andesite's and basalt's sand, each tile read from its own art). WHAT THE ART IS: the same drawing as andesite's and basalt's sand of this number, recoloured to chalk's pale cream-grey at about 2.5 times their contrast: fine loose sand with faint diagonal streaks of lighter and darker grain, dark single-texel specks, and many clipped near-white texels that are only sand at chalk's contrast. No ripple crests, no crust and no large pebbles. The tile does not duplicate or shift-overlap any other chalk sides tile (checked against all 64, every wrap-around shift). STONES: Two stones, the two basalt and andesite mark: (19,6) with the clipped texel (18,6) beside it, and (6,13) with the clipped texel (6,14) under it. Chalk clips a ring of texels around the second ((5,12) (6,12) (7,12) (5,14)) as well, but they touch the grain only diagonally or one step away and read as the pale sand it sits in, so only the orthogonally joined clipped texel is added to the grain. The pale left side of the tile (a run (1,11) (2,11) (3,11) and a diagonal run (0,14) (1,13) (0,15) (1,15) (2,16)) is a bright patch of the sand's own streak, which the siblings show as sand. LEGEND (identical to sides/1): s = @soil.sand, the whole face, painted light and dark kept as colour (f0, no gain, no lift, no rock key); p = @soil.pebble, only grains the art draws as distinct small stones that stand out from chalk's own sand, each its own small bump. A single clipped texel with no shadow and no sibling reading is a sparkle in the sand and stays s, as in sides/1. @soil.sand-packed and @rock.fleck are not used, for the reasons given in sides/1. The dark specks are darker grains of the same sand and stay s, a half texel down in the relief. RELIEF: normal_strength 0.5, as sides/1 and andesite and basalt sand. The height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down), kept as drawn because it carries the diagonal streaks; no broad lift and no threshold readout. The surface grid is all s with the p texels placed by hand from the reading above, and each p texel's height is set by hand to 5 (6 where a stone has a clear peak, named above). NO LIFT: the paint is left exactly as drawn.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose chalk sand: the whole face, grain, streak and single white specks alike
+p = @soil.pebble    # a near-white grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssppssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssspsssssssssssssssssssssssss
+sssssspsssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+45443343343355455444444434444443
+44455553355554443444454445544554
+55444554355543543454454435554454
+33434434335434544443434444435444
+45543434355343443343343445434444
+35444335545555554355345543344444
+45444355533433445555544544444343
+43354334345333333533444444545454
+44434455534534343343445344445445
+44453344333445455544455554434334
+44445543333455554534354543453433
+45553333444544433444443334455554
+44433555545533334554444344435443
+45533455433344445544445455444334
+55534553333443554434454444444433
+55534333454455433435433444345533
+54543435555544434444344445544433
+44334433534333544554455555534444
+33444434454335444443444453444445
+34445555434554543343433343344544
+34553345444345444444544444344454
+34533344444455345454445445454453
+44543334354343454453444554444454
+45445554555434433455545445444334
+43444445444444445444333344444444
+44533333344545555354443444444345
+34544434445433453334345544434555
+33444554443444333344554544335533
+33543344435444444445454434445433
+44543344545344453545443434555444
+55344455433443444554433455534434
+43344553444443444334455344334434
