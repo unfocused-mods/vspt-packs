@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/bauxite/sides/48
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed bauxite, side tile 48 of 64 (block/stone/sand/bauxite/sides/N; a connected-texture set, each tile its own painting). Legend, strength and header match sides/1 (part 1 of this block; see its notes for the reasons): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no rock key); p = @soil.pebble only for a pale grain the art draws as a distinct small stone; @soil.sand-packed is not used (nothing is drawn as crust or packed sand) and @rock.fleck is not used (a loose grain, not a crystal face). normal_strength 0.5, tile wrap, as sides/1.  STONES (read from this tile's own pixels, 11 texels): r0 c14 bdb198, r0 c21 b5a698, r1 c14 ebd8c3, r1 c21 cebdad, r5 c11 d2bda6, r8 c24 cebdad, r12 c31 bdb198, r21 c24 cebdad, r26 c20 c3ad94, r28 c29 bdb198, r31 c31 cab598. The test applied to every tile of this block: a texel is p when it is grey, white or pink-grey in a way the warm rust sand never is (chroma 0.22 or less, and light enough to read as a grain), or it is a single texel clearly paler than the brightest ordinary grains (luminance 170 or more, or 168 with chroma 0.24 or less), or it belongs to a small pale patch of such texels (touching texels paler than 160, or a grey texel touching a stone, so a grey stone with a dull shadowed half is one stone). The ordinary bright warm tan grains of 150 to 168 luminance and chroma 0.25 or more (such as b1987c, b9a287, ad947f) are sand grains and stay s, as in sides/1. The stone texels are height 5 and the near-white ones 6; the sand around them keeps the detail draft. SIBLINGS: same drawing as andesite's and basalt's sand tile 48 recoloured, so their readings were carried and every grain re-checked against bauxite's pixels (andesite's and basalt's own p readings differ from each other, each from its own art): basalt marks 15 p texels here: ; of its texels, bauxite keeps as s: r5 c10 a68b73, r8 c23 94836f, r12 c30 94836f, r18 c17 a6947f. RELIEF: the height grid came from init --clusters 4 --height detail (fine detail only: a lighter grain a half texel up, a darker one a half texel down, three tiers 3-4-5, as in sides/1 and basalt) and was reviewed against the art in the review image, edited only at the stone texels. The surface grid was written by hand (all s, the texels above as p). No other bauxite tile is pixel-identical to this one or a shifted crop of it.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale mineral grain the art draws as a distinct small stone
+
+[surface]
+sssssssssssssspsssssspssssssssss
+sssssssssssssspsssssspssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssspssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssssp
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssspsssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssspss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssssp
+
+[height]
+33545335444533544434353334453355
+33545435435533645435453343343455
+33444454355433333354433355334454
+44533555345334433444434445545433
+45443444334545444444445444355544
+44445435435533444444443333455435
+44535344433334544544345534454335
+45355454335335334344443444344355
+44445444545345334453444554445455
+33444345534345355544444533454443
+45444444444543543444444333554334
+44454444454433544434455435443355
+33455344544445443453454444533355
+43344444444445345444533445434453
+33554444445454445544555445445553
+55455544445344435544445533455344
+35444344454345444333334344453345
+44444454445343555345543345533443
+54444345434433444534543445444444
+54555344434454343445445453344544
+34444555445544443445334443444344
+44444544454455443544343553345344
+35454533443433445453345533344455
+44445434453443344543355335544444
+44444444544455535533455433543444
+44454455455544544443534345544444
+44444443444344345335533445533444
+44434445434534343535434443433543
+45545455445455434453343544444544
+44435444444544344454345444345334
+44444433544434334543335533554333
+43355354444533544443355454553335
