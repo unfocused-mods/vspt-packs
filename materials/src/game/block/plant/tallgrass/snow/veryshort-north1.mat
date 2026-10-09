@@ -11,7 +11,7 @@ tilt = 25
 # emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
 # emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
 status = done
-notes = Snow-covered tall grass, very short stage, north plane, variant 1 (the denser drawing of the same tuft) (block/plant/tallgrass/snow, 482 covered texels, 134 of them snow). Conquest's art is dormant tan grass blades 1 to 2 texels wide in a 64x64 cutout; some blades are coated grey with frost or snow, and a few blade flats and tips carry white caps of snow. The block draws two crossed planes (north, south) and each plane has two random variants (plain and '1'); every tile of every height shares one legend, one normal_strength and one header with free/eaten-north, which set the legend for all tall grass. Legend: g = @plant.grass-blade for every blade, light and shaded, as the free tiles (the dark texels low in the tuft are blades in shade, not another substance; the roughness and translucency of the blade are the plant's, not the season's). s = @snow.fresh for what is snow in the art: the grey frosted strands (a blade coated in rime keeps its line and shape, and its darker foot is the same strand in shade, so it stays snow) and the white caps. Snow is picked by what it is (a coat on a blade, grey and white against tan), never by brightness: pale tan blades stay grass. Not tinted: tallgrass.json gives climateColorMap and seasonColorMap to the -free states only, so tinted is left out, unlike the free tiles. tile = clamp (a picture that does not repeat). No flatten, no gain: the painted light and dark are kept. Relief: init --height luma --band 3-5 --detrend rows as the free tiles (dark = a blade further back in the tuft, light = a blade in front, one step either side of the surface), with the snow texels raised to at least 5 because snow lies on top of the blade it coats; normal_strength 0.5 as the free tiles (thin blades, shallow facets; the cutout edge is left to alpha, empty neighbours give no bevel). Surface grid: init's 24 colour clusters merged into the two entries (the low-saturation clusters are the snow), then checked against the art on a marked overlay. The build's one-finish note does not apply (two finishes: blade and snow).
+notes = Snow-covered tall grass, very short stage, north plane, variant 1 (the denser drawing of the same tuft) (block/plant/tallgrass/snow, 482 covered texels, 139 of them snow). Conquest's art is dormant tan grass blades 1 to 2 texels wide in a 64x64 cutout; some blades are coated grey with frost or snow, and a few blade flats and tips carry white caps of snow. The block draws two crossed planes (north, south) and each plane has two random variants (plain and '1'); every tile of every height shares one legend, one normal_strength and one header with free/eaten-north, which set the legend for all tall grass. Legend: g = @plant.grass-blade for every blade, light and shaded, as the free tiles (the dark texels low in the tuft are blades in shade, not another substance; the roughness and translucency of the blade are the plant's, not the season's). s = @snow.fresh for what is snow in the art: the grey frosted strands (a blade coated in rime keeps its line and shape, grey in light and in shade; where a strand runs down into the near-black shade at the base of the tuft, that foot is the blade itself and is grass) and the white caps. Snow is picked by what it is (a coat on a blade, grey and white against tan), never by brightness: pale tan blades stay grass. Not tinted: tallgrass.json gives climateColorMap and seasonColorMap to the -free states only, so tinted is left out, unlike the free tiles. tile = clamp (a picture that does not repeat). No flatten, no gain: the painted light and dark are kept. Relief: init --height luma --band 3-5 --detrend rows as the free tiles (dark = a blade further back in the tuft, light = a blade in front, one step either side of the surface), with the snow texels raised to at least 5 because snow lies on top of the blade it coats; normal_strength 0.5 as the free tiles (thin blades, shallow facets; the cutout edge is left to alpha, empty neighbours give no bevel). Surface grid: init's 24 colour clusters merged into the two entries (the low-saturation clusters are the snow), then checked texel by texel against the art (see the check below). The build's one-finish note does not apply (two finishes: blade and snow). Texel-by-texel check (2026-10-10): every covered texel was compared with the enlarged art and its sheet letter; 2 texels changed from s to g, keeping the scaffold height: 2 near-black or dark grey texels that are blades in deep shade or the shaded feet of strands at the base of the tuft (row 62). 7 texels changed from g to s, raised to at least 5: neutral grey frosted-strand texels the cut had left as grass, mostly the tops and ends of strands and pale or shaded grey texels lying between snow texels of one strand (rows 54-62). White caps (near-white texels) and grey frosted strands remain s; tan, pale lit and shaded blades are g.
 
 [legend]
 # key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
@@ -73,15 +73,15 @@ s = @snow.fresh   # snow or rime coating a blade (grey frosted strands, white ca
 ....................s...s.....s.....s..g............s...........
 ........s............s..gs....s...ss...g.........s..s..g........
 ........s......g...g.s...sg..ss..sg.....g.g.....ss..s..g........
-...s.....s.....g.g.ggs.g..sg.s..sggg.g..g.g.....s...gg.g.g.g..ss
-....ss...s....gg..gg.s.g..sgss..sgg.ggg..ggg...s..g..g.gg.gsss..
-.....ss..ss..ggg..gg.sg.ggsg.s.s.g.sggg..ggg.ss.gg...g.gsgsg..g.
-....gsss..s.gg.gg.gg.sg.ggsgsssss.sggg.ggggg..s.g....ggssgg..g.g
-.ggg.gsss.sggg.ggg.ggsg.ggggs.ssgsgg.gggggg.gs.sg..gsssssg..gggg
+...s.....s.....g.g.ggs.g..sg.s..sggg.g..g.g.....s...gs.g.g.g..ss
+....ss...s....gg..gg.s.g..sgss..sgg.ggg..ggg...s..g..s.gg.gsss..
+.....ss..ss..ggg..gg.sg.ggsg.s.s.g.sggg..ggg.ss.gg...s.gsgsg..g.
+....gsss..s.gg.gg.gg.sg.ggsgsssss.sggg.ggggg..s.g....gsssgg..g.g
+.ggg.gsss.sggg.ggg.ggsg.ggsgs.ssssgg.gggggg.gs.sg..gsssssg..gggg
 ..ggg.s.s.s.gggggg.gggg.ggssg.sg.sg...gg.gg.gssgg.ggsss.gg.gg.g.
 ...ggg.ssgsgggggggggggggggsgggsg.gg.ggggg.gggssggggssss.gg.gg.g.
 ....gg.gsg.ggggggggggsggggsgggsggg.ggg.ggggggggg.ggsgggggg.gg.g.
-gg...gg.ss.ggggggggggsggggggggsggg.gggg.ggggssgg.ggsggsggggggggg
+gg...gg.gs.ggggggggggsggggsgggsggg.gggg.ggggssgg.ggsgggggggggggg
 .gg..gg.gsgggggggggggsggg.sgggsggg.gggg.ggggsggg.gg.ggsggggggggg
 
 [height]
@@ -139,13 +139,13 @@ gg...gg.ss.ggggggggggsggggggggsggg.gggg.ggggssgg.ggsggsggggggggg
 ....................5...5.....5.....5..4............5...........
 ........5............5..45....5...55...4.........5..5..4........
 ........5......4...4.5...54..55..54.....4.4.....55..5..4........
-...5.....5.....4.4.445.4..53.5..5433.4..3.3.....5...33.3.4.4..55
-....55...5....34..44.5.4..5455..533.444..433...5..3..3.33.3555..
-.....55..55..434..44.54.4354.5.5.4.5444..433.55.33...3.35353..4.
-....3555..5.44.44.44.54.345455555.5444.33343..5.4....435533..4.4
-.444.3555.5543.444.3454.44345.553535.443334.35.54..4555553..3333
+...5.....5.....4.4.445.4..53.5..5433.4..3.3.....5...35.3.4.4..55
+....55...5....34..44.5.4..5455..533.444..433...5..3..5.33.3555..
+.....55..55..434..44.54.4354.5.5.4.5444..433.55.33...5.35353..4.
+....3555..5.44.44.44.54.345455555.5444.33343..5.4....455533..4.4
+.444.3555.5543.444.3454.44545.555535.443334.35.54..4555553..3333
 ..444.5.5.5.433445.3534.45554.53.54...44.33.35553.35555.43.53.3.
 ...443.5545543334344534453544353.43.44344.3435533335555.43.53.4.
 ....33.354.44343444535553454435344.554.333344353.335343443.43.4.
-44...35.55.44343445535534434345533.4354.34345533.435345443443334
+44...35.35.44343445535534454345533.4354.34345533.435343443443334
 .44..34.35344334345535534.54345534.4344.53435433.44.345453443334
