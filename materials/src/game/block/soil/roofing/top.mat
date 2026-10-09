@@ -1,0 +1,91 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/roofing/top
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = block/soil/roofing/top: Conquest sod roof, texture key "top" (shape roofing/ridge sod-free elements top6, top0, top1, top2: the north face of the ridge pole is the round disc, its sides are the board strip). Two things in one picture, drawn apart: (1) LEFT, a roundish disc 13 texels across (columns 0-12, rows 1-12): the cut END of a round timber, tan end grain with a one-texel dark grey weathered rim; (2) RIGHT, columns 19-31 rows 0-30, the board strip of ridge3, pixel for pixel (403 of 403 texels), so it carries ridge3's reading exactly (boards @wood.raw b, joints @wood.plank-gap g at columns 19 and 25, moss @plant.moss m in the olive runs; see ridge1 notes for the reasons). DISC: e = @wood.end-grain (r0.88), the cut wood; the painted lit centre and shaded edges inside it stay colour; r = @wood.bark, the one-texel rim that is grey where the wood inside is tan (warmth 8 against 10-54 inside), it stands one step proud of the cut face (height 5); c = @wood.plank-gap, the three-texel dark line at column 7 rows 5-7, read as a drying check (a radial crack in the end grain), height 2: unsure, it could also be a painted shade, but it is darker and less warm than the wood around it and runs radially from the centre. No growth rings are drawn, so none are invented. The four stray low-alpha texels along the top edge (alpha under half) are empty. normal_strength 0.5 as the ridge strips, tile = clamp, init --height detail with end-grain texels clamped to 3 to 5. No flatten, no lift.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+b = @wood.raw        # weathered grey board faces: grain streaks, light and dark painted colour only
+g = @wood.plank-gap  # the joint between two boards: dark, earthy brown, recessed
+m = @plant.moss      # moss growing in the joint: the olive-yellow runs, opaque matte mat, sits in the joint
+e = @wood.end-grain  # the cut end of the round timber: tan end grain, painted light centre and shaded edge kept as colour
+r = @wood.bark       # the thin weathered rim round the cut end, grey, one texel
+c = @wood.plank-gap  # a drying check: short dark radial crack in the end grain
+
+[surface]
+...................gbbbbbgbbbbbb
+.rrrrrrrrrrr.......gbbbbbgbbbbbb
+reeeeeeeeeeer......gbbbbbgbbbbbb
+reeeeeeeeeeer......mbbbbbmbbbbbb
+reeeeeeeeeeer......mbbbbbmbbbbbb
+reeeeeeceeeer......mbbbbbmbbbbbb
+reeeeeeceeeer......mbbbbbmbbbbbb
+reeeeeeceeeer......mbbbbbmbbbbbb
+reeeeeeeeeeer......mbbbbbmbbbbbb
+reeeeeeeeeeer......mbbbbbmbbbbbb
+reeeeeeeeeeer......gbbbbbgbbbbbb
+reeeeeeeeeeer......gbbbbbgbbbbbb
+.rrrrrrrrrrr.......gbbbbbgbbbbbb
+...................gbbbbbgbbbbbb
+...................mbbbbbgbbbbbb
+...................mbbbbbmbbbbbb
+...................mbbbbbmbbbbbb
+...................gbbbbbmbbbbbb
+...................gbbbbbgbbbbbb
+...................gbbbbbgbbbbbb
+...................mbbbbbgbbbbbb
+...................mbbbbbgbbbbbb
+...................mbbbbbmbbbbbb
+...................mbbbbbmbbbbbb
+...................mbbbbbmbbbbbb
+...................mbbbbbmbbbbbb
+...................mbbbbbmbbbbbb
+...................gbbbbbmbbbbbb
+...................gbbbbbmbbbbbb
+...................gbbbbbgbbbbbb
+...................gbbbbbgbbbbbb
+................................
+
+[height]
+...................2445442445443
+.55555555555.......2445432445543
+5433335543335......2445442445444
+5444555555435......3345543445444
+5354455555545......3345433445444
+5545555234455......3355333345444
+5455555245555......3345433345444
+5445543254545......3345433345444
+5354535535535......3355443335444
+5344455354535......3355443445444
+5345544454435......2345442445533
+5443345533345......2455542445533
+.55555555555.......2445442355543
+...................2345442355444
+...................3445442345444
+...................3445543345434
+...................3445443345434
+...................2445533345533
+...................2444542345443
+...................2445542345544
+...................3445542345434
+...................3355432355434
+...................3345543345444
+...................3355433355444
+...................3345433355444
+...................3355433345444
+...................3345433345434
+...................2345533345434
+...................2445433445434
+...................2345432345434
+...................2345442445544
+................................

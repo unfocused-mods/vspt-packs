@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/sludgygravel1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = block/soil/sludgygravel1: Conquest sludgy gravel, the ground block of wet gravel in sludge (blocktype sludgygravel, blockmaterial Soil, uses block/soil/sludgygravel; the numbered tiles are Conquest's alternates of it). What it is: a dark red-brown wet sludge (mud) peppered with small pale tan and grey stones and grit, each one to four texels, no large stones, no sprigs, no moss, no cracks drawn. Shape as the done wet dirty gravel sheets (stone/dirtygravel/wet/plain1) and muddygravel (soil/muddygravel): one earth body plus small stones. LEGEND: e = @soil.clay-wet (r0.45, the wettest earth entry soil.txt has, 'wet raw clay'), the sludge, one body, the painted dark brown kept as colour, f0, no lift; p = @soil.pebble (r0.70), every small stone, each its own bump. The sludge is the wettest entry on purpose (coordinator's instruction: sludge is wetter than the muddy gravel, which took @soil.damp r0.80 because its art shows no wet sheen); if this reads too glossy in game the one-line fix is e = @soil.damp, as muddygravel. RELIEF: init --height luma (the art is loose and lumpy: dark texels are shadow gaps between crumbs, pale ones are raised stones, so luma is the right draft here, as in muddygravel), the sludge clamped to heights 2 to 4 so its crumbs and shadow gaps stay as drawn, pebbles 5 (6 where all four neighbours are pebble); normal_strength 0.9 as the soil reference, tile = wrap. HOW THE GRID WAS MADE: a contrast aid only listed where a pale or grey chip might be; every candidate was then judged one by one on a 30x enlargement and kept as @soil.pebble only if it reads as a stone or chip drawn in the sludge (a pale tan, cream or grey spot with a shape, one texel or more). The rest, and the whole aid output, went back to sludge: single mid-tone texels no lighter than the mud's own medium crumbs, and dark grey texels (shadow, not stone). The kept pebbles are the p texels of the [surface] grid below, one hand-judged list per tile. In the repainted (grey) interiors of tiles 4-6 the candidates I kept are those that read as a light grey or tan chip beside the mud, in practice the lighter ones (lighter than roughly 110 on a 0-255 grey scale, singles only if lighter than 120); that cut was applied after looking, not before, and the dark grey clusters stay sludge.  TILE sludgygravel1: the same painting as sludgygravel, 4 percent darker with a few texels nudged by up to 13 levels (luminance correlation 1.00), so it carries sludgygravel's kept pebbles exactly (identical art, identical material); heights come from its own luma draft. 104 pebble texels.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+e = @soil.clay-wet   # the sludge: wet dark red-brown mud between the stones, one body, wettest soil entry
+p = @soil.pebble     # small tan, cream and grey stones and grit set in the sludge, each its own bump
+
+[surface]
+eeeeepeeeeeeeeeeeeeeeeeeepeeeeee
+ppeepeeeeeeeeeeeepeeeeeeeeeeeeee
+ppeepeeeeeeeeeeeeeeeeeeeeeeeeppe
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeppe
+eeeeeeeppeeeeeeeeeeeeeeeeeeeeepe
+eeeeepeeeeeeepeeeepeeeeeeeeeeeee
+epeeeeeeeepeeeppeeeeeeeeeeeeeeee
+eppeepeeeeeeeeeeeeeepeeeeeepeeee
+eeeeeeeeeeeeeeeeeeeeeeeepeepeeee
+eeeeeeeeeeeeeeeeeepeeeeeeepeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeepeeeeeeeeeeeeeeeeeeeeeeee
+peeeeeeeeeeeeeeeeeeepeeeeeeeepee
+eeeeeeeeepeeeeeeeeeepeepeeeepepe
+eeeeeepeeeeeeeeeeeeeeeepeeeeeeee
+eeeeeeepeeeeeepeeeeeeeeepeeeeeee
+eeeeeeeeeeeeeeeeeeeeeepeeeeeeeee
+peeeeeeeeepeeeeeeeeeeepeeeeeeeee
+eeeeeeeppeeeppeeeepeeeeeeeeeeeee
+eeppeeeeeeeeppeeeeeeeeeeeeeeeeee
+eepeeeeeeeeeeeeeeeeeeeeepeeeeeee
+eppeeeeeeeeeeeeeeeeeeeepeeeeeeee
+eeeeeeeeeeeeepeeeeeepeeeeeppeeee
+eeeeeeeeeeeeepeeeeeeeeeeeeeeeeee
+eeeeeeeeeppeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeepeeeeppeeeeeeeeeee
+eeeeppeeeeeeeeeeeeeeeeepeeepeeee
+eeeeepeeeeeeeeeeeeeeeeeeeeeppeee
+eeepeeeeeeepeeeeeeeeeeeeeeepeepe
+eeepeeeepeepepeeepppeeeepeeeeeee
+eeeepeeeeeeeepeeeeeeepeepeeeeeee
+eeeeeeepeepeppeeeeeeepeeeepepeee
+
+[height]
+23332522232332332332222235332222
+55235323222242333532222223322223
+55235222222233223222222222222553
+22343232222224422222224222222552
+32234225523322222232222223224352
+22334532223425222252232222222243
+25223222225223552223223223422323
+35522533222232222222522322353232
+22222322232222223223222252252333
+33223222222223223253322223523322
+33222222222222322322222432333232
+22232225222232332232222322332222
+53223223222233332222533223332522
+23222222252222222222522522245252
+22222353233223332222222533332323
+22222235233223532222322252332232
+22232222332222322322235322324232
+53223222235222222322235324323322
+32222225522255222253322233222332
+32552222222255222332222322343223
+32532222223222222222222353333223
+25532222233222322323322533332232
+23322222224235222223522232552223
+23222222223235222322222222232333
+22222222255233322333222222222333
+22233322322233522235522222222222
+32225533332324222232222532352232
+22323522223223222222222233255223
+23453422222522222222222222253252
+22354222523525222555322252222322
+22335222333235323222252252232223
+22222235345355324222252222535222

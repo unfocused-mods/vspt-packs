@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/roofing/grasstop/6
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.6
+tilt = 25
+tinted = true
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = block/soil/roofing/grasstop/6: Conquest sod roof grass top, texture key shingle1 of the slanted sod roof (blocktype slantedroofing sod; the game picks one of the seven grasstop tiles per face). What it is: the turf laid on the roof's slope, an OPAQUE 32x32 mat of grass seen from above, drawn as grey-scale with pastel pink, green and lilac speckle. The shape sets climateColorMap climatePlantTint and seasonColorMap seasonalGrass on these elements, so tinted = true: the game multiplies it by the climate and season tint and the painting only gives light and dark. READ: dense one-texel speckle; no blade, tuft outline or crease is drawn. The only shapes in it are a few near-white dabs of two or more connected texels. LEGEND (a mat, as grasscoverage normal-top and the forest overlays; not blades, so no translucency): b = @plant.turf (r0.78), the mat, every texel not listed below, one finish; t = @plant.turf-tip (r0.66), height 5, only on the near-white dabs listed by hand. No @plant.turf-base: no crease is drawn (the dark texels are single speckle with no shape), so nothing is a base. Relief: init --height detail grain (the art's local luminance contrast in even tiers), body clamped to 3-5, strength 0.6 as the grass-mat family, tile = wrap (the roof slope is a continuous face). No flatten, no lift. HOW THE GRID WAS MADE: by hand, read on a 24x enlargement of the plain art; an earlier pass that took every locally bright or dark block from a contrast aid was thrown away. The texel lists were typed from the enlargement (a contrast listing was used only to read their exact coordinates). TILE 6 of 7: 13 tip texels in two pale dabs: (16-18,8-10) and (23-25,17-19). All other texels, 1011, are body.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+b = @plant.turf      # the grass mat: every texel not listed, one finish
+t = @plant.turf-tip  # a painted near-white dab, a sunlit tuft top standing proud
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbtbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbtttbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbtttbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbtbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbtttbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbttbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+45454533455335434445454455555443
+34545444444434535454544355455354
+35545345444355345353343453344535
+45354345535354445454435553433443
+35435445453554445345343434544534
+54335444543354435344444445545334
+54345444453444444545544445454445
+34554444453343433445434453445354
+34534534444554434535354544344335
+35434345534354435553345444444445
+45353345543445445554345344454435
+33443455433344435433335443344454
+34554443344434343434354543544555
+34543433444543443344544544444344
+34434444554455454444433554444354
+33434535535455434554434444445344
+33443544534434343534445334443454
+44445344534544445333454355344343
+44455435543544455343343555354433
+54444344543443434453444554444345
+44445344333543444554344543334545
+54444453444453454433435433534544
+34344444354443444535443534544545
+44434453553444544534544534534534
+45444434554335445535434535533544
+54344443543545434544434534544444
+44344543333535534444344434553444
+53454544334544544444545453543443
+53453435555444443334443444454434
+53453445445453445444444454544444
+44443353333443444554344334443444
+43344453433443444443335333434444
