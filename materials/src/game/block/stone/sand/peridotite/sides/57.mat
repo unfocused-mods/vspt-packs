@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/peridotite/sides/57
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed peridotite, side tile 57 of 64 (block/stone/sand/peridotite/sides/N; a connected-texture set, each tile its own painting); part 3 of 3 (tiles 5 to 9 and 50 to 64), legend set in sides/1 of this block (part 1) and matched here. WHAT THE ART IS: the same drawing as the done sand blocks of this number (luminance correlation of sides/57 with andesite 0.998, basalt 0.998, bauxite 0.997, chalk 0.996, chert 0.996, claystone 0.996, conglomerate 0.997, granite 0.997), recoloured to peridotite's dark olive grey-brown (mean sRGB about #666053, tile mean luminance 94 of 255): plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand), dark single-texel specks and, now and then, a pale or grey 1 to 3 texel grain drawn as a small stone. No ripple crests, no crust, no packed or baked sand, no gravel: one body. STONES (p), written as (column,row): (16,28) 9b958e. Each is read from peridotite's own pixels, one at a time: a texel paler than the olive sand around it (luminance 148 to 148 against a tile mean of 94) and drawn grey or pink-grey (chroma under the sand's), or a texel beside such a one that belongs to the same grain. What is drawn here: one faint stone: a pale grey-tan grain at (16,28). ALSO PALE (luminance 1.4 or more times the tile mean) BUT TAN LIKE THE SAND AND READ BY NO SIBLING, so kept s: (13,31) 948c7c, (1,26) 948c7c, (0,26) 948c7c. LEGEND (the same as sides/1 of peridotite and the done sand blocks): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no flatten, no lift, no rock key); p = @soil.pebble only on pale or grey grains the art draws as distinct small stones, each texel its own small bump (height 5; height 6 on a texel of luminance 165 or more, as sides/1; the sand touching a stone, all eight neighbours wrapping at the tile edge, held at 4 so the stone stands out of a flat collar). @soil.sand-packed is not used (nothing is drawn as packed or crusted) and @rock.fleck is not used (loose grains in sand, not crystal faces in a rock). RELIEF: normal_strength 0.5, as sides/1 (the low end of the sand range; single-texel grain reads as static at 0.6 and above). HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down; it carries the faint streaks), edited only at the stones and the sand touching them; the surface grid is all s with the stone texels p. I read the stones from peridotite's pixels against the eight done siblings of this number (a texel is p where at least five of them read it and peridotite's pixel stands out, or four to two do and peridotite's own pixel is clearly pale and grey, or it is a grey texel attached to a grain they read), looking at each grain enlarged beside basalt's art; the coordinates above are my reading, and a small editor script only wrote those coordinates into the grids (p, the heights 5 and 6, the collar of 4); it chose nothing. No threshold readout is kept as a grid and no lift was added. CHECKED: no tile of peridotite's 64 has the same pixels as this one or as a shifted crop of it (compared at every offset up to 20 texels with 100 or more overlapping texels; the most identical texels at any offset was 7.5 percent, chance level).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose peridotite sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssspsssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+35533543454545435345534544545555
+35554534454555545455545453443344
+45333444434444455445444533335433
+44434445444343344343344334454444
+54353334555444445444544554454344
+33445445454344354344334444445544
+33543334444344454444445543434454
+45533545534354444344554443344534
+43455544443454454454333444545333
+43444334554544544444534544544345
+43533334544343454435553454545445
+35444355433334543444354443443444
+35334545334455443444355443434344
+45344443455454444453345433445443
+44454334545344355454444433444445
+45444334554354345444444445444543
+35434434343544434444334434455443
+55434355334554444444434444443443
+45353445444445534355544454454445
+44344544345535353345445554344445
+43444454454333445434444435433543
+33444533455444444343434454333553
+34454443344453444543445455433455
+34553354444335543544445445554454
+43344454534444434535444433445553
+45544435434444544433443535543454
+55334345335544443335534445533333
+53344344335543444455444344543543
+43434543445534345443444543554553
+55555444454344344433344544544534
+34455433544443345433544443455344
+33543454553335333333444544443344

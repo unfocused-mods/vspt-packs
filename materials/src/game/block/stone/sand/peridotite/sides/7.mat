@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/peridotite/sides/7
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed peridotite, side tile 7 of 64 (block/stone/sand/peridotite/sides/N; a connected-texture set, each tile its own painting); part 3 of 3 (tiles 5 to 9 and 50 to 64), legend set in sides/1 of this block (part 1) and matched here. WHAT THE ART IS: the same drawing as the done sand blocks of this number (luminance correlation of sides/7 with andesite 0.991, basalt 0.998, bauxite 0.990, chalk 0.981, chert 0.997, claystone 0.997, conglomerate 0.997, granite 0.997), recoloured to peridotite's dark olive grey-brown (mean sRGB about #676154, tile mean luminance 95 of 255): plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand), dark single-texel specks and, now and then, a pale or grey 1 to 3 texel grain drawn as a small stone. No ripple crests, no crust, no packed or baked sand, no gravel: one body. STONES (p), written as (column,row): (25,1) aeaca7 (height 6), (23,21) a09b8e, (24,22) 8e8b8b, (23,23) c7c7c0 (height 6), (24,23) c9c9c9 (height 6). Each is read from peridotite's own pixels, one at a time: a texel paler than the olive sand around it (luminance 140 to 201 against a tile mean of 95) and drawn grey or pink-grey (chroma under the sand's), or a texel beside such a one that belongs to the same grain. What is drawn here: a pale grey-white grain at (25,1) with a dark shadow texel under it at (25,2) that stays s; and a diagonal cluster at columns 23 and 24, rows 21 to 23: a pale pink-grey grain (23,21), a neutral-grey one (24,22) and two near-white ones side by side at (23,23) and (24,23). LEFT AS SAND (read by only some siblings and judged against peridotite's own pixels: not pale and grey enough to be a stone, or only streak-light): (13,14) 8b8576 read by cha; (14,14) 9d9585 read by and,cha; (12,15) 938b79 read by cha; (13,15) 938b79 read by cha; (22,21) 948c7e read by cha. ALSO PALE (luminance 1.4 or more times the tile mean) BUT TAN LIKE THE SAND AND READ BY NO SIBLING, so kept s: (18,26) 979486, (31,31) 948c7e, (16,29) 938b79, (9,21) 938b79, (6,11) 938b79, (5,11) 938b79. LEGEND (the same as sides/1 of peridotite and the done sand blocks): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no flatten, no lift, no rock key); p = @soil.pebble only on pale or grey grains the art draws as distinct small stones, each texel its own small bump (height 5; height 6 on a texel of luminance 165 or more, as sides/1; the sand touching a stone, all eight neighbours wrapping at the tile edge, held at 4 so the stone stands out of a flat collar). @soil.sand-packed is not used (nothing is drawn as packed or crusted) and @rock.fleck is not used (loose grains in sand, not crystal faces in a rock). RELIEF: normal_strength 0.5, as sides/1 (the low end of the sand range; single-texel grain reads as static at 0.6 and above). HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down; it carries the faint streaks), edited only at the stones and the sand touching them; the surface grid is all s with the stone texels p. I read the stones from peridotite's pixels against the eight done siblings of this number (a texel is p where at least five of them read it and peridotite's pixel stands out, or four to two do and peridotite's own pixel is clearly pale and grey, or it is a grey texel attached to a grain they read), looking at each grain enlarged beside basalt's art; the coordinates above are my reading, and a small editor script only wrote those coordinates into the grids (p, the heights 5 and 6, the collar of 4); it chose nothing. No threshold readout is kept as a grid and no lift was added. CHECKED: no tile of peridotite's 64 has the same pixels as this one or as a shifted crop of it (compared at every offset up to 20 texels with 100 or more overlapping texels; the most identical texels at any offset was 6.9 percent, chance level).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose peridotite sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssspssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssspssssssss
+sssssssssssssssssssssssspsssssss
+sssssssssssssssssssssssppsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44544433334433444434445444434544
+45443443344444333445444446444444
+45333454454444455444333444453443
+54345535454444554335444344535344
+45554354444444454335544444543444
+43455443433444443445544454443553
+34433344434455434553434455444553
+45544555445544344444344444444434
+44533454345334344553455443455443
+45333434454445545545345455444533
+55554545433454343354433435553344
+54543553334554443444444355433454
+44433544445333334534544554433455
+54334533454333355454344434344544
+54443444444345544444444444345543
+43434454444355434445453434453335
+43344545444433333345434434454544
+55454443345534335455344455334544
+45454334344454554543433345443434
+43344345553444453434434533455534
+44554345354444544444444444455433
+45543455455443444443334544344344
+44344444354334435334544454344544
+44344444344443454345534664454544
+44354343455344543345544444334444
+44454455543544453434543335344453
+53455455344455434553345455344344
+54443433344544344553353443334533
+55544445455434455533344443335534
+44444345553435455434554444454333
+43444445544444544334444334554334
+43445555445545555435545445543355
