@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/shale/verticals/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = shale
+tile = wrap
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = LEGEND AND HEADER FOR THE WHOLE SHALE VERTICALS SET (set here, in part 1 of 2; part 2 matches it), and the same legend and strength as shale/sides (sides/1 gives its reasons; claystone/verticals/1 is the model for a verticals set). Conquest's shale on vertical runs, tile 1 of 64: the same grey-brown, olive-tinged mudrock as the sides, but painted as rounded blocks and slabs with dark curved joints between them instead of flat laminae; the drawings of this set differ tile to tile in where the blocks and joints fall, never in the rock. THE LEGEND: rock = shale, so @rock.body and @rock.top resolve to stone.mudrock and stone.mudrock-worn (r0.90 and r0.85, matte), the claystone finish: a = @rock.body at height 3 (groundmass in the shadow of the grain), b = @rock.body at height 4 (the face of a block), c = @rock.top at height 5 (the raised, paler grain of a block face), x = @stone.crevice at height 2 (the dark joints, short cracks and pits), l = @plant.lichen at height 4 (green or yellow-green crust, only where the art is that colour). Same a/b/c/x/l keys and tiers as sides, so a wall mixing both cuts reads as one rock. Not used: @rock.fleck (the art draws no distinct glossy grains; its pale pricks are painted light on a block face, kept in colour). THE STRENGTH: normal_strength 0.7 like the sides (shale row of rock-kinds.tbl); no flatten, because the painted pale face against dark joint is the texture. THE JOINTS, texel by texel along the painted seams: only the thin, very dark, coherent runs are @stone.crevice. Here: the curved joint at the top (rows 1-5 x 12-17), the dark pocket beside the lichen (rows 9-12 x 11-15), the joint that leaves it at rows 12-14 x 19-23 and runs down the right side (x 22-26, rows 15-31) with its bulge at rows 18-19, the vertical joint at the bottom (x 11-16, rows 21-31), the dark pocket at the right edge (rows 4-8 x 25-30), the short crack at row 15 x 0-3 and the two-texel pit at (10-11,19). The broad dark areas between them (the shaded bands at rows 0-6 x 0-9 and rows 22-24 x 15-23) are the same rock in shade, so they stay @rock.body, the darkest at height 3: a bed is not a gap, and single dark texels (e.g. (18,11), (12,7), (3,13)) are shade or fleck, not cracks. THE LICHEN: the yellow-green crust at rows 9-12 x 15-20 with its darker olive fringe, and the two small yellow dot pairs at x 21 and 23, rows 18-19, are @plant.lichen, flat at height 4; olive-grey tints elsewhere are shale colour. HOW THE GRIDS WERE MADE: started from init --height detail --surface height (the height grain follows the painted detail), then the joints, pits and lichen were chosen by eye from the art, the lum grid and a listing of the dark runs per row, and set texel by texel at height 2 (crevice) and 4 (lichen); the remaining a/b/c tiers are the detail draft. RULES FOR PART 2 (settled across the 18 tiles of part 1): (1) @stone.crevice only where a dark run is thin and coherent, about one to three texels wide (a joint, a crack, a pit); where a joint is drawn four to seven wide, keep its darkest two or three texels crevice and give the flanks body shade. (2) A broad dark face (more than about three texels in both directions) is body in shade, never crevice: mark it a, which sits one step below the detail draft (height 3, or 4 where the draft's grain rose to 5) so it keeps its grain. (3) On the darkest tiles (10, 11, 13, 25) dark was read relative to the tile's own range as well as on the common scale, so a dark tile still gets its seams. (4) Lichen l only for yellow, yellow-green, olive-green or orange texels clearly different from the shale's grey-brown; olive tints, cream lit texels and stain on a joint wall stay body. (5) Pale lit rims and pricks are painted light and stay colour. (6) The sides tile in the same rock is shale/sides/1; nothing here differs from it in legend, only in that verticals are drawn as rounded blocks and slabs with winding joints.
+
+[legend]
+a = @rock.body    # groundmass in the shadow of the grain and the shaded lip beside a joint: lowest tier
+b = @rock.body    # groundmass: the face of the block
+c = @rock.top     # raised, paler grain of a block face, a little worn smooth
+x = @stone.crevice   # the dark joints between blocks, short cracks and pits
+l = @plant.lichen    # yellow-green lichen crust lying flat on the rock
+
+[surface]
+aababbbbaacbbbbbcbcbbbcccbcccccc
+bbbbbbbbababbxxxxxbbabbcccabcbca
+bbbbbbbbbbcbxxxxxxcbbbbabaaabbab
+bbbbcbbbaabcxxxxbccbbcbcababcabc
+abbbbbaababcxxxccbbbbbbccbcbbxcc
+ababaaaaacccxxxcbbbcbbbbbbbbxxbc
+aaaaaacccccbbbbcbaaabbbaaabxxxxc
+abbccccbbbbcbbccbaababbbcxxxxxxc
+bcccbabbbbbbbbbbbbbbbbcccbbxxxxb
+bccbbaabbbbaxxxllllllbbbaaccbbbb
+bbabcbbbcbbxxbxallllaabbaccbcabb
+bbbcccbbbabcbxxxllalabbabcbaccab
+bbcbbaaabbcccxxxallxxbxbcccabcba
+bbbaaaaccbbcbbbbbabxxxxbbbcacbbb
+abxxabbcababcccccccbxxxxacbbacbb
+xxxxcbcabccbcbbbcaccaccxxbbbacbb
+ababcccbccbbaabbbacaacccxbbbaccc
+aaccccbbccbabbbbbbaabbbbxxbccbcc
+abccbbaaaabbbbbbccabblblxxxcbcbb
+abbaaabcbbxxbbabcabbblblxxxcbbbb
+baaaabbcbccabbacababccabbxxccbcc
+bbbccccacccbcbcxxbbbcbcbbbxbccbc
+bbccabccbccaacbxbcbbbbbccaxxbcbb
+bbcbbbcbccccxxbxbcbbbbcccxxcbbbb
+bbbbaccbbbbccxxxxcbbbbccxxxbbcbb
+bbbabcbabbbccbxxxbbacbcbxxbcbbbb
+bbbbbbbabcbcaxxxxcbbbccbxxbbbcbb
+bcbbbbbbbaabcxxxbbbabccxxbbbcbbb
+cbbbabccbbaccxxxccbabcxxxxbbaabb
+bbbbbbbcbaccxbxbcbbbbbxxxbbbbbbb
+bbbcbbbbbcccxxxbbcbbbbxcxxbbbbbb
+bbbbbbcccbcxxxxbcbbaabbcxxxbbbcc
+
+[height]
+33434444335444445454445554555555
+44444444343442222244344555345453
+44444444445422222254444343334434
+44445444334522224554454534345345
+34444433434522255444444554544255
+34343333355522254445444444442245
+33333355555444454333444333422225
+34455554444544554334344452222225
+45554344444444444444445554422224
+45544334444322244444444433554444
+44345444544224234444334435545344
+44455544434542224434344345435534
+44544333445552223442242455534543
+44433335544544444342222444535444
+34223445343455555554222235443544
+22225453455454445355355224443544
+34345554554433444353355524443555
+33555544554344444433444422455455
+34554433334444445534444422254544
+34433345442244345344444422254444
+43333445455344353434553442255455
+44455553555454522444545444245545
+44553455455335424544444553224544
+44544454555522424544445552254444
+44443554444552222544445522244544
+44434543444554222443545422454444
+44444443454532222544455422444544
+45444444433452224443455224445444
+54443455443552225543452222443344
+44444445435524245444442224444444
+44454444455522244544442522444444
+44444455545222245443344522244455
