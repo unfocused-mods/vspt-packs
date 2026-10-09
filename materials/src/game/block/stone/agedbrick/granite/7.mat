@@ -7,16 +7,12 @@ rock = granite
 tile = wrap
 normal_strength = 0.6
 tilt = 25
-# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
-# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
-# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
-# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
 status = done
-notes = Conquest aged brick granite, tile 7 of 16 plus granite1. WHAT IT IS: despite the folder name it is not fired clay: it is aged granite masonry, hewn and rubble blocks in courses with dark recessed joints between them. Rounded fieldstone ashlar, the clearest of the block: a thick dark joint at rows 5-8 across the full width, three large rounded blocks below it divided by a diagonal gap from column 9 (row 8) down to column 4 (row 14), a vertical gap at columns 20-22 (rows 8-20), a long joint at rows 20-21, a lower course with a vertical gap at columns 15-17 (rows 22-27), and the dark bar at rows 27-31. LEGEND: s = @rock.body (rock = granite), j = @stone.crevice. This tile draws no green growth at all (no moss, lichen or green stain on the stones or in the joints), so there is no moss entry; granite1 is the mossy tile of the block. JOINTS:traced by hand as the painted dark channels only, 273 texels, one to four texels thick and jogging where the painting jogs; a lit fleck inside a channel is still channel; the shaded rim of a stone, dark flecks and broad dark stone masses stay stone: stones run out to their painted outline. No rectangles from a grid and no threshold readout. Longest channels: row 20 columns 4-31; row 5 columns 9-29; row 6 columns 3-22; row 21 columns 0-16; row 27 columns 6-18. Vertical: column 5 rows 11-21; column 20 rows 12-20; column 4 rows 13-21; column 16 rows 20-27. PALE LINES: this tile draws no separate pale line; its lit block faces are stone like the rest. RELIEF: init --height detail (3-5) for the grain of the stones, joints at 2, the stone texel beside a joint held at 4 so no block gets a lip. STRENGTH 0.6: andesite's aged brick takes 0.5 against the rock-kinds 0.8 (ashlar faces are dressed flatter than fieldstone), and the same proportion on granite's 1.0 gives 0.6, as polishedrock-old/cobbled/granite uses. The painted light and dark stay in the colour (f0): no lift, no flatten. READING: read from this tile's own art, texel by texel, on 15x enlargements with the luminance beside the colour. Identical-art check: this tile is the same drawing as agedbrick/claystone/7 (luminance correlation 0.98) and, in tone, the sandstone tile of that number, recoloured; neither of those has a sheet yet, so there was nothing to carry from them, and when they are authored they should carry this reading for the shared texels. It is NOT the andesite tile of the same number (a different painting, no shifted-crop match), and it is not identical to any other tile of this block.
+notes = Conquest aged brick granite, tile 7 of 16. REDONE (unified with the sandstone aged-brick reading): the earlier sheet read the dark bands under the stones as the joint and the pale lines as lit lips; the pale lines are in fact the pointing between the stones and the dark bands are the stones' shaded undersides (stone). Not the same drawing as sandstone's tile 7 (luminance correlation 0.00), so it was read fresh. The claystone tile 7 is the same drawing recoloured; its reading is the same except where the notes name a difference. LEGEND: rock = granite; s = @rock.body to the painted outline including every stone's shaded underside and rim; c = @stone.crevice for dark open gaps where the art draws a real gap with no pale line beside it (also height 2); grain from init --height detail (3-5); normal_strength 0.6; f0, no lift; tile wrap. No moss: this block draws no green. THIS TILE: Not the same drawing as sandstone's tile 7: fieldstones with dark open gaps between them and no pale pointing (the pale tones are the lit faces of the stones). All joints are @stone.crevice: the dark band at rows 6-7 (columns 4-24), the vertical at column 21 (rows 8-19), the diagonal at columns 2-6 (rows 9-19), the band at rows 19-22 and the gaps down the right edge. The earlier network was kept as a candidate and checked texel by texel on the enlargement; the row-5 and row-8 shoulders of the band were dropped. Method: read by eye on a 16-28x enlargement and the 2x2 tiling with the luminance and low-saturation maps as guides, written as texel row spans and checked by outlines drawn over the art; no threshold readout or mask kept as the grid; for this fieldstone drawing the earlier sheet's dark-gap network was used as a candidate and checked, texel by texel, against the art, with the removals described. Counts: 0 mortar texels, 241 crevice texels.
 
 [legend]
-s = @rock.body       # hewn granite ashlar and rubble faces (rock = granite)
-j = @stone.crevice   # the dark recessed joints and gaps between the stones
+s = @rock.body       # granite ashlar and rubble faces (rock = granite), out to the painted outline including shaded rims
+c = @stone.crevice   # a dark open gap in the joint line with no pale pointing beside it
 
 [surface]
 ssssssssssssssssssssssssssssssss
@@ -24,45 +20,45 @@ ssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssss
-sssssssssjjjjjjjjjjjjjjjjjjjjjss
-sssjjjjjjjjjjjjjjjjjjjjsssssssss
-jjjjjjjjsjjjjjjjjjjjjjssssssssss
-ssssjjjjjjjjsssssssjjjssssssssss
-sssssssjjjssssssssssjjssssssssss
-ssssssjjssssssssssssjjjjssssssss
-sssssjjjsssssssssjsssjjsssssssss
-sssssjjssssssssssjjsjsjsssssssss
-ssssjjjssssssssssjssjssjssssssss
-jjjjjjssssssssssssssjjjsssssssss
-sjjjjjssssssssssssssjjjsssssssss
-ssjjjjssssssssssssssjjjsssssssss
-ssssjjssssssssssssssjjjsssssssss
-ssssjjssssssssssssssjjjsssssssss
-ssssjjjjjjsssssssjjjjjjsssssssss
-ssssjjjjjjjjjjjjjjjjjjjjjjjjjjjj
-jjjjjjjjjjjjjjjjjssssssssjjjjjjj
-jjjjssssssssssjjjsssssssssssssss
-jjjssssssssssssjjsssssssssssssss
-jsssssssssssssssjjsssssssssssjss
-ssssssssssssssssjjsssssssssssjss
-jjsssssssssssssjjssssssssssssjss
-ssssssjjjjjjjjjjjjjsssssjjsssjss
-sssssssjjsssssssssssssssjjjjjjss
-ssssssssjsssssssssssssssssjjjsss
-ssssssssjjsssssssssjjjjjjjjjjsss
-ssjjjjjjjjssssssssssssssssssjsss
+ssssssssssssssssssssssssssssssss
+sssccccccccccccccccccccsssssssss
+ccccccccscccccccccccccssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssscccssssssssssccssssssssss
+ssssssccssssssssssssccccssssssss
+ssssscccssssssssscsssccsssssssss
+sssssccssssssssssccscscsssssssss
+sssscccsssssssssscsscsscssssssss
+ccccccsssssssssssssscccsssssssss
+scccccsssssssssssssscccsssssssss
+ssccccsssssssssssssscccsssssssss
+ssssccsssssssssssssscccsssssssss
+ssssccsssssssssssssscccsssssssss
+ssssccccccsssssssccccccsssssssss
+sssscccccccccccccccccccccccccccc
+cccccccccccccccccssssssssccccccc
+ccccsssssssssscccsssssssssssssss
+cccssssssssssssccsssssssssssssss
+csssssssssssssssccssssssssssscss
+ssssssssssssssssccssssssssssscss
+ccsssssssssssssccsssssssssssscss
+sssssscccccccccccccsssssccssscss
+sssssssccsssssssssssssssccccccss
+sssssssscssssssssssssssssscccsss
+ssssssssccsssssssssccccccccccsss
+ssccccccccsssssssssssssssssscsss
 
 [height]
 43444444444354554445555545454444
 54445444444454455444455555445544
 55445444445434344444444434343444
 44445444444435444444544444555443
-34444434544444444444444444444433
-44544444422222222222222222222244
-44422222222222222222222444444455
+34444434554433555454454444444433
+44544444444444444444444333333334
+44422222222222222222222445545555
 22222222422222222222224555555554
-44442222222244444442224543443444
-55554442224455554454224443444444
+44444444444444444444445543443444
+55555542224555554454224443444444
 44434422445554455454222244454433
 54444222455333444245422444444444
 54444224544334444224242434344334

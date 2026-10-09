@@ -7,81 +7,78 @@ rock = granite
 tile = wrap
 normal_strength = 0.6
 tilt = 25
-# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
-# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
-# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
-# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
 status = done
-notes = Conquest aged brick granite, tile 2 of 16 plus granite1. WHAT IT IS: despite the folder name it is not fired clay: it is aged granite masonry, hewn and rubble blocks in courses with dark recessed joints between them. Dark large blocks in three courses with pale lit outlines: a top course (rows 0-8) with a dark gap pocket at columns 19-23, rows 4-9; a second course whose big dark block (rows 9-16, columns 1-15) is stone in shade, bounded by a joint at rows 16-17 and by the left-edge channel at column 0; a third course over the deep joint band at rows 21-23 and a pale lit line at row 24; a bottom course cut by a vertical gap at columns 8-11 (rows 25-31). LEGEND: s = @rock.body (rock = granite), j = @stone.crevice. This tile draws no green growth at all (no moss, lichen or green stain on the stones or in the joints), so there is no moss entry; granite1 is the mossy tile of the block. JOINTS:traced by hand as the painted dark channels only, 183 texels, one to four texels thick and jogging where the painting jogs; a lit fleck inside a channel is still channel; the shaded rim of a stone, dark flecks and broad dark stone masses stay stone: stones run out to their painted outline. No rectangles from a grid and no threshold readout. Longest channels: row 22 columns 1-30; row 21 columns 12-30; row 16 columns 0-17; row 17 columns 0-16; row 9 columns 22-31. Vertical: column 10 rows 25-31; column 9 rows 25-31; column 8 rows 25-31; column 22 rows 4-9. PALE LINES: the art draws narrow pale lit lines beside the dark joints (the lit lip below a joint, or the lit side of a stone). They are the same colour as the lit stone faces and not hue-keyed, so they are not given a finish of their own: they stay stone, held at height 4 so the draft does not raise them into ridges, the same reading the granite cobblestone tiles take. Unsure: if the Conquest team confirms them as lime pointing they want a third entry (@stone.mortar, height 2). RELIEF: init --height detail (3-5) for the grain of the stones, joints at 2, the stone texel beside a joint held at 4 so no block gets a lip. STRENGTH 0.6: andesite's aged brick takes 0.5 against the rock-kinds 0.8 (ashlar faces are dressed flatter than fieldstone), and the same proportion on granite's 1.0 gives 0.6, as polishedrock-old/cobbled/granite uses. The painted light and dark stay in the colour (f0): no lift, no flatten. READING: read from this tile's own art, texel by texel, on 15x enlargements with the luminance beside the colour. Identical-art check: this tile is the same drawing as agedbrick/claystone/2 (luminance correlation 0.98) and, in tone, the sandstone tile of that number, recoloured; neither of those has a sheet yet, so there was nothing to carry from them, and when they are authored they should carry this reading for the shared texels. It is NOT the andesite tile of the same number (a different painting, no shifted-crop match), and it is not identical to any other tile of this block.
+notes = Conquest aged brick granite, tile 2 of 16. REDONE (unified with the sandstone aged-brick reading): the earlier sheet read the dark bands under the stones as the joint and the pale lines as lit lips; the pale lines are in fact the pointing between the stones and the dark bands are the stones' shaded undersides (stone). Same layout family as sandstone's aged brick tile 2 (luminance correlation 0.71), so the sandstone joint reading was the guide, but every texel was re-read on granite's own art: pale pointing positions differ from sandstone's here, and sandstone's pale lines are granite's lit lips or are drawn as dark gaps. The claystone tile 2 is the same drawing recoloured; its reading is the same except where the notes name a difference. LEGEND: rock = granite; s = @rock.body to the painted outline including every stone's shaded underside and rim; j = @stone.mortar for the pale pointing lines (recessed at height 2, the stone texel beside held at 4); c = @stone.crevice for dark open gaps where the art draws a real gap with no pale line beside it (also height 2); grain from init --height detail (3-5); normal_strength 0.6; f0, no lift; tile wrap. No moss: this block draws no green. THIS TILE: A stair-stepped pale line at rows 7-9 (columns 3-18) stepping down to a vertical at column 17 (rows 9-15), a pale line along row 12 (columns 17-24), a bar at row 17 (columns 18-25), a pale line at rows 7-9 and a faint vertical at column 23 above; the long pale line at row 24 (columns 0-29) with a vertical at column 11-12 and at column 27 below it; the line at row 19 (columns 0-11), verticals at columns 11 and 31, a pale patch at rows 10-11 (columns 25-31). The dark left edge of the big stone (column 0, rows 8-14) is an open gap with no pale line beside it (@stone.crevice); the dark band at rows 21-23 under the stones is their shaded underside and stays stone. Method: read by eye on a 16-28x enlargement and the 2x2 tiling with the luminance and low-saturation maps as guides, written as texel row spans and checked by outlines drawn over the art; no threshold readout or mask kept as the grid. Counts: 133 mortar texels, 7 crevice texels.
 
 [legend]
-s = @rock.body       # hewn granite ashlar and rubble faces (rock = granite)
-j = @stone.crevice   # the dark recessed joints and gaps between the stones
+s = @rock.body       # granite ashlar and rubble faces (rock = granite), out to the painted outline including shaded rims
+j = @stone.mortar    # the pale pointing in the recessed joint channel
+c = @stone.crevice   # a dark open gap in the joint line with no pale pointing beside it
 
 [surface]
+sssssssssssssssssssssssjssssssss
+sssssssssssssssssssssssjssssssss
+sssssssssssssssssssssssjssssssss
+sssssssssssssssssssssssjssssssss
+sssssssssssssssssssssssjssssssss
+sssssssssssssssssssssssjssssssss
+sssssssssssssssssssssssjssssssss
+sssjjjjjsssssssssssssssjssssssss
+cssjjjjjjjsssssssssssssjssssssss
+csssssjjjjjjjjjjjjjssssjssssssss
+cssssssssssssssssjsssssssjjjjjjj
+cssssssssssssssssjssssssssssjjjj
+cssssssssssssssssjjjjjjjjsssssss
+cssssssssssssssssjssssssssssssss
+cssssssssssssssssjssssssssssssss
+sssssssssssssssssjjsssssssssssss
+ssssssssssssssssssjsssssssssssss
+ssssssssssssssssssjjjjjjjjssssss
+ssssssssssssssssssssssssssssssss
+jjjjjjjjjjjjsssssssssssssssssssj
+sssssssssssjsssssssssssssssssssj
+sssssssssssjsssssssssssssssssssj
+sssssssssssjsssssssssssssssssssj
+sjjjsssssssjssssssssssssssssjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjss
+ssssssssssssjjsssssssssssssjssss
+ssssssssssssjssssssssssssssjssss
+ssssssssssssjssssssssssssssjssss
 ssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssjsssssssss
-sssssssssssssssssssssjjsssssssss
-sssssssssssssssssssjjjjjssssssss
-sssssssssssssssssssjjjjjssssssss
-ssssssssssssssssssssssjjjjjjjsss
-jjjsssssssssssssssssssjjjjjjjjjj
-jjssssssssssssssssssssssssssssss
-jsssssssssssssssssssssssssssssss
-jsssssssssssssssssssssssssssssss
-jsssssssssssssssssssssssssssssss
-jjssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-jjjjjjjjjjjjjjjjjjsjjjjjssssssss
-jjjjjjjjjjjjjjjjjsssssssssssssss
-ssssjjjjjsssssjjjjjjjjjsssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-jjjjjssssjjsjjjjjjjjjjjjjjjjjjjs
-sjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjs
-ssssssjjjjssjjssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssjjjsssssssssssssssssssss
-ssssssssjjjjssssssssssssssssssss
-ssssssssjjjjssssssssssssssssssss
-ssssssssjjjjssssssssssssssssssss
-ssssssssjjjjssssssssssssssssssss
-ssssssssjjjjssssssssssssssssssss
-ssssssssjjjjssssssssssssssssssss
 
 [height]
-55555443444454554543453345445443
-55543443543343444444444455444444
-43333444443444343344443444444444
-53345444544443354443444444444544
-54443444544444444444442444444544
-54454443544454443444422444433443
-44545443553444444542222244334444
-55555443434444444442222244444554
-44454545543444443434442222222444
-22243345555555555555542222222222
-22454444444443333543444444444444
-24444444434444433554333343445554
-24444444444444443555555554434354
-24544444444444443543444344544354
-22445544444444543544443444455354
-44444444444444444454444444455355
-22222222222222222242222244444344
-22222222222222222444444455334344
-44442222244444222222222454344345
-53444444444443444444444544445335
-44444454444544444444444444444445
-22222444422422222222222222222224
-42222222222222222222222222222224
-44444422224422444444444444444445
-44444444444444444444444444444444
-44334444222454454333444343353333
-44444334222245334455555543353434
-44434444222244333454445454444444
-44455444222243455543345544444543
-45544434222245555444444434434443
-55334444222243443435455445433434
-43333454222244445555553454445444
+55555443554554554543454245445443
+55543443543343444444444245444444
+43333444443444343344444244444444
+53345444544443354443444244444544
+54443444544444444444454244444544
+54454443544454443445544244433443
+44544444553444444544444244334444
+45422222444444444443434245555554
+24422222224444444444454244333434
+24344422222222222224544244444444
+24554444444444444243444442222222
+24444444434444434244444444442222
+24444444444444444222222224434444
+24544444444444444244444444544354
+24545544444444544244443444455354
+43444444444455534224443344455355
+33434445444443333424444444444345
+33443443333333454422222222434345
+44444444444455444444444444344344
+22222222222243444444444544445342
+44444444444243444444445444555442
+43334444434244444444444444443342
+44443333334243343333333333334442
+42224444444244444444444444442222
+22222222222222222222222222222244
+44444444444422444444444444424433
+44444333333424334455555543424434
+44434444444424333454445454424444
+44455445344443455543345544444543
+45544434443445555444444434434443
+55334444443543443435455445433434
+43333453444544445555553454445444

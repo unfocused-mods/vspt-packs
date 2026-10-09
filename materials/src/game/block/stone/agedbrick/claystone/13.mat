@@ -7,81 +7,78 @@ rock = claystone
 tile = wrap
 normal_strength = 0.5
 tilt = 25
-# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
-# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
-# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
-# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
 status = done
-notes = Conquest aged-brick claystone, tile 13 of 17 (16 numbered plus claystone1). FAMILY READING, as andesite aged brick 1 and granite aged brick set it: despite the folder name this is not fired clay but aged stone ashlar and rubble, brown claystone blocks in courses with recessed joints between them; claystone's art draws no moss or any green (no green texel in any of the 17 tiles; andesite's mossy drawing is a different painting), so there is no @plant.moss entry. Legend: s = @rock.body with rock = claystone (the mudrock finish), j = @stone.crevice for the joints; joints at height 2, a stone texel beside a joint held at 4 so no block gets a lip, grain from init --height detail held to 3-5, painted light and dark stay in the colour (f0), normal_strength 0.5 as andesite and granite use (lower than claystone's own 0.7 in rock-kinds.tbl, because dressed ashlar faces have finer grain than a fieldstone). SAME DRAWING AS GRANITE: this is the drawing of granite aged brick 13 recoloured (luminance correlation 0.99), so the joint geometry carries granite's hand reading for the shared texels. I read this tile myself first, from the enlargement, the luminance map and overlays, then compared with granite's sheet texel by texel against claystone's own art. The joint set is my reading plus granite's joint texels that are darker than the tile's median in claystone's art; granite joint texels that are lit rims in claystone's art (lighter than the median) were dropped, and the pale pink-grey lines claystone paints beside many joints (the lit lip under a dark gap, same hue as the lit stone faces) stay stone where granite leaves them stone; where granite's joint runs under such a pale line the line texels are joint, since a pale-filled joint texel is still joint. My first pass had marked those pale lines as @stone.mortar; I withdrew that to match granite and andesite, and no pointing finish is used. 158 joint texels. THIS TILE is the closest to granite (0.99). Joints: the black gap along row 11 (columns 7-24), the black gaps at rows 16-17 (columns 17-21), the course gap along rows 20-21 (the full width), the gap at rows 24-26 (columns 12-19) and the black base at rows 30-31 (full width, which runs under the pale lip at the top of the tile). The pale verticals at columns 2, 15 and 25-26, the pale lips along rows 12-13, 18, 21 (columns 0-9), 22 and at column 11 are lit lips beside the dark gaps, stone (granite leaves them stone too). The pale peach stone at columns 12-16 (rows 26-29) is a lit small stone. Row and column ranges above are read off an overlay and are approximate; the grid itself is texel exact. Checked against the other 16 claystone tiles for identical or shifted-crop art: none.
+notes = Conquest aged brick claystone, tile 13 of 16. REDONE (unified with the sandstone aged-brick reading): the earlier sheet read the dark bands under the stones as the joint and the pale lines as lit lips; the pale lines are in fact the pointing between the stones and the dark bands are the stones' shaded undersides (stone). Same layout family as sandstone's aged brick tile 13 (luminance correlation 0.93), so the sandstone joint reading was the guide, but every texel was re-read on claystone's own art: pale pointing positions differ from sandstone's here, and sandstone's pale lines are claystone's lit lips or are drawn as dark gaps. The granite tile 13 is the same drawing recoloured; its reading is the same except where the notes name a difference. LEGEND: rock = claystone; s = @rock.body to the painted outline including every stone's shaded underside and rim; j = @stone.mortar for the pale pointing lines (recessed at height 2, the stone texel beside held at 4); c = @stone.crevice for dark open gaps where the art draws a real gap with no pale line beside it (also height 2); grain from init --height detail (3-5); normal_strength 0.5; f0, no lift; tile wrap. No moss: this block draws no green. THIS TILE: The same drawing as sandstone's tile 13 (luminance correlation 0.93): pale pointing at verticals column 2 (rows 0-8) and columns 25-26 (rows 0-11), the line at row 12 (columns 8-17 and 22-31), a vertical at column 15 (rows 13-19) with a bar at row 18 and a diagonal at columns 22-25, the line at row 21 (columns 0-10) and row 22 (columns 21-31), a vertical at column 11 (rows 22-26) with a wedge under a dark stone (rows 26-28), and a dark open gap at row 31 (@stone.crevice, columns 0-13 and 22-30). Method: read by eye on a 16-28x enlargement and the 2x2 tiling with the luminance and low-saturation maps as guides, written as texel row spans and checked by outlines drawn over the art; no threshold readout or mask kept as the grid. Counts: 127 mortar texels, 23 crevice texels.
 
 [legend]
-s = @rock.body       # claystone ashlar and rubble stones (rock = claystone, the mudrock finish)
-j = @stone.crevice   # the recessed joints and gaps between the stones (as the granite aged brick reading of the same drawing)
+s = @rock.body       # claystone ashlar and rubble faces (rock = claystone), out to the painted outline including shaded rims
+j = @stone.mortar    # the pale pointing in the recessed joint channel
+c = @stone.crevice   # a dark open gap in the joint line with no pale pointing beside it
 
 [surface]
+ssjssssssssssssssssssssssjjsssss
+ssjssssssssssssssssssssssjjsssss
+ssjssssssssssssssssssssssjjsssss
+ssjssssssssssssssssssssssjjsssss
+ssjssssssssssssssssssssssjjsssss
+ssjssssssssssssssssssssssjjsssss
+ssjssssssssssssssssssssssjjsssss
+ssjssssssssssssssssssssssjjsssss
+ssjssssssssssssssssssssssjjsssss
+sssssssssssssssssssssssssjjsssss
+sssssssssssssssssssssssssjjsssss
+ssjjjjsssssssssssssssssssjjjssss
+ssssssssjjjjjjjjjjssssjjjjjjjjjj
+ssssssssssssssjjjsssssssjjssssss
+sssssssssssssssjssssssssjjssssss
+sssssssssssssssjssssssssjsssssss
+sssssssssssssssjsssssssjssssssss
+sssssssssssssssjssssssjsssssssss
+sssssssssssssjjjjjjjjjssssssssss
+sssssssssssssssjssssssssssssssss
+ssssssssssssssssssssssssssssssss
+jjjjjjjjjjjsssssssssssssssssssss
+sssssssssssjsssssssssjjjjjjjjjjj
+sssssssssssjsssssssssjssssssssss
+sssssssssssjssssssjsssssssssssss
+sssssssssssjssssssjjssssssssssss
+ssssssssssssjjjjjjsjssssssssssss
+ssssssssssssjjjjssssssssssssssss
+ssssssssssssjjjjssssssssssssssss
 ssssssssssssssssssssssssssssssss
 ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-jjssssssssssssssssssssssssssssss
-ssssssjjjjjjjjjjjjjjjjjjjsssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-sssssssssssssssssjjjjsssssssssss
-ssssssssssssssssssjjjjssssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
-sssssssssssjjjjjjjjjjjjjjjjjjjjj
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssjsssssssssssss
-sssssssssssssjjjjjjsssssssssssss
-sssssssssssssjjjjjssssssssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssssssss
-jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
-jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+ccccccccccccccsssssssscccccccccs
 
 [height]
-44444444444444444444444444444444
-33553344443353333455444555544444
-33543344443344355444444435533444
-43554444444544554445544434534455
-43554444444445543344444335543444
-53454444444445544444444335543443
-43553445454455445544445435533455
-53554343454443444444445435533433
-55554444454444444444444435533433
-43443345554444454444444434533354
-22354344444444444444444433543333
-44455422222222222222222224545444
-44444444444444444444444444545555
-44444444444333445454553355555545
-44455444444434453344544354343443
-54444344445545453434444343444344
-44443444454444453222243544344444
-45544454444334453322224344444444
-44454454555545454444444545444444
-43433343334444444444444444444443
-22222222222222222222222222222222
-44444444444222222222222222222222
-34443444334444444443444444444444
-33333333333544444323455344333453
-43444544444542222224544444343353
-44455444444542222244444444444444
-44454444443544444444344444444454
-44444444444455554345344454444443
-45444545443455555335444444454444
-44444444444344444334444444444344
-22222222222222222222222222222222
-22222222222222222222222222222222
+44244444444444554545454442244444
+34243344443353333455444542244444
+34243344443344355444444442243444
+44244444444544554445544442244455
+44244444444445543344444342243444
+54244444444445544444444342243443
+44243445454455445544445442243455
+54244343454443444444445442243433
+54244444454444444444444442243433
+43443345554444454444444442243354
+33444444444454444444444442243333
+54222243444444444433334442224444
+44444454222222222245442222222222
+44444444444444222454554422444444
+44455444444434424344544422443443
+54444344445545424434444424444344
+44443444454444424334444244344444
+45544454444334424444442444444444
+44454454555542222222224545444444
+43433343335544424444444444445543
+44444444444333344334443433443433
+22222222222443444443544444444444
+44444444444244454443422222222222
+33333333334244444343424444444444
+43444544444244343424544444343353
+44455444444244444422444444444444
+44454444443422222242444444444454
+44444444444422224444344454444443
+45444545443422224335444444454444
+45454455544344444335444444544345
+44444444444444333335544444444444
+22222222222222444444442222222224
