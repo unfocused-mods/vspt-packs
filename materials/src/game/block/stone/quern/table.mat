@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/quern/table
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest quern table (block/stone/quern/table): the wooden table the quern stands on, seen from above, mapped onto the quern's table face (shapes quern/base.json and top.json both use it with the granite base): a dark aged timber top, not stone, so it uses wood entries and the wood strength, 0.35 as the planks and their timber frames do, not the quern stones' 0.5. A lit frame of boards round the edge (rows 0-2 and 29-31, columns 0-2 and 29-31, the light brown of the art) encloses a field of dark horizontal planks: a thin one at rows 5-6, two broad ones at rows 8-14 and 16-22, a thin one at rows 25-26. LEGEND: w = @wood.plank (r0.65, one timber for the frame and the planks, f0 so the grain and the painted light of the frame stay as painted), g = @wood.plank-gap for the real gaps between the planks: rows 7, 15 and 23-24, columns 3 to 28, the darkest rows of the art (inspect class a), height 2. The dark two-texel bands next to the frame (columns 3-4, column 28, rows 3-4, rows 27-28) are NOT gaps: they are the painted shade the frame throws on the planks (one reads lum 1 beside the frame, not the 0 of a gap), so they stay w with their colour and are only lowered to 3 (the field sits back from the frame). Relief: init --height detail draft (tiers 3 to 5, clamp, since it is a UV'd face and not a tiling wall) for the grain of the planks, the frame lifted one step so it stands proud (4 to 5), gaps at 2. Not identical to any other tile. tile = clamp.
+
+[legend]
+
+w = @wood.plank f0      # the aged table timber: frame boards and the planks inside it, grain kept as painted
+g = @wood.plank-gap     # the dark gaps between the planks and between planks and frame
+
+[surface]
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwggggggggggggggggggggggggggwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwggggggggggggggggggggggggggwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwggggggggggggggggggggggggggwww
+wwwggggggggggggggggggggggggggwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+
+[height]
+55555555555555555555555555555455
+44455555555545455555555555555455
+55455555555555555555555555555555
+55533333333333333333333333333445
+55533333333333333333333333333555
+55533444444444445455544445443555
+55533455544444445444444444443555
+55522222222222222222222222222545
+55533444444444444444544454443555
+55533444444444444444444444443555
+55533454555554444444444444443555
+55533444444444444444444444443555
+55533444334433444444444444433555
+55533455555555445555555555443555
+55533444444444444334444444433545
+55522222222222222222222222222555
+55533555555555544555444555543555
+55533555555545544555545544543555
+55533443344444543444433434433555
+55533444444433344344444444433555
+55533444544455544455444455543555
+55533444444344455444454444443555
+55533444554445454444545444443555
+55522222222222222222222222222555
+55522222222222222222222222222555
+55533445555545555555554455443555
+55533444444544444444444455443555
+55533333333333333333333333333555
+55533333333333333333333333333555
+55545555555555555555555555555555
+55445555555555555555555555555455
+55555555555555555555555555555455

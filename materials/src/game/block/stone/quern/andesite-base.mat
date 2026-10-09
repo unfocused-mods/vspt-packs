@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/quern/andesite-base
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.5
+rock = andesite
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest quern, the base stone, andesite: the lower mill stone's side face in grey-green andesite, mapped onto the quern base shape (a UV face, not a tiling wall: tile = clamp, and rows 0 and 31 are not neighbours). Top to bottom: a framed panel (rows 0-19) whose border is painted as a pale lit line along the left, top and right and a dark margin outside it; a narrow dark groove (row 20); a moulded band (rows 21-24) with a lit crown on rows 22-23; a second dark groove (rows 25-26, darkest on 26); a second lit band (rows 27-30) and a dark foot (row 31). One rock throughout: rock = andesite, b = @rock.body (resolves to stone.rough (r0.85)) at f0, so the painted mottle, the pale framing lines and the dark margins are all colour, not finishes. Only the two grooves are a second finish, x = @stone.crevice at height 2 (rows 20 and 26 whole width, a dust-filled cut between mouldings, drawn as a dark line with pale beside it), because they are real recesses. @rock.top and @rock.fleck unused: nothing is drawn as worn or as a distinct crystal. This is hewn and moulded stone, not honed: the art has no polish sheen, so no @stone.polished-* entry. RELIEF: normal_strength 0.5, the same as the other quern tiles; the height is init --height detail (the luminance minus its local mean, tiers 3 to 5, clamp) left as drafted, so the lit crowns and pale frame lines stand at 5 and the shaded margins and foot sit at 3, with the grooves lowered a further step to 2. Read against the enlargement by eye. No other tile in this batch is pixel-identical or a shifted crop (the four bases share the layout but each is its own painting).
+
+[legend]
+
+b = @rock.body f0       # the hewn andesite of the quern's base stone, art kept as painted
+x = @stone.crevice      # the dark grooves between the moulded bands
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+44444444444343333434434444444443
+43445455545444444544444333333444
+34455444344445555544445454444553
+35444433444444444444444555434554
+35534334444444434544444444444443
+35444445444444444444444444445343
+35534434444434444554344444443553
+35444454445544444444544444433554
+35445444444445444444344444444543
+44534444543344544444444445534543
+35534444454445544444444435433444
+35444433445544444444445445444544
+34445445454455444544445334445544
+34543455444344444444444544444544
+34544444433444554433344444444533
+35543454444445453454444454454543
+35443455444354444554454444444544
+35454434444444444443444444544544
+35555554454445554434454444545544
+35545455444445544454544444445554
+22222222222222222222222222222222
+33333333344333333434443433333333
+54555555555555555444454555545455
+55555455555555555555555555555555
+44444344434444444444444553455554
+33333334333333333333333333333333
+22222222222222222222222222222222
+45544455555454555554444554445544
+55555555555555555555555555555445
+44545455444555555454444554455555
+44333344344434343333333333444333
+33344333333333333333333333333343
