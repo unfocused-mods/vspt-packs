@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/brick/phyllite/9
+domain = game
+contract = 1.1
+size = 32x32
+rock = phyllite
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+
+status = done
+notes = Conquest stone brick phyllite, tile 9 of 11. WHAT IT IS: despite the folder name it is not fired clay. Enlarged, it is dressed phyllite ashlar, a grey stone stippled texel by texel between a few tones, laid in three courses with dark recessed joints between the blocks: the same composition as the aged brick phyllite block (stone/agedbrick/phyllite/9) without the moss. No moss, lichen or any second substance is drawn here, so there is no moss entry. JOINT RULE (family rule set on stone/brick/andesite/1, applied to this tile's own art): this tile paints no pale pointing anywhere, only dark painted channels, so it is case (2): j = @stone.crevice, the channel only, continuous, at height 2; the shaded rim beside a channel, the shaded underside of each course above a horizontal joint, and any painted bevel shade or dark fleck inside a block stay stone (s) held at 4 beside the joint. The lit one-texel line under a horizontal joint or beside a vertical one is the stone's own lit edge, not pointing, so there is no @stone.mortar entry. FINISH AND LEGEND: s = @rock.body (rock = phyllite, which rock-kinds.tbl gives stone.phyllite-face, silky r0.48), out to the painted outline of every block; j = @stone.crevice; strength 0.5 as in the andesite stone brick, basalt, bauxite and phyllite aged brick families (dressed faces, finer grain than the 0.45 to 0.8 of a natural rock face, the same cut as the aged brick so the family stays consistent); tile = wrap; f0 (the painted light and dark stay in the colour: no lift, no flatten). RELIEF: stone grain from init --height detail held to 3 to 5, the stone texel beside a joint held at 4 so no block gets a lip, joints at 2. HOW THE GRID WAS MADE: I read this tile's own art on a 20x enlargement with a gamma-brightened copy and a per-texel luminance table (the table only to settle which side of a shaded edge a texel falls, never as a threshold readout), wrote down for every row the columns where a painted channel runs, and expanded that list to the 32x32 surface grid; the height grid applies the stone-beside-joint rule to that surface grid. No rectangles from a grid. THIS TILE: Horizontal joints at rows 10, 20 and 31, one texel each (row 31 closes against row 0 across the seam; rows 9, 19 and 30 are the courses' shaded undersides, stone). Top course (rows 0-9): one vertical joint at column 17. Middle course (rows 11-19): one vertical joint at column 10; the darker face at columns 0-9, rows 13-16 is a shaded block face, stone. Bottom course (rows 21-30): vertical joints at column 0 (the left edge, rows 21-30, dark against a column 31 that is plain stone) and column 25; the block between them carries a painted chamfer, a lit face (rows 22-25, columns 3-20) over a dark shaded face (rows 26-30), both stone. IDENTICAL-ART CHECK: this tile is not pixel-identical to any of its ten siblings or to any done stone brick (andesite, basalt, bauxite) or aged brick tile, whole or shifted; its aged phyllite counterpart (stone/agedbrick/phyllite/9) has the same composition with the stipple repainted (luminance correlation 0.77 at no shift), so every reading is from this tile's own art, not carried over.
+
+[legend]
+s = @rock.body       # dressed phyllite ashlar faces (rock = phyllite), out to the painted outline including the shaded rim beside a joint
+j = @stone.crevice   # the dark recessed joints between the blocks (channel only, continuous)
+
+[surface]
+sssssssssssssssssjssssssssssssss
+sssssssssssssssssjssssssssssssss
+sssssssssssssssssjssssssssssssss
+sssssssssssssssssjssssssssssssss
+sssssssssssssssssjssssssssssssss
+sssssssssssssssssjssssssssssssss
+sssssssssssssssssjssssssssssssss
+sssssssssssssssssjssssssssssssss
+sssssssssssssssssjssssssssssssss
+sssssssssssssssssjssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jssssssssssssssssssssssssjssssss
+jssssssssssssssssssssssssjssssss
+jssssssssssssssssssssssssjssssss
+jssssssssssssssssssssssssjssssss
+jssssssssssssssssssssssssjssssss
+jssssssssssssssssssssssssjssssss
+jssssssssssssssssssssssssjssssss
+jssssssssssssssssssssssssjssssss
+jssssssssssssssssssssssssjssssss
+jssssssssssssssssssssssssjssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+
+[height]
+44444444444444444244444444444444
+44544555444444444245455444444445
+44344553544443454244334344434444
+44435434444445554245343444444434
+45443334544444444245544444544444
+54434443543444344245544434444544
+54344544443454554245543444544444
+55534555554544554245543555454444
+55545544454455454244555555544454
+44444444444444444244444444444444
+22222222222222222222222222222222
+44444444442444444444444444444444
+45445544442443334444444444444444
+44444444442445455454445434444444
+44444444442455444454345454444454
+44444444442444343444344444443444
+34444444442444434444554454444344
+44555545442455355544444335554455
+44444444442444545555554455445455
+44444444442444444444444444444444
+22222222222222222222222222222222
+24444444444444444444444442444444
+24555554555455555545545542455444
+24455544434343445344555442455534
+24435554544344444343553342444354
+24444555555555555555533442455334
+24445533333333333333333442455554
+24454333333333333333344442455434
+24444344444444444444444442444444
+24444444444444444444444442444444
+24444444444444444444444442444444
+22222222222222222222222222222222

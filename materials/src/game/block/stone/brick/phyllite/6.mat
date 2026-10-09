@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/brick/phyllite/6
+domain = game
+contract = 1.1
+size = 32x32
+rock = phyllite
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+
+status = done
+notes = Conquest stone brick phyllite, tile 6 of 11. WHAT IT IS: despite the folder name it is not fired clay. Enlarged, it is dressed phyllite ashlar, a grey stone stippled texel by texel between a few tones, laid in three courses with dark recessed joints between the blocks: the same composition as the aged brick phyllite block (stone/agedbrick/phyllite/6) without the moss. No moss, lichen or any second substance is drawn here, so there is no moss entry. JOINT RULE (family rule set on stone/brick/andesite/1, applied to this tile's own art): this tile paints no pale pointing anywhere, only dark painted channels, so it is case (2): j = @stone.crevice, the channel only, continuous, at height 2; the shaded rim beside a channel, the shaded underside of each course above a horizontal joint, and any painted bevel shade or dark fleck inside a block stay stone (s) held at 4 beside the joint. The lit one-texel line under a horizontal joint or beside a vertical one is the stone's own lit edge, not pointing, so there is no @stone.mortar entry. FINISH AND LEGEND: s = @rock.body (rock = phyllite, which rock-kinds.tbl gives stone.phyllite-face, silky r0.48), out to the painted outline of every block; j = @stone.crevice; strength 0.5 as in the andesite stone brick, basalt, bauxite and phyllite aged brick families (dressed faces, finer grain than the 0.45 to 0.8 of a natural rock face, the same cut as the aged brick so the family stays consistent); tile = wrap; f0 (the painted light and dark stay in the colour: no lift, no flatten). RELIEF: stone grain from init --height detail held to 3 to 5, the stone texel beside a joint held at 4 so no block gets a lip, joints at 2. HOW THE GRID WAS MADE: I read this tile's own art on a 20x enlargement with a gamma-brightened copy and a per-texel luminance table (the table only to settle which side of a shaded edge a texel falls, never as a threshold readout), wrote down for every row the columns where a painted channel runs, and expanded that list to the 32x32 surface grid; the height grid applies the stone-beside-joint rule to that surface grid. No rectangles from a grid. THIS TILE: Horizontal joints at rows 10, 20 and 31, one texel each (row 31 closes against row 0 across the seam; rows 9, 19 and 30 are the courses' shaded undersides, stone; row 9 is nearly as dark as the joint but is the underside of the top blocks, which the lit row 11 beneath the joint confirms). No painted chamfer in this tile: the blocks are flat, with a lit top edge on the lower two courses (rows 11 and 21). Top course (rows 0-9): vertical joints at column 0 (the left edge, rows 0-9) and column 18. Middle course (rows 11-19): one vertical joint at column 12, two texels wide (columns 11-12) at rows 11-12 and 17-19 where the painting is as black on both, one texel (column 12) between; the single dark texel at column 25 row 11 and the dark flecks at columns 21-22 row 18 are paint on the stone and stay s. Bottom course (rows 21-30): one vertical joint two texels wide, columns 22-23. IDENTICAL-ART CHECK: this tile is not pixel-identical to any of its ten siblings or to any done stone brick (andesite, basalt, bauxite) or aged brick tile, whole or shifted; its aged phyllite counterpart (stone/agedbrick/phyllite/6) has the same composition with the stipple repainted (luminance correlation 0.48 at no shift), so every reading is from this tile's own art, not carried over.
+
+[legend]
+s = @rock.body       # dressed phyllite ashlar faces (rock = phyllite), out to the painted outline including the shaded rim beside a joint
+j = @stone.crevice   # the dark recessed joints between the blocks (channel only, continuous)
+
+[surface]
+jsssssssssssssssssjsssssssssssss
+jsssssssssssssssssjsssssssssssss
+jsssssssssssssssssjsssssssssssss
+jsssssssssssssssssjsssssssssssss
+jsssssssssssssssssjsssssssssssss
+jsssssssssssssssssjsssssssssssss
+jsssssssssssssssssjsssssssssssss
+jsssssssssssssssssjsssssssssssss
+jsssssssssssssssssjsssssssssssss
+jsssssssssssssssssjsssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+sssssssssssjjsssssssssssssssssss
+sssssssssssjjsssssssssssssssssss
+ssssssssssssjsssssssssssssssssss
+ssssssssssssjsssssssssssssssssss
+ssssssssssssjsssssssssssssssssss
+ssssssssssssjsssssssssssssssssss
+sssssssssssjjsssssssssssssssssss
+sssssssssssjjsssssssssssssssssss
+sssssssssssjjsssssssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+ssssssssssssssssssssssjjssssssss
+ssssssssssssssssssssssjjssssssss
+ssssssssssssssssssssssjjssssssss
+ssssssssssssssssssssssjjssssssss
+ssssssssssssssssssssssjjssssssss
+ssssssssssssssssssssssjjssssssss
+ssssssssssssssssssssssjjssssssss
+ssssssssssssssssssssssjjssssssss
+ssssssssssssssssssssssjjssssssss
+ssssssssssssssssssssssjjssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+
+[height]
+24444444444444444424444444444444
+24445444444444444424544455545454
+24554444444434434424554544553444
+24544454545445545424443344444444
+24444444334544454424344433333444
+24444444444444434424445454444444
+24444444454544544424455454444454
+24554444454444455424445454445454
+24544444444444444424444544444444
+24444444444444444424444444444444
+22222222222222222222222222222222
+44444444444224444444444444444444
+55555544454224455544445544454554
+44445543355424534543334344444433
+53333534355424444534444445444444
+45554344355424445444545444444545
+45444555345424443445454455444545
+44444554454224444444443554544443
+44444544454224455545433433454445
+44444444444224444444444444444444
+22222222222222222222222222222222
+44444444444444444444442244444444
+55554443444555454555542245434444
+34434433334343333434442244533443
+34454544454545444434342245545543
+54433443444444445444442244544443
+54343445443444544444442244433544
+44554444545453444544442244445444
+44454554443554444444442244554444
+44544444545554455554442244444444
+44444444444444444444442244444444
+22222222222222222222222222222222
