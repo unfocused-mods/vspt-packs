@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/conglomerate/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed conglomerate, side tile 1 of 64 (block/stone/sand/conglomerate/sides/N; a connected-texture set, each tile its own painting); part 1 of 3, this sheet sets conglomerate's legend and parts 2 and 3 match it. WHAT THE ART IS: the same drawing as the andesite, basalt, bauxite, chalk and chert sands of this number (luminance correlation of sides/1 with them is 0.969, 0.991, 0.989, 0.984 and 0.991, and 0.975 to 0.995 for every tile of my list, 2 and 10 to 29, against the five), recoloured here to a dark, dull brown (typical texel 625542, the darkest of the family): plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand) and, rarely, a pale or grey 1 to 4 texel grain. No ripple crests, no crust and no pebbles as a rule, so the block is one body. Despite the name no conglomerate is drawn in it (no rounded cobbles in a cement): the art is sand and is read as sand. No exact copy or exact shifted copy (offsets up to 8, 144 or more overlapping texels) of this art among the other 63 conglomerate tiles. LEGEND (the same as the done sand blocks; parts 2 and 3 match it): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no rock key, no lift: the art is dark and is left as drawn); p = @soil.pebble only on pale or grey grains drawn as distinct small stones, each texel its own small bump (height 5, the palest texel of a grain 6, the sand touching a stone held at 4). @soil.sand-packed is NOT used: nothing is drawn as packed or crusted sand, and the streaks are lie of grain, not a hardened crest. @rock.fleck is not used for the pale grains: they are loose grains in sand, not crystal faces in a rock. No rock = key in the header: that is for rock cuts, and sand is matte whatever it was ground from. HOW THE STONES WERE PICKED (all tiles of conglomerate, from its own pixels, with the five sibling sheets of the same number as a cross-check): a texel is a stone when it is clearly paler than the sand around it AND drawn grey or pink-grey (red barely above blue) rather than tan, or is a texel beside such a one that belongs to the same grain; a single texel needs to be unmistakably pale (about half as bright again as the sand's median luminance, or more). Single texels only faintly paler, and pale tan texels with the sand's own hue, stay s. Where conglomerate's art differs from the siblings the tile's notes say so. RELIEF: normal_strength 0.5, the low end of the 0.5 to 0.7 sand range and the same as the sibling sands: the grain is single-texel and every texel differs from its neighbours by a step; at 0.6 and above the grazing-light panel reads as static. The height grid is init --height detail (the art's own fine light and dark, three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down), kept because it carries the diagonal streaks the art draws; the dark specks are dark grains of the same sand, colour only. It is not a threshold readout of the tile and no lift was added. The stone was then set by hand over it. THIS TILE: the one distinct stone sits at rows 22 to 24, columns 24 and 25, four texels: pink-grey 92847a at (22,24), grey 6b6b6b at (23,24) (the stone's shaded side), pale 928e79 at (24,24) and grey 929292 at (24,25) (palest, height 6); all five sibling sheets mark the same four. Not marked: (22,23) 807059 (tan like the sand; andesite and chalk mark it, basalt, bauxite and chert do not) and (6,17) 7a7062, one faintly grey texel with no shape of its own, left as sand like the siblings leave it.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+33435443334444343444334545443355
+33455345443443543344444535555345
+34344444453434543453454444344555
+34554443544444543443444344453345
+35533433533554444343443444553333
+34334544433544333545544444444444
+44343454344453534554444453445555
+45554544445434435553334454444453
+43445443454444345554454443345534
+43354344454334544434354454434444
+43543355543345434344534355554434
+35444354434355334434553355534355
+35443555343455344434444445333355
+35335453444443335444435543344455
+44534443444445544445434354445543
+45445434454334554334445344354443
+44434444444445443454454444455334
+55433455444445433444433355543455
+44445544434445445555435545433443
+44344443445344344455345543434444
+44354434444544445533334434445554
+44444544455554334444443444445444
+34344444544444334443454454334335
+34443344434434455533345454445435
+44544355534544445533453456444445
+34454534445554553335545444443454
+55334434444454534444444334533444
+55344444434434555445334445533544
+33445534544543333535334434433543
+44455445434553344543344444443553
+35444544554544454553455443454554
+33554344453354455543444543455334
