@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/conglomerate/sides/33
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's wavy sand made of crushed conglomerate, side tile 33 of 64 (block/stone/sandwavy/conglomerate/sides/33; a connected-texture set, each tile its own painting); part 2 of 3, matched to sides/1 (part 1), which sets the legend and header. WHAT THE ART IS (tile 33): the same drawing as andesite's wavy sand of this number (luminance correlation 0.997 with sandwavy/andesite/sides/33) and the plain conglomerate sand of this number with the ripples laid in (correlation 0.92 with sand/conglomerate/sides/33), recoloured to conglomerate's dark dull brown (commonest texel 484233, mean linear reflectance about 0.045; f0, no gain, no lift): fine loose grain with faint 45 degree streaks of lighter and darker grain running up and to the right, which smoothed along that direction join into pale crest lines and dark ripple-foot lines. Despite its name no conglomerate is drawn, the art is sand. No exact copy or shifted crop of it (offsets up to 12) among the other 63 conglomerate wavy tiles. RIPPLE LINES of tile 33 (x,y; crests raised, ripple feet lowered): crests (31,12) to (27,17) to (23,23) to (17,30); (13,16) to (18,9); (0,29) to (5,24); (15,24) to (20,16); ripple feet (6,17) to (10,10); (24,15) to (30,8); (0,8) to (5,2); (11,31) to (15,27). LEGEND as sides/1: s = @soil.sand over the whole face, one sand body (f0, painted light and dark kept as colour, no rock key); p = @soil.pebble on 11 texel(s) at (21,4), (17,6), (13,9), (30,12), (31,12), (24,22), (25,22), (24,23), (25,23), (2,26), (26,26), the grains the plain conglomerate sand of the same number (sand/conglomerate/sides/33) marks as stones and that still stand apart in the wavy art (grey against the tan, or well above the surrounding sand in lightness); the palest texel(s) of the grains are 6, the rest 5. Tan-bright texels that only the ripple lights (the sibling wavy sheets mark some of them) stay sand. @soil.sand-packed and @rock.fleck are not used, for the reasons in sides/1. RELIEF: normal_strength 0.5 as sides/1: the grain on top of the ripples turns to static above that, while a ripple two steps high carries itself. HOW THE HEIGHT GRID WAS MADE: it started from init --height detail on this tile's own pixels (tiers 3-4-5, the grain). Because the drawing is andesite's I carried the lines of andesite's finished sheet of this number (listed in its notes) as the starting set and checked every one against conglomerate's own pixels on an enlargement of the art and on a copy smoothed along the 45 degree direction (a viewing aid only, nothing kept), with each line drawn over both and its mean smoothed value measured against the tile's median; lines that sat beside the streak they follow were moved across (C2 moved +3 texels across (contrast of the smoothed tile along it -2.4 to 3.9), C4 moved +3 texels across (contrast of the smoothed tile along it 0.2 to 7.6), T4 moved -1 texel across (contrast of the smoothed tile along it 1.6 to 7.0)). Each line was then laid on as a one texel wide diagonal: crest texels 6, ripple-foot texels 2, as in sides/1 (40 crest and 28 foot texels on this tile); everything else is the draft's grain. The grain texels are set by hand (5, the palest 6). The surface grid is all s but the grains. It is not a threshold readout kept as the grid, and no lift or broad relief was added.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and troughs alike
+p = @soil.pebble    # a pale grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssspssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssspssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssspssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssspp
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sspssssssssssssssssssssssspsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44553443434544433345543444444454
+44543344444355533455533444433344
+44433254444444344544443554435444
+44442444345534443434443444455444
+44425435454445554533454444544444
+34244444544345444533444355444355
+44245344344434334643553454444355
+32444455345434333444334444444455
+24445554455434455433354544454425
+44545433444346544464554434454233
+33444335542355434645533445532334
+44455545423444434635544445523344
+43444454424454336543445445423365
+44433345234434465444334444234563
+33555444244434654345543442545643
+34455542345345654335545423455634
+33443442444456333444633344456355
+44554325534335434336433455364454
+44444545445434355456444555644444
+44435445435334444463434554645544
+44544434334545445564543336335433
+45434444555554334643353563334434
+55334545434433346433455355334555
+53344444554434446543453666344454
+53445644444454465444556333343444
+44456433434555443434564334544445
+34563334543443543345633345543444
+44633434443454324445634534443443
+56334444434553234456334544444554
+65434454345442345563344544434533
+54334543454324345643335543445533
+54335544555245454433345544555543

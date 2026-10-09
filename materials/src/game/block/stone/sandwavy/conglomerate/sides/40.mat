@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/conglomerate/sides/40
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's wavy sand made of crushed conglomerate, side tile 40 of 64 (block/stone/sandwavy/conglomerate/sides/40; a connected-texture set, each tile its own painting); part 2 of 3, matched to sides/1 (part 1), which sets the legend and header. WHAT THE ART IS (tile 40): the same drawing as andesite's wavy sand of this number (luminance correlation 0.996 with sandwavy/andesite/sides/40) and the plain conglomerate sand of this number with the ripples laid in (correlation 0.93 with sand/conglomerate/sides/40), recoloured to conglomerate's dark dull brown (commonest texel 3c362b, mean linear reflectance about 0.045; f0, no gain, no lift): fine loose grain with faint 45 degree streaks of lighter and darker grain running up and to the right, which smoothed along that direction join into pale crest lines and dark ripple-foot lines. Despite its name no conglomerate is drawn, the art is sand. No exact copy or shifted crop of it (offsets up to 12) among the other 63 conglomerate wavy tiles. RIPPLE LINES of tile 40 (x,y; crests raised, ripple feet lowered): crests (31,11) to (28,15) to (24,19); (9,8) to (13,3) to (15,0); (2,13) to (6,8); (24,9) to (28,3); (17,31) to (21,26) to (24,23); ripple feet (16,12) to (19,7) to (22,2); (8,19) to (11,15) to (15,10). LEGEND as sides/1: s = @soil.sand over the whole face, one sand body (f0, painted light and dark kept as colour, no rock key); p = @soil.pebble on 16 texel(s) at (13,0), (13,1), (7,4), (10,4), (7,5), (10,5), (22,6), (23,8), (24,8), (31,12), (29,14), (28,15), (13,16), (26,17), (20,26), (26,26), the grains the plain conglomerate sand of the same number (sand/conglomerate/sides/40) marks as stones and that still stand apart in the wavy art (grey against the tan, or well above the surrounding sand in lightness); the palest texel(s) of the grains are 6, the rest 5. Tan-bright texels that only the ripple lights (the sibling wavy sheets mark some of them) stay sand. @soil.sand-packed and @rock.fleck are not used, for the reasons in sides/1. RELIEF: normal_strength 0.5 as sides/1: the grain on top of the ripples turns to static above that, while a ripple two steps high carries itself. HOW THE HEIGHT GRID WAS MADE: it started from init --height detail on this tile's own pixels (tiers 3-4-5, the grain). Because the drawing is andesite's I carried the lines of andesite's finished sheet of this number (listed in its notes) as the starting set and checked every one against conglomerate's own pixels on an enlargement of the art and on a copy smoothed along the 45 degree direction (a viewing aid only, nothing kept), with each line drawn over both and its mean smoothed value measured against the tile's median; lines that sat beside the streak they follow were moved across (none). Each line was then laid on as a one texel wide diagonal: crest texels 6, ripple-foot texels 2, as in sides/1 (37 crest and 21 foot texels on this tile); everything else is the draft's grain. The grain texels are set by hand (5, the palest 6). The surface grid is all s but the grains. It is not a threshold readout kept as the grid, and no lift or broad relief was added.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and troughs alike
+p = @soil.pebble    # a pale grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssspssssssssssssssssss
+ssssssssssssspssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssspsspsssssssssssssssssssss
+ssssssspsspsssssssssssssssssssss
+sssssssssssssssssssssspsssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssppsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssssp
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssspss
+sssssssssssssssssssssssssssspsss
+ssssssssssssspssssssssssssssssss
+sssssssssssssssssssssssssspsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssspssssspsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+34535443454445565334553343453455
+35544534543345644344553333443455
+55444445553344633455432455333534
+53344444333346334444424545536533
+44345445436464444444424344365534
+43454445356634454454244434465445
+43553444343635444444245434644335
+44543534346355334342433446334345
+44443465564455344424434566445455
+44444655333444454523444563455443
+43346543345433523244544333554334
+33456443455444244245455544543346
+33464544554352442444344454443366
+34643443444342444454433445434464
+33544444445423445553454345444553
+44435544455235335543455533336444
+44444434442345454333344334363345
+44544454442433444344553335633344
+44444345524434344554454446445445
+34544344234555354444434464335554
+44444445455545444444434433434443
+44434553344455533345444454445444
+45545443443334344455343454444545
+44445544554345335454344464544444
+53444444454445554544354643453445
+53454445445544444443356433533445
+53444353444444534533563334633444
+43443345533543443344653334443443
+34554555544554533446333454333544
+45534434444445443456335544345334
+35433543344343433564334553455434
+55335534545443354644335445554335
