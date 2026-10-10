@@ -1,0 +1,82 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/clay/shingles/ridge/redclay_ridge1
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest red clay ridge cap, the single ridge tile of the red clay roof set (redclay_ridge1), the capping along the ridge of a roof. It is a UV atlas, not a repeating face: a cutout, so alpha decides what exists (rows 0 to 2 and 29 to 31 of columns 16 to 23 are empty, and so is a hole in the middle strip at rows 13 to 18, columns 19 to 23; the partly transparent texels at columns 16 and 17 of rows 29 to 31 are below half and empty). WHAT IT IS: three vertical pieces. The left sixteen columns are two pans of pantile as in the shingle tiles of this colour, in three courses (a head hang at row 2, course A rows 3 to 12, the shadow band at rows 13 to 14 with the scalloped tail hanging at columns 6, 7 and 15 of row 13, course B rows 15 to 26, a third course head at rows 29 to 31), with pan joints at columns 0, 7 and 14 to 15 (g, low). The middle strip (columns 16 to 23) and the right strip (columns 24 to 31) are narrow vertical faces of the cap separated by dark vertical grooves, g at columns 16, 19 and 23 in the middle strip and 27 and 31 in the right. LEGEND, STRENGTH AND PROFILE exactly as blackclay1 and the black ridge pieces, which set the clay shingle family: b = @clay.fired f0 (tile body, art as painted, nothing flattened or lifted), g = @clay.fired r0.82 f0 (the clay's own dark recess, dust-filled: not @stone.crevice, and no hue-keyed mortar because no pale pointing is drawn), normal_strength 0.5, tile = clamp because these are UV atlas pieces, not repeating faces; alpha supplies the cutout. RELIEF as the black ridge piece: left pans take the shingle pan profile (joint and shadow at 2, head 3, mid rows 4 with the crown at 5, tail rows 5) plus one step of grain from the art's own speckle held between 3 and 6; the narrow faces are 4 with the column beside a groove at 3 and grooves at 2. SAME ART: this piece is the same painting as blackclay_ridge1 in another colour (luminance correlation at zero shift 0.90 to 0.99 across black, red and tan; identical alpha, the same 954 covered texels). HOW THE GRID WAS MADE: carried from blackclay_ridge1 (the first of the set). I laid its surface and height grids over a ruled enlargement of THIS colour's art (g texels tinted, a height digit in every cell) and checked the pan joints, grooves, shadow band and scalloped tail texels against the dark and lit texels of this art; they fell on this art's own edges, so no texel was changed. No script classified or thresholded anything; the only automatic step was copying the carried grid into this file.
+
+[legend]
+b = @clay.fired f0           # fired red clay: tile face, head shadow and lit tail edge, art as painted
+g = @clay.fired r0.82 f0     # the clay's own dark recess: shadow lap, joint between pans, groove between the narrow faces, hollow end, low
+
+[surface]
+gggggggggggggggg........bbbgbbbg
+gggggggggggggggg........bbbgbbbg
+gggbbbgggggbbggg........bbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbggbgggbbgbbbgbbbgbbbg
+bbgggbbbbggggggbgbbgbbbgbbbgbbbg
+ggggggbbgggggggbgbbgbb..bbbgbbbg
+gggggggggggggggggbbg....bbbgbbbg
+gbbbbbbgbbbbbbgggbb.....bbbgbbbg
+gbbbbbbgbbbbbbgggbb.....bbbgbbbg
+gbbbbbbgbbbbbbgggbbg....bbbgbbbg
+gbbbbbbgbbbbbbgggbbgbb..bbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbgggggggbbgbbbgbbbgbbbg
+gbgggggbbggggggggbbgbbbgbbbgbbbg
+gggggggggggggggggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgg........bbbgbbbg
+gbbbbbbgbbbbbbgg........bbbgbbbg
+gbbbbbbgbbbbbbgg........bbbgbbbg
+
+[height]
+2222222222222222........34323432
+2222222222222222........45324532
+2223432222233222........35324532
+23344332333433222542453235324532
+23344332334444222542443244323432
+23665532356654222542553245324532
+23666432356543222542553245324532
+23666432365643222542543245324532
+24565332365533222442443245324532
+24656432365643222542543245324532
+24665432366654222442553235324532
+25666532554224222442553235324532
+65222645422222262442543235324532
+2222226622222225254254..35324432
+22222222222222222542....35324432
+2333333233344322254.....35324532
+2334333233343322254.....35324532
+23666432355653222542....35324532
+2356533235564322254254..34324532
+23565432355653222442543235323432
+23666432356643222442553234323532
+24566332345633222442553245323532
+23566332345653222542543245323532
+23566432345653222442443244323532
+23566432346653222442543234323532
+24666532456665222442553244323532
+24666652462222222542553245323432
+26222226622222222442443245323432
+22222222222222222442453244323432
+2333333233333322........44323532
+2334433233343322........44323532
+2456665255666422........34323442
