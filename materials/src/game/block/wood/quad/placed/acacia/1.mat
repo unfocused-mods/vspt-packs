@@ -5,9 +5,10 @@ contract = 1.1
 size = 32x32
 tile = wrap
 normal_strength = 0.9
+round_columns = 10 x2 offset 0
 tilt = 25
 status = done
-notes = block/wood/quad/placed/acacia/1: Quad bundle of four small acacia logs with the bark on (placed), one side face: two vertical rounded log fronts of grey, scaly acacia bark with reddish-brown inner bark showing in the cracks, the left log on cols 2 to 13 and the right on cols 17 to 30, a dark 3-texel joint between them. Family decision (set here, on the first placed sheet; the other placed species follow it): the placed quads are the same two-log bundles as the debarked ones but with the bark left on, so each tile is two rounded log fronts of bark. I read them as the done bark sheets read bark (bark/acacia-h, baldcypress-h, aged-h): two entries, @wood.bark for plates and ridges, @wood.bark-furrow (height 2) for the dark continuous cracks, where a lone dark texel is a shadow and not a crack; no moss or lichen is painted on acacia so none is authored. The quad geometry and roundness are the debarked sheets' (acacia/1 and the walnut set): the tile holds two log fronts, a 3-texel dark joint between them (cols 14 to 16 and 31, 0, 1: the dark band is centred on col 15 and col 0 to 1 in this art, so the right joint is one column off the debarked acacia's 30 to 0), and the roundness is in the height (3 at each log's two edge columns, 4, then 5 over the middle three or four, joint 2) with the bark relief laid on it (furrow set to 2, large pale scale clusters one step up, so 2 to 6), not round_columns, which is one cylinder over the whole tile. normal_strength 0.9 as the done bark sheets (bark is strong relief; the debarked quads' 0.45 is for smooth wood), tile = wrap. Painted dark rims, red-brown cracks and pale scales stay in the colour as drawn: no delight, no flatten, no lift. Read here: the red-brown crack down the left edge of the left log (cols 4 to 5, rows 8 to 21), the dark gaps at cols 8 to 9 (rows 14 to 26), the long dark crack at col 22 (rows 1 to 8) and the dark patch of cols 27 to 29 (rows 4 to 7) and rows 22 to 27 on the right log; pale scale clusters at cols 9 to 11 (rows 1 to 6 and 19 to 23) and cols 25 to 26 (rows 21 to 28). Near copies in the set: placed/acacia/4 (0.94) and 2 (0.89) (luminance correlation), each read from its own art; no tile is pixel-identical to another, and nothing in bark/ or treetrunk/ matches it by luminance (checked with shifts). How the grids were made: I read the art on a digit map of its luminance and an enlargement beside a map of how each texel differs from its neighbours (viewing aids only), and listed by eye, column by column, the runs of dark texels that join into a crack (a) and the clusters of pale scales that stand above their neighbours; a scratch editor turned my lists into the surface and height grids, laying the log profile under them. No threshold or recipe chose a texel; isolated single dark texels are shadow and left as bark.
+notes = block/wood/quad/placed/acacia/1: Quad bundle of four small acacia logs with the bark on (placed), one side face: two vertical rounded log fronts of grey, scaly acacia bark with reddish-brown inner bark showing in the cracks, the left log on cols 2 to 13 and the right on cols 17 to 30, a dark 3-texel joint between them. Family decision (set here, on the first placed sheet; the other placed species follow it): the placed quads are the same two-log bundles as the debarked ones but with the bark left on, so each tile is two rounded log fronts of bark. I read them as the done bark sheets read bark (bark/acacia-h, baldcypress-h, aged-h): two entries, @wood.bark for plates and ridges, @wood.bark-furrow (height 2) for the dark continuous cracks, where a lone dark texel is a shadow and not a crack; no moss or lichen is painted on acacia so none is authored. The quad geometry and roundness are the debarked sheets' (acacia/1 and the walnut set): the tile holds two log fronts, a 3-texel dark joint between them (cols 14 to 16 and 31, 0, 1: the dark band is centred on col 15 and col 0 to 1 in this art, so the right joint is one column off the debarked acacia's 30 to 0), and the roundness is in the height (3 at each log's two edge columns, 4, then 5 over the middle three or four, joint 2) with the bark relief laid on it (furrow set to 2, large pale scale clusters one step up, so 2 to 6), not round_columns, which is one cylinder over the whole tile. normal_strength 0.9 as the done bark sheets (bark is strong relief; the debarked quads' 0.45 is for smooth wood), tile = wrap. Painted dark rims, red-brown cracks and pale scales stay in the colour as drawn: no delight, no flatten, no lift. Read here: the red-brown crack down the left edge of the left log (cols 4 to 5, rows 8 to 21), the dark gaps at cols 8 to 9 (rows 14 to 26), the long dark crack at col 22 (rows 1 to 8) and the dark patch of cols 27 to 29 (rows 4 to 7) and rows 22 to 27 on the right log; pale scale clusters at cols 9 to 11 (rows 1 to 6 and 19 to 23) and cols 25 to 26 (rows 21 to 28). Near copies in the set: placed/acacia/4 (0.94) and 2 (0.89) (luminance correlation), each read from its own art; no tile is pixel-identical to another, and nothing in bark/ or treetrunk/ matches it by luminance (checked with shifts). How the grids were made: I read the art on a digit map of its luminance and an enlargement beside a map of how each texel differs from its neighbours (viewing aids only), and listed by eye, column by column, the runs of dark texels that join into a crack (a) and the clusters of pale scales that stand above their neighbours; a scratch editor turned my lists into the surface and height grids, laying the log profile under them. No threshold or recipe chose a texel; isolated single dark texels are shadow and left as bark. Update 2026-10-10: the two-log roundness described above has moved out of the height grid into the header, round_columns = 10 x2 offset 0 (one cylinder per log, its seams on the joints). The log profile was taken back out of [height] column by column (new = old - profile + 4), so the grid now holds only the drawn relief: face 4, pale scales one step up, cracks and the joint as deep below their neighbours as before. Surface grid and legend unchanged.
 
 [legend]
 a = @wood.bark-furrow   # deep dark cracks between the bark plates, and the joint where the two logs touch
@@ -48,35 +49,35 @@ aabbbbabbbbbbbaaabbbbbbbbbbabbba
 aabbbbabbbbbbbaaabbbbbbbbbbabbba
 
 [height]
-22334455554433222334445555444332
-22334455564233222334442555444332
-22334455564233222334442555444332
-22334455564433222334442565444332
-22334455564433222334442565422232
-22334455564433222334442565422232
-22334455564433222334442565422232
-22334455554433222334442265424232
-22332455554433222334442255444332
-22332455554232222334445255444332
-22332455554432222334445255424332
-22332425554432222334445555424332
-22332225554432222334246555424332
-22332225554433222334256555424332
-22332225524433222334256555424332
-22332255524433222334445555424332
-22332256624433222334445555444332
-22332256554423222334445555444332
-22332255524423222334445555444232
-22332455554523222334445555444232
-22332466225533222334445555444232
-22332465225533222334445256444332
-22334455265433222334445256424232
-22334452255433222334442256522232
-22334455254443222334442256522232
-22334455254443222334442256542332
-22334455254433222334442256542332
-22334455552433222334442556542332
-22334455662433222334445555544232
-22334425664433222334445555424232
-22334425554433222334445555424332
-22334425554433222334445555424332
+33444444444444333444444444444443
+33444444454244333444441444444443
+33444444454244333444441444444443
+33444444454444333444441454444443
+33444444454444333444441454422343
+33444444454444333444441454422343
+33444444454444333444441454422343
+33444444444444333444441154424343
+33442444444444333444441144444443
+33442444444243333444444144444443
+33442444444443333444444144424443
+33442414444443333444444444424443
+33442214444443333444245444424443
+33442214444444333444255444424443
+33442214414444333444255444424443
+33442244414444333444444444424443
+33442245514444333444444444444443
+33442245444434333444444444444443
+33442244414434333444444444444343
+33442444444534333444444444444343
+33442455115544333444444444444343
+33442454115544333444444145444443
+33444444155444333444444145424343
+33444441145444333444441145522343
+33444444144454333444441145522343
+33444444144454333444441145542443
+33444444144444333444441145542443
+33444444442444333444441445542443
+33444444552444333444444444544343
+33444414554444333444444444424343
+33444414444444333444444444424443
+33444414444444333444444444424443

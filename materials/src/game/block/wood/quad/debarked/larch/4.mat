@@ -5,9 +5,10 @@ contract = 1.1
 size = 32x32
 tile = wrap
 normal_strength = 0.45
+round_columns = 10 x2 offset 0
 tilt = 25
 status = done
-notes = block/wood/quad/debarked/larch/4: Quad bundle of four small debarked larch logs (2x2), one side face: two vertical round log fronts side by side, each 16 texels wide, with a dark joint where they touch (columns 14 to 16, and 31 and 0 across the tile edge). Each front is the rounded outer face of a small log, not a split face (none of the sixteen larch side tiles is a flat split face; all show the same painted cylinder): pale olive-gold wood, brightest gold along the crest of each log and olive-brown at the shoulders. Read as the finished quad debarked acacia (batch 265) reads it, with the same legend, strength and height profile: a = @wood.raw r0.86 for the recessed grain lines and the joint, b = @wood.raw for the face, c = @wood.raw r0.74 for raised, paler, smoother grain strands. normal_strength 0.45, tile = wrap, no round_columns (that is one cylinder across the whole tile, wrong for two logs), so the roundness is in the height: joint 2, shoulders 3, flanks 4, crest 5, and the grain steps +1 (strand) or -1 (grain line) on top. The painted dark shoulders and light crest stay in the colour as drawn: no delight, no flatten, no lift. What this tile draws, beyond the cylinder: a pale strand left of the crest at col 8 (rows 7 to 12), a dark run at col 7 (rows 12 to 26), and a dark patch on the right log at cols 24 to 28 (rows 14 to 20). Near copy of larch/7 (mean pixel difference 4.0 of 255: the same painting, not the same pixels), so they share the profile; each is read from its own pixels. Not a copy or crop of debarked/larch, debarked/larch1 to 3 or treetrunk/larch (compared over all shifts and the eight rotations and flips). How the grid was made: I wrote each log's column profile by hand from the column means and the enlargement; the strands and lines are runs along a column that I read against that column's own typical value and against its neighbours on the enlargement (long runs of seven rows or more, and short features of two rows or more); a scratch writer only turned my lists into the grids, and a texel is c where it stands above its profile and a where it sits below it, so no patch is cut out by brightness.
+notes = block/wood/quad/debarked/larch/4: Quad bundle of four small debarked larch logs (2x2), one side face: two vertical round log fronts side by side, each 16 texels wide, with a dark joint where they touch (columns 14 to 16, and 31 and 0 across the tile edge). Each front is the rounded outer face of a small log, not a split face (none of the sixteen larch side tiles is a flat split face; all show the same painted cylinder): pale olive-gold wood, brightest gold along the crest of each log and olive-brown at the shoulders. Read as the finished quad debarked acacia (batch 265) reads it, with the same legend, strength and height profile: a = @wood.raw r0.86 for the recessed grain lines and the joint, b = @wood.raw for the face, c = @wood.raw r0.74 for raised, paler, smoother grain strands. normal_strength 0.45, tile = wrap, no round_columns (that is one cylinder across the whole tile, wrong for two logs), so the roundness is in the height: joint 2, shoulders 3, flanks 4, crest 5, and the grain steps +1 (strand) or -1 (grain line) on top. The painted dark shoulders and light crest stay in the colour as drawn: no delight, no flatten, no lift. What this tile draws, beyond the cylinder: a pale strand left of the crest at col 8 (rows 7 to 12), a dark run at col 7 (rows 12 to 26), and a dark patch on the right log at cols 24 to 28 (rows 14 to 20). Near copy of larch/7 (mean pixel difference 4.0 of 255: the same painting, not the same pixels), so they share the profile; each is read from its own pixels. Not a copy or crop of debarked/larch, debarked/larch1 to 3 or treetrunk/larch (compared over all shifts and the eight rotations and flips). How the grid was made: I wrote each log's column profile by hand from the column means and the enlargement; the strands and lines are runs along a column that I read against that column's own typical value and against its neighbours on the enlargement (long runs of seven rows or more, and short features of two rows or more); a scratch writer only turned my lists into the grids, and a texel is c where it stands above its profile and a where it sits below it, so no patch is cut out by brightness. Update 2026-10-10: the two-log roundness described above has moved out of the height grid into the header, round_columns = 10 x2 offset 0 (one cylinder per log, its seams on the joints). The log profile was taken back out of [height] column by column (new = old - profile + 4), so the grid now holds only the drawn relief: face 4, strands 5, grain lines 3, the joint as deep below the log's edge as before. Surface grid and legend unchanged.
 
 [legend]
 a = @wood.raw r0.86   # recessed grain lines, and the dark joint where the two logs touch
@@ -49,35 +50,35 @@ abbbbbbbbbbbbbaaabbabbbbbbbcbbba
 abbbbbbbbbbbbbaaabbabbbbbbbcbbba
 
 [height]
-23434344455543222333445555544422
-23434344455543222333445555544422
-23434344455543222333445555544422
-23434344455543222334445555544422
-23434344455543222334445555544422
-23434344455543222334445555544422
-23424444555543222334445555554422
-23424444555543222334455555554422
-23424444555543222334455555554422
-23424444555543222334455555554422
-23424444555543222334455555554522
-23424444555543222334455555554532
-23424443555543222334455555554532
-23324443455543222334455555544532
-23334443445543222334455545544532
-23334443444543222334455544544532
-23334443444543222334455544544532
-23334443454543222334455543444432
-23334443455543222334455553334532
-23334443455543222334445553433532
-23334443455543222334445553553532
-23334443455543222334445553554532
-23334443456543222334445553554532
-23334443456543222334445553554532
-23334443455543222334445553554532
-23334443455543222334444555554432
-23334443455543222334444555554432
-23334444455533222334445555554432
-23334444455533222333445555554432
-23334444455543222333445555554432
-23334444455543222333445555554432
-23334444455543222333445555554432
+34544344444444333443444444444433
+34544344444444333443444444444433
+34544344444444333443444444444433
+34544344444444333444444444444433
+34544344444444333444444444444433
+34544344444444333444444444444433
+34534444544444333444444444454433
+34534444544444333444454444454433
+34534444544444333444454444454433
+34534444544444333444454444454433
+34534444544444333444454444454533
+34534444544444333444454444454543
+34534443544444333444454444454543
+34434443444444333444454444444543
+34444443434444333444454434444543
+34444443433444333444454433444543
+34444443433444333444454433444543
+34444443443444333444454432344443
+34444443444444333444454442234543
+34444443444444333444444442333543
+34444443444444333444444442453543
+34444443444444333444444442454543
+34444443445444333444444442454543
+34444443445444333444444442454543
+34444443444444333444444442454543
+34444443444444333444443444454443
+34444443444444333444443444454443
+34444444444434333444444444454443
+34444444444434333443444444454443
+34444444444444333443444444454443
+34444444444444333443444444454443
+34444444444444333443444444454443

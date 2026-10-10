@@ -5,9 +5,10 @@ contract = 1.1
 size = 32x32
 tile = wrap
 normal_strength = 0.45
+round_columns = 10 x2 offset -0.5
 tilt = 25
 status = done
-notes = block/wood/quad/debarked/oak/8: Quad bundle of four small debarked oak logs (2x2), one side face: two vertical rounded log fronts side by side, each 16 texels wide, with a 3-texel dark joint where they touch (columns 14 to 16, and 30, 31, 0 across the tile edge). Each front is the rounded outer face of a small log, not a split face: bare oak wood, warm mid-brown with a pale honey centre, fine vertical grain, painted dark at both edges of each log and light near its centre. Legend, strength and header follow the done acacia quad sheets and the done debarked oak sheet (@wood.raw in three entries): a = r0.86 for the recessed grain lines and the joint, b = the face between lines, c = r0.74 for raised, smoother grain strands; normal_strength 0.45, tile = wrap, no flatten, no lift, no delight: the painted dark rims and light centres stay in the colour as drawn. The roundness is in the height, not in round_columns (that is one cylinder across the whole tile and these tiles hold two): one shallow profile per log (3 at the edges, 4, then 5 over the middle three, the joint 2) with the grain steps on top (strand +1, line -1, so 2 to 6). How the grids were made: I read each column of the luminance grid (inspect-style, transposed, 36 levels, absolute over the tile) beside the 22x enlargement of each log and wrote down by hand the runs where a texel is a drawn dark grain line or a pale strand against its own column; everything else is face. A scratch editor only turned my lists into the grids (surface = my lists, height = profile + step); no threshold or recipe chose a texel, and no finish is cut out by brightness. Notable: pale strands at columns 9 (rows 5 to 10 and 19 to 31), 10, 11, 22 (rows 7 to 16), 24 (rows 16 to 27) and 25 (rows 0 to 9); the darker run at column 25 rows 12 to 19 and the lower end of column 26 and 27 (rows 20 to 31) are read as grain lines.  No pixel-identical or shifted match among the done debarked, treetrunk and bark/vertical oak tiles, or the acacia and aged quad tiles (checked over rotations, mirrors and shifts).
+notes = block/wood/quad/debarked/oak/8: Quad bundle of four small debarked oak logs (2x2), one side face: two vertical rounded log fronts side by side, each 16 texels wide, with a 3-texel dark joint where they touch (columns 14 to 16, and 30, 31, 0 across the tile edge). Each front is the rounded outer face of a small log, not a split face: bare oak wood, warm mid-brown with a pale honey centre, fine vertical grain, painted dark at both edges of each log and light near its centre. Legend, strength and header follow the done acacia quad sheets and the done debarked oak sheet (@wood.raw in three entries): a = r0.86 for the recessed grain lines and the joint, b = the face between lines, c = r0.74 for raised, smoother grain strands; normal_strength 0.45, tile = wrap, no flatten, no lift, no delight: the painted dark rims and light centres stay in the colour as drawn. The roundness is in the height, not in round_columns (that is one cylinder across the whole tile and these tiles hold two): one shallow profile per log (3 at the edges, 4, then 5 over the middle three, the joint 2) with the grain steps on top (strand +1, line -1, so 2 to 6). How the grids were made: I read each column of the luminance grid (inspect-style, transposed, 36 levels, absolute over the tile) beside the 22x enlargement of each log and wrote down by hand the runs where a texel is a drawn dark grain line or a pale strand against its own column; everything else is face. A scratch editor only turned my lists into the grids (surface = my lists, height = profile + step); no threshold or recipe chose a texel, and no finish is cut out by brightness. Notable: pale strands at columns 9 (rows 5 to 10 and 19 to 31), 10, 11, 22 (rows 7 to 16), 24 (rows 16 to 27) and 25 (rows 0 to 9); the darker run at column 25 rows 12 to 19 and the lower end of column 26 and 27 (rows 20 to 31) are read as grain lines.  No pixel-identical or shifted match among the done debarked, treetrunk and bark/vertical oak tiles, or the acacia and aged quad tiles (checked over rotations, mirrors and shifts). Update 2026-10-10: the two-log roundness described above has moved out of the height grid into the header, round_columns = 10 x2 offset -0.5 (one cylinder per log, its seams on the joints). The log profile was taken back out of [height] column by column (new = old - profile + 4), so the grid now holds only the drawn relief: face 4, strands 5, grain lines 3, the joint as deep below the log's edge as before. Surface grid and legend unchanged.
 
 [legend]
 a = @wood.raw r0.86   # recessed: the joint where the two logs touch, dark grain lines and checks
@@ -49,35 +50,35 @@ abbbbbcbbcbbbbaaabbbcbcbbcaabbaa
 abbbbbcbbcbbbbaaabbbcbcbbcaabbaa
 
 [height]
-23344465544533222334545655443322
-23344465544533222334545655443322
-23344455544533222334545645443322
-23344355534533222334455645443322
-23344345533533222334455645553322
-23344445553433222334455545553322
-23344455553433222334445545553322
-23344455554423222333446545454322
-23344455554423222333446545454322
-23344455554523222333446555454322
-23344455554523222334446554454322
-23344455544523222334446554453322
-23344455545533222334446553453322
-23344455545543222334446553453322
-23344455545443222334446553453322
-23344456544443222334446553453322
-23344456544443222334446563453322
-23344456444433222334445563453322
-23344456444433222334445663443322
-23344456454433222334445663443322
-23344456454433222334445664343322
-23344456454433222334445664343322
-23344456454433222334445665343322
-23344455554433222334445665343322
-23344455554433222334445665333322
-23344455554433222334445664333322
-23344454554433222334445564333322
-23344454554433222334445564333322
-23344464554433222334445555333322
-23344465554433222334545555333322
-23344465554433222334546555333322
-23344465554433222334546555333322
+34444454444544333444544545444433
+34444454444544333444544545444433
+34444444444544333444544535444433
+34444344434544333444454535444433
+34444334433544333444454535554433
+34444434453444333444454435554433
+34444444453444333444444435554433
+34444444454434333443445435455433
+34444444454434333443445435455433
+34444444454534333443445445455433
+34444444454534333444445444455433
+34444444444534333444445444454433
+34444444445544333444445443454433
+34444444445554333444445443454433
+34444444445454333444445443454433
+34444445444454333444445443454433
+34444445444454333444445453454433
+34444445344444333444444453454433
+34444445344444333444444553444433
+34444445354444333444444553444433
+34444445354444333444444554344433
+34444445354444333444444554344433
+34444445354444333444444555344433
+34444444454444333444444555344433
+34444444454444333444444555334433
+34444444454444333444444554334433
+34444443454444333444444454334433
+34444443454444333444444454334433
+34444453454444333444444445334433
+34444454454444333444544445334433
+34444454454444333444545445334433
+34444454454444333444545445334433

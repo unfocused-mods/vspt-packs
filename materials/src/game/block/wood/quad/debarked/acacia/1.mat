@@ -5,9 +5,10 @@ contract = 1.1
 size = 32x32
 tile = wrap
 normal_strength = 0.45
+round_columns = 10 x2 offset -0.5
 tilt = 25
 status = done
-notes = block/wood/quad/debarked/acacia/1: Quad bundle of four small debarked acacia logs (2x2), one side face: two vertical round log fronts side by side, each 16 texels wide, with a dark joint 3 texels wide where they touch (columns 14 to 16, and 30, 31, 0 across the tile edge). Each front is the rounded outer face of a small log, not a split face: smooth red-brown wood with fine vertical grain strands, the cylinder painted dark at both edges and light just right of centre. Legend as the done debarked acacia, oak and aged sheets (@wood.raw): a = r0.86 for the recessed grain lines and the joint, b = the face, c = r0.74 for raised, smoother strands; normal_strength 0.45. The header round_columns is one cylinder across the whole tile, which is wrong for two logs per tile, so the roundness is in the height instead: each log's columns follow a shallow profile (3 at the edges, 4, then 5 over the middle three, the joint 2) with the grain steps added on top (strand +1, grain line -1, so 2 to 6). The painted dark rims and light centre stay in the colour as drawn: no delight, no flatten, no lift. How the grids were made: I read each column of the luminance grid (inspect, transposed) beside the enlargement and listed the runs where a texel is a drawn dark grain line (a) or a pale strand (c) against its own column; the rest is face (b). A scratch editor only turned my lists into the grids (surface = my lists, height = profile + step); no threshold or recipe chose a texel. Finishes follow structure: strands and lines are runs along the grain, no patch is cut out by brightness. The other twelve species of the quad family (batches 266 to 273) follow this legend, strength and height profile. This tile, acacia/7 and the pairs 2/3, 4/8, 5/6 are near copies (5 to 10 percent of texels differ); this one was read first. Notable: pale strands cols 9 to 11 (rows 8 to 14 and 19 to 26) on the left log, cols 24 to 27 (rows 0 to 16) on the right.
+notes = block/wood/quad/debarked/acacia/1: Quad bundle of four small debarked acacia logs (2x2), one side face: two vertical round log fronts side by side, each 16 texels wide, with a dark joint 3 texels wide where they touch (columns 14 to 16, and 30, 31, 0 across the tile edge). Each front is the rounded outer face of a small log, not a split face: smooth red-brown wood with fine vertical grain strands, the cylinder painted dark at both edges and light just right of centre. Legend as the done debarked acacia, oak and aged sheets (@wood.raw): a = r0.86 for the recessed grain lines and the joint, b = the face, c = r0.74 for raised, smoother strands; normal_strength 0.45. The header round_columns is one cylinder across the whole tile, which is wrong for two logs per tile, so the roundness is in the height instead: each log's columns follow a shallow profile (3 at the edges, 4, then 5 over the middle three, the joint 2) with the grain steps added on top (strand +1, grain line -1, so 2 to 6). The painted dark rims and light centre stay in the colour as drawn: no delight, no flatten, no lift. How the grids were made: I read each column of the luminance grid (inspect, transposed) beside the enlargement and listed the runs where a texel is a drawn dark grain line (a) or a pale strand (c) against its own column; the rest is face (b). A scratch editor only turned my lists into the grids (surface = my lists, height = profile + step); no threshold or recipe chose a texel. Finishes follow structure: strands and lines are runs along the grain, no patch is cut out by brightness. The other twelve species of the quad family (batches 266 to 273) follow this legend, strength and height profile. This tile, acacia/7 and the pairs 2/3, 4/8, 5/6 are near copies (5 to 10 percent of texels differ); this one was read first. Notable: pale strands cols 9 to 11 (rows 8 to 14 and 19 to 26) on the left log, cols 24 to 27 (rows 0 to 16) on the right. Update 2026-10-10: the two-log roundness described above has moved out of the height grid into the header, round_columns = 10 x2 offset -0.5 (one cylinder per log, its seams on the joints). The log profile was taken back out of [height] column by column (new = old - profile + 4), so the grid now holds only the drawn relief: face 4, strands 5, grain lines 3, the joint as deep below the log's edge as before. Surface grid and legend unchanged.
 
 [legend]
 a = @wood.raw r0.86   # recessed grain lines, and the dark joint where the two logs touch
@@ -49,35 +50,35 @@ abbbbbccbababbaaabbbcbcbcbbbbbaa
 abbbbbccbbbbbbaaabbbcbcbcbbbbbaa
 
 [height]
-23344466644533222334546465443322
-23344466644533222334546465443322
-23343466644433222334546565443322
-23343455644433222334546565543322
-23343455543433222334445565533322
-23343455543433222334445564533322
-23343455644433222334445554533322
-23344455644433222334455554533322
-23344455654433222334455554443322
-23344455654432222334455554443322
-23344455554332222334446654443422
-23344445554332222334446655443422
-23344445555333222334456655543422
-23344445545333222334456645544422
-23344445545333222334456645544422
-23344444544443222334456644544322
-23344444534333222334445544544322
-23344444534333222334445554444322
-23344455435333222334445454443322
-23344455434533222334445453442322
-23344455434533222334444453442322
-23344454434533222334444443443322
-23344454445433222334444443443322
-23344455455433222334435443453322
-23344555555443222334434543353322
-23344565654433222334434553353322
-23344565653433222334434653353322
-23344565643433222334434654453322
-23344565634433222334435654453322
-23344465534333222334445664453322
-23344466534333222334546564443322
-23344466544433222334546564443322
+34444455544544333444545355444433
+34444455544544333444545355444433
+34443455544444333444545455444433
+34443444544444333444545455544433
+34443444443444333444444455534433
+34443444443444333444444454534433
+34443444544444333444444444534433
+34444444544444333444454444534433
+34444444554444333444454444444433
+34444444554443333444454444444433
+34444444454343333444445544444533
+34444434454343333444445545444533
+34444434455344333444455545544533
+34444434445344333444455535545533
+34444434445344333444455535545533
+34444433444454333444455534545433
+34444433434344333444444434545433
+34444433434344333444444444445433
+34444444335344333444444344444433
+34444444334544333444444343443433
+34444444334544333444443343443433
+34444443334544333444443333444433
+34444443345444333444443333444433
+34444444355444333444434333454433
+34444544455454333444433433354433
+34444554554444333444433443354433
+34444554553444333444433543354433
+34444554543444333444433544454433
+34444554534444333444434544454433
+34444454434344333444444554454433
+34444455434344333444545454444433
+34444455444444333444545454444433

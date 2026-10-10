@@ -5,9 +5,10 @@ contract = 1.1
 size = 32x32
 tile = wrap
 normal_strength = 0.45
+round_columns = 10 x2 offset -0.5
 tilt = 25
 status = done
-notes = block/wood/quad/debarked/pine/3: Quad bundle of four small debarked pine logs (2x2), one side face: two vertical rounded log fronts side by side, each 16 texels wide, with a 3-texel dark joint where they touch (columns 14 to 16, and 30, 31, 0 across the tile edge). Each front is the rounded outer face of a small log, not a split face: bare pine wood, tan-brown with darker resinous streaks, fine vertical grain, painted dark at both edges of each log and light near its centre. Legend, strength and header follow the done acacia quad sheets and the done debarked pine sheet (@wood.raw in three entries): a = r0.86 for the recessed grain lines and the joint, b = the face between lines, c = r0.74 for raised, smoother grain strands; normal_strength 0.45, tile = wrap, no flatten, no lift, no delight: the painted dark rims and light centres stay in the colour as drawn. The roundness is in the height, not in round_columns (that is one cylinder across the whole tile and these tiles hold two): one shallow profile per log (3 at the edges, 4, then 5 over the middle three, the joint 2) with the grain steps on top (strand +1, line -1, so 2 to 6). How the grids were made: I read each column of the luminance grid (inspect-style, transposed, 36 levels, absolute over the tile) beside the 22x enlargement of each log and wrote down by hand the runs where a texel is a drawn dark grain line or a pale strand against its own column; everything else is face. A scratch editor only turned my lists into the grids (surface = my lists, height = profile + step); no threshold or recipe chose a texel, and no finish is cut out by brightness. This is the same drawing as pine/6 (luminance correlation 0.95; roughly 40 percent of texels differ exactly), read here from its own pixels: where the two agree the readings agree, where they differ this tile follows its own art. Notable: the only pine face with defects: a dry check running down column 8 (rows 8 to 15, the deepest texels, continuing at column 9 rows 14 to 18) and a small dark resin knot pocket at x 23 to 25, y 5 to 10 on the right log (own entry k = @wood.knot, with its shaded rim as grain-line texels); pine/6 is the same drawing without them.  No pixel-identical or shifted match among the done debarked, treetrunk and bark/vertical pine tiles, or the acacia and aged quad tiles (checked over rotations, mirrors and shifts).
+notes = block/wood/quad/debarked/pine/3: Quad bundle of four small debarked pine logs (2x2), one side face: two vertical rounded log fronts side by side, each 16 texels wide, with a 3-texel dark joint where they touch (columns 14 to 16, and 30, 31, 0 across the tile edge). Each front is the rounded outer face of a small log, not a split face: bare pine wood, tan-brown with darker resinous streaks, fine vertical grain, painted dark at both edges of each log and light near its centre. Legend, strength and header follow the done acacia quad sheets and the done debarked pine sheet (@wood.raw in three entries): a = r0.86 for the recessed grain lines and the joint, b = the face between lines, c = r0.74 for raised, smoother grain strands; normal_strength 0.45, tile = wrap, no flatten, no lift, no delight: the painted dark rims and light centres stay in the colour as drawn. The roundness is in the height, not in round_columns (that is one cylinder across the whole tile and these tiles hold two): one shallow profile per log (3 at the edges, 4, then 5 over the middle three, the joint 2) with the grain steps on top (strand +1, line -1, so 2 to 6). How the grids were made: I read each column of the luminance grid (inspect-style, transposed, 36 levels, absolute over the tile) beside the 22x enlargement of each log and wrote down by hand the runs where a texel is a drawn dark grain line or a pale strand against its own column; everything else is face. A scratch editor only turned my lists into the grids (surface = my lists, height = profile + step); no threshold or recipe chose a texel, and no finish is cut out by brightness. This is the same drawing as pine/6 (luminance correlation 0.95; roughly 40 percent of texels differ exactly), read here from its own pixels: where the two agree the readings agree, where they differ this tile follows its own art. Notable: the only pine face with defects: a dry check running down column 8 (rows 8 to 15, the deepest texels, continuing at column 9 rows 14 to 18) and a small dark resin knot pocket at x 23 to 25, y 5 to 10 on the right log (own entry k = @wood.knot, with its shaded rim as grain-line texels); pine/6 is the same drawing without them.  No pixel-identical or shifted match among the done debarked, treetrunk and bark/vertical pine tiles, or the acacia and aged quad tiles (checked over rotations, mirrors and shifts). Update 2026-10-10: the two-log roundness described above has moved out of the height grid into the header, round_columns = 10 x2 offset -0.5 (one cylinder per log, its seams on the joints). The log profile was taken back out of [height] column by column (new = old - profile + 4), so the grid now holds only the drawn relief: face 4, strands 5, grain lines 3, the joint as deep below the log's edge as before. Surface grid and legend unchanged.
 
 [legend]
 a = @wood.raw r0.86   # recessed: the joint where the two logs touch, dark grain lines and checks
@@ -50,35 +51,35 @@ abbbbbcbbcbbbbaaabbabbbccbbcbbaa
 abbbbbcbbcbbbbaaabbabbbccbbcbbaa
 
 [height]
-23344466554433222334445564453322
-23344466554433222334445565453322
-23343466554433222334445655453322
-23343366554423222334455655453322
-23343366454423222334455655453322
-23343356454423222334455544453322
-23333455454423222334455443453322
-23334455554423222334455443454322
-23334455354423222334455443454322
-23334455354423222334455443444322
-23334455354423222334455443444322
-23334454354423222334455554544322
-23334454354433222334445555543322
-23334454344433222334445555543322
-23334454334433222333445555543322
-23334454334433222333445554443322
-23344455534433222333445554443322
-23334456534433222333445554443322
-23334456534423222334445554443322
-23335456544423222334445554443322
-23335466554423222334445564443322
-23335466554433222334445564443322
-23335466554433222334445564443322
-23335466554433222334445564443322
-23344466554423222334445564443322
-23344466554423222334445564443322
-23344466554423222334445564443322
-23344466554423222333445564443322
-23344466554433222333445664453322
-23344466554433222333445664453322
-23344465554433222333445664453322
-23344465554433222333445664453322
+34444455454444333444444454454433
+34444455454444333444444455454433
+34443455454444333444444545454433
+34443355454434333444454545454433
+34443355354434333444454545454433
+34443345354434333444454434454433
+34433444354434333444454333454433
+34434444454434333444454333455433
+34434444254434333444454333455433
+34434444254434333444454333445433
+34434444254434333444454333445433
+34434443254434333444454444545433
+34434443254444333444444445544433
+34434443244444333444444445544433
+34434443234444333443444445544433
+34434443234444333443444444444433
+34444444434444333443444444444433
+34434445434444333443444444444433
+34434445434434333444444444444433
+34435445444434333444444444444433
+34435455454434333444444454444433
+34435455454444333444444454444433
+34435455454444333444444454444433
+34435455454444333444444454444433
+34444455454434333444444454444433
+34444455454434333444444454444433
+34444455454434333444444454444433
+34444455454434333443444454444433
+34444455454444333443444554454433
+34444455454444333443444554454433
+34444454454444333443444554454433
+34444454454444333443444554454433

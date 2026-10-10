@@ -5,9 +5,10 @@ contract = 1.1
 size = 32x32
 tile = wrap
 normal_strength = 0.45
+round_columns = 10 x2 offset 1
 tilt = 25
 status = done
-notes = block/wood/quad/debarked/ebony/8: Quad bundle of four small debarked ebony logs (2x2), one side face: two vertical round log fronts side by side, each 16 texels wide, with a dark joint where they touch (columns 14 to 17, and 31, 0 and 1 across the tile edge). Each front is the rounded outer face of a small log, not a flat split face (none of the eight ebony side tiles shows a flat split face; every one is the same painted cylinder): near-black grey-brown wood (even the brightest crest is only an olive-grey of about 0.15 linear), with paler olive-grey strands along each log crest and a near-black joint. Legend as the finished quad debarked acacia (batch 265), @wood.raw: a = r0.86 for the recessed grain lines, the shaded shoulders and the joint, b = the face between lines, c = r0.74 for raised, paler, smoother grain strands; normal_strength 0.45, tile = wrap. There is no round_columns, which is one cylinder across the whole tile and these hold two; the roundness is in the height instead, as in the acacia sheets: joint 2, shoulders 3, flanks 4, crest 5, then the grain steps on top (strand +1, lighter face +1, dark line or darker face -1, so 2 to 6). The painted dark shoulders and light crest stay in the colour as drawn: no flatten, no delight, no lift (ebony is a very dark wood and stays so). Left crest cols 7 to 11 (col 7 rows 7-15 and 17-19, col 9 rows 7-17 and 19-23); the right log has a dark grain line at col 26 (rows 7-16) and dark shoulder cols 21 to 23. Identical tiles: ebony/8 and ebony/6 are one painting with different details (632 of 1024 texels pixel-identical, one row up); the identical texels carry the same reading in both sheets (identical art, identical material) and the rest of each tile is read from its own pixels. No other match: compared with the other ebony quad tiles, debarked/ebony, ebony1 to 3, treetrunk/ebony and the ebony bark tiles over all shifts and the four rotations, nothing matches beyond that pair. How the grid was made: I printed each column of the luminance (a 0 to 9 scale over this tile) beside a 22x enlargement and wrote, column by column, a run-length list by eye (where the face is lit or dim, which runs are a drawn pale strand, which a dark grain line, and the joint and shoulder columns); a scratch writer only turned my lists into the grids and set the heights from the log profile plus those steps. Afterwards I checked the dark lines a second way: vertical runs of three or more texels darker than both side neighbours by two luminance steps were drawn over the enlargement, and the ones that match a visible line or crack (for example the crack on kapok/3 at cols 9 to 11, rows 5 to 20) were set to the recessed a entry. Finishes follow the strands and lines, no patch is cut out by a brightness band. No thorns, lichen or bark remain on a debarked log, none authored.
+notes = block/wood/quad/debarked/ebony/8: Quad bundle of four small debarked ebony logs (2x2), one side face: two vertical round log fronts side by side, each 16 texels wide, with a dark joint where they touch (columns 14 to 17, and 31, 0 and 1 across the tile edge). Each front is the rounded outer face of a small log, not a flat split face (none of the eight ebony side tiles shows a flat split face; every one is the same painted cylinder): near-black grey-brown wood (even the brightest crest is only an olive-grey of about 0.15 linear), with paler olive-grey strands along each log crest and a near-black joint. Legend as the finished quad debarked acacia (batch 265), @wood.raw: a = r0.86 for the recessed grain lines, the shaded shoulders and the joint, b = the face between lines, c = r0.74 for raised, paler, smoother grain strands; normal_strength 0.45, tile = wrap. There is no round_columns, which is one cylinder across the whole tile and these hold two; the roundness is in the height instead, as in the acacia sheets: joint 2, shoulders 3, flanks 4, crest 5, then the grain steps on top (strand +1, lighter face +1, dark line or darker face -1, so 2 to 6). The painted dark shoulders and light crest stay in the colour as drawn: no flatten, no delight, no lift (ebony is a very dark wood and stays so). Left crest cols 7 to 11 (col 7 rows 7-15 and 17-19, col 9 rows 7-17 and 19-23); the right log has a dark grain line at col 26 (rows 7-16) and dark shoulder cols 21 to 23. Identical tiles: ebony/8 and ebony/6 are one painting with different details (632 of 1024 texels pixel-identical, one row up); the identical texels carry the same reading in both sheets (identical art, identical material) and the rest of each tile is read from its own pixels. No other match: compared with the other ebony quad tiles, debarked/ebony, ebony1 to 3, treetrunk/ebony and the ebony bark tiles over all shifts and the four rotations, nothing matches beyond that pair. How the grid was made: I printed each column of the luminance (a 0 to 9 scale over this tile) beside a 22x enlargement and wrote, column by column, a run-length list by eye (where the face is lit or dim, which runs are a drawn pale strand, which a dark grain line, and the joint and shoulder columns); a scratch writer only turned my lists into the grids and set the heights from the log profile plus those steps. Afterwards I checked the dark lines a second way: vertical runs of three or more texels darker than both side neighbours by two luminance steps were drawn over the enlargement, and the ones that match a visible line or crack (for example the crack on kapok/3 at cols 9 to 11, rows 5 to 20) were set to the recessed a entry. Finishes follow the strands and lines, no patch is cut out by a brightness band. No thorns, lichen or bark remain on a debarked log, none authored. Update 2026-10-10: the two-log roundness described above has moved out of the height grid into the header, round_columns = 10 x2 offset 1 (one cylinder per log, its seams on the joints). The log profile was taken back out of [height] column by column (new = old - profile + 4), so the grid now holds only the drawn relief: face 4, strands 5, grain lines 3, the joint as deep below the log's edge as before. Surface grid and legend unchanged.
 
 [legend]
 a = @wood.raw r0.86   # recessed: the dark joint where two logs meet, the dark flank where the round face turns away, dark grain lines
@@ -49,35 +50,35 @@ aaaabbbbbbbcabaaaaaabbbbbbbbbbaa
 aaaabbbbbbbcabaaaaaabbbbbbbbbbaa
 
 [height]
-22333355566653322333333365564332
-22333355465653322333333366564332
-22333355466653322333333465565332
-22333355464643322333333365555332
-22333345464643322333333355555332
-22333344564643322333343355554332
-22333344664653322333343355454332
-22333345664643322333343355454332
-22333355564643322333343356454332
-22333355664643322333333455454332
-22333345664643322333333456453332
-22333335664653322333343446455332
-22333345664653322333333446454332
-22333345466653322333343445454332
-22333345466653322333343446454332
-22333335466653322333333446454332
-22333345666643322333333456454332
-22333355464633322333343556453332
-22333355464633322333333555453332
-22333345464633322333333555453332
-22333345464633322333333345453332
-22333335566633322333333345453332
-22333344566633322333343354463332
-22333344565533322333333354464332
-22333354665533322333333354465332
-22333354665533322333333455465332
-22333353665433322333333454464332
-22333353665633322333333465464332
-22333343565633322333333465453332
-22333354565633322333334465454332
-22333353555633322333334365454332
-22333353555633322333334365464332
+33444455455554433444444354454443
+33444455354554433444444355454443
+33444455355554433444444454455443
+33444455353544433444444354445443
+33444445353544433444444344445443
+33444444453544433444454344444443
+33444444553554433444454344344443
+33444445553544433444454344344443
+33444455453544433444454345344443
+33444455553544433444444444344443
+33444445553544433444444445343443
+33444435553554433444454435345443
+33444445553554433444444435344443
+33444445355554433444454434344443
+33444445355554433444454435344443
+33444435355554433444444435344443
+33444445555544433444444445344443
+33444455353534433444454545343443
+33444455353534433444444544343443
+33444445353534433444444544343443
+33444445353534433444444334343443
+33444435455534433444444334343443
+33444444455534433444454343353443
+33444444454434433444444343354443
+33444454554434433444444343355443
+33444454554434433444444444355443
+33444453554334433444444443354443
+33444453554534433444444454354443
+33444443454534433444444454343443
+33444454454534433444445454344443
+33444453444534433444445354344443
+33444453444534433444445354354443

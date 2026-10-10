@@ -5,9 +5,10 @@ contract = 1.1
 size = 32x32
 tile = wrap
 normal_strength = 0.45
+round_columns = 10 x2 offset -0.5
 tilt = 25
 status = done
-notes = block/wood/quad/debarked/redwood/2: Quad bundle of four small debarked warm red-brown redwood logs (2x2), one side face: two vertical round log fronts side by side, each 13 texels wide (cols 1 to 13 and 17 to 29) with a dark joint where the logs touch (cols 14 to 16, and 30, 31, 0 across the tile edge). Each front is the rounded outer face of a small log, not a split face and not an end: smooth wood with fine vertical grain strands, the cylinder painted dark at both edges and light near the middle. Same reading, legend and strength as the done acacia quad sheets (batch 265) and the done debarked sheets of this species: @wood.raw, a = r0.86 for the recessed grain lines and the joint, b = the face between lines, c = r0.74 for raised, paler, smoother strands; normal_strength 0.45, tile = wrap, tilt 25. The cylinder is in the height, not in round_columns (that is one cylinder across the whole tile, wrong for two logs): each log columns follow the profile 3 3 4 4 4 5 5 5 4 4 4 3 3, the joint is 2, and grain steps sit on top (strand +1, line -1, so 2 to 6). The painted dark rims and light centres stay in the colour as drawn: no delight, no flatten, no lift. Checked for identical art: this tile is not a crop, shift, rotation or flip of the full-log debarked, treetrunk or bark art of purpleheart, redwood or walnut (nor of the 64x64 debarked/2x2/redwood-2x2), and not a recolour of any other species quad tile or of the other species of this batch (best shape correlations 0.55 to 0.67, from the shared cylinder shading alone). This tile and redwood/5 are near copies of one drawing (7 to 16 percent of texels differ by more than a few levels); each was read from its own art. Notable: dark lines at col 25 (rows 14 to 24) and col 8 (rows 9 to 16), a pale strand at col 23 (rows 3 to 12) and the log rim line at col 29. How the grids were made: I read the enlargement beside a printout of each column luminance against that column own mean (five symbols, one line per column), and typed by hand, column by column, the runs of two or more rows that are a drawn dark grain line (a) or a pale strand (c); texels not in a typed run are face (b), lone texels are left as face, and noise in the rim columns where the enlargement shows no strand is left unmarked. A scratch editor only turned my typed lists into the grids (surface = my lists; height = the profile plus the step); no threshold or recipe chose a texel, and no patch is cut out by brightness: lines and strands are runs along the grain.
+notes = block/wood/quad/debarked/redwood/2: Quad bundle of four small debarked warm red-brown redwood logs (2x2), one side face: two vertical round log fronts side by side, each 13 texels wide (cols 1 to 13 and 17 to 29) with a dark joint where the logs touch (cols 14 to 16, and 30, 31, 0 across the tile edge). Each front is the rounded outer face of a small log, not a split face and not an end: smooth wood with fine vertical grain strands, the cylinder painted dark at both edges and light near the middle. Same reading, legend and strength as the done acacia quad sheets (batch 265) and the done debarked sheets of this species: @wood.raw, a = r0.86 for the recessed grain lines and the joint, b = the face between lines, c = r0.74 for raised, paler, smoother strands; normal_strength 0.45, tile = wrap, tilt 25. The cylinder is in the height, not in round_columns (that is one cylinder across the whole tile, wrong for two logs): each log columns follow the profile 3 3 4 4 4 5 5 5 4 4 4 3 3, the joint is 2, and grain steps sit on top (strand +1, line -1, so 2 to 6). The painted dark rims and light centres stay in the colour as drawn: no delight, no flatten, no lift. Checked for identical art: this tile is not a crop, shift, rotation or flip of the full-log debarked, treetrunk or bark art of purpleheart, redwood or walnut (nor of the 64x64 debarked/2x2/redwood-2x2), and not a recolour of any other species quad tile or of the other species of this batch (best shape correlations 0.55 to 0.67, from the shared cylinder shading alone). This tile and redwood/5 are near copies of one drawing (7 to 16 percent of texels differ by more than a few levels); each was read from its own art. Notable: dark lines at col 25 (rows 14 to 24) and col 8 (rows 9 to 16), a pale strand at col 23 (rows 3 to 12) and the log rim line at col 29. How the grids were made: I read the enlargement beside a printout of each column luminance against that column own mean (five symbols, one line per column), and typed by hand, column by column, the runs of two or more rows that are a drawn dark grain line (a) or a pale strand (c); texels not in a typed run are face (b), lone texels are left as face, and noise in the rim columns where the enlargement shows no strand is left unmarked. A scratch editor only turned my typed lists into the grids (surface = my lists; height = the profile plus the step); no threshold or recipe chose a texel, and no patch is cut out by brightness: lines and strands are runs along the grain. Update 2026-10-10: the two-log roundness described above has moved out of the height grid into the header, round_columns = 10 x2 offset -0.5 (one cylinder per log, its seams on the joints). The log profile was taken back out of [height] column by column (new = old - profile + 4), so the grid now holds only the drawn relief: face 4, strands 5, grain lines 3, the joint as deep below the log's edge as before. Surface grid and legend unchanged.
 
 [legend]
 a = @wood.raw r0.86   # recessed grain lines, and the dark joint where the two logs touch
@@ -49,35 +50,35 @@ aabbababcbbbacaaababcbabbcaaccaa
 aabbbbabcbbbacaaabbbcbabbcabccaa
 
 [height]
-23344445644423222434555545343422
-23344445644423222434555545343422
-23343455644323222424555545342322
-23443455644323222324555645342222
-23443455654323222324455644342222
-23444454554323222224455643342222
-23444454453423222224445643442222
-23444454453423222234335644443222
-23344456554533222334335664453222
-23445456453543222334446664553222
-23445456453443222334446664553222
-23445356454543222334436664553222
-23345345444543222334336654553322
-23345444445543222334335564453322
-23344444435443222344335563443322
-23344455434432222344434463543322
-23344455445432222344444463543322
-23344355535432222334444463543322
-23344355534432222334444653543322
-23344355544443222344434653443322
-23344355544443222344434563443322
-23344355554442222344444563443322
-23344465553442222334546563443322
-23344465543442222334546563433322
-23344565534333222334346543433422
-23344565534333222334345544433422
-23344555534424222334345545433422
-23344555634424222333445455434422
-22343555634424222333444455334422
-22343555644424222324544455334422
-22343445644424222324544555334422
-22344445644424222334544555344422
+34444434544434333544554435344533
+34444434544434333544554435344533
+34443444544334333534554435343433
+34543444544334333434554535343333
+34543444554334333434454534343333
+34544443454334333334454533343333
+34544443353434333334444533443333
+34544443353434333344334534444333
+34444445454544333444334554454333
+34545445353554333444445554554333
+34545445353454333444445554554333
+34545345354554333444435554554333
+34445334344554333444335544554433
+34445433345554333444334454454433
+34444433335454333454334453444433
+34444444334443333454433353544433
+34444444345443333454443353544433
+34444344435443333444443353544433
+34444344434443333444443543544433
+34444344444454333454433543444433
+34444344444454333454433453444433
+34444344454453333454443453444433
+34444454453453333444545453444433
+34444454443453333444545453434433
+34444554434344333444345433434533
+34444554434344333444344434434533
+34444544434435333444344435434533
+34444544534435333443444345435533
+33443544534435333443443345335533
+33443544544435333434543345335533
+33443434544435333434543445335533
+33444434544435333444543445345533
