@@ -1,0 +1,153 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/door/sleek-larch
+domain = game
+contract = 1.1
+size = 64x64
+tile = clamp
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest larch sleek door, block/wood/door/sleek-larch: a 64x64 painted UV atlas for the sleek door shape (it does not tile: clamp). Sleek-purpleheart and sleek-larch have the same cutout and hardware pixel for pixel (and sleek-redwood is a third colourway of the purpleheart painting, luminance correlation 1.00), but the wood is a different painting in each (correlation 0.76 between larch and purpleheart), so the hardware reading is carried over and the wood and joints are read from each one's own art. Front (columns 0-31): a frame-and-panel door of golden-yellow larch: left stile (columns 0-5), a transparent window opening (columns 6-25, rows 6-35) under a top rail (rows 0-5, the dark row 5 is painted shadow under the rail), a right stile (26-31) carrying the pull handle, and a lower section; the lower part is horizontal boards (a light bevel at row 54 and dark joints at rows 42 and 53). The vertical dark lines at column 6 (rows 42-62) and column 25 (rows 36-62) and the horizontal ones at rows 42 and 53 are the joints between stiles, rails and panel: @wood.plank-gap at height 2. The pull handle on the right stile (columns 27-30) is a wooden grip held by two iron end caps (rows 27-29 and 35-37): only the caps are iron (@metal.cast), the grip between them is wood in shade. Loose parts: a thin wooden cross (columns 33-52, rows 4-34 and 19-20) and two wood strips (columns 53-57 and 59-63, joined by the empty column 58) which are plain wood; three iron latch fittings at columns 33-35 (rows 28-36, 38-42 and 44-50, @metal.worked) and two 2-wide hinge barrels on the strip at columns 53-54 (rows 7-13 and 51-57, @metal.cast; the brown rows between the barrel pieces are painted shade and stay wood). Wood is @wood.plank (planed door, f0 so the painted light and shade stay; no smoother entry chosen because the art shows plain grain), grain relief init --height detail clamped to 3-5 at normal_strength 0.35. The brightest grey texels on the lower fitting (columns 33-34, rows 44-46) and on the hinge barrels (rows 8 and 52) are painted highlights, a separate entry at g0.4 so they do not hold down the metal gain. Iron is drawn as dark neutral iron; no rust. How the grid was made: init gave a colour-cluster draft, which I discarded; I read the enlargements and a neutral-colour reading aid and wrote the joints, caps, fittings and hinges by hand as rectangles and texel lists, checked on an outline overlay of the art. Everything not marked is wood.
+
+[legend]
+B = @wood.plank f0     # planed larch stiles, rails, panels, boards and loose wood strips
+M = @wood.plank-gap    # dark joints between stiles, rails and panel
+I = @metal.worked      # forged latch fittings
+C = @metal.cast        # handle end caps and hinge barrels
+H = @metal.cast g0.4   # painted glints on the fittings and hinges, brought down so they do not hold the metal gain
+
+[surface]
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB.....................BBBBB.BBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB.....................BBBBB.BBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB.....................BBBBB.BBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB.....................BBBBB.BBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB.....................BBBBB.BBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........CBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........HHBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........CCBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........CCBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........CBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........CBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB.BBBBBBBBBBBBBBBBBBBBBBBBB.BBBBB
+BBBBBB....................BBBBBB.BBBBBBBBBBBBBBBBBBBBBBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BBCCBB..........BB.........BBBBB.BBBBB
+BBBBBB....................BCBBCB.II.......BB.........BBBBB.BBBBB
+BBBBBB....................BCBBCB.II.......BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB.II.......BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB.II.......BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB.II.......BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB.II.......BB.........BBBBB.BBBBB
+BBBBBB....................BBBBBB.II.......BB.........BBBBB.BBBBB
+BBBBBB....................BCBBCB.II..................BBBBB.BBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBMBCBBCB.II..................BBBBB.BBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBMBBCCBB.....................BBBBB.BBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBMBBBBBB.III.................BBBBB.BBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBMBBBBBB.III.................BBBBB.BBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBMBBBBBB.III.................BBBBB.BBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBMBBBBBB.III.................BBBBB.BBBBB
+BBBBBBMMMMMMMMMMMMMMMMMMMMBBBBBB.III.................BBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.....................BBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.HH..................BBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.HH..................BBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.HII.................BBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.III.................BBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.III.................BBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.II..................BBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.II..................BBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.....................CBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.....................HHBBB.BBBBB
+BBBBBBMMMMMMMMMMMMMMMMMMMMBBBBBB.....................CCBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.....................CCBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.....................BBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.....................CBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.....................CBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.....................BBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.....................BBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.....................BBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.....................BBBBB.BBBBB
+BBBBBBMBBBBBBBBBBBBBBBBBBMBBBBBB.....................BBBBB.BBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB.....................BBBBB.BBBBB
+
+[height]
+34544445555555545455545554445444.....................44444.54444
+34444534444444443444343443444443.....................54443.54443
+34544534444444444444444543544443.....................54443.54443
+34534534443344444444444443544443.....................54443.54443
+34435534555554444454444443544443.....................54443.54444
+34434533333333333333333333544443..........43.........54443.54443
+345345....................544553..........54.........54453.54443
+354335....................544543..........53.........63553.54443
+355345....................544543..........53.........66553.54433
+355345....................544543..........53.........66553.54443
+355345....................444443..........53.........66453.54443
+355345....................544453..........53.........33553.54443
+345345....................544453..........53.........64553.53443
+345345....................544443..........53.........63553.54443
+355345....................544343..........53.........44543.54433
+355345....................544454..........54.........55533.54433
+355345....................544454..........53.........54543.54543
+345345....................444453..........43.........54443.54443
+345345....................544453..........53.........54443.53443
+345445....................543453.4555555554355555554454443.54443
+345345....................543353.3344333335333333433354443.53443
+345445....................543553..........53.........54543.54543
+345445....................543453..........53.........54543.54543
+355345....................543453..........53.........54443.54443
+345345....................544453..........53.........53443.53443
+345445....................544453..........53.........44443.54443
+345345....................544554..........53.........53443.53443
+345445....................546654..........53.........44543.54543
+345445....................565564.55.......53.........44543.54543
+345345....................465564.55.......53.........54543.54543
+345345....................545554.55.......53.........54533.54534
+355345....................544554.55.......53.........54443.54443
+345335....................534454.55.......53.........54443.54443
+355345....................534554.55.......53.........54443.54443
+345355....................535554.55.......43.........54434.54434
+354344....................565564.55..................54443.54444
+34545355555454555454455552565564.55..................53443.53444
+34544534444444444434344442546654.....................54443.54443
+35444534444444444444444442545554.555.................54443.54443
+35534533443444443444433432544554.565.................44443.44444
+34534534544444545444555542544454.565.................53543.53544
+34535544555555555555554442544354.565.................53434.53434
+35434522222222222222222222544354.555.................54333.54334
+35534524333334333333333432544454.....................54443.54444
+34545523444455544444444442544453.66..................54443.54444
+34544524444444444444444442544443.66..................54443.54443
+34534524555454445444455542544443.665.................54443.54443
+34544524443444444444544442543454.565.................54443.54444
+34534524544444444444434442543443.565.................53443.53444
+34544524444444444444444542544443.55..................54443.53444
+34545523444444444444444442544453.55..................54543.44444
+35544524444444444444444442554553.....................63554.44444
+34535524444444444444445442544353.....................66553.54434
+34534522222222222222222222444443.....................66553.54434
+35434525555555555555555552444443.....................66553.53444
+35534524444444444444444442445453.....................33544.54443
+35534524444444444444444442444443.....................64543.54444
+35534523333434334434444432544443.....................64544.44444
+34544523444444444444444442545553.....................34544.54444
+34544524444444444444444442544443.....................44443.54444
+33444525555554444444444442544443.....................43443.53444
+34444524455444444444444542544443.....................44444.44444
+33544524545454445554455542544443.....................54444.53444
+34544533333333333333333333544443.....................54443.54443

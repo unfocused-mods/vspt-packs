@@ -1,0 +1,153 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/door/2x4-redwood
+domain = game
+contract = 1.1
+size = 64x64
+tile = clamp
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest redwood gate texture, block/wood/door/2x4-redwood (64x64 atlas for the 2x4gate shapes, which do not tile: clamp). This is the studded variant of the gate atlas (same cutout as 2x4-birch and -pine). The left 32 columns are the salmon-red redwood frame lumber, a warm salmon-red with lighter and darker streaks: three vertical boards (columns 0-9, 11-20, 22-30) divided by one-texel dark gaps at columns 10, 21 and 31; the lit left column of each board stays painted light. Columns 36-63 are a second wooden panel of three boards (36-42 with its shaded right edge, 44-50 and 52-62) divided by dark gaps at columns 43, 51 and 63; its lit column (44, 52) is painted light and stays colour, and the darker columns left of each gap are shade painted on the same wood. Board wood is @wood.plank (f0, nothing lifted), the six gap columns @wood.plank-gap at height 2, grain relief from init --height detail clamped to 3-5, normal_strength 0.35 as for the done plank sheets. Iron: ten round nail or stud heads, each a 2x2 block (grey highlight texel over three near-black ones) at columns 47-48 and 57-58 and rows 2-3, 17-18, 31-32 and 45-46 (both columns), then 59-60 at 57-58 and 60-61 at 47-48; @metal.worked (as the done 2x4-baldcypress sheet reads the same studs), raised to 6, the highlight texel brought down with g0.4 as a painted glint. The dark halo texels around each head are painted shadow on the wood and stay wood. A small iron strap piece at columns 33-34, rows 3-12 (grey, lit left column) is @metal.worked at 5; the rest of columns 32-35 is empty. The stud pixels are identical in the birch, pine and redwood atlases, so the same iron reading is used in each; each species' wood grain is read from its own art. One finish per iron body; no rust is drawn.
+
+[legend]
+b = @wood.plank f0     # planed redwood boards
+m = @wood.plank-gap    # the dark gaps between the boards
+i = @metal.worked      # forged iron strap piece
+s = @metal.worked        # round iron stud heads (the dark body)
+h = @metal.worked g0.4   # the stud highlight texel: a painted specular glint, brought down so it does not hold the metal gain
+
+[surface]
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbhsbbmbbbbbhsbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm.ii.bbbbbbbmbbbssbbmbbbbbssbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm.ii.bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm.ii.bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm.ii.bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm.ii.bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm.ii.bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm.ii.bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm.ii.bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm.ii.bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm.ii.bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbhsbbmbbbbbhsbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbssbbmbbbbbssbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbhsbbmbbbbbhsbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbssbbmbbbbbssbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbhsbbmbbbbbhsbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbssbbmbbbbbssbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbhsbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbhsbbmbbbbbssbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbssbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+bbbbbbbbbbmbbbbbbbbbbmbbbbbbbbbm....bbbbbbbmbbbbbbbmbbbbbbbbbbbm
+
+[height]
+43454344542544453554425444444542....5434454254354552543355354452
+53444444442543453544525454444542....5434454254333552543454354552
+53443444452543353544425544444542....5434444255366452543446634552
+53444444442544343444525544434542.55.5434444255366442544436634552
+54544444352544453544525444444542.55.5444454255533542544453454552
+53444444452544344544425444444442.55.5434454254344552544355554542
+53534444452543354444425445444542.55.5435443254354542543354444452
+53534444452553354544425444344442.55.5434444254354542553354544442
+54434444452544353544425334344542.55.5435454254353542544353544452
+53535444442543353444525445444542.55.5434444254353542533353444542
+53534444442533354444425435335542.55.5435444254354442533354444452
+54434444442543444454425445435442.55.5444444254344552533444454552
+53434544442543454455425445444542.55.5444444254454452543454454552
+53434444442553354444425445444542....5334444253354442543354443442
+54434544452553344444425445444542....5434443254344542443345443442
+54435444452554444434425444434542....5444443254443542454445443452
+53444445442544444544525444445542....5444454255543552444453454542
+53543445342444444544425443444542....4444454255366352434536644452
+53544445442534444444525444444542....4444444255366352534536634552
+53534444442533444454525543433542....4444444254533552533543444552
+53534444442533444444525444444542....4444444254453552533455554552
+53534444452533444454525444444542....4444445254453452533454454552
+53545444442543454444525444444542....5444444254454452543454444542
+53534434442543344344425444434542....5434444254345442543344343452
+53434444342543344454525544433542....5434444254345452543344453552
+53445543342543344454525444434552....5434444254344452543344453542
+53434544342544354454425444433542....5435444255354552544354453442
+54435554442544344443425444434542....5434443254344532544344543442
+53444453442534344543425544444542....4434454255344542534344453452
+53444353442544443544525444444542....5434454255344542544453353552
+53444454442544443543525444444542....5444454255433542544453354552
+53444454442544453543525434434542....5444444255366442534536634552
+53454443442544344554425444444542....5434454255366352534436634552
+53444453442543344554525444444542....5434454254333552543453354552
+53443444442543353443425444434542....5435444254354542543453453552
+53544443442544353444425444434542....5435443255354442544353443552
+54543443442534453444425444444542....4445443255453432534454443552
+53543543442534454444425344434442....5445444254454442534454444542
+53543543442533453444425444444542....4445343254453432533453444442
+53534543542543454344425444434542....5445443254454332543454344442
+53444543552534453444425444444542....4445443254453432534453444442
+54545443452534554344425444444542....4445443254454432534554344542
+53434333452534553444325444444542....4445443254454432534554444442
+53444444452534453434325434444542....4444443254454432534454444442
+54434544452544454444425534444542....5444443255433542544453444442
+53444543452544454444425534434542....5445443255366332544536635452
+53444544452543454444425534444542....5445443253366442544536635542
+53444443552554354444425534534542....5434443254543542554453344542
+53444543452554354434325534544542....5434443255444542545454544442
+53444443552343344444325544434552....5334443254344442343344444442
+53444444452455343445425543433552....5434443255344442455343444442
+53454444452545434454425543543542....5444444255334452545434454442
+43454444452545444445325543543542....5444443255344442545444444442
+53444453452545443444425543543542....5544444255443442545443444442
+54444443452544443445325543443542....5444444254443442544443445442
+53444454452544544445425543543552....5444443254444442544544444442
+54443443352544534455425443443542....5444444254434542544544455442
+44443443552544434445424453443442....5443443255434542544434355442
+43444443452544534455424544443452....5444444254544542544543355442
+54444443442544434443424554444542....4444443255444542544436634442
+54444443452534443543424554443542....4444454255366442534536634452
+54444343452554443554525554444542....5444454255366452554453354552
+44444454452545443544525544444542....5444354255533542544443554552
+34444354542544453543524444444542....5444354255453552544453553542
