@@ -1,0 +1,151 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/crate/larch-crate
+domain = game
+contract = 1.1
+size = 64x64
+tile = clamp
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest Larch crate, texture block/wood/crate/larch-crate (64x64 atlas, not repeating, tile = clamp). The fourteen crate species are one drawing recoloured: the layout, the boards and the gap lines are the same, but each species repaints grain, shade and the nails by up to a texel, so this sheet was read against its own art. Layout: the front face 0-31 x 0-31 (a 4-texel frame, with a recessed field of five vertical boards 3, 4, 5, 3 and 3 texels wide between dark gap columns 4, 8, 13, 19, 23 and 27; the field is closed at rows 4 and 27 by a dark joint with the frame rails, which runs across the stiles too); the lid ring 32-63 x 0-31 round the transparent opening (two nested 2-texel mouldings, each a light face and a darker inner edge, rows/columns 33, 35, 60, 62, 1, 3, 28 and 30); the slat panel 0-23 x 32-55 (the same five boards without a frame, gap columns 0, 4, 9, 15, 19 and 23); two horizontal rails 0-33 x 56-63 (a dark gap between them at row 59 and a dark edge at row 63); and a thin edge strip 62-63 x 36-59. Frame, boards and rails are one wood body, planed (@wood.plank): the gap lines are @wood.plank-gap at height 2, the frame stands about one texel proud of the boards (grain height + 2), the rails + 1, the mouldings step down toward the opening. Nail heads (32, one texel each, sitting on the dark squares the art draws on each board's ends, in the frame corners and on the rail ends) are forged iron: @metal.worked, one finish, a0.3 because they are painted near black and blackened iron is about that bright, s0.35 because the dot is painted warm in the pale woods; they stand 1-2 steps above the wood. The grain relief is init --height detail (the art's own streaks, 3-5), normal_strength 0.35 as for the plank sheets, f0, no lift: the painted shade rows beside the gaps and under the frame stay wood. Row 31 (the bottom edge of the front face) is painted shade on the frame, so wood at the frame's lowest grain, not a gap. Pale olive larch; the gap lines are painted softly (about 0.7 of the boards) but every one follows the oak line.
+
+[legend]
+b = @wood.plank   # crate wood: frame, boards and rails, one body
+m = @wood.plank-gap   # the dark lines between boards, round the recess and between the rails
+n = @metal.worked a0.3 s0.35   # forged iron nail heads
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bnbbbbbbbbbbbbbbbbbbbbbbbbbbbbnbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbnbbbbbbbbbbbbbbbbbbbbbbbbnbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbnbmbnbbmbbnbbmbnbmbnbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbbbmbbbbmbbbbbmbbbmbbbmbbbbbbbb........................bbbb
+bbbbmbnbmbbnbmbbnbbmbnbmbnbmbbbbbbbb........................bbbb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmbbbb........................bbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbnbbbbbbbbbbbbbbbbbbbbbbbbnbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bnbbbbbbbbbbbbbbbbbbbbbbbbbbbbnbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+mbbbmbbbbmbbbbbmbbbmbbbm........................................
+mbbbmbbbbmbbbbbmbbbmbbbm........................................
+mbnbmbnbbmbbnbbmbnbmbnbm........................................
+mbbbmbbbbmbbbbbmbbbmbbbm........................................
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+mbnbmbbnbmbbnbbmbnbmbnbm......................................bb
+mbbbmbbbbmbbbbbmbbbmbbbm......................................bb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb............................bb
+bbbbnbbbbbbbbbbbbbbbbbbbbbbbbbnbbb............................bb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb............................bb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm............................bb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..............................
+bbbbnbbbbbbbbbbbbbbbbbbbbbbbbbnbbb..............................
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..............................
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm..............................
+
+[height]
+6667776777777766676667676666676665656777777777777777677766775657
+6856665566556666656665566666668654545555555555555555555555554545
+7768666666666766666666666667867666646666666666666666666666663666
+6667667777776677767777777766766644433433333333333333333333333444
+222222222222222222222222222222226563........................4656
+666724442444424444424442443266666563........................4657
+766724652465525565424652464276667563........................4657
+666724552454424455425542453275667563........................4657
+665724552454424545424552443275667563........................4656
+666724452444424545424542544266667563........................4657
+766724452454424445424552554266667563........................4657
+666724552444424445424542554276667563........................3647
+766624552444424545424542554276667563........................3647
+666624542444424445424442454276666563........................3657
+666724542454424445424552444276667563........................3657
+666724552454424445424442453276667563........................3657
+766724542454424545424552553276667563........................4656
+766724542454424445424542544276667563........................3657
+766724552454424545424542544276667564........................3657
+765724552454424544424542454276667563........................3657
+666724452444424544424542444276667563........................3656
+666624442444424544424542454276667563........................3656
+666624542444424545424542444276667563........................3656
+666724542444424444424542454275667563........................3656
+766624542444424445424542444276667563........................3656
+766724552455524555525542444276667564........................3656
+766624642336423463424632464276667564........................3656
+222222222222222222222222222222227563........................3656
+6667777777777777777777777777766654443333333434333433343433333544
+7778777777777777777777777777877676646666666566777666655666664666
+7866666666666666666666666667668664545555555555555555555555554545
+3333333333333333333333333333334375757677776666666677776777665766
+255525554245354245525542........................................
+255524544254454255525552........................................
+246524644244654246524642........................................
+255524544244554255425532........................................
+255424544245454245525432......................................53
+244424444245454245425442......................................54
+254524544244454245525542......................................53
+255424444244454245425542......................................53
+255424444245454245425442......................................53
+255424444244454244424442......................................53
+255424544244454245524442......................................53
+245424544244454244424442......................................53
+244424544245454245525442......................................53
+255424544244454245424442......................................53
+255524544245454245425442......................................53
+245524544245444245424542......................................53
+254424444245444245424452......................................53
+254424444245444245424442......................................53
+255424444245454245424442......................................53
+255424444244444245424442......................................53
+254424444244444245424442......................................53
+255424454245544255424542......................................53
+256424464244644246424642......................................53
+245424444244444244424442......................................53
+5566666666656666666666666656555655............................44
+4455665555555555555555555555566545............................53
+5566566666656665666666666666665655............................53
+2222222222222222222222222222222222............................53
+5555555556566666665555556555545655..............................
+5454665555555555545455555555566655..............................
+6566666666666666666666666656666655..............................
+2222222222222222222222222222222222..............................
