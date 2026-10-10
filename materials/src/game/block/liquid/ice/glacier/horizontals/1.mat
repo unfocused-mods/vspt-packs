@@ -1,0 +1,85 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/liquid/ice/glacier/horizontals/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+class = opaque
+normal_strength = 0.3
+tilt = 25
+emissive_nits = 0.001   # not a light: glacierice.json's glowLevel 16 would otherwise light it at about 800 nits through the renderer's fallback. Authored emission (with a zero emissive mask everywhere) wins over the flag in the shader (as vanilla glacier1)
+status = done
+notes = Conquest's glacier ice (glacierice.json: blockmaterial Ice, transparent pass, glowLevel 16 in vanilla), horizontals set, tile 1 of 9. THE ART: a connected-texture set of nine pictures per orientation, and horizontals/N and verticals/N are one painting each: the same ice and the same white specks at the same texels (luminance correlation 0.5 to 0.8, never pixel-identical), but the horizontals have dark fracture planes painted over the ice (horizontals minus verticals is only ever darker) and the verticals do not. So the fracture reading lives in the horizontals and the specks are read in both. It is grey-teal ice (mean linear 0.28, 0.32, 0.32), not vanilla's saturated blue (0.48, 0.69, 0.88). THE SCHEME is vanilla glacier1 and glacier2's, matched: shipped opaque (class = opaque with o1 on every entry: under the contract's glass rule a transparent-pass block would be a hollow pane, because faces between glacier blocks are culled), @ice.* finishes, emissive_nits = 0.001 with no emissive mask so glacierice's glowLevel 16 does not light it through the renderer's fallback, normal_strength 0.3, tilt 25, tile = wrap. GAINS: none, deliberately. Vanilla's per-entry g0.60 to 0.82 ladder exists to bring a pane of mean 0.7 and more down to about 0.48 linear so it reads as blue ice rather than snow; Conquest's art is already 0.28 to 0.35, so every gain would be a lift (toward the washed grey Chris has rejected) and the ice scheme only ever brings ice down. The art's values and hue stay as painted (no f, no s, no g); the lake and packed ice batches should do the same unless their art is brighter than 0.48. THE SPLIT follows what is drawn, not brightness: a = @ice.clear on the painted fracture planes (thin dark crack lines one or two texels wide, running diagonally or horizontally; a crack sees into the depth of the ice, so it is dark and the glossiest); c = @ice.bubbly on the white specks and swirls of trapped air (clusters of bright texels, kept where two or more touch or one is plainly white; a fracture painted across a speck makes that texel crack); b = @ice.body for everything else, which includes the broad darker mottle (the depth of the ice, not a feature). RELIEF only from the fractures: crack texels at height 2, the rest 4, so the grooves are the only form; specks and mottle are brightness, not shape. This tile: a long near-horizontal crack along rows 24 to 25 stepping down to the left edge, a short parallel stub above it, a diagonal stub at the left (rows 19 to 21), a short crack at the right (rows 15 to 17); the white specks cluster at the top left and the lower right.
+
+[legend]
+a = @ice.clear o1    # fracture plane: a dark crack line seeing into the depth of the ice
+b = @ice.body o1     # the ice mass
+c = @ice.bubbly o1   # white speck or swirl: trapped air
+
+[surface]
+bbbbbbbbbbbbbbbbbcccbbbbbcbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbccbbbbbbb
+bbbbbbbbbbbbbcbbbbbbbbbbcbbbbbbb
+bbbbbbbcccccccbbbbbbbbbbbbbbbbbb
+bbbbbbbccbbcccbbbbbbbaabbcbbbbbb
+bbbbbbbbbbcccbcbbbbbbbbaaaabbbbb
+bcccbbbbbbbbcaabbbbbbbbbbbbbbbbb
+cccccbbbcbbbbbbaaaabbbbbbbbbbbbb
+cccccbbcccccbcbbbbbaaaabbbbbabbb
+bbbbbbbbcbbbbcbbcccbbbbbbbbbabbb
+bbbbbbbbbbbbbccbbbbbbbbbbbbcabbb
+bbbbbbbbbbbbbcbbbbbbbbbbbbbcacbb
+bbbbbbbbbcbbbbbbbbbbbbbbbbbcaabb
+bbbbbbbbcbbbbbbbbbbbbbbbbbbbacbb
+bbbbbbbbcbbbbbbbbbbbbbbbbbbbaabb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbaaab
+bbbbbbbbbbbbbbbbbbbbaabbbbaaabbb
+bbbbbbbbbbbbbbbbbbbaabbbbaaabbbb
+bbbbbbbbbbbbbbbbbbbabbbbbbbbbbbb
+aaaabbbbbbbbbbbbbbbbcbbbbbbbbbbb
+bbbaabbbbbbbbcbbbbbbbbbbbbbcbbbb
+bbaabbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbcccbbbb
+cbbaaaaabbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbcccbbbbbbbbbbcaaaaaabbbbbbb
+bbbbbaaaaaaaaaaaaaaccbbbbbbbbbbb
+bbbaaacbbbbbbbbcbccccbbcbccccbbb
+aaaaccbbbbbbbbccbcbcbbbccccccbbb
+bbbbcbbbbbbbbcccbbbbbbbbbbcbbbbb
+bbbbcbbbbbbbbccbbbbcbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbcbbbbbbbb
+
+[height]
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444422444444444
+44444444444444444444444222244444
+44444444444442244444444444444444
+44444444444444422224444444444444
+44444444444444444442222444442444
+44444444444444444444444444442444
+44444444444444444444444444442444
+44444444444444444444444444442444
+44444444444444444444444444442244
+44444444444444444444444444442444
+44444444444444444444444444442244
+44444444444444444444444444442224
+44444444444444444444224444222444
+44444444444444444442244442224444
+44444444444444444442444444444444
+22224444444444444444444444444444
+44422444444444444444444444444444
+44224444444444444444444444444444
+44444444444444444444444444444444
+44422222444444444444444444444444
+44444444444444444442222224444444
+44444222222222222224444444444444
+44422244444444444444444444444444
+22224444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
