@@ -1,0 +1,85 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/liquid/ice/packed/horizontals/2
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+class = opaque
+normal_strength = 0.3
+tilt = 25
+emissive_nits = 0.001   # not a light: packedglacierice.json's glowLevel would otherwise light it through the renderer's fallback. Authored emission (with a zero emissive mask everywhere) wins over the flag in the shader (as glacier/horizontals/1)
+status = done
+notes = Conquest's packed glacier ice (packedglacierice.json: blockmaterial Ice; the one ice blocktype in vanilla with render pass Opaque, so it was never a transparent pane), horizontals set, tile 2 of 9. THE ART: grey-teal ice, mean linear about 0.21 to 0.25 (glacier's tiles are 0.28 to 0.35), painted as fine granular ice: every texel differs from its neighbours by a few steps (luminance spread 16 to 24 against glacier's 11 to 13), with larger white bubble fields and thin dark crack runs over it. That is what makes it packed against the smooth glacier ice: denser grain, more trapped air, a speckled surface with many small dark pits and white flecks instead of long clean swirls. horizontals/N and verticals/N are one painting each pair (luminance correlation 0.68 to 0.88, never pixel-identical); the verticals carry extra grain noise and their dark runs are fainter. Each tile here is read from its own art. No tile shares pixels with any other of the 36 ice tiles (glacier, packed; every shift up to 20 texels, rotation and mirror was checked), so no reading is carried over from another sheet. THE SCHEME is glacier/horizontals/1's, matched, as vanilla's packedglacier sheets matched glacier's: shipped opaque (class = opaque, o1 on every entry: a transparent-pass ice block would be a hollow pane, because faces between blocks are culled), @ice.* finishes, emissive_nits = 0.001 with no emissive mask so the block's glowLevel does not light it through the renderer's fallback, normal_strength 0.3, tilt 25, tile = wrap. GAINS: none, as glacier/horizontals/1 decided: the ice scheme only ever brings ice down (vanilla's g0.60 to 0.82 ladder took a pane of mean 0.7 and more to about 0.48 linear), and this art is already 0.21 to 0.25, so any gain would be a lift towards the washed grey that was rejected. No f, no s, no g: the art's values and hue stay as painted. THE SPLIT follows what is drawn, not brightness: a = @ice.clear on painted fracture planes (thin dark runs, one or two texels wide, in lines, diagonals or short clusters of the darkest texels; a crack sees into the depth of the ice, so it is dark and the glossiest); c = @ice.bubbly on the white bubble fields (clusters of bright texels, three or more touching or a plainly white run); b = @ice.body for everything else, including the broad darker mottle (the depth of the ice, not a feature) and the single dark pits and single white flecks that are grain. Packed ice's grain is finer than glacier's, so I kept single texels out of a and c and read runs. RELIEF only from the fractures: crack texels at height 2, the rest 4, so the grooves are the only form; bubble fields and mottle are brightness, not shape. THIS TILE: Cracks: a dark line along the top edge (row 0 x1-7 with row 1 x2-5, short dashes at x11-13 and x21-24), a horizontal crack on row 16 (x14-20) with stubs on rows 14 to 18, a second one on rows 26 to 27 (x13-18), a short vertical crack at x8-9 rows 22 to 24 and dashes at x22-25 rows 13 to 15. Bubble fields: the largest at x2-11 rows 4 to 11, then x21-28 rows 8 to 11, x18-22 rows 22 to 23, the top edge (x12-17 rows 0 to 2 and x24-28 rows 0 to 1), x26-29 rows 5 to 6 and the lower right (x22-27, rows 28 to 30).
+
+[legend]
+a = @ice.clear o1    # fracture plane: a dark crack line seeing into the depth of the ice
+b = @ice.body o1     # the ice mass
+c = @ice.bubbly o1   # white bubble field: trapped air
+
+[surface]
+baaaaaaabbbaaabcbbbbbaaaaccccbbb
+bbaaaabbbbbbbbbcccbbbbbbccbcbbbb
+bbbbbbbbbbbbcccbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbccbccbbbbbbbbbbbbbbbbbbbbbb
+bbccbbbbcccbbbbbbbbbbbbbbbccccbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbcccbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbcccccccccbbbbbbbbbbbbbccccbbb
+bbbbcccbcccbbbbbbbbbbbbccccbbbbb
+bbbccccbbbbbbbbbbbbbbcccbbbbbbbb
+bbccbbbbbbbbbbbbbbbbbccbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbabbbaaabbbbbb
+bbbbbbbbbbaaababbbbbbbbaabbbbbbb
+bbbbbbbbbbbbbbabbbbbbbabbbbbbbbb
+bccbbccbbbbbbbaaaaaaabbbbbabbbbb
+bbbbbccbbaababbaabbbbbbbbbbbbbbb
+bbbbbbbbbabbabbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbabbbbbbbbbbccccbbbbbbbbb
+ccccbbbbaabbbbbbbbccccbbbbbbbbbb
+bbbbbbbbaabbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbaaaabbbbbbbbbbbbbb
+bbbbbbbbbbbbbaabaaabbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbccbbb
+bbbbabbbbbbbbbbbbbbbbbccbbccbbbb
+bbbaabbbbbbbbbbbbbbbbbcccbccbbbb
+bbbbabbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+42222222444222444444422224444444
+44222244444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444442444222444444
+44444444442224244444444224444444
+44444444444444244444442444444444
+44444444444444222222244444244444
+44444444422424422444444444444444
+44444444424424444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444244444444444444444444444
+44444444224444444444444444444444
+44444444224444444444444444444444
+44444444444444444444444444444444
+44444444444444222244444444444444
+44444444444442242224444444444444
+44444444444444444444444444444444
+44442444444444444444444444444444
+44422444444444444444444444444444
+44442444444444444444444444444444

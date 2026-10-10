@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/liquid/lava
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.8
+tilt = 25
+emissive_nits = 3000
+emissive_kelvin = 1400
+emissive_flicker = 0.1 0.5
+status = done
+notes = Conquest's lava surface (blocktypes/liquid/lava.json; the file is a GIF named .png, which PIL and the kit read fine). A 32x32 tiling field of molten rock: bright orange and yellow-orange molten sea over most of it, with rounded plates of dark red cooled crust drifting in it (the painting shows about ten such plates, three or four texels to eight wide) and small yellow hot spots. Same emissive scheme as the vanilla lava sheet: the whole surface glows, nothing is cold, and the painted colour steps are the temperature steps, so five tiers by the art colour: dark red crust L (e0.05, r0.9, highest), dull red N (e0.12), orange E (e0.35), bright orange B (e0.7), yellow F (e1.0, lowest). emissive_nits 3000 at e1 and emissive_kelvin 1400 replace the emitted colour with a blackbody, so the art only decides where and how strongly it glows; emissive_flicker 0.1 0.5 as vanilla. Relief: crust plates stand as flat tops at 5-6 with a stepped rim (N at 5, E 4, B 3) down to the hot spots at 2, the same crust-high, molten-low reading as vanilla, normal_strength 0.8 as vanilla; the grain inside the orange sea is one step either side, following the painted mottle. The base colour is vanilla lava's daylight correction (s0.4 g0.6 on every tier): with emissive_kelvin the art colour is never emitted, so what the base colour describes is the rock lit by something else, and the painted glow would show as an orange paper cut-out in a dark cave; the same correction also clears the above-0.9 warning that the art's full-red texels give. Lava2 is a different painting (not this one rolled), authored on its own to this same scheme.
+
+[legend]
+L = @emitter.lava-crust s0.4 g0.6  # darkest red patches: cooled crust plates, highest and least emissive
+N = @emitter.faint s0.4 g0.6       # dull red-orange, crust thinning toward molten rock
+E = @emitter.edge s0.4 g0.6        # orange: glowing rock at a plate's edge
+B = @emitter.body s0.4 g0.6        # bright orange: molten rock, strong glow
+F = @emitter.core s0.4 g0.6        # yellow: the hottest molten rock, brightest and lowest
+
+[surface]
+EEEENNNNLLLNNNEBBBBFENLLLENNNBBE
+EBBFBENEBBBBBFFBBBFBBLLLLLLENFBE
+EBBBBBBBFFBBBBFFBBFBNLLELLLNNBBE
+BBBBBBELNLNNNNEBBBBBNLLLLBEEEBFE
+BBBBBBBEBEBLLLLEFFFFENLLLBBEFBFB
+NEFFFEBFFFFLLLLLBBFFFENNNEBBNLNL
+LEFFBEBFBFNLLLLLEBFFBBBBBBFBLLLL
+LLEEEEBBBFNLLLNLEBFEEEBBEBFBLLLL
+LLNEBBEEEEENLLNLEEENNNNBBFFFLLLL
+LENFBEBENLNNLLNNBFEENEBEEFFBNLLL
+LEEBNNEBEEFFLNNBBFBENNBENBBENLLL
+EBFBNNNEBEFBLLNEFFFBNLLLLEFFENNN
+FFBEBBEBFFBEEEFBFFFBBLENFFFFFBBF
+BBBBEEEBFFFBFBFBBBBEENLFFFFBBFFF
+BBEENNNEBFEEENFFFBBBENLBFFBBBBBB
+BBELLLLNEFBNNNNNLLNBBEEEBBNEEBBB
+BENLLLLNEBFENNLLLLLLEBEEEEEEFFBB
+BELLLLLNNEEENNLLLLLLNEEEEBBBFFBB
+BENLLLLNNNEEEENLLLLLLEEEFBBBBFFF
+BENLLLLLLNBEEENLELLNNEFFBEEEBFFF
+BBENLLNBBBFBEEENENNNEBBBEBNLLFFF
+EEBEELENEFBEEEEEENNNEBBENBNLLLBB
+EEBEELNNEFEBBBFBBBEBBBENLLNNLLEL
+NEBBEEEBEEBFFFFBBBBBBBBENNNNLLEL
+NEBBBBBBEBFFFFBBBBFFBFFFBNNNLLLL
+NNBFFFBBEEFFFFBBEEBFFFBFFNNNBBLL
+EBFFFBENNEBBFEEEEEEEBBBFBENNBBNN
+BFBENFFENNENEEEEEEEEBBBBBBBBBEBB
+BBENEBFEEENNNEEFEENEBBBFFFFFFBBB
+BBEEFBLLBBBLLNEEEEEEEEEEEEEEBFFB
+EEELBNNBBBBLLNEEEBEEEEEENLNNEBBB
+EEELLLLEBBELLLLNEBBEEEENLLLNNBBB
+
+[height]
+44445555666555433332456664555334
+43323454333332233323366666645334
+43333333223333223323566566655334
+33333345555555433333566664444334
+33333334343666642222456664343333
+54222432223666663322245554335656
+64223433335666664322333333346666
+66444433335666564324443343346666
+66543344444566564445555433236666
+64533434565566553244543443235666
+64435543443365533234553453345666
+43235554343366542223566664334555
+22343343223444332223354532222332
+33334443222323233334455322233222
+33445554324445322333455322333333
+33466665433555556653344433544333
+34566665433455666666434444443233
+34666665544455666666544443332233
+34566665554444566666644433333222
+34566666653444565665543234443222
+33456653332344454555433343566322
+44344545433444444555433453566643
+44344555434333233343334566556645
+54334443443222233333333455556645
+54333333432222333322322245556666
+55322233442222334432223335554466
+43222345543324444444333334553355
+32345324554544444444333333333433
+33454324445554434454333222222333
+33443466434665444444444444443223
+44453553333665444344444455554333
+44466664334666654334444566655333
