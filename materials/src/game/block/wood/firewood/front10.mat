@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/firewood/front10
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Charred firewood, near-black and neutral grey with no brown left: pixel-identical to block/coal/charcoal (and front10 and side10 here are identical to each other), so it reads as a charcoal surface. Two entries tied to the relief, not to brightness: @misc.charcoal (r0.95) for the body and the crevices, and the same entry at r0.82 for the raised lump tops (fresh-broken char faces are a little smoother than the crust). Relief is the lumpy broken-char grain: drafted from the art's own luminance with init --height luma (dark is crevice here, light the raised lump faces), then the six-high spikes capped at 5 and lone single-texel spikes set to their neighbours' level so every lump is a small plateau; normal_strength 0.9 as soil-like rough material. No flatten and no lift: the very dark art is kept as painted (contract 1.14); it is a coal-black material and should stay dark. Sibling: block/coal/charcoal (batch elsewhere) must match this reading.
+
+[legend]
+c = @misc.charcoal         # charred wood: matte neutral black, the body of every lump and crevice
+d = @misc.charcoal r0.82   # the raised lump tops, fresh-broken char faces a touch smoother than the body
+
+[surface]
+ccccccccccccccccccccddcccccccdcc
+dcccccccccccccccccccddcccccccccc
+ddccccccdccccccccccccdccccddcccc
+cdccccccdcccccccccccdccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccdcccccccccccccccd
+cccccccccccccccdccccccccccccccdd
+cdddcccccccccccccccccccccccccccc
+ccccccccccdcccccccccccdccccddccc
+ccdccccccdcccccccccccddccccccccc
+ccccccccccccccccccccdcdccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+ccccccccccccccccddcccccccccccccc
+cccccccccccccccdcccccccccccccccc
+ccccccccccccccddcccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+ccdccccccccccdccccccdccccccccccc
+ccddccccccdccccccccccccccccccccc
+ccccddccccccccccccccccccdccdcccc
+cccccccccdcccccccccccccccccddccc
+cddccccccccccccccccccddcccccdccc
+ccccccccdccccccccccccddccccccccc
+ccccccccccccccccccccccdccccccccc
+cccccccccccccccccccccccccccccccc
+cccccdcccccccccccccccccccccccccc
+cccdddcdcccccddcccccccdddcccdccc
+cccddccccccccdcccccccccdcccdddcc
+cccccccccccccccccccccccccccdddcc
+
+[height]
+33222223223244322223553233244543
+54432223233243322234553223223432
+55333332543334333233352223552222
+25443222542322233233542323443222
+24232223332232344323332222233223
+32232332222242454322332222333245
+32323222232222454322223243223455
+25553222343232333322343222323324
+24433333445322322233245332355422
+22544322354323342234455332344433
+22423222234433322233545322223342
+32223333332222322322333223433323
+22223222322333322222222223432222
+22222232223433333332222222222222
+33223343223332235543222433332223
+34223443323222454433223333232222
+44323433322433553442234433232223
+44322333223323333433233322444223
+22222232323222233332232223443232
+23332223332223232232333233333334
+23543333324335432223543243222333
+44553323435334444233322433222242
+33345533322224433333222453254323
+32344334453222232323222243355322
+35522224433332222222255323235222
+34433322544322233322355323344332
+22334222423222233322235222333322
+23332223222232322323344232333222
+22223534234334433223332222442232
+34455545422245533223225552445344
+33255233222345443332224532355532
+34332243232334333222222424455522
