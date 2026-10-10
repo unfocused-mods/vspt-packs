@@ -6,17 +6,13 @@ size = 32x32
 tile = wrap
 normal_strength = 0.5
 tilt = 25
-# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
-# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
-# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
-# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
 status = done
-notes = Conquest's wavy sand made of crushed sandstone, side tile 3 of 64 (block/stone/sandwavy/sandstone/sides/3; part 2 of 3, matching sides/1, which sets the legend, the header and the stone rule). WHAT THE ART IS (tile 3): the same drawing as sandwavy/andesite/sides/3 and sandwavy/peridotite/sides/3 (luminance correlation 1.00 with both, so a recolour, grain for grain), in sandstone's warm tan sand (mean sRGB 111,97,83): fine loose sand with faint wind-blown streaks of lighter and darker grain running up and to the right at 45 degrees. The streaks join into ripples; none is painted as packed crust. RIPPLES read from this tile (x,y): light crest lines (31,11) to (26,19) to (22,25) to (17,31); (10,20) to (15,13); dark foot lines (1,27) to (6,19); (8,19) to (13,12); (15,18) to (24,10). They were carried from the andesite sheet of the same number (same drawing) and each was checked against sandstone's pixels on 14x enlargements and on the tile smoothed along the 45 degree streak direction (a viewing aid, never kept as a grid). Checked against sandstone's own art: the line (11,21) to (16,14) lay on a shoulder, not on the streak, in sandstone's smoothed tile and was moved by (-1,-1); every other line was kept as andesite has it. STONES, by sides/1's rule (a stone is a texel that has gone grey, cooler than any sand texel of its brightness; a lighter texel of the sand's warm hue stays sand): here a texel counts when (r-b)/r is under 0.19 at luminance 105 or more, or under 0.24 at luminance 140 or more (the lit sand that bright is 0.246 or warmer); the dark 4a453e-type shade texels beside a stone are painted shade and stay sand. 3 texel(s) read as stone: (24,23) a89e91 [(r-b)/r 0.14], (24,24) a89e91 [(r-b)/r 0.14], (25,24) a89e91 [(r-b)/r 0.14]. Andesite marks 3 further texel(s) of this tile as p ((23,21) 967f6a [0.29], (23,22) 967f6a [0.29], (24,22) 967f6a [0.29]); in sandstone's own pixels they are sand colours (a lit grain of the sand's warm hue, as the notes of sides/1 describe), so they stay s here. LEGEND (as sides/1): s = @soil.sand over the whole face, crest, flank and trough alike (f0, no gain, no lift, no rock key); p = @soil.pebble, only the grey texels above, each its own bump at 6. @soil.sand-packed is not used (a pale ripple line is lit sand, not harder sand) and @rock.fleck is not used (loose grains, not crystals). RELIEF: normal_strength 0.5 as sides/1. HOW THE HEIGHT GRID WAS MADE: init --height detail on this tile's own pixels (the grain, tiers 3-4-5), then the ripple lines above laid over it by hand as explicit coordinates, two texels wide: 57 crest texels raised to 5 (6 where the grain was already 5), 54 foot texels lowered to 3 (2 where the grain was already 3 or lower), the stone texels at 6. Nothing else was derived from the art by a program; the surface grid is all s but the stone texels.
+notes = Conquest's wavy sand made of crushed sandstone, side tile 3 of 64 (block/stone/sandwavy/sandstone/sides/3; a connected-texture set, each tile its own painting); part 1 of 3, legend and header exactly as sides/1 sets them (its notes give the reasons). WHAT THE ART IS: the same drawing as sandwavy/andesite/sides/3 (luminance correlation 0.999), recoloured to sandstone's warm tan sand (mean sRGB about 111,97,83): a fine loose sand with faint 45 degree streaks of lighter and darker grain running up and to the right, no crust, no packed crest. The lit tier of the sand is 967f6a (16 texels). The tile's one stone is a grey L-shaped group, a vertical run of two at x = 24 and one beside it. STONE: a89e91 (168,158,145; (r-b)/r = 0.14, the sand's lit tier is 0.29), three texels, (24,23), (24,24) and (25,24), p at 6. The three texels the siblings add above it, (23,21), (23,22) and (24,22), are 967f6a in sandstone, the sand's own lit tier (16 texels of that colour in the tile), so they stay sand. LEGEND: s = @soil.sand over the whole face; p = @soil.pebble on the 3 stone texels named above (each its own bump, 6 for pale or grey tops, 5 for a dull body); @soil.sand-packed and @rock.fleck unused and no rock key, as in sides/1; normal_strength 0.5, tile = wrap. HEIGHT GRID: init --height detail on sandstone's own pixels, which is the grain (it differs from the andesite draft at 32 of 1024 texels, where sandstone's own luminance ranks differ), then the ripple lines laid over it by hand as explicit coordinates: 55 crest texels raised to 5 or 6 and 53 ripple-foot texels lowered to 2 or 3, carried from the andesite sheet of this number (the same drawing) and checked against sandstone's own art on the tile smoothed along the 45 degree direction (a viewing aid, never kept): the crest texels lie on the pale streaks and the foot texels on the dark ones, so none was dropped or moved. The longest connected crest runs are (25,22) to (31,11), 22 texels, (11,21) to (17,14), 16 texels; the longest foot runs (1,27) to (14,12), 34 texels, (16,19) to (26,11), 19 texels. No threshold readout is kept as the grid.
 
 [legend]
 # key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
 s = @soil.sand      # loose sand: crests, flanks and troughs alike
-p = @soil.pebble    # a grey grain that stands apart from the sand's warm tan
+p = @soil.pebble    # a grain that stands apart from the sand (cooler grey than the sand's warm tan)
 
 [surface]
 ssssssssssssssssssssssssssssssss
@@ -63,25 +59,25 @@ ssssssssssssssssssssssssssssssss
 34453344443555434445543455434455
 33443443444553344555334445434554
 35533554454553454444454445444445
-44554444443345444344443335553334
-35543455333455343345444235433346
-35443355335443244544443355433466
-54444454344522456544323543334565
-54333544444423664343234344344663
-55445435443225664333344345455543
-45333555433346633234554434455534
-44443344333565332345544444456543
-34555343323664333445443335455444
-43455423334554435543444444565534
-44444324545534444444533455535544
-44545323554545554444334545544344
-44443333555544334544433565334344
+44554444443345444344443345553334
+55543455333455343345444343333346
+35443355335443244544444433433466
+54444454344522435544334333334565
+54333544444423555544343244344653
+55445435443225565344323345455543
+45333555433345555343354434455534
+44443344333554553433544444456543
+34555343323555554335443335455444
+43455423334455453343444444665534
+44444224544355444444533455535544
+44545323554655554444334545544344
+44443333555544334544433555334344
 45452243553443434543444564344444
 44433444553344345443554566344445
-54333454445544455434555533334455
+54333454445544455434556633334455
 54234543544434553345455335434444
 53343354453433543345653335534433
-45443445433553443445654544433543
+45443445433553443445554544433543
 34445543454454344455543454344554
 43455443455554354465345533345434
 44444545545453445663345533455334
