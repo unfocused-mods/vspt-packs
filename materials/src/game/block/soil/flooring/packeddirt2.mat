@@ -11,45 +11,47 @@ tilt = 25
 # emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
 # emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
 status = done
-notes = block/soil/flooring/packeddirt2: first sheet of the block. This is the packed dirt floor block (tiles 2 to 6 and 1a to 1d: nine drawings of one block, authored together to one legend and one strength; drypackeddirt is the same nine drawings brightened, see its sheets). It is hard, trampled bare earth: smoother and tighter than loose farmland or forest soil, still matte. One body, e = @soil.packed-earth (r0.80), the same reading as a trodden path (materials/src/game/block/stone/path/normal.mat at strength 0.8); the painted mottle stays as colour (f0, no lift), and no patch is cut out of the body by brightness. Every tile of the block was looked at at 24x: none paints a pebble, a straw or any litter (only soft earth mottle with the odd darker or paler crumb), so there is no @soil.pebble entry and no straw entry; add them only where a tile draws one. Relief is the art's own fine detail (init --height detail: luminance minus its local mean, three tiers 3 to 5, wrapping), read as crumb-scale grain, normal_strength 0.8. Whole-tile and wrap-shifted pixel comparison of all nine tiles against each other and against the drypackeddirt tiles: no two of the nine overlap, so each is read from its own art; each drypackeddirt tile is its packeddirt twin times 1.31 in brightness to within 1.4 levels, texel-checked, so the twins share one set of grids. The build warning 'one finish across the whole texture' stays: the floor is one body and no second structure is drawn to tie a finish to. Read by eye on this tile: an even mid-brown mottle; softer darker clumps near (3-5,9-13), (16-19,4-7), (19-21,10-12) and (18-20,23-25), paler soft patches near (0-3,11-14), (14-17,23-26) and (4-5,28-30); all of it one soil, none of it pebble or straw.
+notes = block/soil/flooring/packeddirt2: first sheet of the block. This is the packed dirt floor block (tiles 2 to 6 and 1a to 1d: nine drawings of one block, authored together to one legend and one strength; drypackeddirt is the same nine drawings brightened, see its sheets). It is hard, trampled bare earth: smoother and tighter than loose farmland or forest soil, still matte. One body, e = @soil.packed-earth (r0.80), the same reading as a trodden path (materials/src/game/block/stone/path/normal.mat at strength 0.8); the painted mottle stays as colour (f0, no lift), and no patch is cut out of the body by brightness. Every tile of the block was looked at at 24x: none paints a pebble, a straw or any litter (only soft earth mottle with the odd darker or paler crumb), so there is no @soil.pebble entry and no straw entry; add them only where a tile draws one. Relief is the art's own fine detail (init --height detail: luminance minus its local mean, three tiers 3 to 5, wrapping), read as crumb-scale grain, normal_strength 0.8. Whole-tile and wrap-shifted pixel comparison of all nine tiles against each other and against the drypackeddirt tiles: no two of the nine overlap, so each is read from its own art; each drypackeddirt tile is its packeddirt twin times 1.31 in brightness to within 1.4 levels, texel-checked, so the twins share one set of grids. The build warning 'one finish across the whole texture' stays: the floor is one body and no second structure is drawn to tie a finish to. Read by eye on this tile: an even mid-brown mottle; softer darker clumps near (3-5,9-13), (16-19,4-7), (19-21,10-12) and (18-20,23-25), paler soft patches near (0-3,11-14), (14-17,23-26) and (4-5,28-30); all of it one soil, none of it pebble or straw. Finish convention unified 2026-10-10: the one-finish body was split by crumb height into three tiers (height 3 r0.84, height 4 @soil.packed-earth as before, height 5 r0.76), the pattern the rammed-earth sheets use on the same @soil.packed-earth, so raised trodden crumbs are a little smoother and the low pores a little rougher; the middle tier keeps this sheet's earlier value and the height grid is unchanged.
 
 
 [legend]
-e = @soil.packed-earth   # trodden, compacted earth: the one body, painted mottle kept as colour
+a = @soil.packed-earth r0.84   # low crumb and the pores between (height 3)
+b = @soil.packed-earth   # packed body (height 4)
+c = @soil.packed-earth r0.76   # raised, trodden crumb top (height 5)
 
 [surface]
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+ababbccbabcabbaaccabccbabbbcbbab
+bbbbaccbcbbabbbcbbbbcbabcbbbccbb
+bbbabcaabbcabbccbbbccabbcbbabccb
+bcabcaacbbabaabbccaabbbbbbccaacb
+bbbccaccbbbbbaabbbbbbbbbbbbccabb
+cbbcbabcbbcbccacaabccabbbaabccba
+bbbbbbbccaabcbbbbabccbbbbaacaaaa
+bcbabbbaabbababbbbbcaaabcbaccbab
+baaabbbbbccbbccbbbabcbcbbbabcbbb
+baaaaabbbbbcabbbcaabcccbaaabccca
+aacccaabcaaacaabcaabbbbabcbbcbaa
+cbccbaabbbabbaabaacaaabbbccbbbac
+ccccaabcbbccbbbaabcabbabbbbababc
+ccacaabbbbbccbcbbcccbcbbbbcbbbcb
+ccaababccabaaacabccbabcbacbbcbab
+cabbbbacccbbbbbabbaacbbbabbabbbc
+babbababbbbaccbbbbbcbacbccababbb
+babcacccbbabbcaaccacbcbbbcbbcbbc
+bccaaacbbbbaabcacbabcbaaabcbbbcb
+acccbaacbbbbabbcbaabbcbaabccaacb
+bbccbbbccbbccaaabaaabcccbabbabbb
+bbaabccbcbbccbbbbababbaccaccabba
+bbacabbabaabbbbbccbabcbbabcabbbb
+baacabbbaaaaacabcbbbbcbbabababbb
+aabaccbbabccbcbccaccaabbcbbbcbac
+abcbcccbbbcccabccaaacabbcbbbbbbb
+bccbabbabbbacbccbaabbcbcbbbcbbbb
+cccaabbaacababbbbbbcabababbccabb
+bababccaabbbccbababbbcbabcccbaba
+bbabbcabbbbaacaaacbbbbbbbcbbbaac
+bbcbaacccbbcbbbbbbbbabcbbbbbabbc
+bbbbbbccacbbbcbbbacbbbcaabaabbcb
 
 [height]
 34344554345344335534554344454434

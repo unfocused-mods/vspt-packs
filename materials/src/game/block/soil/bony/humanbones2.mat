@@ -11,45 +11,47 @@ tilt = 25
 # emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
 # emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
 status = done
-notes = Conquest bony soil, humanbones2 of 4: dark brown dry earth with old human bone fragments strewn through it (long bones, ribs and joint knobs in cream, beige and lilac-grey) and no other substance. Soil is one body, one entry, @soil.dry (the earth of fertility/medium), strength 0.9 as the other Conquest soils; its relief is the `init --height luma` draft (the art's own light and dark: crumbs and crevices), capped at height 4 so the earth stays under the bones, and the finish does not vary with height. Bones are @creature.bone (r0.55, old porous bone), one finish, each a flat plateau at height 5 inside its painted outline, with the rounded top of a bone (its pale highlight ridge) at 6. How the bone grid was made: I traced every bone by hand from enlargements of this tile (36 px per texel, labelled texel by texel, four quadrants with a two-texel wrapped margin), writing the bone texels row by row as coordinate lists (293 bone texels), not from a luminance mask. A mid-grey texel is bone where it reads as the shaded flank or lower side of a bone whose cream is beside it, and soil where it is an isolated lit crumb or a soil highlight; bones that cross the tile edge continue on the other side. The crowns (75 texels) are the texels where I could see a bone's rounded top, the cream and pale highlight ridge along a bone, picked from the enlargement and listed by coordinate. f0, no lift. Tiles by wrap. humanbones2 is pixel-identical to bony/normal2 (checked: zero differing texels), so the plain-soil batch must carry this sheet's reading exactly.
+notes = Conquest bony soil, humanbones2 of 4: dark brown dry earth with old human bone fragments strewn through it (long bones, ribs and joint knobs in cream, beige and lilac-grey) and no other substance. Soil is one body, one entry, @soil.dry (the earth of fertility/medium), strength 0.9 as the other Conquest soils; its relief is the `init --height luma` draft (the art's own light and dark: crumbs and crevices), capped at height 4 so the earth stays under the bones, and the finish does not vary with height. Bones are @creature.bone (r0.55, old porous bone), one finish, each a flat plateau at height 5 inside its painted outline, with the rounded top of a bone (its pale highlight ridge) at 6. How the bone grid was made: I traced every bone by hand from enlargements of this tile (36 px per texel, labelled texel by texel, four quadrants with a two-texel wrapped margin), writing the bone texels row by row as coordinate lists (293 bone texels), not from a luminance mask. A mid-grey texel is bone where it reads as the shaded flank or lower side of a bone whose cream is beside it, and soil where it is an isolated lit crumb or a soil highlight; bones that cross the tile edge continue on the other side. The crowns (75 texels) are the texels where I could see a bone's rounded top, the cream and pale highlight ridge along a bone, picked from the enlargement and listed by coordinate. f0, no lift. Tiles by wrap. humanbones2 is pixel-identical to bony/normal2 (checked: zero differing texels), so the plain-soil batch must carry this sheet's reading exactly. Finish convention unified 2026-10-10: the earth no longer has one finish; it is split by its own crumb height into three tiers (height 2 @soil.dry as before, height 3 r0.93, height 4 r0.91) like the fertility/medium earth it is: the general level (most of the earth) keeps the library's @soil.dry and the raised crumbs are a little smoother; the bones, the height grid and everything else are unchanged.
 
 [legend]
-s = @soil.dry   # the earth, one body: crumbs and crevices differ only in height
+a = @soil.dry   # the earth at its general level, with the crevices between crumbs (height 2)
+b = @soil.dry r0.93   # raised crumb (height 3)
+c = @soil.dry r0.91   # crumb top, the highest earth (the bones stand above it) (height 4)
 B = @creature.bone   # a bone, inside its painted outline
 
 [surface]
-BBBBsBBBsssssssBBBBsssssBBBBBsBB
-BBBsssBBssssssBBBBBsssssBBsBssss
-BBssssBBBsssssssssBBBssssssssssB
-sssssBBssssssssssBBBBssssssssBBB
-sssssssssssssssssssBBBBBBBBBBBBs
-ssssssssBBssssssssssBBBBBBBBBBss
-ssBBssBBBBssssssssssssssssBBssss
-sBBBssBBBBssssssssssssssssssssss
-BBBBssssBBssssssssssssssssssssss
-Bsssssssssssssssssssssssssssssss
-ssssssssssssssssssssssssssBsssss
-ssssssssssssssssssssssssBBssssBs
-ssssssssssssssssssssssssssssBBBB
-sssssssssssssssssBBBBBBBsssssBsB
-sssssssssssssBsssssBBBBBBssssssB
-ssssssssssssBBBBsssssssBBBBBBsss
-ssBBBBBsssssBssBBssssssssBBBBBss
-ssBBBBBssssssBBBBssssssssBBBBBss
-ssBBBBBsssssBBBsBBsBsBBBBBBBBsss
-ssBBBBBsssssBBBssBBBsBBssssBBsss
-sBssssssssssssBBssBBssssssssssss
-BBssssssssssssBBBsBBBsssssssssss
-BBssssssssssssBBBssBBBssssssssss
-sssssssssBsssssBBBBBBBssssssssss
-sssssssssssssBBsssssssBBBBBsssss
-sssssBBssssBsssssBBBssBBBBBssBBB
-ssssBsssBBsBssssssBBssBBBBssBBBB
-sssssssssBssssssssBBBsBBBBssssss
-ssssssssssBsssssssssssBBBBssssss
-sssssssssBBssssssssssssssssBBBss
-BBBBssssBBsssssssssssssssssBBBBB
-BsBsssssBBssssssssssssssssBBsBBB
+BBBBaBBBaabbaaaBBBBaaaabBBBBBbBB
+BBBbaaBBbabaaaBBBBBaaaaaBBaBaaaa
+BBaaaaBBBaaaaaaabbBBBaaaaaaaaaaB
+aaaabBBaaaaaaaaabBBBBaaabbbbaBBB
+aaaacaaaaabaaaaaabbBBBBBBBBBBBBb
+aaabaaabBBbaaaaaabbaBBBBBBBBBBaa
+abBBaaBBBBbaabaaaaaabbabbbBBaaaa
+bBBBaaBBBBbaaaaaaaaaaaaaaaaaaaaa
+BBBBaabbBBaaabbabaaaaaaaaaaaaaaa
+Bbbaaaaabbaacaababbaaaaaaaaaabbb
+aaaaabaaaaabbcbbaaaaaaaaaaBaabba
+aaaabbbaaaaabbbaaaaaaaaaBBaaaaBa
+aaaaaabaaaaaabbbabaababbaaaaBBBB
+aaabaaaaaabbaaabaBBBBBBBabbaaBbB
+aabbaaaabaaabBabbabBBBBBBbbbaaaB
+aaabbbaaaabbBBBBbabbaaaBBBBBBaaa
+aaBBBBBaaabbBaaBBaaaaaaaaBBBBBac
+abBBBBBaaabcbBBBBaaaababaBBBBBab
+aaBBBBBaababBBBaBBbBaBBBBBBBBaab
+aaBBBBBaababBBBaaBBBaBBbbaaBBaab
+bBbbbaaaabcbbbBBabBBaaabaabaaaaa
+BBbaaaaaabbaabBBBaBBBaaaaaaaaaab
+BBbbaaabbaaabaBBBabBBBaaaaaaaaab
+bbbaabbbcBaabbbBBBBBBBaaaaaaaaaa
+aaaabbcbaabbbBBabbbbbbBBBBBbabbb
+aaaabBBbabbBbbaaaBBBabBBBBBacBBB
+aaabBbbcBBaBaaaaaaBBabBBBBbaBBBB
+aaaabbccbBabaabaaaBBBaBBBBaaabab
+aabbcbbaaaBbaaaaaaaaaaBBBBacaaaa
+aaaabbbbbBBbaaaaaaaaaaaaaaaBBBaa
+BBBBbbbaBBbbaaaaaaaabaaaabbBBBBB
+BaBbaaaaBBabaaaaaaabaaaaaaBBaBBB
 
 [height]
 55662665223322256552222366655355
