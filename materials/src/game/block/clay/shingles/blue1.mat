@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/clay/shingles/blue1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest blue clay roof tiles, tile 1 of 10 (blue1), fish-scale shingles; the same reading as the first tile (blue) of the block. LEGEND, STRENGTH AND PROFILE are those of blackclay1, which sets the clay shingle family and gives the reasons: b = @clay.fired f0 (the tile body; unglazed, no sheen is drawn on any scale, so not @clay.glazed), g = @clay.fired r0.82 f0 (the clay's own dark recess, not @stone.crevice and not hue-keyed mortar: the dark outlines are the shaded clay under each scale's lower edge and in the gap between scales, and no pale pointing is drawn), f0, normal_strength 0.5, tile = wrap. RELIEF: outline texels g at height 2; the face texel directly above an outline (the scale's overhanging lower edge) 5; the face texel directly below an outline (the head of a scale tucked under the one above) 3; every other face texel 4; then init --height detail drafted one step of grain from the art's own speckle, added at plus or minus one step and held between 3 and 6 so a face never reads as a gap. HOW THE GRID WAS MADE: the outline was TRACED BY EYE, not taken from a colour cluster or a threshold. For each tile I looked at ruled enlargements (a brightened copy, a luminance-only stretch and a smoothed view that shows the lines), found where the painter drew the outline and typed it as runs: each scale course is a row of vertices, a vertex being the short bar where two neighbouring scales meet, the vertical seam above it and the two diagonal arms that run down to the pointed tips of the scales below, two texels wide; the arms of neighbouring vertices meet at a tip, and where they stop two or three texels apart the lower edge of the scale joins them. Four vertex rows per tile (rows 2, 10, 18 and 26, or 25 where the painter put the lower bar one row higher), three vertices on each, typed per tile; the writer places only those typed runs. I laid the traced runs over the art for every tile and checked that each follows the drawn line; where the painter's line is a texel off the straight run, the run was kept and the texel left to the art's colour. An earlier version of these sheets took init's darkest colour cluster as the outline and was dropped for this trace. THIS TILE (blue1): traced vertices (column, row): (9,2), (19,2), (29,2), (4,10), (14,10), (24,10), (9,18), (19,18), (29,18), (4,26), (14,26), (24,26).
+
+[legend]
+b = @clay.fired f0           # fired blue-grey clay scale face, art as painted
+g = @clay.fired r0.82 f0     # the clay's own dark recess: the shadow outline under each scale's lower edge and the joint between scales, dust-filled, low
+
+[surface]
+bbbbbbbbbgbbbbbbbbbgbbbbbbbbbgbb
+bbbbbbbbbgbbbbbbbbbgbbbbbbbbbgbb
+bbbbbbbbgggbbbbbbbgggbbbbbbbgggb
+bbbbbbbggbggbbbbbggbggbbbbbggbgg
+gbbbbbggbbbggbbbggbbbggbbbggbbbg
+ggbbbggbbbbbggbggbbbbbggbggbbbbb
+bgggggbbbbbbbgggbbbbbbbgggbbbbbb
+bbbbgbbbbbbbbbgbbbbbbbbbgbbbbbbb
+bbbbgbbbbbbbbbgbbbbbbbbbgbbbbbbb
+bbbbgbbbbbbbbbgbbbbbbbbbgbbbbbbb
+bbbgggbbbbbbbgggbbbbbbbgggbbbbbb
+bbggbggbbbbbggbggbbbbbggbggbbbbb
+bggbbbggbbbggbbbggbbbggbbbggbbbb
+ggbbbbbggbggbbbbbggbggbbbbbggbbb
+gbbbbbbbgggbbbbbbbgggbbbbbbbgggg
+bbbbbbbbbgbbbbbbbbbgbbbbbbbbbgbb
+bbbbbbbbbgbbbbbbbbbgbbbbbbbbbgbb
+bbbbbbbbbgbbbbbbbbbgbbbbbbbbbgbb
+bbbbbbbbgggbbbbbbbgggbbbbbbbgggb
+bbbbbbbggbggbbbbbggbggbbbbbggbgg
+gbbbbbggbbbggbbbggbbbggbbbggbbbg
+ggbbbggbbbbbggbggbbbbbggbggbbbbb
+bgggggbbbbbbbgggbbbbbbbgggbbbbbb
+bbbbgbbbbbbbbbgbbbbbbbbbgbbbbbbb
+bbbbgbbbbbbbbbgbbbbbbbbbgbbbbbbb
+bbbbgbbbbbbbbbgbbbbbbbbbgbbbbbbb
+bbbgggbbbbbbbgggbbbbbbbgggbbbbbb
+bbggbggbbbbbggbggbbbbbggbggbbbbb
+bggbbbggbbbggbbbggbbbggbbbggbbbb
+ggbbbbbggbggbbbbbggbggbbbbbggbbb
+gbbbbbbbgggbbbbbbbgggbbbbbbbgggg
+bbbbbbbbbgbbbbbbbbbgbbbbbbbbbgbb
+
+[height]
+54454345425454545542544544455253
+55544335526545355552655454456263
+35445346222653454622264543462226
+63443462232244436223225545622322
+25345622353226462234322636223532
+22445223455322622345432262234543
+42222234454432223444443222345544
+43342354445443235444545424445454
+43452544444444254454445525444444
+44552544444455265444435526444453
+44622264444452226434456222654443
+56223225444622322544562232254454
+62235322646223432264622353226453
+22344432262234443226223455322644
+24444443222444545422234545432222
+44444445324445535542444444453243
+54454445425445434542544544455253
+55444445526554443452544443455264
+35444346222654444622264444462225
+53444362232255546223225444622322
+25354522343226562234322656223432
+22544223454322622344432252234453
+42222234444432223444443222344555
+53342355444543244444445324444455
+44552544554545254444445425444444
+43552644434455255444544526554443
+33622254443462226445446222653444
+56223225545622322545562232254445
+62235322646223432265622353226553
+22344432262234443226223444322644
+23444443222344444322234444532222
+44344444423434335442354444444233

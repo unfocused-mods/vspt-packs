@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/clay/shingles/ridge/blackclay_ridge1
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest black clay ridge cap, the single ridge tile of the black clay roof set (blackclay_ridge1), the capping along the ridge of a roof. It is a UV atlas, not a repeating face (tile = clamp, a cutout, so alpha decides what exists: rows 0 to 2 and rows 29 to 31 of columns 16 to 23 are empty, and so is a hole in the middle strip at rows 13 to 18, columns 19 to 23; the partly transparent texels at columns 16 and 17 of rows 29 to 31 are below half and empty). WHAT IT IS: three vertical pieces. The left sixteen columns (0 to 15) are two pans of black pantile seen as in the blackclay shingle tiles, in three courses: a head hang at row 2 (the lit crowns of the first pan peeping above its shadow, columns 3 to 5 and 11 to 12), course A rows 3 to 12, shadow band rows 13 to 14 (with the scalloped tail hanging at columns 6, 7 and 15 of row 13), course B rows 15 to 26 (row 26 scalloped: columns 10 to 13 are shadow, the rest tail; row 27 hangs at columns 1, 7 and 8) and a third course head at rows 29 to 31; pan joints at columns 0, 7 and 14 to 15 (g, low) and the pans between them, columns 1 to 6 and 8 to 13. The middle strip (columns 16 to 23, rows 3 to 28) and the right strip (columns 24 to 31) are narrow vertical faces of the cap, separated by dark vertical grooves: g at columns 16, 19 and 23 in the middle strip and at 27 and 31 in the right, faces between them. LEGEND, STRENGTH AND PROFILE exactly as blackclay1, which sets the clay shingle family and gives the reasons: b = @clay.fired f0, g = @clay.fired r0.82 f0 (the clay's own dark recess, dust-filled: not @stone.crevice, no hue-keyed mortar because no pale pointing is drawn), normal_strength 0.5. RELIEF: the left pans take the same profile as the blackclay tiles (joint and shadow at 2, head rows 3, mid rows 4 with the pan's crown at 5 and the column beside each joint at 3, tail rows 5), and one step of grain from init --height detail at plus or minus one, held between 3 and 6; the narrow faces are 4 with the column beside a groove at 3 and grooves at 2. HOW THE GRID WAS MADE: course rows, pan joints, grooves and the scalloped edge rows were read by eye from ruled enlargements (a brightened copy, a luminance-only stretch with transparent texels marked, printed luminance digits as an aid) and typed in as the lists above; a small formatting script turns those typed lists into the grid (it classifies nothing by brightness) and alpha supplies the cutout. The same two pans are read in the top piece (blackclay_top1) of this set.
+
+[legend]
+b = @clay.fired f0           # fired black clay: tile face, head shadow and lit tail edge, art as painted
+g = @clay.fired r0.82 f0     # the clay's own dark recess: shadow lap, joint between pans, groove between the narrow faces, hollow end, low
+
+[surface]
+gggggggggggggggg........bbbgbbbg
+gggggggggggggggg........bbbgbbbg
+gggbbbgggggbbggg........bbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbggbgggbbgbbbgbbbgbbbg
+bbgggbbbbggggggbgbbgbbbgbbbgbbbg
+ggggggbbgggggggbgbbgbb..bbbgbbbg
+gggggggggggggggggbbg....bbbgbbbg
+gbbbbbbgbbbbbbgggbb.....bbbgbbbg
+gbbbbbbgbbbbbbgggbb.....bbbgbbbg
+gbbbbbbgbbbbbbgggbbg....bbbgbbbg
+gbbbbbbgbbbbbbgggbbgbb..bbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgggbbgbbbgbbbgbbbg
+gbbbbbbgbbgggggggbbgbbbgbbbgbbbg
+gbgggggbbggggggggbbgbbbgbbbgbbbg
+gggggggggggggggggbbgbbbgbbbgbbbg
+gbbbbbbgbbbbbbgg........bbbgbbbg
+gbbbbbbgbbbbbbgg........bbbgbbbg
+gbbbbbbgbbbbbbgg........bbbgbbbg
+
+[height]
+2222222222222222........34323432
+2222222222222222........45324532
+2223432222233222........35324532
+23344332333433222542453235324532
+23344332334444222542443244323432
+23665532356654222542553245324532
+23666432356543222542553245324532
+23666432365643222542543245324532
+24565332365533222442443245324532
+24656432365643222542543245324532
+24665432366654222442553235324532
+25666532554224222442553235324532
+65222645422222262442543235324532
+2222226622222225254254..35324432
+22222222222222222542....35324432
+2333333233344322254.....35324532
+2334333233343322254.....35324532
+23666432355653222542....35324532
+2356533235564322254254..34324532
+23565432355653222442543235323432
+23666432356643222442553234323532
+24566332345633222442553245323532
+23566332345653222542543245323532
+23566432345653222442443244323532
+23566432346653222442543234323532
+24666532456665222442553244323532
+24666652462222222542553245323432
+26222226622222222442443245323432
+22222222222222222442453244323432
+2333333233333322........44323532
+2334433233343322........44323532
+2456665255666422........34323442
