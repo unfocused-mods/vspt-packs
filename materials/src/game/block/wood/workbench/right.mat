@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/workbench/right
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest workbench, right face (an open tool rack in the cabinet side). Same cabinet frame in all four side faces (front, back, left, right), each read from its own art: an iron corner bracket at the top left (a plate 3 texels wide and 5 tall with two straps and two rivets), the top apron rail (rows 0-4), a two-texel dark joint under it (rows 5-6), a post at each side (columns 0-4 and 30-31, with a dark joint column at 5 and 29 where the post meets the recessed panel), a sill board (rows 26-28) over a one-texel gap (row 25) and the black void under the bench (rows 29-31). The panel (columns 6-28, rows 7-24) is the shaded inside of the compartment, painted near black, with two darker cross shelves at rows 12 and 18; two tools hang in it. Left tool: a small iron head (col 13, rows 7-10) over a thin wooden shaft (col 13, rows 12-20) that ends in a wooden block (cols 11-15, rows 21-24) with one iron rivet at (13,23) and an iron strap either side (col 9 rows 22-24 and col 17 rows 21-24). Right tool: the same small iron head (col 23, rows 7-10), a wooden shaft (col 23, rows 12-16), and a round iron hammer head (cols 20-26, rows 17-20), the end of its shaft showing under it at (23,22). Substances: wood is @wood.plank, planed cabinet timber (normal_strength 0.35 as the plank sheets); the dark joints and the near-black void are @wood.plank-gap (the two-texel under-rail joint at 2 and 3, the post joints at 3); the compartment interior is the same dark entry recessed one step (height 3); tool shafts and the block are @wood.plank-worn (handled, smoother) one step proud; iron is @metal.worked only where the art draws grey metal (the bracket, the heads, the straps, the rivet), flat plates at height 5, no g (the build lifts it), no rust drawn. The painted shade and light stay in the colour (f0, no lift); grain on the wood is the art's own fine detail (init --height detail, clamped to 3-5). tile = clamp: the faces of one block do not repeat.
+
+[legend]
+b = @wood.plank   # planed bench wood: frame, posts, rails, boards, drawer faces, treated as one timber
+m = @wood.plank-gap   # the dark joints and gap lines: under the top rail, round the posts, between the shelves and drawers
+v = @wood.plank-gap   # the shaded interior of the open compartments and the void under the bench, painted near black, recessed
+i = @metal.worked   # iron fittings: corner brackets and rivets, drawer knobs, tool heads and fixings
+h = @wood.plank-worn   # tool shafts and the wooden block, worn smooth by the hand
+
+[surface]
+iiibbbibbbbbbbbbbbbbbbbbbbbbbbbb
+iiiiiibbbbbbbbbbbbbbbbbbbbbbbbbb
+iiiibbbbbbbbbbbbbbbbbbbbbbbbbbbb
+iiiiiibbbbbbbbbbbbbbbbbbbbbbbbbb
+iiibbbibbbbbbbbbbbbbbbbbbbbbbbbb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+bbbbbmvvvvvvvivvvvvvvvvivvvvvmbb
+bbbbbmvvvvvvvivvvvvvvvvivvvvvmbb
+bbbbbmvvvvvviiivvvvvvviiivvvvmbb
+bbbbbmvvvvvviiivvvvvvviiivvvvmbb
+bbbbbmvvvvvvvvvvvvvvvvvvvvvvvmbb
+bbbbbmmmmmmmmhmmmmmmmmmhmmmmmmbb
+bbbbbmvvvvvvvhvvvvvvvvvhvvvvvmbb
+bbbbbmvvvvvvvhvvvvvvvvvhvvvvvmbb
+bbbbbmvvvvvvvhvvvvvvvvvhvvvvvmbb
+bbbbbmvvvvvvvhvvvvvvvvvhvvvvvmbb
+bbbbbmvvvvvvvhvvvvvvviiiiivvvmbb
+bbbbbmmmmmmmmhmmmmmmiiiiiiimmmbb
+bbbbbmvvvvvvvhvvvvvviiiiiiivvmbb
+bbbbbmvvvvvvvhvvvvvviiiiiiivvmbb
+bbbbbmvvvvvhhhhhvivvvvvvvvvvvmbb
+bbbbbmvvvivhhhhhvivvvvvhvvvvvmbb
+bbbbbmvvvivhhihhvivvvvvvvvvvvmbb
+bbbbbmvvvivhhhhhvivvvvvvvvvvvmbb
+bbbbbmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbbbbmbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmvvvvvvvvvvvvvvvvvvvvvvvmbb
+mbbbbmvvvvvvvvvvvvvvvvvvvvvvvmbb
+bbbbbmvvvvvvvvvvvvvvvvvvvvvvvmbb
+
+[height]
+55533354445445555455545445445554
+55555534454544444445555454544444
+55553334544455554444434544455554
+55555544445555555555554445555555
+55533354444444444444444444444444
+33333333333333333333333333333333
+22222222222222222222222222222222
+35555333333335333333333533333344
+35545333333335333333333533333344
+35445333333355533333335553333355
+35545333333355533333335553333355
+35444333333333333333333333333354
+35445322222226222222222622222355
+35545333333336333333333633333355
+35545333333336333333333633333355
+35445333333336333333333533333355
+35545333333336333333333533333355
+35444333333336333333355555333354
+35445322222226222222555555522354
+35545333333336333333555555533355
+35545333333335333333555555533355
+35445333333666653533333333333354
+35445333353555543533333633333354
+35555333353465543533333333333354
+35454333353564553533333333333354
+35454322222222222222222222222354
+35454355534444443455555555555355
+34343355555555555555555555555345
+34534344444554544544444444444344
+45555333333333333333333333333355
+23334333333333333333333333333343
+33334333333333333333333333333354
