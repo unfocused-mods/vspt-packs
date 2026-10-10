@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/clay/shingles/woodbase/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest wooden base under the clay shingle roof, variant 1 (it sits under the shingle blocks and is seen at the eaves and the roof edge; the tile repeats along the roof, so tile = wrap like the planks it is drawn from). Three horizontal boards about ten texels deep, laid with a one-texel black gap between them at rows 10, 21 and 31 (row 31 is the gap that wraps to the board starting at row 0, painted a little lighter than the other two), a butt joint in the first board at column 7 (rows 0-9), fine grain streaks along each board and a small dark notch in the gap at (16,11). Hue, grain and gap match the Conquest oak planks (mean 100,80,63 against oak top 1 at 104,81,59), so it is read as the same planed oak board, @wood.plank, not the silvered @wood.raw of the aged planks; gaps and the joint are @wood.plank-gap at height 2, the same as oak top 1. The dark rows just beside a gap (9, 11, 20) are the board edges dipping into the shade: painted occlusion and a small chamfer, so the height is 3 there and the paint stays in the colour. Relief elsewhere is the art's own grain (init --height detail, three tiers 3-5), normal_strength 0.35 as the planks; f0 keeps the painted light on the board edges. The four woodbase tiles are four different drawings (at most 143 equal texels between any two), each read from its own art; gap rows, shade rows and the notch at (16,11) are the same in all four.
+
+[legend]
+b = @wood.plank      # planed oak board face (grain from the art)
+m = @wood.plank-gap  # gap between boards, butt joint, notch: low and dark
+
+[surface]
+bbbbbbbmbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbmbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbmbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbmbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbmbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbmbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbmbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbmbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbmbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbmbbbbbbbbbbbbbbbbbbbbbbbb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+bbbbbbbbbbbbbbbbmbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+
+[height]
+55555542555544555544555555555554
+44454442544444443444444444434444
+44444442543444444444444443444444
+44444432453444444444444443444444
+44445542544444444444444555555554
+44444432543434343334343434333433
+44444532554454355544444433334444
+45444532554444444555544554555454
+44444542554455544445545455544454
+33333332333333333333333333333333
+22222222222222222222222222222222
+33333333333333333333333333333333
+44445545554444455555555445544555
+55555544334443344445555555545555
+44443443334555445544433333333343
+45444555454444554434555555555445
+33444544455555555544444444444444
+34445444444434333334443333333444
+34443344334443443443444444445544
+55555555555555555555555555555555
+33333333333333333333333333333333
+22222222222222222222222222222222
+34444444554455444545444455444444
+54454445545554444544445445555555
+44555444555544555454544444444455
+44444444344343343444444444444455
+33333343333334344334334433333333
+44444444333444444444443334444444
+44454445555554444445545444444434
+44455444444444444445455544444445
+44555455555545545445544454555545
+22222222222222222222222222222222
