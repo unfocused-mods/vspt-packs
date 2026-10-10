@@ -1,0 +1,82 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/fruittree/pomegranate/bark
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+status = done
+notes = Pomegranate trunk and branch bark, 32x32 opaque, tiling (tile = wrap). THE FRUIT TREE BARK: the art is a dark grey-brown bark in small, irregular, broken plates two to four texels across, lit from the upper left, with a few paler tan ridges (the biggest at x 15-19, y 0-5, another at x 10-12, y 14-18) and three clusters of near-black clefts: the top left corner (x 0-3, y 0-9), a vertical cleft at x 24-27, y 2-9 and a broken cleft at x 10-17, y 22-28. Three or four single texels are an olive-yellow ((7,14), (7,15), (6,31)); they are single specks and not a moss or lichen mat, so they are painted bark colour, kept as bark, not given a moss entry. 932 bark texels, 92 cleft texels. HOW THE GRID WAS MADE: the cleft set started as the darkest 11% of the texels by luminance (the same proportion as the breadfruit sheet's 115 of 1024), kept only where a dark texel touches another dark texel across an edge, drawn over the art on a x14 magnified view; every cleft the draft marked lies on a drawn dark cleft, no cluster was missed and no texel was moved by hand. Heights 92 at 2, 209 at 3, 663 at 4, 60 at 5. BARK READING, the fruit tree family's, set by batch 307 in breadfruit/bark and matched here: two entries as the done bark sheets (wood/bark/oak-h): @wood.bark for plates and ridges (r0.90) and @wood.bark-furrow (r0.95, rougher, deeper) only for the drawn clefts, which are the darkest texels of the art kept only where two or more dark texels join into a line (the single dark texels scattered in the plates are shadow inside a plate and stay bark). Relief from the art's own luminance (init --height luma, dark = deep, because on this bark the painted dark really is the cleft), clamped to 3-5 and despiked so a plate is a plateau, the clefts at 2. No whole-texture painted shading was found (the column means do not run dark at the edges, unlike a log side), so there is no delight_columns and no round_columns; every side of a branch element samples this same flat region. normal_strength 0.9 as bark, tile = wrap, no flatten, no lift: the painted light and dark are kept (contract 1.14).
+
+[legend]
+a = @wood.bark-furrow   # the dark clefts between bark plates (joined dark texels)
+b = @wood.bark   # bark plates and ridges, as painted
+
+[surface]
+aabbbabbbbbbbbbbbbbaabbbbbbbbbbb
+aaabbabbbbbbbbbbbbbbaaabbbbbbbbb
+aaabbbbbbbbbbbbbbbbbbbbbaabbbbbb
+aaabbbbbbbbbbbbbbbbbbbbbbaabbbbb
+aaabbbbbbbbbbbbbbbbbbaabaaaabbbb
+aaaabbbbbbbbbbbbbbbbbbbaaaabbbbb
+ababbabbbbbbbbbbbbbbbbbbbabbbbbb
+ababaabbbbbbbbbbabbbbbbbbabbbbbb
+abbbabbbbbbbbbbbabbbbbbbbaaabbbb
+abbbbbbbbbbbbbbbbbbbbbbbbbabbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbabbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+abbbbbbbbbbbbbabbbbbbbbbbbbbbbbb
+abbbbbbbbbbbaaaabbbbbbbbbbbbbbbb
+bbbbbbbbbbaaaaaaabbbbbbbbbbbbbba
+bbbbbbbbbbababbbaabbbbbbbbbbbbba
+bbbbbbbbbbabbbbaabbbbbbbbbbbbbba
+bbbbbbbbbbabbbbaabbbbbbbbbbbbbba
+bbbbbbbbbbbbbbbabbbbbbbbbbbbbbba
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+22344233444444445442233444344443
+22244233444355455555222334344433
+22245443444354445554333322344433
+22245444444444445544433332244444
+22244444433443334444422322224444
+22224444443344333344344222234444
+23244245443333333344334442334444
+23242245443333432445434332333444
+23332444444434442445434332223443
+23334444455444444455434343233333
+33444444444554433454434343233344
+33334444444444444444334433334444
+33334444444444444444334444444444
+34344444445444444444333444444442
+44444444555544444444344444444442
+44334445455444444444334444334443
+33334445445554445444444434444455
+34444444445554445544444433444445
+34445444444554444554444433444444
+34445444344444435544444333444444
+34444444333443334444444443444444
+24344444333333234344444444444434
+24344444433322223344444444444433
+44433444332222222334444444444442
+44433444332323332234444444444442
+44443344342344322444434344444432
+44444444442444422444434344444432
+44444444444444424444434444344442
+44444444444455444444334444344442
+44433443334444444444433444444442
+44434444344444444444444444444444
+44444444445544444444444444444444
