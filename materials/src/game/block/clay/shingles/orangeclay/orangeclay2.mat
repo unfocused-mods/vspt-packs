@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/clay/shingles/orangeclay/orangeclay2
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest orange clay roof tiles, nine tiles of one block (orangeclay1 to orangeclay9) set to one legend, one strength (0.5, as blackclay1 and the rest of the clay shingle family) and one profile. WHAT IT DEPICTS: flat interlocking fired-clay roof tiles, two tiles wide in a 32 texel tile (each about 16 wide), laid in two courses. Each tile is a plate with a raised rib down its right edge (a bright crest two texels left of the joint, a softer darker dip a few texels further left) and a dark joint column against the next tile; below each course the next one laps under it, and the art paints the shadow of that lap as a dark band (rows 12 to 15 and 25 to 28) with the lit lower end of each rib poking into it. The clay is warm orange-brown with fine speckle and, in a few tiles, paler weathered streaks along a rib: no glaze sheen, no moss, no paint, no pale pointing, so one finish. LEGEND. b = @clay.fired f0: the tile body, art as painted (pale streaks stay colour, they are weathering on the same clay, not another material). g = @clay.fired r0.82 f0: the clay's own dark recess, the joint column between two tiles and the shadow band under each course, the same fired clay in shade and dust-filled, so only roughness rises (the same choice as blackclay1); no mortar entry because no pale pointing is drawn, and @stone.crevice is not used because these are tile joints, not cracks. f0 everywhere, nothing lifted. RELIEF. Form by hand: g at height 2; the head rows under the lap above (rows 0 to 1, 15 to 17, 25, 28) at 3, mid rows at 4, the exposed tail rows (10 to 11, 23 to 24, the lower edge of each course) raised to 5; across each tile the rib crest one step up, the dip left of the rib and the texel right of the joint one step down. The lit rib ends that hang into the band stay b at tail height, like the scalloped tails of blackclay1. Grain: init --height detail drafted one step of grain from the art's own speckle, added to the form at plus or minus one step and held between 3 and 6, so a face texel never reads as a gap. HOW THE GRIDS WERE MADE: I read the first tile from ruled enlargements (row and column numbers, gamma 1.8) and from printed luminance digit grids used only as an aid to my eye, and typed the joint columns (10 and 26), the band rows (13 and 26 whole; 14 and 27 except the rib ends at 7, 8, 23, 24) and the notch under each rib end (rows 11 and 12, 24 and 25, columns 7 to 9 and 23 to 25, with 6, 11, 22, 27) as lists; a small formatting script only turns the typed lists and row tiers into the character grids and applies the profile, it classifies nothing by brightness. The nine tiles are one painting printed nine times with different speckle and a few weathering streaks (best wrapped luminance correlation between any two 0.86 to 0.95, none pixel-identical or shifted crops), so the joints, bands and notches were carried from the first tile and laid over each other tile on a ruled enlargement with the carried texels outlined; they sat on the art in all nine, so the carried texels are identical and the grain and streaks are each tile's own. THIS TILE (orangeclay2): the carried reading sat on the art unchanged; no streaks, the grain is its own.
+
+[legend]
+b = @clay.fired f0   # body
+g = @clay.fired r0.82 f0   # recess
+
+[surface]
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbggbgbbbbbbbbbbbbggbgbbbbb
+bbbbbbggggbgbbbbbbbbbbggggbgbbbb
+gggggggggggggggggggggggggggggggg
+gggggggbbggggggggggggggbbggggggg
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbggbgbbbbbbbbbbbbggbgbbbbb
+bbbbbbggggbgbbbbbbbbbbggggbgbbbb
+gggggggggggggggggggggggggggggggg
+gggggggbbggggggggggggggbbggggggg
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+
+[height]
+33333333532333333333333353233333
+33333333532333333333333353233333
+45445335632353444444434563234455
+44455335632354444444433564234454
+44545335632354444444434564234454
+55444334642354444444433463235544
+45444345642354444444433563234444
+44445345632353444444434563234444
+44355334632354444444433563234454
+44444335642354444444433564234454
+66666366662366666666636666236666
+66666462262366666666646226236666
+33333322223233333333332222323333
+22222222222222222222222222222222
+22222225622222222222222562222222
+33333333532333333333333353233333
+33333333532333333333333353233333
+33333333532333333333333353233333
+45445345632354454444434564234444
+44544345632354444444434564234444
+44444335632355444444434564234444
+35544334632353444544434463234444
+35444335642354444544433564234554
+66666366662366666666636666246666
+66666462262366666666656226236666
+33333322223233333333332222323333
+22222222222222222222222222222222
+22222225622222222222222562222222
+33333333532333333333333353233333
+55554344642344444444434464234444
+55354345642344444444435565234444
+54444345642344434434435565234444
