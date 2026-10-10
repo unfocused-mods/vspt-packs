@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/fruittree/peach/treetrunk
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Peach treetrunk, 32x32, the end-cap texture of a branch or trunk stub (the same role and layout as breadfruit/treetrunk, the family master set by batch 307): a square of cut wood (x 2-18, y 2-18, 17x17, the corner texels clipped; 285 texels) in warm pink-tan with faint growth rings and a few darker brown ring texels, set into a field of the same grey-taupe horizontal bark as peach/bark.png (different texels, same kind: one texel equal). The face was found by saturation (the wood is saturated pink, the bark grey) inside that square. Three entries by what a texel is: w = @wood.end-grain (r0.88) for the cut face, b = @wood.bark for bark plates and a = @wood.bark-furrow for the dark cracks, using the family reading set in peach/bark: only the two darkest palette steps (linear luminance under 0.115) that join a neighbour into a line are furrow, height 2 (48 texels); a single dark texel is shadow in a plate and stays bark. The grey strip down column 19 beside the face is the painted step, not a crack, so it stays bark. Relief from the art's luminance (init --height luma --band 3-5): unlike breadfruit and orange, this face is not much lighter than its bark (mean height 4.4 against 3.8), so it already sits nearly flush and was kept as drafted rather than brought down a step; it keeps its own ring and check relief. normal_strength 0.7, between bark (0.9) and a sawn face, as breadfruit. tile = clamp: one picture of an end sampled by UV, not a repeating surface. No flatten, no lift.
+
+[legend]
+a = @wood.bark-furrow   # dark cracks in the bark field (joined dark texels)
+b = @wood.bark   # bark plates and ridges
+w = @wood.end-grain   # the cut face: pink-tan growth rings and checks
+
+[surface]
+abbbbbbbbbbbbbbbbbababbbbbbbbbba
+bbbbbbbbbbbbbbbbbbababbbbbbbbbbb
+bbbwwwwwwwwwwwwwwwbbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbaab
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbaaa
+abwwwwwwwwwwwwwwwwwbbbbbbbbbbbaa
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbbwwwwwwwwwwwwwwwbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+abbbbbbbbbbbbabbbbbbbbbbbbbbbaaa
+bbbbbbbbbbbbaabbbbaabaabbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbaabbbbbbbbbbbbbbbbbbbbbbb
+bbbbaaaabbbbbbbbbbbbbbaabbbbbbbb
+bbbbaabbbbbbbbbbbbbbaaaaabbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbaaaaabbaaabbbbbbbbb
+
+[height]
+24333333333333343424254455444332
+45443344444334445425234445444444
+43444444454444444343444444444443
+44444554555555444444434444444444
+45445445454444554545444445344454
+44454555555454555444444444444444
+34344555445554455444354445544444
+34555455555555555444344344444333
+33544544555555445543355554444544
+33454544555545555443344444444444
+34455544555545545444333334333223
+34444554454455444544345555444433
+34445444455555455544344544443433
+34444544445544455444344444544444
+34444544444444554444344555444444
+33444444444444454443344555333222
+23444444444454444443334334444322
+44344444454444444444345444443333
+44434444444444444344344444444443
+34444444444444443444344444444444
+24334444444342333334333444433222
+33333444433322343322322334333333
+43434444444444444444455545444443
+43344445334433444445445455444443
+33344442233334445444454445444444
+44442222334344444444332233333443
+34332244444434344443222223444443
+44334544444333333333433344444454
+34435444444433333333345555454444
+34445545544444444455444545454444
+44444444344544444445444444444443
+44345555533432222234222333444443
