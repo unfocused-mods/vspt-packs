@@ -9,12 +9,12 @@ normal_strength = 0.3
 tilt = 25
 emissive_nits = 0.001   # not a light: glacierice.json's glowLevel 16 would otherwise light it at about 800 nits through the renderer's fallback. Authored emission (with a zero emissive mask everywhere) wins over the flag in the shader (as vanilla glacier1)
 status = done
-notes = Glacier ice, horizontals 4 of 9; read as horizontals/1 (see its notes). The quietest of the set (it is closest to its vertical twin, correlation 0.8): one main fracture descending to the lower left (rows 22 to 31, cols 9 to 18), short crack runs at the top left, the top right, the middle (rows 13 to 15), the left edge (rows 18 to 20) and the upper right; the white specks cluster in the middle and the lower right. Crack height 2, all else 4.
+notes = Glacier ice, horizontals 4 of 9; read as horizontals/1 (see its notes). The quietest of the set (it is closest to its vertical twin, correlation 0.8): one main fracture descending to the lower left (rows 22 to 31, cols 9 to 18), short crack runs at the top left, the top right, the middle (rows 13 to 15), the left edge (rows 18 to 20) and the upper right; the white specks cluster in the middle and the lower right. Crack height 2, all else 4. UPDATE 2026-10-10, gain (measured; supersedes GAINS above): the ice reads too dark against the renderer's tuning. Glacier art means 0.29 to 0.33 linear (horizontals) and 0.33 to 0.36 (verticals); vanilla's glacier ships 0.47 to 0.51 and the ice scheme's target is about 0.48, so the body sat 0.14 to 0.17 under it. Shipped opaque (o1), the base colour IS the ice's diffuse albedo, so that gap is a third less light off every glacier face, while the sheen (F0 0.04 at r0.10) is the same either way. One gain, g1.47, on every entry of all 18 glacier sheets (both orientations, so a block's top and side match, and cracks with the body, so the painted proportions stay): the set's mean goes from 0.327 to 0.48 (horizontals about 0.46, verticals about 0.50). Linear gain keeps hue and the painted light and dark; only the brightest speck texels (under 1% of c, about 0.1% of all texels) reach the 0.9 ceiling.
 
 [legend]
-a = @ice.clear o1    # fracture plane: a dark crack line seeing into the depth of the ice
-b = @ice.body o1     # the ice mass
-c = @ice.bubbly o1   # white speck or swirl: trapped air
+a = @ice.clear g1.47 o1    # fracture plane: a dark crack line seeing into the depth of the ice
+b = @ice.body g1.47 o1     # the ice mass
+c = @ice.bubbly g1.47 o1   # white speck or swirl: trapped air
 
 [surface]
 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
