@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/door/tall-larch-extension
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Larch tall door extension (block/wood/door/tall-larch-extension) is the plain 32x32 piece that continues the larch door front (an extension block, so it does not tile: tile = clamp): the nailed ledge across the top (rows 0-4, lit top row 0, five 2x2 iron nail heads at rows 2-3, dark shadow rows 5-6 beneath), boards eight texels wide with thin dark joints at columns 0, 8, 16, 24 and the shaded edge column 31, and the thin dark diagonal brace seam running from (1,8) down-right to (14,30). Same reading as the main tile: boards @wood.plank at 3-4 (r0.65, f0, nothing lifted), the ledge the same wood one step higher (legend p, 4-5), joints @wood.plank-gap at 2, the one-texel seam a shallower groove (legend d, height 3), nails @metal.worked (no g) at 6, normal_strength 0.35. The seam is the darkest texel of each row, read by eye and checked by overlay. Build warning left on purpose: metal mean F0 0.26 - the tile's only iron is the five dark nail heads, and their painted highlight texel (key k, already at the minimum gain 0.25) is the brightest metal texel, which holds the shared metal gain down; the heads stay as painted rather than being flattened.
+
+[legend]
+w = @wood.plank
+p = @wood.plank
+g = @wood.plank-gap
+d = @wood.plank-gap
+n = @metal.worked
+k = @metal.worked g0.25
+
+[surface]
+pppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppp
+pknpppppknpppppknpppppknpppppknp
+pnnpppppnnpppppnnpppppnnpppppnnp
+pppppppppppppppppppppppppppppppp
+gwwwwwwwgwwwwwwwgwwwwwwwgwwwwwwg
+gwwwwwwwgwwwwwwwgwwwwwwwgwwwwwwg
+gwwwwwwwgwwwwwwwgwwwwwwwgwwwwwwg
+gdwwwwwwgwwwwwwwgwwwwwwwgwwwwwwg
+gddwwwwwgwwwwwwwgwwwwwwwgwwwwwwg
+gwdwwwwwgwwwwwwwgwwwwwwwgwwwwwwg
+gwddwwwwgwwwwwwwgwwwwwwwgwwwwwwg
+gwwdwwwwgwwwwwwwgwwwwwwwgwwwwwwg
+gwwwdwwwgwwwwwwwgwwwwwwwgwwwwwwg
+gwwwdwwwgwwwwwwwgwwwwwwwgwwwwwwg
+gwwwwdwwgwwwwwwwgwwwwwwwgwwwwwwg
+gwwwwwdwgwwwwwwwgwwwwwwwgwwwwwwg
+gwwwwwdwgwwwwwwwgwwwwwwwgwwwwwwg
+gwwwwwwdgwwwwwwwgwwwwwwwgwwwwwwg
+gwwwwwwdgwwwwwwwgwwwwwwwgwwwwwwg
+gwwwwwwdgwwwwwwwgwwwwwwwgwwwwwwg
+gwwwwwwwgdwwwwwwgwwwwwwwgwwwwwwg
+gwwwwwwwgddwwwwwgwwwwwwwgwwwwwwg
+gwwwwwwwgwdwwwwwgwwwwwwwgwwwwwwg
+gwwwwwwwgwwdwwwwgwwwwwwwgwwwwwwg
+gwwwwwwwgwwddwwwgwwwwwwwgwwwwwwg
+gwwwwwwwgwwwdwwwgwwwwwwwgwwwwwwg
+gwwwwwwwgwwwddwwgwwwwwwwgwwwwwwg
+gwwwwwwwgwwwwdwwgwwwwwwwgwwwwwwg
+gwwwwwwwgwwwwwdwgwwwwwwwgwwwwwwg
+gwwwwwwwgwwwwwdwgwwwwwwwgwwwwwwg
+gwwwwwwwgwwwwwwwgwwwwwwwgwwwwwwg
+
+[height]
+55555555555555555555555555555555
+55555555555555555555555555555555
+56655555665555566555556655555665
+56655555665555566555556655555665
+55555555555555555555555555555555
+24444444244444442444344424444442
+24333333243333332333333324333332
+24444444244434442434444424444442
+23444444244444442444444424444442
+23334444244444442444444424444442
+24333444244434442444434424444442
+24333444244444442434444424443442
+24433344244443442444444424433442
+24443344244434442444444424434442
+24443334244434442444444424434442
+24443334244434442444444424434442
+24444333244444442444444424434442
+24444433243444442444444424434442
+24444433244444442444444424434442
+24443443234444442444444424444442
+24444433234444442444444424434442
+24444434233444442444444424444442
+24444444233444442444444424434442
+24444444243344442444444424444442
+24443444243334442444444424434442
+24444444244334442444444424444442
+24443444244333442444444424444442
+24433444244433442444344424443442
+24444444244433342444434424443442
+24444444244443342444444424334442
+24444444244444342444444424334442
+24444444244444432444444424444442
