@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/clay/daub/brownweathered/cracked20
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest weathered brown daub (wattle-and-daub infill: a greige-brown lime-earth render whose weathering is painted as dark stain and pale bleaching, no moss or lichen drawn), cracked variant 20: a lighter, mottled, matte greige-brown render with subtler cracks than its siblings: a band of dark crevices across the upper right (cols 20-29, rows 6-11), a short crevice at the top centre, a diagonal one at the upper left centre, a horizontal one in the middle (row 13, cols 17-19, and row 15, cols 7-10), a vertical crack in the lower middle (cols 12-18, rows 22-29) and dark crevices in the lower right. The render is one body (@clay.raw, no lift: the weathered brown as painted, and the painted stain stays colour); the cracks as drawn (the darkest texels, joined runs only, found by darkness and checked against the art) are their own dusty finish (@clay.raw-cracked) and sit low at height 2, with the texels beside them held at 3. Everything else gets relief grain from the art's local detail (init --height detail, clamped 3-5), so the mottle reads as slightly trowelled crumbs; f0, the painted light and dark stay in the colour. normal_strength 0.7: a render is less lumpy than soil. Same drawing as brown cracked20 and ash cracked20 recoloured (luminance rank order of the 1024 texels matches brown cracked20 and ash cracked20 with Spearman rho 0.999 or better, and no other brown or ash tile gets above 0.35, so this tile is no new picture), so the surface grid is ash's (brown's with ash's dropped specks), carried exactly after laying its crack texels over this tile on a ruled enlargement and looking at every run against this art (each run sits on the darkest joined texels here too; no run needed moving, nothing was read fresh). The height grid is ash's too: this tile's own init --height detail draft agrees with it on the grain (Spearman rho 0.87 to 0.98 over the texels at 4 or above, equal on 93 to 99 percent of them), so the carried grid is kept with its crack tiers 2 and 3 as laid. Brown keeps a single dark texel at row 11, col 24 as a crack; it is a lone crumb with no run (also dark here, but alone), so as in ash and blue it is left as paint (b) and its neighbourhood takes the carried detail grain.
+
+[legend]
+b = @clay.raw # lime-earth render, matte
+c = @clay.raw-cracked # shrinkage cracks, dusty and low
+
+[surface]
+bbbbbbbbbbbbccccbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbcbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbcbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbcbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbcbbbbbbbbbbb
+bbbbbbbbbccbbbbbbbbbcbbbcbbbbbbb
+bbbbbbbbbccccbccbbbbbcccccccccbb
+bbbbbbbbbcbbcbbbbbbbbbbbccccbbbb
+bbbbbbbbbbccbbbbbbbbbbbbbbcccbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbccbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbcccbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbccccbbbbbbbbbbbbbbbbbbbbb
+ccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbccbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbcccbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbcccbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbcbbbbbbcccccbbbbbb
+bbbbbbbbbbbbbccbbbbbbbcccbbbbbbb
+bbbbbbbbbbbbbccbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbcbccbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbccbbbbbbbcbbbbbb
+bccbbbbbbbbbbbbbbccbbbbbcccbbbbb
+bbbbcbbbbbbbbbbbbbbbcbbbbbbbbbbb
+bbbbcbccccbbbbbbbbbbcbbbbbbbbbbb
+
+[height]
+44453433335322223343344554345455
+55553455445533323343444434333554
+43434434334455535544433323444335
+44345544335543454545344323443454
+34345354355435454445434434534345
+34435445454545344435344544454444
+45434544433343444443235433454455
+43445435322333334453233323333334
+44454445322223223443322222222234
+34444435323323333444433322223334
+34543445332234545334545555222354
+43544455533334544445444434223455
+43555334444544444333443434334454
+43453335445453543222354444455435
+35455543333453344333455554345445
+33343532222354345344444433454445
+22354543333445433333443343445433
+33533555553445322344434444434445
+45333434554435533545535545454445
+44553444443443445444353354334445
+44533443445544444354334355545543
+54533454543335444444343454335434
+54444545432223344453454444334433
+43443445443322234445433333455433
+54543543435433234454322222345535
+55543434453332235443432223455445
+45445543443332233354443334543434
+33535444545443232234454443435454
+43345545544455332235444532344344
+32233444555454553223354322234445
+33332333334553554333234433344333
+45432322223333335453234455554445
