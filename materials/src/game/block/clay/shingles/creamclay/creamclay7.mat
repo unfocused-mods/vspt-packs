@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/clay/shingles/creamclay/creamclay7
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest cream clay roof tiles, tile 7 of 9 (creamclay7): pantiles, fired S-section clay tiles laid in three overlapping courses (about four pans wide, one dark joint column between two pans); each course's lower end overhangs the next, the shadow under that lap is painted as a dark band several rows tall, and the pans' lower ends are scalloped. The clay is pale buff to tan with a fine speckled grain, no glaze sheen, no moss, no paint, no pale pointing. LEGEND, STRENGTH AND PROFILE are exactly those of blackclay1 and the other black tiles, which set the clay shingle family: b = @clay.fired f0 (tile body, head shadow and lit tail edge, art as painted, nothing lifted or flattened), g = @clay.fired r0.82 f0 (the clay's own dark recess: the joint between two pans and the shadow band under each course, the same clay in shade and dust-filled, so only roughness rises; @stone.crevice and hue-keyed mortar are not used because no pale pointing is drawn, @clay.glazed is not used because no sheen is drawn). normal_strength 0.5 and tile = wrap (a roof is continuous). Form heights: joint columns and shadow bands 2, head rows of each course 3, mid rows 4 with the column beside each joint dropped one step and the three central columns of each pan raised one, the exposed tail row 5, then grain from init --height detail (this tile's own speckle) at plus or minus one step held between 3 and 6 so a face texel never reads as a gap. SAME DRAWING AS THE BLACK TILE: creamclay7 is blackclay7 recoloured (best luminance correlation 0.98 at zero shift, and a rank comparison of light against dark finds only the differences named below), so the black reading of joints, shadow bands and scalloped edges was laid over this tile on a ruled, brightened enlargement with row and column numbers and carried where the art agrees. Where this tile differs: almost nowhere, a few paler texels at columns 14 to 19, rows 19 to 26. Those darker or paler pans are colour: they stay body b with the art as painted, never a separate finish. HOW THE GRIDS WERE MADE: the surface grid is the blackclay7 reading, carried after that check; the height grid was composed from it by the family pan profile with a small formatting script that applies the profile to the course rows and joint columns and adds the tool's own detail grain from this tile's art; nothing is classified by brightness. THIS TILE: three courses, A rows 4 to 13 with joints at columns 3, 12, 20, 28, B rows 17 to 25 with joints at 3, 13, 20, 28, C rows 29 to 0 with joints at 4, 12, 20, 28; rows 14 to 16, 26 to 28 and 1 to 3 are the shadow lap (g). Shadow texels inside the last face rows (g): row 13 column 27; row 25 columns 0, 4. Tail texels that hang into the lap rows (b, height 5): row 1 columns 0 to 3, 5 to 11, 13 to 19, 21 to 27, 29, 30, 31; row 2 columns 0, 1, 2, 5 to 10, 19, 22 to 25; row 14 columns 2, 5, 10, 11, 13, 14, 18, 19, 21, 26; row 15 columns 13, 19; row 26 columns 5, 6, 11, 12, 14, 15, 18, 19, 21, 22, 23, 27, 29, 30; row 27 columns 14, 21.
+
+[legend]
+b = @clay.fired f0           # fired clay tile face, head shadow and lit tail edge, art as painted
+g = @clay.fired r0.82 f0     # the clay's own dark recess: the shadow lap under each course and the joint between two pans, dust-filled, low
+
+[surface]
+bbbbgbbbbbbbgbbbbbbbgbbbbbbbgbbb
+bbbbgbbbbbbbgbbbbbbbgbbbbbbbgbbb
+bbbggbbbbbbggggggggbggbbbbgggggg
+gggggggggggggggggggggggggggggggg
+bbbgbbbbbbbbgbbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbbgbbbbbbggbbb
+ggbggbggggbbgbbgggbbgbggggbggggg
+gggggggggggggbgggggbgggggggggggg
+gggggggggggggggggggggggggggggggg
+bbbgbbbbbbbbbgbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbbgbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbbgbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbbgbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbbgbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbbgbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbbgbbbbbbgbbbbbbbgbbb
+bbbgbbbbbbbbbgbbbbbbgbbbbbbbgbbb
+gbbggbbbbbbbbgbbbbbbgbbbbbbbgbbb
+gggggbbggggbbgbbggbbgbbbgggbgbbg
+ggggggggggggggbggggggbgggggggggg
+gggggggggggggggggggggggggggggggg
+bbbbgbbbbbbbgbbbbbbbgbbbbbbbgbbb
+bbbbgbbbbbbbgbbbbbbbgbbbbbbbgbbb
+bbbbgbbbbbbbgbbbbbbbgbbbbbbbgbbb
+
+[height]
+66642566665425666655246665542466
+66652665655426666666256665552566
+66622655565222222226225655222222
+22222222222222222222222222222222
+33323333333323343333233333332333
+33323333433323343333233333332333
+64323456544323466543234666432356
+54323456644323466543234666432366
+54323356544323466543234666432356
+64323456654323466543234656432355
+64323456654323456543234666432356
+64323456544323556543234666432366
+65323466644323556643235666532366
+56524566666424666664246566622455
+22622622226626622266262222522222
+22222222222225222226222222222222
+22222222222222222222222222222222
+33323333443332334333233343332333
+44323334433332333333233343332333
+65323446664332465653235666432366
+54323445654332466643235666432366
+54323546554432465543234666432355
+64323445554432465543234656432366
+65323445665532365543235566432366
+55323455665532365543234565532366
+25522665455642566664255666652466
+22222652222652662266256422262562
+22222222222222622222262222222222
+22222222222222222222222222222222
+43332333443323333433233334332333
+33332333433323333433233344332333
+55432345555323356643233666432345
