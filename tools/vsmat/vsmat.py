@@ -10,6 +10,7 @@
   library [filter]         list the shared material library and how often each entry is used
   drawings <folder>        group a folder's textures into distinct drawings (recolours of one painting)
   clone   <master>         reuse a finished master sheet's grids for every recolour of the same drawing
+  selftest                 check the tool: every spelling of a folder counts the same, header forms parse
 
 <texture> is a path under textures/ without extension, e.g. block/stone/rock/granite1.
 Sheets live in materials/src/<domain>/<texture>.mat and compile to materials/pack/ (both committed;
@@ -285,33 +286,134 @@ def load_skips():
             if ln.split("#", 1)[0].strip()]
 
 
-def cmd_status(a):
+def clean_prefix(s):
+    """A texture path or folder as typed -> posix, no './', no leading or doubled slashes, no trailing slash or extension.
+
+    >>> [clean_prefix(s) for s in ("block\\\\plant\\\\flower\\\\", "./block//plant/flower/", "/item", ".", "item/x.png")]
+    ['block/plant/flower', 'block/plant/flower', 'item', '', 'item/x']
+    """
+    parts = [p for p in s.strip().replace("\\", "/").split("/") if p not in ("", ".")]
+    out = "/".join(parts)
+    for ext in (".png", ".mat"):
+        out = out.removesuffix(ext)
+    return out
+
+
+def texture_roots():
+    """Folders whose layout below is the textures/ tree: the asset origins, the sheets and the built maps, per domain."""
+    roots = [base for base, _ in asset_origins()]
+    domains = {d for _, d in asset_origins()} | {default_domain()}
+    src = repo_root() / "materials" / "src"
+    if src.is_dir():
+        domains |= {d.name for d in src.iterdir() if d.is_dir()}
+    for d in sorted(domains):
+        roots += [src / d, maps_dir(d)]
+    return roots
+
+
+def norm_prefix(prefix):
+    """-> (prefix relative to textures/, is_folder), however the folder or texture was spelt.
+
+    Forward or back slashes, a trailing slash or none, './', or the path of the same folder among the sheets
+    (materials/src/<domain>/...), the built maps or the asset origin, relative to the workspace or absolute.
+    `status`, `viewer` and `drawings` all name folders this way (a backslash or a materials/src prefix used to
+    count nothing: 2026-10-10)."""
+    s = prefix.strip().replace("\\", "/")
+    if s:
+        p = Path(s)
+        cands = [p] if p.is_absolute() else [Path.cwd() / s.lstrip("/"), repo_root() / s.lstrip("/")]
+        rel = None
+        for c in cands:
+            c = Path(os.path.abspath(c))
+            for root in texture_roots():
+                try:
+                    rel = c.relative_to(Path(os.path.abspath(root))).as_posix()
+                    break
+                except ValueError:
+                    continue
+            if rel is not None:
+                break
+        if rel is not None:
+            s = rel
+        elif p.is_absolute():
+            sys.exit(f"{prefix} is not under textures/, the sheets (materials/src/<domain>) or the built maps")
+    s = clean_prefix(s)
+    return s, s == "" or any((base / s).is_dir() for base, _ in asset_origins())
+
+
+def status_counts(prefix, count=0):
+    """-> (label, done, todo, skipped, the first `count` textures without a sheet)."""
+    pre, folder = norm_prefix(prefix)
     done = todo = skipped = 0
     nxt = []
     seen = set()
-    skips = load_skips()
+    skips = [clean_prefix(k) for k in load_skips()]
     for base, domain in asset_origins():
-        start = base / a.prefix if a.prefix else base
-        if not start.is_dir():  # not a folder: treat as a name prefix inside its parent folder
-            start = start.parent
-        if not start.exists():
+        start = base / pre if folder else (base / pre).parent  # not a folder: a name prefix inside its parent
+        if not start.is_dir():
             continue
         for p in sorted(start.rglob("*.png")):
             tex = p.relative_to(base).with_suffix("").as_posix()
-            if tex in seen or tex.endswith(("_n", "_m")) or not tex.startswith(a.prefix):
+            if tex in seen or tex.endswith(("_n", "_m")):
+                continue
+            if not (tex.startswith(pre + "/") if folder and pre else tex.startswith(pre)):
                 continue
             seen.add(tex)
-            if any(tex == k or tex.startswith(k.rstrip("/") + "/") for k in skips):
+            if any(tex == k or tex.startswith(k + "/") for k in skips):
                 skipped += 1
             elif sheet_path(tex, domain).exists():
                 done += 1
             else:
                 todo += 1
-                if len(nxt) < a.count:
+                if len(nxt) < count:
                     nxt.append(tex)
-    print(f"{done} done, {todo} to do, {skipped} skipped under '{a.prefix or '.'}'")
+    label = (pre + "/" if pre else ".") if folder else pre + "*"
+    return label, done, todo, skipped, nxt
+
+
+def cmd_status(a):
+    label, done, todo, skipped, nxt = status_counts(a.prefix, a.count)
+    print(f"{done} done, {todo} to do, {skipped} skipped under '{label}'")
     for t in nxt:
         print("  " + t)
+
+
+def cmd_selftest(a):
+    """Checks that need no sheet: the folder spellings `status` accepts, and the round_* header forms."""
+    import doctest
+    dt = doctest.testmod(sys.modules[__name__], verbose=False)
+    fails = dt.failed
+    print(f"{'ok  ' if not dt.failed else 'FAIL'} doctests: {dt.attempted - dt.failed} of {dt.attempted} examples "
+          f"(path spellings, round_columns / round_rows forms)")
+    # every spelling of one folder counts the same textures
+    src = repo_root() / "materials" / "src"
+    sheets = sorted(src.rglob("*.mat"))[:1] if src.is_dir() else []
+    folders = []
+    if sheets:
+        rel = sheets[0].relative_to(src)
+        domain, parts = rel.parts[0], rel.with_suffix("").parts[1:]
+        # its folder and the one above (a top-level folder is most of the tree: the whole-tree check covers it)
+        folders = ["/".join(parts[:i]) for i in range(len(parts) - 1, 0, -1)][:2]
+        folders = [f for f in folders if "/" in f] or folders[:1]
+    origin = asset_origins()[0][0]
+    for f in folders:
+        spellings = [f, f + "/", f.replace("/", "\\"), f.replace("/", "\\") + "\\", "./" + f,
+                     f"materials/src/{domain}/{f}", f"materials\\src\\{domain}\\{f}\\",
+                     str(src / domain / f), str(origin / f), str(maps_dir(domain) / f)]
+        res = {s: status_counts(s)[1:4] for s in spellings}
+        want = res[f]
+        bad = {s: r for s, r in res.items() if r != want}
+        ok = not bad and want[0] > 0
+        fails += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} status {f}: {want[0]} done, {want[1]} to do, {want[2]} skipped, "
+              f"the same for {len(spellings) - len(bad)} of {len(spellings)} spellings"
+              + "".join(f"\n       {s!r} gave {r}" for s, r in bad.items()))
+    whole = {s: status_counts(s)[1:4] for s in ("", "./", "/")}
+    ok = len(set(whole.values())) == 1
+    fails += not ok
+    print(f"{'ok  ' if ok else 'FAIL'} status of the whole tree, spelt '', './', '/': {sorted(set(whole.values()))}")
+    print("selftest passed" if not fails else f"selftest: {fails} failed")
+    sys.exit(1 if fails else 0)
 
 
 # ---------------------------------------------------------------- inspect
@@ -556,6 +658,52 @@ def metal_roll(rgb, gain):
     return [c * k for c in rgb]
 
 
+def parse_round(value, size, key, sp, warns=None, wrap=True):
+    """round_columns / round_rows -> (degrees, period in texels or None, offset in texels).
+
+    `<degrees>` is one cylinder across the tile (period None: the original formula, unchanged). After the degrees,
+    `x<N>` puts N cylinders side by side across the tile (period = size / N), or `period <P>` one every P texels;
+    `offset <O>` moves where the first one starts (default 0), in texels, fractions allowed.
+
+    >>> parse_round(None, 32, "round_columns", "s"), parse_round("25", 32, "round_columns", "s")
+    ((0.0, None, 0.0), (25.0, None, 0.0))
+    >>> parse_round("15 x2", 32, "round_columns", "s"), parse_round("15 period 16 offset -0.5", 32, "round_columns", "s")
+    ((15.0, 16.0, 0.0), (15.0, 16.0, -0.5))
+    """
+    if value is None:
+        return 0.0, None, 0.0
+    toks = str(value).split()
+    form = (f"{key} = <degrees> [x<N> | period <texels>] [offset <texels>], e.g. '{key} = 15 x2' for two "
+            f"cylinders side by side")
+    try:
+        deg = float(toks[0])
+        period = offset = None
+        i = 1
+        while i < len(toks):
+            t = toks[i].lower()
+            if re.fullmatch(r"x\d+", t) and period is None:
+                n = int(t[1:])
+                if n < 1:
+                    raise ValueError
+                period, i = size / n, i + 1
+            elif t == "period" and period is None and i + 1 < len(toks):
+                period, i = float(toks[i + 1]), i + 2
+                if period < 2:
+                    raise ValueError
+            elif t == "offset" and offset is None and i + 1 < len(toks):
+                offset, i = float(toks[i + 1]), i + 2
+            else:
+                raise ValueError
+    except (ValueError, IndexError):
+        sys.exit(f"{sp}: {key} = {value}: expected {form}")
+    if offset is not None and period is None:
+        period = float(size)  # an offset alone: one cylinder per tile, moved
+    if period is not None and wrap and warns is not None and abs(size / period - round(size / period)) > 1e-6:
+        warns.append(f"{key}: a period of {period:g} texels does not divide the tile's {size}, so the cylinders "
+                     f"do not line up across the tile edge")
+    return deg, period, float(offset or 0)
+
+
 def build_one(tex, quiet=False):
     tex, path = find_texture(tex)
     sp = sheet_path(tex)
@@ -592,7 +740,8 @@ def build_one(tex, quiet=False):
     wrap = head.get("tile", "wrap") == "wrap"
     strength = float(head.get("normal_strength", 1.0))
     tilt = math.radians(float(head.get("tilt", 25)))
-    round_c, round_r = float(head.get("round_columns", 0)), float(head.get("round_rows", 0))
+    round_c, period_c, offset_c = parse_round(head.get("round_columns"), w, "round_columns", sp, warns, wrap)
+    round_r, period_r, offset_r = parse_round(head.get("round_rows"), h, "round_rows", sp, warns, wrap)
     cls = head.get("class", "")
 
     H = [[0.0] * w for _ in range(h)]
@@ -809,9 +958,15 @@ def build_one(tex, quiet=False):
             elif a == EMPTY:
                 nx, ny, nz = slopes[(x, y)][0] - lean_x, slopes[(x, y)][1] - lean_y, 1.0
                 if round_c:  # a cylinder across the columns: the normal leans outward towards each edge
-                    nx += math.tan(math.radians(((x + 0.5) / w * 2 - 1) * round_c))
+                    if period_c is None:
+                        nx += math.tan(math.radians(((x + 0.5) / w * 2 - 1) * round_c))
+                    else:  # several side by side, one every period_c texels from offset_c
+                        nx += math.tan(math.radians((((x + 0.5 - offset_c) % period_c) / period_c * 2 - 1) * round_c))
                 if round_r:
-                    ny -= math.tan(math.radians(((y + 0.5) / h * 2 - 1) * round_r))
+                    if period_r is None:
+                        ny -= math.tan(math.radians(((y + 0.5) / h * 2 - 1) * round_r))
+                    else:
+                        ny -= math.tan(math.radians((((y + 0.5 - offset_r) % period_r) / period_r * 2 - 1) * round_r))
                 l = math.sqrt(nx * nx + ny * ny + nz * nz)
                 nx, ny, nz = nx / l, ny / l, nz / l
             else:
@@ -1055,10 +1210,11 @@ def cmd_viewer(a):
     uri = lambda p: "data:image/png;base64," + base64.b64encode(Path(p).read_bytes()).decode()
     src = repo_root() / "materials" / "src"
     entries = []
+    prefix, folder = norm_prefix(a.prefix)
     for sp in sorted(src.rglob("*.mat")):
         domain = sp.relative_to(src).parts[0]
         tex = sp.relative_to(src / domain).with_suffix("").as_posix()
-        if a.prefix and not tex.startswith(a.prefix):
+        if prefix and not (tex.startswith(prefix + "/") if folder else tex.startswith(prefix)):
             continue
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -1127,6 +1283,7 @@ def _corr(a, b):
 
 
 def _folder_textures(prefix):
+    prefix = norm_prefix(prefix)[0]
     out = {}
     for base, _domain in asset_origins():
         d = base / prefix
@@ -1144,6 +1301,7 @@ def _rock_of(tex):
 
 def cmd_drawings(a):
     """Vanilla recolours one painting per rock type (and per metal, per wood...). Trace each painting once."""
+    a.folder = norm_prefix(a.folder)[0]
     texs = _folder_textures(a.folder)
     data = {t: _cov_lum(p) for t, p in texs.items()}
     groups = []
@@ -1254,6 +1412,7 @@ def main():
     s = sub.add_parser("drawings"); s.add_argument("folder"); s.add_argument("--min-corr", type=float, default=0.85); s.add_argument("-v", "--verbose", action="store_true"); s.set_defaults(fn=cmd_drawings)
     s = sub.add_parser("clone"); s.add_argument("master"); s.add_argument("--within", help="folder to search for recolours (default: the master's own folder)"); s.add_argument("--min-corr", type=float, default=0.85); s.add_argument("--dry-run", action="store_true"); s.add_argument("--force", action="store_true"); s.add_argument("--coverage-slack", type=float, default=0.01, help="fraction of texels whose coverage may differ between master and recolour (default 1%%)"); s.add_argument("--margin", type=float, default=0.15, help="a recolour must beat every other master in the folder by this much correlation (default 0.15)"); s.add_argument("--same-finish", action="store_true", help="the cut's finish does not depend on the rock (sand, polished stone): clone without @rock roles"); s.set_defaults(fn=cmd_clone)
     s = sub.add_parser("library"); s.add_argument("filter", nargs="?", default=""); s.set_defaults(fn=cmd_library)
+    s = sub.add_parser("selftest", help="check the tool itself: folder spellings, header forms"); s.set_defaults(fn=cmd_selftest)
     a = ap.parse_args()
     a.fn(a)
 

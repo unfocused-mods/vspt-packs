@@ -53,6 +53,7 @@ the disk for it. If you read pixels yourself, read them from there: the copy und
 | `clone <master>` | reuse a finished, reviewed master sheet's grids for every recolour of the same drawing in its folder (verified by luminance correlation and identical coverage), each with its own rock kind's finish |
 | `library [filter]` | list the shared material library, with how many sheets use each entry |
 | `viewer [folder]` | rebuild and generate the interactive before/after viewer (see "Showing your work") |
+| `selftest` | check the tool itself: every spelling of a folder (`/` or `\`, trailing slash, `./`, the `materials/src/<domain>/` or built-maps path, absolute) counts the same in `status`, and the header forms parse |
 
 A texture is named by its path under `textures/` without extension, for example
 `block/stone/rock/granite1`.
@@ -317,6 +318,14 @@ Treat it in three steps. Remove it from the base colour with the header's
 the roundness back as real shading with `round_columns = 25`, a cylinder in the normals
 that responds to where the light actually is. The first bark batch missed this and
 turned the cylinder shading into one giant ridge per tile.
+
+A tile with several logs side by side (the quad log bundles hold two per tile) takes a
+period: `round_columns = 10 x2 offset -0.5`, one cylinder per log with its seams on the
+joints (see the header table in the sheet format). Do not build the roundness into the
+height grid as a 3-4-5 profile under the relief: it steps the normals in bands, and the
+relief stops being readable on its own. Where the painted rim shading stays in the
+colour (no `delight_columns`), keep the lean gentler than a de-lit log's, about 10 rather
+than 15 to 25, or the light is counted twice.
 
 ### Height: what does dark mean here?
 
