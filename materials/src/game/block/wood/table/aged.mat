@@ -1,0 +1,150 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/table/aged
+domain = game
+contract = 1.1
+size = 64x64
+tile = clamp
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest aged oak table (block/wood/table/aged). 64x64 UV ATLAS of the Conquest table model (shapes block/wood/table.json and table-marble.json, which use it at twice the shape's 32 unit texture size), not a tiling face: tile = clamp, and neighbouring regions of the image are not neighbours on the model, so relief is kept low. Regions: (A) top left, x0-31 y0-5, the apron seen from the side: horizontal boards 5 texels deep, with iron corner brackets at both ends on the plain and marble tables; (B) x1-7 and x24-30 y6-31, the two faces of a leg (vertical grain, the outer column of each face is painted shade) and x8-23 y8-11, the stretcher bar between legs; (C) top right, x32-63 y0-31, the table top seen from above: a frame (top and bottom boards, left and right strips) round a panel; (D) bottom right, x32-63 y32-63, the underside of the same top, very dark. The rest is empty (alpha 0) and is '.' in every grid. It is a different painting from the normal table, not a recolour: weathered grey-olive wood with no iron at all, and the top face (C) carries a painted plaque: a border of lit strips (rows 5-6 and 25-26) round a dark olive field (x36-59 y8-23) with a pink-brown and grey-green ornament. SUBSTANCES. w = @wood.raw f0 for all of it: the aged boards are weathered and unplaned, as the aged plank sheets (planks/aged/top/1) and the aged chest read them, r0.80; nothing lifted, the dark silvered tones as painted. g = @wood.plank-gap at height 2 for the dark joints: in the top face rows 3, 27 and 28 across x35-60 (the dark rows over the plaque and under it; row 4 is the painted shaded top of the next board and stays wood); on the underside rows 35, 39, 43, 52, 56 and 60 across x35-60 and the columns x35 and x60 (rows 35-60); in region A row 5 across x0-31 and row 3 across x5-27, the two dark bands of the apron. I did not mark the seams the plain table has at top-face rows 7, 15, 24 or column 35: in this art rows 7 and 24 are as dark as the plaque field beside them (about 70) and column 35 is lit, so there is no joint line to follow. No moss or lichen is drawn (the olive is the wood's own weathered tone), so no plant entry. The painted ornament is colour, not relief: the plaque field x36-59 y8-23 is held flat at 4 (no grain draft), so the pattern is not turned into bumps; the border strips and the other wood keep the grain draft clamped 3-5. RELIEF: normal_strength 0.35 as the planks; the shaded leg edges x7 and x24 and stretcher rows 8 and 11 at 3 as in normal. HOW THE GRIDS WERE MADE: 22x enlargements of each quarter with ruled axes and luminance tables as an aid to my eye, the gap rows and columns typed as lists after looking, alpha for the empty texels; no threshold readout was kept as a grid. Unsure: the underside seams (very dark art, boards of 3 to 8 rows): I took the darkest single rows; a row or two may be a board edge rather than a joint.
+
+[legend]
+w = @wood.raw f0   # aged, weathered table boards, frame, legs and stretcher, with the painted plaque
+g = @wood.plank-gap   # the dark joints between boards and the shadow rows, low
+
+[surface]
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwgggggggggggggggggggggggwwwwwwwggggggggggggggggggggggggggwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+ggggggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwwwwwwwwwwwwwwwwwwwwwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwwwwwwwwwwwwwwwwwwwwwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwwwwwwwwwwwwwwwwwwwwwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwwwwwwwwwwwwwwwwwwwwwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwggggggggggggggggggggggggggwww
+.wwwwwww................wwwwwww.wwwggggggggggggggggggggggggggwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+................................wwwggggggggggggggggggggggggggwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwggggggggggggggggggggggggggwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwggggggggggggggggggggggggggwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwggggggggggggggggggggggggggwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwggggggggggggggggggggggggggwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwgwww
+................................wwwggggggggggggggggggggggggggwww
+................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+
+[height]
+5555355555555554555455555553555535545554455555455554544555555553
+3433345353335535344554455343333333544445555444455555444555553533
+3453335553435535344543445443544533355444434444434433443333433344
+5554422222222222222222222222554554422222222222222222222222222554
+4455544444444444445454444555543455333333333444333334443433333543
+2222222222222222222222222222222255553555545553553554535554355454
+.3334343................3433333.55553555455553553555535553455555
+.4444443................3444443.34333333333333333333333333333333
+.444434333333333333333333434443.34334444444444444444444444443453
+.335544355444444444444553445534.35444444444444444444444444443453
+.455544344444444444444443445554.35444444444444444444444444445453
+.455544333333333333333333445554.33334444444444444444444444444543
+.3435343................3435344.35454444444444444444444444445343
+.3435453................3545344.35454444444444444444444444445354
+.4435443................3445344.34334444444444444444444444443453
+.4435333................3335344.34344444444444444444444444444353
+.3455343................3435544.35434444444444444444444444443453
+.3455433................3345544.35334444444444444444444444443453
+.4445443................3445444.35454444444444444444444444445443
+.3544543................3454454.34354444444444444444444444445433
+.3535343................3435354.35334444444444444444444444443353
+.3534333................3334354.35444444444444444444444444444453
+.3544533................3354454.35444444444444444444444444444453
+.4445533................3355444.35434444444444444444444444443353
+.3544533................3354454.35433333333333444433333333333353
+.3544533................3354453.53354445545555355355554555455553
+.3535533................3355353.55554555535455355355545555354544
+.3545533................3355453.53522222222222222222222222222553
+.3445543................3455443.44522222222222222222222222222543
+.3435533................3355343.44355555555555555555555555555344
+.3335533................3355333.53455555555344555554555555555435
+.3544333................3334453.43444554444434433433444444455544
+................................34434343344444334443433444433443
+................................43444444444444444444444444443533
+................................44444444444444444444444444444444
+................................54422222222222222222222222222554
+................................55424444444444444444444444442544
+................................54424455444455444444444544442544
+................................55424444444445544444444444442544
+................................44422222222222222222222222222544
+................................45424544445444444444444444442544
+................................44424444444444444444444444442444
+................................44424544455445445544444444442544
+................................54422222222222222222222222222554
+................................44424444444444444444454545542543
+................................44424444444444444444444444442543
+................................54424444444444444444444444442544
+................................54424444444444444444444444442543
+................................44424554444555444455444455542543
+................................44424444444444444444444444442543
+................................44424444444444444444444444442544
+................................54424444444555545455554454442544
+................................54422222222222222222222222222544
+................................54424444444444444444444444442544
+................................55424544445545555545555555542544
+................................44424444445444444444444444442544
+................................44422222222222222222222222222544
+................................54424454544555444444545554542444
+................................44424444444444444444444444442544
+................................54524444444444444444444444432554
+................................44522222222222222222222222222544
+................................44455555555555555555554555555444
+................................54445544444444444444544444445435
+................................44444444444444333433444444444444

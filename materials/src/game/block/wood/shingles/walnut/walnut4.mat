@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/shingles/walnut/walnut4
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest walnut roof shingles, tile 4 of 6 (walnut4): dark grey-brown walnut split shingles in overlapping courses of a 32 texel tile, each shingle 5 to 13 texels wide with fine vertical grain streaks, each course's lower ends overhanging the next and shading it. Legend, header and method exactly as the acacia and birch sets (read block/wood/shingles/acacia/acacia1): s = @wood.raw f0 for every shingle face and its lit lower edge (split wood, so no plank entry, no lift, the dark walnut colour as painted); g = @wood.plank-gap at height 2 for the joint between two shingles of a course and the shadow line under each course's overlap; normal_strength 0.5, tile = wrap; no moss or lichen is drawn, none authored. THE ART IS THE AGED SET'S DRAWING AND, IN ROWS 3 TO 5, ACACIA'S: checked on my pixels, walnut4 is the same drawing as aged4 for every row except rows 3 and 4 (row by row luminance correlation 0.99 to 1.00 everywhere else, 0.4 or less in rows 3-4), and the same drawing as acacia4 for rows 3 to 31 (0.97 to 1.00; below 0.45 to any other numbered acacia tile; the six walnut tiles are not identical nor shifted crops of one another). Rows 0 to 2 (the lit lower ends of the course above, three rows deep here, acacia has two) are walnut's own. WHAT WAS CARRIED: rows 6 to 31 carry the surface and height grids of shingles/aged/aged4 (done in an earlier batch, read from the same pixels), after laying its g texels over this tile on 14x enlargements ruled with row and column numbers and looking at every mark: each sits on a dark joint column or shadow row of this art and none of this art's joints is missing. Rows 0 to 2 are the same in aged and here (joint columns 0, 16 and 31, g at 2, lit s at 5; columns 0 and 31 are the dark edge of the strip). Rows 3 to 5 are the acacia reading carried onto this art (the aged art differs there): row 3 is the dark shadow row, g across (about 0.5 of the face); row 4 is the shaded top (about 0.75 of the face), s at height 3; row 5 begins the face. Aged reads the band one row lower because its art is painted differently there. The dark seam at column 13 is kept g down to row 14 (values 42 to 49 against 80 to 97 beside it, the same seam as the rows above); aged4 ends it at row 11, a one-texel disagreement I decided on this art. HOW THE GRID WAS MADE: enlargements with ruled axes and per-row and per-column luminance tables as an aid to my eye; the joint lists for rows 0-2 and every disputed texel between the acacia and aged readings were decided by looking at their values and the enlargement; no threshold readout was kept as a grid.
+
+[legend]
+s = @wood.raw f0 # split walnut shingle face and its lit lower edge
+g = @wood.plank-gap # gap between two shingles of a course, and the shadow line under each course's overlap, low
+
+[surface]
+gsssssssssssssssgssssssssssssssg
+gsssssssssssssssgssssssssssssssg
+gsssssssssssssssgssssssssssssssg
+gggggggggggggggggggggggggggggggg
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sgggggggsssssggggggggsssssssgsss
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ggggggggsssgggggggssgggggggggggg
+gggggggggggggggggggggggggggggggg
+ssssssssssssssssssssssssssssssss
+
+[height]
+25555555555555552555555555555552
+25555555555555552555555555555552
+25555555555555552555555555555552
+22222222222222222222222222222222
+33333332333332333333233333332333
+44444442545452544454254444442444
+44445432545442544454254444442444
+44545432544442544354254444442444
+54444442545442544355254444442544
+44443442554432544354254445442544
+44454442544432544355254445442444
+34543332554452544355254434442445
+44534442545452545355255435442445
+55555552555552555555255555552555
+55555552555552555555255555552555
+52222222555552222222255555552555
+22222222222222222222222222222222
+22222222222222222222222222222222
+33333323333233233333323333333323
+44455525445245245455525444444425
+44444525455245245444525444444425
+34444525455245255454425444444425
+54454525444245244444425444445425
+44444425445244245344425444444425
+44444525455245255454425444444425
+34444425444245255344425444445425
+35444425454245254354425434545425
+55555525555255255555525555555525
+55555525555255255555525555555525
+22222222555222222255222222222222
+22222222222222222222222222222222
+33333333333333333333333333333333
