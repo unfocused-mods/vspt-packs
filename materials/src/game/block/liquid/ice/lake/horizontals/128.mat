@@ -1,0 +1,84 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/liquid/ice/lake/horizontals/128
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+class = opaque
+normal_strength = 0.3
+tilt = 25
+emissive_nits = 0.001   # not a light: lakeice.json's glowLevel would otherwise light it through the renderer's fallback; authored emission (zero mask everywhere) wins over the flag (as the vanilla and glacier sheets)
+status = done
+notes =  Conquest's lake ice (vanilla lakeice.json: blockmaterial Ice, transparent pass), horizontals set, part 1 of 3 of the block's 64 connected-texture tiles; this batch is tiles 128-135, 144-151 and 160-165, and the next two match this sheet. THE ART: pale blue-cyan frozen water (mean linear about 0.45, 0.63, 0.68 over all 64 tiles) painted as a soft cloudy mottle: darker teal patches where the ice is deep, paler frost clouds, fine frost speckle. I read all 64 on magnified, contrast-stretched views: not one draws a crack, a fracture plane or a separate bubble, so there is no fracture finish and no clear-ice entry here. The art's own alpha (0.70 to 0.94) is an unstructured noise field (correlation with luminance under 0.2) and is replaced by o1 anyway. No tile among the 64 is an identical, rotated, flipped or shifted copy of another (checked for shifts up to 20 texels). VERSUS THE GLACIER: Conquest's lake ice is paler and bluer than its glacier ice (glacier mean 0.28 grey-teal, lake 0.58 blue), not darker, so the glacier's no-gain rule does not carry over: the ice scheme brings a pane down to about 0.48 linear. THE SCHEME is glacier horizontals/1's, matched: class = opaque with o1 on every entry (the glass rule: a transparent-pass ice block is a hollow pane, because faces between ice blocks are culled), @ice.* finishes, emissive_nits = 0.001 with no emissive mask so the block's glowLevel does not light it, normal_strength 0.3, tilt 25, tile = wrap. GAIN: g0.83 on both entries. Vanilla's lake and glacier ladder (g0.60 to 0.82 by tier) exists to bring a bright pane to about 0.48; one gain on the whole block does that here (0.58 x 0.83 = 0.48; tile means run 0.52 to 0.66, so the palest tiles end near 0.55 and the darkest near 0.43) and keeps the art's contrast, where a ladder would widen it. No f, no s: the hue and the painted light and dark stay as drawn. THE SPLIT follows the drawn structure: b = @ice.body for the mass, which includes the broad darker teal mottle (the depth of the ice, not a feature, as the glacier reads it); c = @ice.bubbly for the frost clouds and swirls, which are the brightest clusters of a tile read against their own surroundings (not against an absolute brightness, because the tiles differ in overall paleness and the painted gradient across a tile is not frost), kept where a cluster is several texels and crumbs of one or two dropped; clouds that run off an edge continue on the opposite edge. RELIEF: the glacier has drawn cracks to carve; this art has only the clouds, so the frost stands half a texel proud (height 5) of the smooth surface (4): at normal_strength 0.3 that is a faint rim of light round each cloud and nothing else, and the finish agrees with it (bubbly r0.22 against body r0.10). A flat grid was the alternative and gives a face with no facets at all; it is one line to flip back. THIS TILE (128): pale clouds along the top (rows 1-7, running over the left and right edges), a larger cloud lower left of centre (rows 11-19, cols 1-15) and a small one at the right (rows 14-16, cols 26-30); the lower third is the deep teal body.
+
+[legend]
+b = @ice.body g0.83 o1      # the ice mass, including the soft darker teal mottle (depth of the ice)
+c = @ice.bubbly g0.83 o1    # pale frost cloud or swirl: trapped air and fine fractures
+
+[surface]
+ccbbbbbbbbbbbbbbbbbbbbbbbbbccccc
+cccbbbbbbbccccccccccccbbcccccccc
+ccccbbbbbccccccccccccccccccccccc
+ccccbbbbbcccccccccccbbbccccccccc
+bbbbbbbbbccccccccccbbbbccccccccb
+bbbbbbbbbcccccccccbbbbbcccccccbb
+bbbbbbbbbbbbbbbbbbbbbbbbcccccbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbcccbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbccccbbbbbcccbbbbbbbbbbbbbbbbbb
+bbccccbbbbcccccbbbbbbbbbbbbbbbbb
+bcccccbbccccccccbbbbbbbbbbcccbbb
+bbbbbbccccccccccbbbbbbbbbbcccccb
+bbbbbbbccccccccbbbbbbbbbbbcccbbb
+bbbbbbbcccccccbbbbbbbbbbbbbbbbbb
+bbbbbbbccccccbbbbbbbbbbbbbbbbbbb
+bbbbbbbcccccbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+55444444444444444444444444455555
+55544444445555555555554455555555
+55554444455555555555555555555555
+55554444455555555555444555555555
+44444444455555555554444555555554
+44444444455555555544444555555544
+44444444444444444444444455555444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44455544444444444444444444444444
+44555544444555444444444444444444
+44555544445555544444444444444444
+45555544555555554444444444555444
+44444455555555554444444444555554
+44444445555555544444444444555444
+44444445555555444444444444444444
+44444445555554444444444444444444
+44444445555544444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
