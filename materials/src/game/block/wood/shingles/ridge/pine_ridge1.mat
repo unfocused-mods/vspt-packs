@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/shingles/ridge/pine_ridge1
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest pine ridge cap, the single ridge tile of the pine roof set (pine_ridge1): dark weathered warm brown pine (mean colour about 84 66 45, the darkest of the set), the capping along the ridge of a roof. It is a UV atlas, not a repeating face (tile = clamp): the transparent texels are the gaps between its pieces, so it is a cutout (alpha decides; row 7 columns 25-31, column 25 rows 10-12, columns 24-25 rows 13-15 and row 16 columns 0-14 are empty, 31 texels, alpha identical to birch_ridge1). SAME ART AS birch_ridge1 (luminance correlation 0.97, identical alpha): the same reading as birch_ridge1, set by batch 276 for all the species. The top sixteen rows are the cap seen along its length, horizontal grain in four overlapping boards: rows 0-2, 4-6, 8-10 and 12-14, each board's lower edge lit and overhanging the next, a dark shadow row under it (rows 3, 7, 11, 15) and a shaded top row below that (rows 4 and 12); the overlaps run DOWN the tile (the upper board covers the lower). A narrow second piece sits at columns 26-31 on the same courses, and the dark column 25 (rows 0-6, 8-9, with texel (26,10)) is its edge against the main piece. The bottom rows 17-31 are an ordinary course of split shingles with vertical grain, as in the pine shingle tiles, with joints at columns 7, 14 and 23, shadow rows 29-30 under it and row 31 its shaded top. LEGEND, as the shingle sets: s = @wood.raw f0 for every board and shingle face and lit edge (split or sawn rough, no plank entry, no lift, the pine colour as painted); g = @wood.plank-gap at height 2 for the shadow rows, the second piece's edge and the shingle joints. No moss or lichen is drawn, none authored. RELIEF: normal_strength 0.5 as the shingle tiles; heights are birch_ridge1's: g to 2, the shaded top rows (4, 12, 17, 31) to 3, the lit lower two rows of each board (1-2, 5-6, 9-10, 13-14) and the lit lower rows 26-28 of the shingle course to 5; texels where the art hangs into a shadow row stay s at 5: (26,3) and (29-31,3), columns 26-28 of row 15, (12,30), with (7,29) a lighter texel at height 3; the short dark patch at (27-28,3) and (27-29,4) is a gap drawn in the second piece: g; the mild dark patches at columns 13-14 of rows 0-2 and 13-18 of rows 8-10 are painted darker wood, not gaps: s. HOW THE GRID WAS MADE: I laid birch_ridge1's surface marks over this tile's own pixels at 10x on a ruled enlargement (plain art beside the marked copy, transparent texels in magenta) and looked at every marked texel and every row and column: each shadow row (3, 7, 11, 15, 29, 30), the second piece's edge column 25 and the joints at columns 7, 14, 23 sit on dark pixels of this species' art and none is missing; the grids are then birch_ridge1's hand-made grids carried over, because identical art gets identical materials; no threshold readout was kept.
+
+[legend]
+s = @wood.raw f0 # pine board and shingle face, lit lower edges, and the second piece
+g = @wood.plank-gap # shadow row under each overlap, joints, and the second piece's dark edge, low
+
+[surface]
+sssssssssssssssssssssssssgssssss
+sssssssssssssssssssssssssgssssss
+sssssssssssssssssssssssssgssssss
+ggggggggggggggggggggggggggsggsss
+sssssssssssssssssssssssssgsgggss
+sssssssssssssssssssssssssgssssss
+sssssssssssssssssssssssssgssssss
+ggggggggggggggggggggggggg.......
+sssssssssssssssssssssssssgssssss
+sssssssssssssssssssssssssgssssss
+sssssssssssssssssssssssss.gsssss
+ggggggggggggggggggggggggg.gggggg
+sssssssssssssssssssssssss.ssssss
+ssssssssssssssssssssssss..ssssss
+ssssssssssssssssssssssss..ssssss
+gggggggggggggggggggggggg..sssggg
+...............ggggggggggggggggg
+ssssssssssssssgsssssssssssssssss
+sssssssgssssssgssssssssgssssssss
+sssssssgssssssgssssssssgssssssss
+sssssssgssssssgssssssssgssssssss
+sssssssgssssssgssssssssgssssssss
+sssssssgssssssgssssssssgssssssss
+sssssssgssssssgssssssssgssssssss
+sssssssgssssssgssssssssgssssssss
+sssssssgssssssgssssssssgssssssss
+sssssssgssssssgssssssssgssssssss
+sssssssgssssssgssssssssgssssssss
+sssssssgssssssgssssssgggsssggggg
+gggggggsgggggggggggggggggggggggg
+ggggggggggggsggggggggggggggggggg
+ssssssssssssssssssssssssssssssss
+
+[height]
+44455555555553344555455552555555
+55555555555555555555555552555555
+55555555555555555555555552555555
+22222222222222222222222222522555
+33333333333333333333333332322233
+55555555555555555555555552555555
+55555555555555555555555552555555
+2222222222222222222222222.......
+44444455555553344444555542455554
+55555555555555555555555552555555
+5555555555555555555555555.255555
+2222222222222222222222222.222222
+3333333333333333333333333.333333
+555555555555555555555555..555555
+555555555555555555555555..555555
+222222222222222222222222..555222
+...............22222222222222222
+33333333333333233333333333333333
+44444432544344244444444254444454
+44444432544445245454454254455454
+44444432544455245454354254444454
+44445432534344245354354244445444
+44444432534354245354354244454444
+44445442544354255343454244444443
+44445442534345255443444244445443
+44545442534345255343444245445453
+55555552555555255555555255555555
+55555552555555255555555255555555
+55555552555555255555522255522222
+22222223222222222222222222222222
+22222222222252222222222222222222
+33333333333333333333333333333333
