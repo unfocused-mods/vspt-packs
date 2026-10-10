@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/fruittree/breadfruit/bark
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Breadfruit trunk and branch bark, 32x32 opaque, tiling (tile = wrap). THIS IS THE FRUIT TREE FAMILY'S BARK READING (set by batch 307; the other species should match it). The art is soft, low-contrast pinkish grey-brown bark in vertical plates, mottled in cells two to four texels across, split by thin vertical dark fissures; no moss, lichen or knots are painted. Two entries, as the done bark sheets (wood/bark/oak-h): @wood.bark for plates and ridges (r0.90), @wood.bark-furrow (r0.95, rougher, deeper) only for the drawn fissures: the darkest colour cluster, kept only where two or more dark texels join into a line (the dark single texels scattered in the plates are shadow inside a plate, so they stay body; 115 furrow texels, 909 bark). Relief from the art's own luminance (init --height luma, dark = deep, because here the painted dark really is the furrow), clamped to 3-5 on the plates with despiking so a plate is a plateau, and the fissures at 2. No whole-texture painted shading was found (the column means do not run dark at the edges, unlike a log side), so there is no delight_columns and no round_columns; every side of a branch element samples this same flat region. normal_strength 0.9 as bark. No flatten, no lift: the painted light and dark are kept (contract 1.14).
+
+[legend]
+a = @wood.bark-furrow   # the dark vertical fissures between bark plates
+b = @wood.bark   # bark plates and ridges, as painted
+
+[surface]
+bbbabbabbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbabbbbbbbbbbbbbbbbbabbbbbbb
+bbbbabbbaabbbbbbbbbbbbbbabbbbbbb
+bbbbabbbbbbbbbbbbbbbbabbbabbbbbb
+bbbbabbbbbbbbbbbabbbbaabbaaabbbb
+bbbbbbbbbbbabbbbabbbbabbbbbbbbbb
+bbbbbbbbbbbabbbabbbbbabbbbbbbbbb
+bbbbbbbbbbbbbbbabbbbbabbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbabbbbbbabbb
+bbbbbbbbbbbbbbbabbbbbbbbbbbbabbb
+bbbbbbbbbbbbbbbabbbbbbbbbbbbaaab
+bbbbbbbbbbbbbbbabbbbbbbbbbbbaaab
+bbbbabbbbbbbbbabbbbbbbbbbbbbabbb
+bbbbabbbbbbbbbabbbbbbbbbbbbaabbb
+bbbbbbbbabbbbbbbbbbbbbbbaababbbb
+bbbbbbbbabbbbbbbbbbbbbbbabbabbbb
+bbbbbbbbbbbbbbbbbbbbbbbbabbabbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbabbbb
+bbbbbbbbbbbbbbabbbbbbbbabbbbaaab
+bbbbbbbbbbbbbbabbbbbbbbaabbbabbb
+bbaabbbbbbbbbbabbbbbbbbbabbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbabbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbabbbb
+bbbbbbbbbaabbbbbbbbbbbbbaaaabbbb
+bbbbbaabaaabbbbbbbbbabbbababbbbb
+bbbaabbbbaabbbbbbbbbabbbabbbabbb
+bbbabbbbbbabbbbbbbbbabbaabbbaabb
+bbabbbbbbbbbbbaabbbbbbbabbbbbabb
+bbabbbbbbbbbbbabbbbbbbbabbbbbbbb
+bbabbbbbbbbbaaabbbbbbbbabbbbbbbb
+bbbabbbbbbbbbbabbbbbbbbbbbbbbbbb
+bbbabbbbbbbbbbabbbbbbbbbbbbbbbbb
+
+[height]
+33324324434554444333455435544443
+43433323435554443343355324454344
+33442333224554443443334323554344
+43442334443553343344323332333344
+54442334443453342433322342223445
+34443344444233332434323344333445
+33333344444244423434323445343445
+33333344444354424544523455443455
+33433345444454434554523445532444
+34454445545455424554533445532443
+34455334555455324555533555432223
+34444333555454323555553555432223
+35332333355433233553333444432333
+35432343345433233333433333322434
+45543444235543344435433422323435
+35554444234433354435534424323435
+35554444334334354345534324323444
+35553455334344333345533334322343
+45543455434344234345533233322223
+43533455534454234344533224432333
+43223555433553244344433223333334
+44333455434543355334434334424334
+44333455334433555333354433324334
+54333354322334454333355522224345
+54333223222344343443255423233455
+54322443222345343343254323332355
+55323444332345333443243223342255
+43234544333334225443333244443245
+43244544344433235444434234433333
+53234444344422255455544244444333
+53324455344434245455445344444334
+43325545444334234335445334544343
