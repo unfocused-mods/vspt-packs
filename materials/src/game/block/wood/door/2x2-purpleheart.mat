@@ -1,0 +1,151 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/door/2x2-purpleheart
+domain = game
+contract = 1.1
+size = 64x64
+tile = clamp
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest purpleheart gate texture (block/wood/door/2x2-purpleheart), a full front face that does not repeat (tile = clamp), 64x64 with a 5x5 see-through hole (columns 22-26, rows 22-26): a lattice of five stiles (columns 0-3, 15-18, 30-33, 45-48, 60-63) and five rails (rows 0-3, 15-18, 30-33, 45-48, 60-63), four texels thick and fifteen apart, round sixteen recessed panels of vertical boards, each 11x11 (columns 15i+4 to 15i+14, rows 15j+4 to 15j+14). The painted light is a lit first row on every rail and a lit first column on every stile, and a dark row and column at each panel's top and left. The hole is the window of the gate, in panel (column 1, row 1), framed by a ring of iron two texels thick (columns 20-28, rows 20-28) with a lighter rivet texel at each of its four corners ((20,20), (28,20), (20,28), (28,28)); the ring is iron (grey, 53,51,50), and the one-texel margin of wood to its right and below it is panel wood. The hole is clear (no glass is drawn, so none is given). Here the lattice is wood: the stiles and rails are the door's own purpleheart wood (hue and grain of the wood, lighter than the panel boards), and only the ring and its rivets, and the small nail heads at the lattice crossings, are iron. So the lattice and the panel boards are one timber, @wood.plank (normal_strength 0.35 like the planks, f0, nothing lifted; the lit edge of each rail and stile and the shade under it stay in the colour), the lattice raised (heights 4-6) and the panels recessed one step (3-4); the dark row and column at each panel's top and left, one texel wide, is the shadowed groove, @wood.plank-gap at height 2. The ring and its four rivet texels are @metal.worked (one finish, no gain, no rust), ring relief clamped 4-5 and rivets at 6. The 25 small grey single texels, one at each lattice crossing (columns 1, 16, 31, 46 and 61 or 2, 17, 32, 47 and 62 on the last row; rows 1, 16, 31, 46 and 61), are iron nail heads: grey with no wood hue, one texel each, @metal.worked raised to 6. The build warns that the metal mean F0 is 0.27: the painted heads here are lighter grey (up to 146,137,126) than the dark ring (40), so the brightest texels hold the one metal gain down; left as drawn because flattening the heads would erase the lit head that marks them, and a dark blackened-iron F0 of 0.27 is right for this iron.
+
+[legend]
+w = @wood.plank # purpleheart wood: the lattice of stiles and rails and the panel boards
+g = @wood.plank-gap # the shadowed groove: the top row and left column of every panel, low and dark
+i = @metal.worked # forged iron: the window ring, its four rivets and the nail heads at the lattice crossings
+
+[surface]
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwgggggggggggwwwwgggggggggggwwwwgggggggggggwwwwgggggggggggwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwgggggggggggwwwwgggggggggggwwwwgggggggggggwwwwgggggggggggwwww
+wwwwgwwwwwwwwwwwwwwgiiiiiiiiiwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgiiiiiiiiiwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgii.....iiwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgii.....iiwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgii.....iiwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgii.....iiwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgii.....iiwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgiiiiiiiiiwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgiiiiiiiiiwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwgggggggggggwwwwgggggggggggwwwwgggggggggggwwwwgggggggggggwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwgggggggggggwwwwgggggggggggwwwwgggggggggggwwwwgggggggggggwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiwwwwwwwwwwwwwwiw
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+
+[height]
+5555555555555555555555555444555555555555555555555544445454445445
+4644544444444544644544444445544645444444444544644554444544544644
+4454444444444445445444445444444444444444444444445444445555545445
+4444444444444444444444444444444444444444444444444444444444444444
+4454222222222225454222222222225444222222222225444222222222225544
+5454244444444435554244444444445544244444444435454244444444445544
+5454244444444435454244444444445544244444444445444244444444335544
+5454244444444435554244444444445544244444444445454244444444335444
+4454244444434435454244444444435544244444444335454244444444345544
+4454244444444435554244444444445444244444444335454244444444335544
+4554244444434435454234444444335444244444444335454244444444335544
+4554244444434435454244444444445544244444444335554244444444335544
+4554244444444435454244444444445444244444444335554244444444335544
+4454233444433335444234433334335444234334344335444234444433335444
+4444233343433334454233433333335444233333334334444233333333335444
+5455555555555555555555555555555544555555555554555555555555555555
+4644555555455544644555555555444644555545554544644544455555544645
+4455444445454454454555554555555444444444444444444555455555555444
+4444444444444444444444444444444444444444444444444444444444444444
+4444222222222225444222222222225444222222222224444222222222225444
+5554244444444435554264445444635544244444444335454244444444335544
+5444244444444435454244444444435544244444444335554244444444335444
+5544244444444435454244.....4445544244444444335554244444444345544
+5444244444444335444244.....4445544244444444335544244444444335544
+5444244444444435444244.....4445444244444444335544244444444335544
+5454244444444335444244.....4445544244444444335544244444444335544
+5444244444444435444244.....4445544244444444335554244444444335544
+5554244444444335444244444444435544244444444435554244444444335444
+4444234444433345444264444444635444244334444335444244444444335444
+4444233443343335444233443433335444234334443334544234434344335444
+5555555555555555555555555555555555555555555555555554555555455445
+4644544444444544645544454444444645444444445544644554454544444644
+4454444554444445444445544544445445444454445444545544554554445455
+4444444444444444444444444444444444444444444444444444444444444444
+4454222222222225444222222222225444222222222225444222222222225444
+4554244444444445454244444444435544244444444335555244444444335544
+4454244444444435544244444444445544244444444335454244444444445544
+5454244444444435544244444444435444244444444335454244444444435444
+5454244444444435444244444444435544244444444335444244444444335544
+5454244444444435444244434444435444244444444335454244444344335444
+5454244444444435544244444444435544244444444335454244444444345544
+4454244444434435444244444444435544244444444335454244444444335544
+5454244444444445444244444444435544244444444335454244444444335544
+5454233444433335444243443434335444234434444335444234434334335444
+4444233333433334444233433334335444234334444335444233334333335444
+4555555555555555555555555555555555555555555555555555555555555455
+4645555555555554644554544444444644554444445544644554455555544644
+5455444544444445444444444444445444445544444444544554444454445444
+4444444444444444444444444444444444444444444444444444444444444444
+4444222222222225444222222222225544222222222225544222222222225444
+5455244444444335554244444444335444244444444335555244444444345544
+5454244444444345544244444444435444244444444335544244444444345544
+4454244444444345444244444444335544244444444335544244444444345544
+4454234444434345454244444444335544244444444335554244444444335444
+4454244444444335544244444444435444244444444335454244444444335444
+4444244444434335444244444444435554244444444335554244444444335544
+4444234444434335544244444444345544244444444335454244444444335544
+5444244444434345454244444444445444244444444335554244444444335544
+5454233434434335454234433333345444244334344335454233434443335444
+4444233444333334444233433333334444244334444334444233434333334444
+5555555555555555555555555555555555555555555555555555555555555555
+4464454445555554464455455545555464555454544454464455555444555464
+4444444444444445444444444444444444444444444444444444444444445444
+4444444444444444444444444444444444444444444444444444444444444444

@@ -1,0 +1,151 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/door/2x2-walnut
+domain = game
+contract = 1.1
+size = 64x64
+tile = clamp
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest walnut gate texture (block/wood/door/2x2-walnut), an atlas that does not repeat (tile = clamp): the front of a 2x2 gate at the left (columns 0-34, rows 0-63), the iron handle pieces in the middle (knob at columns 40-44, rows 15-22; grab bar at columns 36-37, rows 24-40; back plate at columns 39-45, rows 27-35), and two vertical side strips at columns 50-55 and 57-63. The front is a panelled door: a frame of top rail (rows 0-3), middle rail (rows 28-35) and bottom rail (rows 60-63) with three stiles (columns 0-3, 15-18, 30-34) around four recessed panels of vertical boards (columns 5-14 and 20-29, rows 5-27 and 37-59). One timber throughout, the walnut wood: @wood.plank at normal_strength 0.35 like the planks, f0, nothing lifted; the painted highlight on each rail edge and the shade under it stay in the colour. Frame raised (heights 4-6), panels recessed one step (3-4); the dark strip the art draws along the top and left of each panel, one texel in from the frame (rows 4 and 36, columns 4 and 19), is the shadowed groove, @wood.plank-gap at height 2. Three dark 2x2 texel pairs on the middle rail only (columns 1-2, 16-17 and 31-32, rows 31-32; one grey head texel and three near-black ones) are iron nail heads, read as iron because they are grey and black, not the wood's colour: @metal.worked raised to 6, no gain given (one finish for all the iron). The top and bottom rails carry no nails in this species' art. The knob, bar and plate are the same iron, relief the art's own fine variation clamped 4-5 (flat forged plate). Both side strips are the wood's edge (vertical grain, relief the art's grain clamped 3-5). Walnut is dark olive-brown wood; kept exactly as painted (f0, no albedo lift). The art is the same drawing as the other 2x2 gates of this panelled layout (acacia, baldcypress, maple, walnut with a wooden frame; ebony, kapok and larch with an iron frame); each was read against its own pixels: the frame and the strips here are wood by colour (the iron plate is a neutral grey 53,49,45 while this frame is the wood's own hue).
+
+[legend]
+w = @wood.plank # walnut door wood: the frame rails and stiles, the panel boards and the two side strips
+g = @wood.plank-gap # the shadowed groove one texel inside the frame, on the top and left wall of each panel: low and dark
+i = @metal.worked # forged iron: the three nail heads on the middle rail, the knob, the grab bar and the back plate on the right
+
+[surface]
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgggggggggggwwwwgggggggggggwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww......ii.......wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.....iiii......wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.....iiii......wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.....iiii......wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.....iiii......wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.....iiii......wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.....iiii......wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww......ii.......wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.ii............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.ii............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.ii............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.ii............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.ii.iiiiii.....wwwwww.wwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.ii.iiiiii.....wwwwww.wwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.ii.iiiiii.....wwwwww.wwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.ii.iiiiii.....wwwwww.wwwwww.
+wiiwwwwwwwwwwwwwiiwwwwwwwwwwwwwiiww.ii.iiiiii.....wwwwww.wwwwww.
+wiiwwwwwwwwwwwwwiiwwwwwwwwwwwwwiiww.ii.iiiiii.....wwwwww.wwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.ii.iiiiii.....wwwwww.wwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.ii.iiiiii.....wwwwww.wwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.ii.iiiiii.....wwwwww.wwwwww.
+wwwwgggggggggggwwwwgggggggggggwwwww.ii............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.ii............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.ii............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.ii............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww.ii............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwgwwwwwwwwwwwwwwgwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww...............wwwwww.wwwwww.
+
+[height]
+55555555555555555555555555555555544...............454445.353543.
+55444444444444444444444444444444544...............454445.454454.
+55444445544444444544445544455544544...............453444.353554.
+44444444444444444444444444444444444...............444444.443543.
+44442222222222244442222222222244444...............544434.444534.
+55452444444444355442444434444355444...............444444.354444.
+55452444444444355442444444444354444...............444444.454553.
+55452444444444354442444444344355544...............544444.444453.
+55452444444344354542444444444354544...............444444.344453.
+45442444444344355542444444434354544...............444444.344543.
+45442434444344354542444434434355444...............444444.444543.
+45452444444344355542444434444355444...............444445.444444.
+45452434444344355542444444444354444...............444445.344454.
+55452334444344354442444444443354544...............444445.344444.
+54452444444344355442344434433354444...............444445.344444.
+54452444444344355442344434433354444......54.......445445.345444.
+44452434444344355442344444433354444.....4444......444445.343454.
+55452444444344355442444444443354444.....4544......454444.354443.
+54452444444344355442444344343354444.....4444......444445.354454.
+54452444444344355442444344443354444.....4544......443445.453454.
+54442444444344354542443444443354444.....4444......543444.453444.
+55442444444344354442443444444354444.....4544......543445.453554.
+54452444444344354442443444443355544......44.......443445.453444.
+54452444444344354442443444443354444.44............544444.443444.
+54452444444344354542444444443354444.54............543444.453544.
+55452444444344354542444444443355444.44............544444.453444.
+44442334343343354442343434433354444.54............553444.453543.
+44442333333333344442333333333344444.44.544445.....454544.353543.
+55555555555555555555555555555555544.54.444444.....444544.344543.
+44444444554445444444444454554444444.44.544445.....444534.343533.
+54445444555455455455444444444554444.54.444444.....443544.353543.
+46645444444444446645444444444446644.54.544445.....454444.454553.
+46645555555555546645444444444446644.54.544445.....454445.454544.
+54444444444544444444444444444454444.54.544445.....444445.454453.
+55544444444455555555555555555555544.44.544445.....453444.353553.
+44444444444444444444444444444444444.54.544445.....444444.443543.
+44442222222222244442222222222244444.44............544434.444534.
+55442444434444355442444434443355444.54............444444.454444.
+55442444444444354442444444444354444.44............444444.454553.
+55442444444444354442444444344355544.54............544444.444453.
+55442344444344354542444444444354544.54............444444.444453.
+45442344444344354542444444434354544...............444444.344543.
+45442444444344354542444434434355444...............444444.444543.
+45442444444344354442444434444355444...............444444.444443.
+45442444444344354542444444444354444...............444445.344454.
+55442344444344354442344444443354544...............444445.344444.
+55442444444344355442344434433354444...............444445.344444.
+55442444444344354442344434433354444...............445445.345444.
+44442444444344354442344444433354444...............444445.343454.
+45442444444344355442444444443354444...............454444.354443.
+55442444444344355542444344343354444...............444445.354454.
+55442444444344354542444344443354444...............443445.443454.
+55442444444344354542443444443354444...............543444.453444.
+45442344344344354542443344333354444...............543445.453554.
+45442444344344354442443444444354544...............443445.453444.
+45442444344344354442443444443354444...............544444.443444.
+45442444344344354542443444433354444...............543444.453544.
+45442444444344354542443444443354444...............544444.453444.
+44442344343343354442443434433354444...............553444.453544.
+44442333343343344442343334333344444...............454544.353543.
+55555555555555555555555555555555554...............444544.444543.
+54445544444444444444444444444444444...............444544.444533.
+44444444444444444444444444444444444...............444544.353543.
+44444444444444444444444444444444444...............454544.454544.
