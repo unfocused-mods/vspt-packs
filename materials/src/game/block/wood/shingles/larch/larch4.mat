@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/shingles/larch/larch4
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest larch roof shingles, tile 4 of 6 (larch4). Legend, header and method exactly as acacia1 (the notes there carry the full reasoning: s = @wood.raw f0 for every shingle face and lit lower edge, g = @wood.plank-gap at height 2 for the joints and the shadow line under each course, normal_strength 0.5, tile = wrap, heights from init --height detail with the shadow rows and joints lowered, the shaded top of a face at 3 and each course's lit lower edge raised to 5; no moss, lichen or paint is drawn, none authored). SAME DRAWING AS acacia4: larch4 is acacia4 recoloured to olive-khaki, not a new painting (luminance correlation 0.995 to 0.999 over all 1024 texels with the acacia tile of the same number, unshifted, and no better match at any wrapped shift or with any other tile number). The six larch tiles are not identical to, or wrapped shifts of, one another. Identical art gets identical materials, so the surface and height grids are carried from the done acacia4 sheet (its joints and shadow rows were chosen by looking at it), and I checked them against larch4's own art: drawn over the larch PNG at 12x, every g texel sits on a dark joint column or shadow row and no joint or shadow row of the art is left s (checked by eye on the overlay, as listed under THIS TILE). The heights are the acacia4 grid exactly, with its lit lower edges at 5, shadow rows and joints at 2 and shaded tops at 3, because the grain tiers come from the same luminance pattern. The colour is larch's own olive-khaki, kept as painted (f0). THIS TILE (larch4): lit lower ends rows 0-1 and, for the shingles at columns 25-31, row 2 too (joints columns 0, 7, 15, 24); shadow rows 2-3 (row 2 dark except columns 25-31); course A rows 4-14 (joints columns 7, 13, 20, 28); lit edge rows 13-14, column 0, 8-12, 21-27 and 29-31 hanging into row 15; shadow rows 16-17 whole; course B rows 18-28 (joints columns 6, 11, 14, 21, 30; lit edge rows 27-28, columns 8-10 and 18-19 hanging into row 29); shadow rows 29-30; row 31 is the shaded top of the next face, kept s.
+
+[legend]
+s = @wood.raw f0 # split larch shingle face and its lit lower edge
+g = @wood.plank-gap # gap between two shingles of a course, and the shadow line under each course's overlap, low
+
+[surface]
+gssssssgsssssssgssssssssgsssssss
+gssssssgsssssssgssssssssgsssssss
+gggggggggggggggggggggggggsssssss
+gggggggggggggggggggggggggggggggg
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sssssssgsssssgssssssgsssssssgsss
+sgggggggsssssggggggggsssssssgsss
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ssssssgssssgssgssssssgssssssssgs
+ggggggggsssgggggggssgggggggggggg
+gggggggggggggggggggggggggggggggg
+ssssssssssssssssssssssssssssssss
+
+[height]
+25555552555555525555555525555555
+25555552555555525555555525555555
+22222222222222222222222225555555
+22222222222222222222222222222222
+33333332333332333333233333332333
+44444442545452544454254444442444
+44445432544442544454254444442444
+44445432544442544454254444442444
+54444442545442544355254444442544
+44444442554432544354254445442444
+44454442544432544355254445442444
+34544442554452544355254445442445
+44534442544442545455255435442445
+55555552555552555555255555552555
+55555552555552555555255555552555
+52222222555552222222255555552555
+22222222222222222222222222222222
+22222222222222222222222222222222
+33333323333233233333323333333323
+44455525445245245455525444444425
+44444525455245245444525444444425
+44444525455245255454425444444425
+54454525444245245444425444445425
+44444425445244245344425444444425
+44444525445245255454425444444425
+34444525444245254344425444445425
+35444425454245254354425434545425
+55555525555255255555525555555525
+55555525555255255555525555555525
+22222222555222222255222222222222
+22222222222222222222222222222222
+33333333333333333333333333333333

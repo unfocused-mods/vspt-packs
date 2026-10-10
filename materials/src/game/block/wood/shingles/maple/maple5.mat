@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/shingles/maple/maple5
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest maple roof shingles, tile 5 of 6 (maple5). Legend, header and method exactly as acacia1 (the notes there carry the full reasoning: s = @wood.raw f0 for every shingle face and lit lower edge, g = @wood.plank-gap at height 2 for the joints and the shadow line under each course, normal_strength 0.5, tile = wrap, heights from init --height detail with the shadow rows and joints lowered, the shaded top of a face at 3 and each course's lit lower edge raised to 5; no moss, lichen or paint is drawn, none authored). SAME DRAWING AS acacia5: maple5 is acacia5 recoloured to pale buff, not a new painting (luminance correlation 0.995 to 0.999 over all 1024 texels with the acacia tile of the same number, unshifted, and no better match at any wrapped shift or with any other tile number). The six maple tiles are not identical to, or wrapped shifts of, one another. Identical art gets identical materials, so the surface and height grids are carried from the done acacia5 sheet (its joints and shadow rows were chosen by looking at it), and I checked them against maple5's own art: drawn over the maple PNG at 12x, every g texel sits on a dark joint column or shadow row and no joint or shadow row of the art is left s (checked by eye on the overlay, as listed under THIS TILE). The heights are the acacia5 grid exactly, with its lit lower edges at 5, shadow rows and joints at 2 and shaded tops at 3, because the grain tiers come from the same luminance pattern. The colour is maple's own pale buff, kept as painted (f0). THIS TILE (maple5): lit lower ends rows 0-1 (joints columns 5, 16, 22, 29); shadow rows 2-3; course A rows 4-14 (joints columns 5, 13, 22, 30); lit edge rows 13-14, columns 0-4, 6-12, 18-21 and 23-27 hanging into row 15; shadow rows 16-17 whole; course B is tall, rows 18-29 (joints columns 0, 7, 15, 24; a lit lower edge four rows deep, rows 26-29, which is how the art draws these long shingles), columns 1-8 hanging into row 30; shadow rows 30-31 (row 31 whole).
+
+[legend]
+s = @wood.raw f0 # split maple shingle face and its lit lower edge
+g = @wood.plank-gap # gap between two shingles of a course, and the shadow line under each course's overlap, low
+
+[surface]
+sssssgssssssssssgsssssgssssssgss
+sssssgssssssssssgsssssgssssssgss
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+sssssgsssssssgssssssssgsssssssgs
+sssssgsssssssgssssssssgsssssssgs
+sssssgsssssssgssssssssgsssssssgs
+sssssgsssssssgssssssssgsssssssgs
+sssssgsssssssgssssssssgsssssssgs
+sssssgsssssssgssssssssgsssssssgs
+sssssgsssssssgssssssssgsssssssgs
+sssssgsssssssgssssssssgsssssssgs
+sssssgsssssssgssssssssgsssssssgs
+sssssgsssssssgssssssssgsssssssgs
+sssssgsssssssgssssssssgsssssssgs
+sssssgsssssssgggggssssgsssssgggg
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+gssssssgsssssssgssssssssgsssssss
+gssssssgsssssssgssssssssgsssssss
+gssssssgsssssssgssssssssgsssssss
+gssssssgsssssssgssssssssgsssssss
+gssssssgsssssssgssssssssgsssssss
+gssssssgsssssssgssssssssgsssssss
+gssssssgsssssssgssssssssgsssssss
+gssssssgsssssssgssssssssgsssssss
+gssssssgsssssssgssssssssgsssssss
+gssssssgsssssssgssssssssgsssssss
+gssssssgsssssssgssssssssgsssssss
+gssssssgsssssssgssssssssgsssssss
+gssssssssggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+
+[height]
+55555255555555552555552555555255
+55555255555555552555552555555255
+22222222222222222222222222222222
+22222222222222222222222222222222
+33333233333332333333332333333323
+44544254444442544554542543444425
+44445244445442553444542554444425
+44545244445442544454442554544425
+44454244445442544454442554533525
+44544254445432534354432454444524
+44444254345432545355432444443425
+44434253445442545344432554444525
+44444253345442545344442555444524
+55555255555552555555552555555525
+55555255555552555555552555555525
+55555255555552222255552555552222
+22222222222222222222222222222222
+22222222222222222222222222222222
+23333332333333323333333323333333
+24445442544444425445545525544454
+24445442444444425445545425544454
+24544442545444425434444525444554
+24544432544344424443434524544554
+24544442545345425454434524543544
+24545442545345425443444524443543
+24534432544345425343444524444544
+25555552555555525555555525555555
+25555552555555525555555525555555
+25555552555555525555555525555555
+25555552555555525555555525555555
+25555555522222222222222222222222
+22222222222222222222222222222222
