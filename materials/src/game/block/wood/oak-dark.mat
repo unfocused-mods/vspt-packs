@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/oak-dark
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest dark oak boards, a weathered, dark grey-brown wood (mean luminance 0.025, a third of the aged planks): two vertical boards, each 16 texels wide, the left at columns 0-14 and the right at columns 16-30, one-texel dark gaps at columns 15 and 31 (the right edge of each board, against the bright left edge of the next, which is painted light on columns 0 and 16 and stays colour), and a butt joint across the right board at row 12 (columns 16-30, one texel). Fine vertical grain streaks. Two single pale texels at (17,9) and (28,9), three rows above the joint and one at each end of the board, are pegs: their hue is the wood's own warm grey, only lighter, so they are read as wooden treenails (@wood.end-grain, flush at 4) as in the oak plank sheets, not iron. Body @wood.raw (r0.80): the neutral grey-brown is the silvered weathering of the aged plank family (planks/aged), so it takes their rougher raw finish rather than the planed r0.65. Gaps and the joint are @wood.plank-gap at height 2. The very dark paint is kept exactly (f0, no albedo lift, per contract 1.14). Relief is the art's grain (init --height detail, tiers 3-5, left as drafted: the one-texel dark streaks inside a board are grain, not furrows), normal_strength 0.35 as the planks. A sheet worth a second opinion: raw vs planed finish, and treenails vs iron nails for the two pale texels.
+
+[legend]
+b = @wood.raw f0 # weathered dark oak board face, vertical grain
+m = @wood.plank-gap # gap between the boards and the butt joint, low and dark
+e = @wood.end-grain # treenail (peg) heads, flush
+
+[surface]
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbebbbbbbbbbbebbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmmmmmmmmmmmmmmmmm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+bbbbbbbbbbbbbbbmbbbbbbbbbbbbbbbm
+
+[height]
+55344345434535425434444434443542
+54344345455545325434545444544532
+54354444444445325434444344544532
+54354344444445325434535444434532
+54354444444445425434444345434542
+54355344454335325434444344534542
+54345344454455325444554345434442
+54345444454455325433444345334442
+54355434453444425433444445433432
+54345444453455425433444445334442
+54345344453355325333544445443542
+55345444453354325433544345344442
+55345434453355322222222222222222
+54345444444354325554555555455532
+54345434444355325543544444354532
+54345444454355425343443544344432
+54345444454344325443444444454532
+54345434444444325443444455353532
+55355343544454425534443454444532
+55355444554445425434544435455532
+55345443553354325444544444553532
+55345443554454425444544444434532
+55345434553454425444544444344532
+55344434454444325443444444343532
+54334444444444425443444444454532
+54454444454445425444444455354532
+55444434544445325444443454444532
+55444435444544425444444444455542
+55344435455444425444444444453532
+54335435444444425433544544453432
+54345435444444425434444444444532
+55345444444345325544444444444532
