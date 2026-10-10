@@ -1,0 +1,91 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/forest/forestsoil71
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest forest-floor soil, forestsoil71 (pair 7, variant 1): reddish-brown humus soil, lighter and drier than the leaf-bed tiles, with eight small grey stones (the largest are the 2x2 ones right of centre and the L-shaped one at the lower left), a pale beige chip pair, and a small dull olive-green moss clump below the middle. Soil is dark forest-floor earth (@soil.damp with the roughness raised to r0.92 to 0.84 by relief: pore floors roughest, crumb tops and crowns slightly smoother). Relief is the art's own luminance (init --height luma --surface height, tiers 2 to 6), with the two single-texel spikes pulled to within one step by hand, normal_strength 0.9 as the soil reference. Features cut out by hand from what is drawn, each with its own structure: the stones (@soil.pebble, plateaus at height 5; single grey texels stay soil) and the moss clump (@plant.moss, matte and opaque, kept in the art's own grain at heights 3 to 5, about 30 texels). No flatten, no lift (contract 1.14); the painted light and dark stay. Tiles by wrap.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @soil.damp r0.92   # forest soil: pore and crack floor between crumbs
+b = @soil.damp r0.90   # low crumb
+c = @soil.damp r0.88   # crumb flank, the body of the forest soil
+d = @soil.damp r0.86   # raised crumb top
+e = @soil.damp r0.84   # crumb crown, the highest
+p = @soil.pebble       # pale grey-cream stone sitting in the soil
+m = @plant.moss        # moss and leaf mat
+
+[surface]
+aaababbbbbbedcceddccababaabcbcbb
+aabccaaabaacbcccecccaaaddbbbbcbb
+bbbccbcaaaaabbcbcccbcabdbcbbbbbb
+abccbcbaaabbbaaaabcaeaaabcbaaaaa
+abcdecaabaabacbabcppddbbcbbaaabb
+abcebcaaabbcccbabbdcbaabbbppabcc
+acccbccbbbbcccaabbbbbaaaabppabcc
+abdbaaaacbabcbabcppabbaaacbbaaba
+abcabcbaabbcbcbbppbabbaacbbaaaaa
+bbbbdcbbbaaacccbcaaabbaababbcdba
+abbbbbccbcbaaaabbaabbababbabdbba
+abcebccccbcdcbbbbdcabcdcabcbbcaa
+bbedbcppbbcdedbcbbppbbccabddbbcb
+bbbcbdcbabbcccabmmmbbbbaabdcbddb
+bbbbbbcbaabbbababmmmabbbaaaaaccc
+cdbbacbaabaaaaaabmmmabbbppbabdcc
+bbbcaacbcacaacaaammaaacappaabacb
+abcdcbbbbacbbbcbmmmmmmaaaaaabacc
+bdccccaccabaccbmmmmmccbbbabcbabb
+acbbbacbccbcabbcmmmmcbcccabcbbbb
+ababbccbbbaabbbcbmmmcccccbabbbab
+aabbbcbcbbabcabbcmmmbadecbbaabaa
+baacbppbbbcabbbbbacaaabbcbdccbaa
+bbbbapppaccbccbbabppabcbbccbccaa
+bcbbbppbababedcaabppabbbbcbbdbba
+bcddccbbaacdcebacbaaaabbccbbcbca
+bbbcbdbbacddcdbadbababbcbcbcbcba
+bccccabbabedcdbbdbbbbbabcbbccdab
+bcccdaaabbcdbbbbcbcbaaaccbbbbbbc
+bcdccbabbcbbbbbccdcbaaacdbbbbabb
+bcdccbabbcbbbbbccdcbaaacdbbbbabb
+ccbabcbbcbacdbcabbbbbbbbdabbaaab
+[height]
+22232333333654465544232322343433
+22344222322434446444222553333433
+33344342222233434443423534333333
+23443432223332222342622234322222
+23456422322324323455553343322233
+23463422233444323354322333552344
+24443443333444223333322223552344
+23532222432343234552332224332232
+23423432233434335532332243322222
+33335433322244434222332232334532
+23333344343222233223323233235332
+23463444434543333542345423433422
+33653455334565343355334423553343
+33343543233444235543333223543553
+33333343223332323554233322222444
+45332432232222223444233355323544
+33342243424224222332224255223243
+23454333324333433333432222223244
+35444424423244333455443332343233
+24333243443423343343434442343333
+23233443332233343334444443233323
+22333434332342334345325643322322
+32243553334233333242223343544322
+33332555244344332355234334434422
+34333553232365422355233334335332
+34554433224546324322223344334342
+33343533245545325323233434343432
+34444233236545335333332343344523
+34445222334533334343222443333334
+34544323343333344543222453333233
+34544323343333344543222453333233
+44323433432453423333333352332223

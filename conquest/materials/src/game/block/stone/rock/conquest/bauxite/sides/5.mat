@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/bauxite/sides/5
+domain = game
+contract = 1.1
+size = 32x32
+rock = bauxite
+tile = wrap
+normal_strength = 0.85
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's bauxite rock, side tile 5 of 16 (block/stone/rock/conquest/bauxite/sides/N, a connected-texture set, each tile its own painting; legend and strength as sides/1). Mid-brown laterite, fairly even, with mottled pale and dark grain and no large patches. Pits and cracks: (4-5,4-5), (6-7,0), the row at (14-17,7-8), (17-19,14-15), (3-4,18-19), the crack cluster at (12-16,23-25), the diagonal crack (22-25,20-23) and the short run (24-27,25). Bauxite takes the laterite finish through rock = bauxite: @rock.body (r0.90) for the groundmass, @rock.top for the lighter raised grain, and @stone.crevice at height 2 for the 42 texels of compact near-black pit or short crack the art draws (marked by eye in the surface grid). Broad dark weathering bands and stains are a darker tone of the same rock, so they stay @rock.body. Relief from the art's local detail (init --surface height --height detail), pits lowered by hand, normal_strength 0.85 as the rock-kinds table. No flatten: the painted light and dark are kept (contract 1.14).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @rock.body    # groundmass in the shadow of the grain
+b = @rock.body    # groundmass: the face
+c = @rock.top     # raised, lighter grain, a little worn
+x = @stone.crevice   # drawn pits and short cracks
+
+[surface]
+ccabbaxxaaccabcbabbcbccbccabcbba
+cbabcbaabbccaacaabbbaabcccbbbbbc
+bcbcccbcbcaaabcabcbbaaabccbbacbc
+bbbbbbbaccaabccbbcbaaaaacbaabbbb
+bbbbxxabbcaabbbaacbabcccccaacaaa
+cbcbxbbaacbbbbbbccbbcbbbcbbbcbca
+bcbaaabbbbbbabbcbbabbbabaabccbab
+cbabbbbbcbcbbbxxbabbcbbaabbbabcb
+aaccbccccbbbbbxxxxbbbbcbaabbabbb
+bacbbccbcbbcbbbbbbbccccbbbbbccba
+bcbbabbbabbccbbcccacbccbacccccaa
+bbaaabbabaabcbabcbaaabbaaccaabaa
+bbbcccbbbbbbccabbbbabaaabccbabcc
+aabcbbbabbbbcbabbccacbbacccaabcc
+abbbbbabbcbbbbabcxxxbbbcbbaaabbc
+abbabbbbbbcbbabbcxxbccbbccaabbcc
+babbbbababcbbbbbbaaccbacbcabcccc
+bcbbbbbbbacbbbcbcaaccaaabbacbccb
+aaaxxcbccccbabcbbbacbabcbbbcccab
+babxxcbbcbbaabcbbbabcbccaacaabcc
+bbbbbcaccaabbbbcabbbbccaxxbababc
+bbbbbcbccabbbbbbbbcbbbbxxbbbbaac
+babccaabbbbbbcbbbcbbbcxxbcbbbbbb
+babccacbbbabxxxbbbbbcbbxcbbbbbcb
+bbabbcccbbbbbxxxxbbbbbbbbcbbcabb
+bbbaabbabcbbxxxxaabaababxxxxbabb
+accbcbaaabaaabacbcbababbbabbcbbb
+bccbcbbacbabaaccbccbcaccbaababba
+bcbabbbcbbccabcbacabbccaabbbabba
+bcbababaaaccaabaccaaacbbabcccbaa
+bcacbbbcaacccaabcbbbcbbcaccbcbab
+bacbbbccabcccbcccacbbabaaaabbbbb
+
+[height]
+55344322335534543445455455345443
+54345433445533533444334555444445
+45455545453334534544333455443545
+44444443553345544543333354334444
+44442234453344433543455555335333
+54542443354444445544544454445453
+45433344444434454434443433455434
+54344444545444224344544334443454
+33554555544444222244445433443444
+43544554544544444445555444445543
+45443444344554455535455435555533
+44333443433454345433344335533433
+44455544444455344443433345543455
+33454443444454344553544355533455
+34444434454444345222444544333445
+34434444445443445224554455334455
+43444434345444444335543545345555
+45444444435444545335533344354554
+33322545555434544435434544455534
+43422544544334544434545533533455
+44444535533444453444455322434345
+44444545534444444454444224444335
+43455334444445444544452245444444
+43455354443422244444544254444454
+44344555444442222444444445445344
+44433443454422223343343422224344
+35545433343334354543434443445444
+45545443543433554554535543343443
+45434445445534543534455334443443
+45434343335533435533354434555433
+45354445335553345444544535545434
+43544455345554555354434333344444

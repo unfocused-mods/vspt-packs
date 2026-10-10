@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/conglomerate/sides/10
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's wavy sand made of crushed conglomerate, side tile 10 of 64 (block/stone/sandwavy/conglomerate/sides/10; a connected-texture set, each tile its own painting); part 1 of 3, the legend and header are the ones set in sides/1 and parts 2 and 3 match them. WHAT THE ART IS: the same drawing as andesite's wavy sand of this number (sandwavy/andesite/sides/10; luminance correlation 0.997), recoloured to conglomerate's dark dull brown (mean texel luminance 56 of 255, so it stays dark: f0, no gain, no lift, painted light and dark kept as drawn): the plain sand of this number darkened, with the wind-blown ripple pattern laid in, fine loose grain whose 45 degree streaks of lighter and darker grain, running up and to the right, join into pale crest lines and dark ripple-foot lines 1 to 2 texels wide (the foot lines up to 3 where a broad shadow is drawn). THIS TILE: crest lines fill the top half (rows 0-15, all columns, densest across the top eight rows) and thin out to almost none below row 24; ripple-foot lines lie in the lower half (rows 16-31) with two broad feet at the top (rows 0-7, cols 16-23). No exact copy or shifted crop of this art among the other 63 conglomerate wavy tiles. STONES: a horizontal pair at (7,8) and (7,9), the pale one 7a7058 (the tile's only texel of that colour) beside 5f5341, and a single at (12,15) in 5f5341; 5f5341 is also used by lit sand (15 texels), so (12,15) and (7,8) are read as stones because they stand apart from any line, as in the andesite sheet. The plain conglomerate sheet also marks (8,8) and (8,9); here (8,8) is 524739, the tile's commonest colour, and (8,9) a lit texel of andesite's crest line, neither clearly apart from the sand, so they stay sand. LEGEND (as sides/1): s = @soil.sand over the whole face, crest, flank and trough alike, one sand body (f0, no rock key: sand is matte whatever it was ground from); p = @soil.pebble only on a grain that stands apart from the sand, each texel its own bump (6). @soil.sand-packed is not used (no crest is drawn as hardened crust, a pale ripple line is lit sand) and @rock.fleck is not used (loose grains are not rock crystals). RELIEF: normal_strength 0.5 as sides/1 and the finished wavy blocks (andesite, basalt, bauxite, chalk): the single-texel grain would turn to static at 0.6 and above, while a ripple, two steps high and several texels long, carries itself at 0.5. HOW THE HEIGHT GRID WAS MADE: init --height detail on this tile's own pixels (luminance minus its local mean, three tiers 3-4-5: the grain and the streaks), then the ripple lines laid on by hand: crest texels two steps up (6, above the grain's 5), ripple-foot texels two steps down (2, below the grain's 3). Because the drawing is andesite's, the starting set of lines is the one in andesite's finished sheet of this number (its texels at 6 and 2: 100 crest and 78 trough texels), and every one was checked against this tile's own pixels on enlargements of the art, of a copy smoothed along the 45 degree direction (a viewing aid, nothing kept) and of the marks drawn over both (98 of the 100 crest texels lie above the median of the smoothed tile and 72 of the 78 trough texels below it). No line was dropped, moved or added: each carried line reads the same in this tile's own tones. Result: 100 crest and 78 trough texels and 3 stone texels. It is not a threshold readout kept as the grid, and nothing was lifted or broadened.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and troughs alike
+p = @soil.pebble    # a pale grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssppssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssspssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+45333443446343345666334663345434
+53345634366435446663225644455433
+43356444634345466342226644434534
+63364546633355666322566334335556
+55433566544366634222563344444366
+34543644433663332524633346633663
+35556643443664322543335566446654
+54455344666644222454445664336654
+43433433663344544443366333466454
+34553433333335353345334333663344
+44443566444554354356634546643454
+34454466444554344466434536455454
+43445663344443365634434543345434
+44546343443334556644543444444434
+54454335543435666434444544445435
+53334545434356643334445454444444
+44344354435466433444444543444443
+44454433545664443555634444455422
+54544344444345435666444544454224
+54554455432254236553444444422253
+54354344422455333434443454224443
+43444333223425543434445542245444
+44455552254245422345545522544355
+33544252352344255345445225454334
+53442245545445555334522334444554
+54552344344225534444223444443554
+33225545332245444453445544522444
+42244545425554445434545543225444
+45444343524444444445334332245444
+34443443454444444345444422544444
+43445554345344454334654224544345
+54545543344444434446442254454345

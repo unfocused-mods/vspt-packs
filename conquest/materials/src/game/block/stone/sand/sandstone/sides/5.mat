@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/sandstone/sides/5
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed sandstone, side tile 5 of 64 (block/stone/sand/sandstone/sides/5; part 3 of 3, authored to the legend of sides/1, which sets it, each tile read from its own art). WHAT THE ART IS: the same drawing as tile 5 of the ten done sand blocks (luminance correlation of this tile with basalt's tile 5 above 0.99; the pixels line up) in sandstone's warm tan-brown (mean sRGB about #97826b, spread about 9 of 255): plain fine loose sand with faint diagonal streaks and single-texel dark and light specks; one pale grain at the right edge (columns 29 and 30, rows 11 and 12), a grey pair and a near-white grain low right (columns 22 to 24, rows 22 to 23), and one pale grain low left (column 5, row 24) with a dark speck under it that stays sand. No ripple crests, no crust, no packed or baked sand, no gravel: one body. LEGEND (identical to sides/1): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no flatten, no rock key); p = @soil.pebble only on pale or grey grains the art draws as distinct small stones, each texel its own small bump: height 5, height 6 on the palest texels (luminance 172 or more of 255), and the sand touching a stone (all eight neighbours, wrapping at the tile edge) held at 4 so the stone stands out of a flat collar. @soil.sand-packed is not used (nothing is drawn as crusted sand) and @rock.fleck is not used (loose grains in sand, matte whatever it was ground from). Strength 0.5, as sides/1 and the ten done sand blocks. STONES (p) of tile 5, coordinates (x column, y row from the top), colour read from sandstone's own pixels: (30,11) #b7a290 height 5, read by 10 of the ten done sand blocks; (29,12) #bfb09f height 6, read by 10 of the ten done sand blocks; (24,22) #998d8f height 5, read by 10 of the ten done sand blocks; (22,23) #c5c2c1 height 6, read by 10 of the ten done sand blocks; (24,23) #989898 height 5, read by 10 of the ten done sand blocks; (5,24) #bfb09f height 6, read by 10 of the ten done sand blocks. A texel is p where at least five of the ten done sand blocks read it, or it is a grey texel attached to a grain they read, and sandstone's own pixel stands out of the tan (the rule of sides/1). LEFT AS SAND (tile 5): (30,12) #ae9d8a, the third texel of the right-edge grain, read by only four of the ten and tan-pale like the sand's own highlights; (22,24) #ad9686, read by one; (29,11) #908271, the mid-tone texel beside the right-edge grain, which no sibling reads and which is no paler than the sand. HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down; it carries the faint streaks), edited by hand only at the 6 stone texels and the sand touching them; no broad lift and no threshold readout is kept as the grid. The surface grid is all s with the stone texels p, typed from my reading of the pixels against the siblings' reading of this tile. CHECKED: tile 5 is not the same picture as, nor a shifted crop of, any other tile of sandstone's 64 (compared at every offset up to 12 texels with 150 or more overlapping texels). Read from sandstone's own pixels.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sandstone sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssps
+ssssssssssssssssssssssssssssspss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+sssssssssssssssssssssspspsssssss
+ssssspssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+54544444444334435334443344444444
+44333445444433454445543554455545
+44455444445434355445444444434545
+34544444433444444434435433455334
+53443533444555445444545344445334
+44335554434443443334454454444444
+53454344445434434445444444344445
+34444334444554444544434444444353
+44444544444433454454444445344544
+35433455435533544543445544534543
+55444444433454433344433455533444
+35534554335545434355443554334454
+33444553345443445355454354334644
+53435444335334354353345544334443
+44443455444345444444434444435335
+54334455453455543344444345445455
+44334544334445434455334345434434
+55453543344553334554344544344344
+35554444444443555545445544454534
+34343344343443444344355434444544
+43554454554444455335543544444334
+45534345555443454335453444433345
+45543335343433444334544454534355
+35444444444344553355346454455445
+33544644444445445545344444443343
+45544445444544433455343533545343
+45344344444444434545435544444434
+54354444444543435534345433444545
+55543453345333554444434433543534
+34445445454335453344543445535545
+54334435435345553345544455343544
+43454445334355533345434554344533

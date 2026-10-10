@@ -1,0 +1,85 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/liquid/ice/glacier/horizontals/9
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+class = opaque
+normal_strength = 0.3
+tilt = 25
+emissive_nits = 0.001   # not a light: glacierice.json's glowLevel 16 would otherwise light it at about 800 nits through the renderer's fallback. Authored emission (with a zero emissive mask everywhere) wins over the flag in the shader (as vanilla glacier1)
+status = done
+notes = Glacier ice, horizontals 9 of 9; read as horizontals/1 (see its notes). Fractures here: a near-vertical crack at the top middle (rows 1 to 6, cols 12 to 17), two stepped diagonals descending to the left edge in the left half (rows 9 to 16), a diagonal descending to the left at the right (rows 14 to 18, cols 16 to 30) and one at the lower right (rows 22 to 28, cols 22 to 28), and a long horizontal crack along the bottom (rows 29 to 31, cols 8 to 21) with a stepped diagonal rising from it (rows 25 to 28); the white specks gather in the left half. Crack height 2, all else 4. UPDATE 2026-10-10, gain (measured; supersedes GAINS above): the ice reads too dark against the renderer's tuning. Glacier art means 0.29 to 0.33 linear (horizontals) and 0.33 to 0.36 (verticals); vanilla's glacier ships 0.47 to 0.51 and the ice scheme's target is about 0.48, so the body sat 0.14 to 0.17 under it. Shipped opaque (o1), the base colour IS the ice's diffuse albedo, so that gap is a third less light off every glacier face, while the sheen (F0 0.04 at r0.10) is the same either way. One gain, g1.47, on every entry of all 18 glacier sheets (both orientations, so a block's top and side match, and cracks with the body, so the painted proportions stay): the set's mean goes from 0.327 to 0.48 (horizontals about 0.46, verticals about 0.50). Linear gain keeps hue and the painted light and dark; only the brightest speck texels (under 1% of c, about 0.1% of all texels) reach the 0.9 ceiling.
+
+[legend]
+a = @ice.clear g1.47 o1    # fracture plane: a dark crack line seeing into the depth of the ice
+b = @ice.body g1.47 o1     # the ice mass
+c = @ice.bubbly g1.47 o1   # white speck or swirl: trapped air
+
+[surface]
+bbaabbbbbbbbbbbbbbbbbbbbbbbbbbbb
+aabbbbbbbbbbbbbbbabbbbbbbbbbbbbb
+bbbcbcbbbbbbbbbbaabbbbbbbbbbbbbb
+bbccccbbbbbbbbbbaabbbbbbbbbbbbbb
+ccbbbbbbbbbbbbbbaabccbbbbbbbbbbb
+bbbbbbbbbbbbbbbaaabbcbbbcbcbbbbb
+bbbbbbbbbbbbaaaaabbbbcbbbcbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbcbbbbbbbbbbbbbbbbbbbbb
+bbbbbaaaaaaaabbbbbbbbbbbbbbbbbbb
+bbbaaaabbbbbbbbcbbbcbbbbbbbbbbbb
+aaaaabbbbbbbbbbcbbcbbbbbbbbbbbbb
+bbbbaaabcbbbbbbcbbbbbcbbbbbbbbbb
+bbbaaaabccbcbbbccccbcbbbbbbbbbbb
+baaaaacbbccbbbbbbbbbbbbbbbbbbaab
+baaabbccccbbcbbbbbbbbbbbbbbaaabb
+aaaacccccbccbbbbbbbbbbaaaaaabbbb
+bbbbbbbbbbcbbbbbbbbaaaaabbbbbbbb
+bbbbbbbbbbbbbbbbaaabbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbccbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbaabbbb
+bbbbbbbbbbccbbbbbbbbbbbbbbaaabbb
+bbbbbbbbbcbbbbbbbbbbbbbbaaaabbbb
+bbbbbbbbbcbcbbbaaabbbbbbaabbbbbb
+bbbbbbbbbbbbbbbaabbbbbaaaabbbbbb
+bbbbbbbbbbbbbbbabbbbbbaaabbbbbbb
+bbbbbbbbbbbbbaabbbbbbbaabbbbbbbb
+bbbbbbbbbbbaaabbbbbaaabbbbbbbbbb
+bbbbbbbbaaaaaaaaaaaaabbbbbbbbbbb
+bbbbbbbbaaabbbbbbaaabbbbbbbbbbbb
+
+[height]
+44224444444444444444444444444444
+22444444444444444244444444444444
+44444444444444442244444444444444
+44444444444444442244444444444444
+44444444444444442244444444444444
+44444444444444422244444444444444
+44444444444422222444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444222222224444444444444444444
+44422224444444444444444444444444
+22222444444444444444444444444444
+44442224444444444444444444444444
+44422224444444444444444444444444
+42222244444444444444444444444224
+42224444444444444444444444422244
+22224444444444444444442222224444
+44444444444444444442222244444444
+44444444444444442224444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444224444
+44444444444444444444444444222444
+44444444444444444444444422224444
+44444444444444422244444422444444
+44444444444444422444442222444444
+44444444444444424444442224444444
+44444444444442244444442244444444
+44444444444222444442224444444444
+44444444222222222222244444444444
+44444444222444444222444444444444

@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/quad/debarked/baldcypress/6
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.45
+round_columns = 10 x2 offset -0.5
+tilt = 25
+
+status = done
+notes = block/wood/quad/debarked/baldcypress/6: Quad bundle of four small debarked baldcypress logs (2x2), one side face: two vertical round log fronts side by side, each 16 texels wide, with a dark joint 3 texels wide where they touch (columns 14 to 16, and 30, 31, 0 across the tile edge). Each front is the rounded outer face of a small log, not a split face: pale sand-brown wood with fine vertical grain strands, the cylinder painted dark at both edges and light towards the middle. Legend and profile as acacia/1 (the first sheet of this family) and the done debarked sheets, @wood.raw: a = r0.86 for the recessed grain lines and the joint, b = the face, c = r0.74 for raised, smoother pale strands; normal_strength 0.45, tile = wrap. The header round_columns is one cylinder across the whole tile, wrong for two logs per tile, so, as in acacia/1, the roundness is in the height: joint 2, edge columns 3, then 4 across the face and 5 over the middle three columns of each log, with strand +1 and grain line -1. The painted dark rims and the light centre stay in the colour: no delight, no flatten, no lift. Notable: near copy of baldcypress/2: its reading was carried for the texels the two share (about 59 percent) and this tile was read again where the art differs (rows 0 to 4, cols 1 to 11 rows 4 to 31, cols 24 to 27): a small knot scar on the left log (cols 5 to 8, rows 12 to 17: the dark crescent is entry k = @wood.knot, denser and a little glossier, one step recessed, as in acacia/4) with the pale strand cols 4 to 5 beside it, a pale block cols 25 to 26 rows 9 to 14 and a dark run col 24 rows 3 to 11 on the right. How the grids were made: I looked at the 20x enlargement beside a view of each texel against the mean of its own column (a viewing aid) and a symbol map of that view in groups of four columns, and typed the surface grid by hand, keeping only runs of two or more texels that read as a drawn pale strand (c) or dark grain line (a) and dropping single texels; the joint columns are a by rule. The height grid follows the profile above from my surface grid (a small scratch script applied that rule to my own grid; it chose no texel). Update 2026-10-10: the two-log roundness described above has moved out of the height grid into the header, round_columns = 10 x2 offset -0.5 (one cylinder per log, its seams on the joints). The log profile was taken back out of [height] column by column (new = old - profile + 4), so the grid now holds only the drawn relief: face 4, strands 5, grain lines 3, the joint as deep below the log's edge as before. Surface grid and legend unchanged.
+
+[legend]
+a = @wood.raw r0.86   # recessed grain lines and checks, and the dark rim where a log's rounded edge turns away (log to log joint, and the tile edge)
+b = @wood.raw         # the debarked log's face between grain lines
+c = @wood.raw r0.74   # raised pale grain strands, smoother
+k = @wood.knot        # the small knot scar: its dark rim recessed one step, denser and a little glossier than the grain
+
+[surface]
+abbcbbcbbbbbbbaaabbbbbbbcbccbbaa
+abbcbbcbbbabbbaaabbbbbbcccccbbaa
+abbbbacbbbabbbaaabbbbbbcbbbcbbaa
+abcbbacbbaabbbaaabbbacbcabbbbbaa
+abcbbacbbaabbbaaabbbacbcabbbbbaa
+abbbbbbbbbabbbaaabbbacbbabbbbbaa
+abbbbbbbbbbbbbaaabbbabbaabbbbbaa
+abbbbbbbbccbbaaaabbbabbaababcbaa
+abbbbbabbccbbbaaabbbbbbaaaabcbaa
+abbbbbabbbbbabaaabbbcbbaabbbbbaa
+abbbbbbbbbbbabaaabbbcbcaabbacbaa
+abbbbbbbbbbbabaaabbbcbcaabbbbbaa
+abbbbbbkcacbbbaaabbbcbcabbbbbbaa
+abbbbckkcacbbbaaabbbbbcabcbbbbaa
+abbbbbkkbacbcbaaabbbbacaacccbbaa
+acbbcbkbkbbbcbaaabbbcbcababbbbaa
+acbbckkkkbbbcbaaabbbcbcbbabcbcaa
+abbbbbkbbbbbbbaaabbbbbbbbabbccaa
+abbbcbbcbbbbbbaaabbbbbabbabbccaa
+abbbcbbcbbbbbbaaabbbcbacbabbbbaa
+abbbcbacbcabbbaaacbbcbacbbbbbbaa
+acbbbbacababbbaaabbbbbbbcbbbbbaa
+abbbbbacabbbbbaaabbbbbabcbbbbbaa
+accbacbcbaabbbaaaabbbbaccbaaabaa
+abcbababbbbbbbaaabcbbbacbbaabbaa
+abbabbbbbbbbbbaaabcbbaabbbaabbaa
+abbabcbabbbbbbaaabcbababbaabbbaa
+abbaacbabbbbbcaaabababaabaabbbaa
+abbbabcbbbbbbcaaabbbababbbbbbbaa
+abbbbbcbcbbbbcaaabbbbbaacbbbbbaa
+abbbbbcbcbbbbcaaabbbbbcbcbbbbbaa
+abbbbbcbcbbbbcaaabbbbbcbcbbcbbaa
+
+[height]
+34454454444444333444444454554433
+34454454443444333444444555554433
+34444354443444333444444544454433
+34544354433444333444354534444433
+34544354433444333444354534444433
+34444444443444333444354434444433
+34444444444444333444344334444433
+34444444455443333444344334345433
+34444434455444333444444333345433
+34444434444434333444544334444433
+34444444444434333444545334435433
+34444444444434333444545334444433
+34444443535444333444545344444433
+34444533535444333444445345444433
+34444433435454333444435335554433
+35445434344454333444545343444433
+35445333344454333444545443454533
+34444434444444333444444443445533
+34445445444444333444443443445533
+34445445444444333444543543444433
+34445435453444333544543544444433
+35444435343444333444444454444433
+34444435344444333444443454444433
+35543545433444333344443554333433
+34543434444444333454443544334433
+34434444444444333454433444334433
+34434543444444333454343443344433
+34433543444445333434343343344433
+34443454444445333444343444444433
+34444454544445333444443354444433
+34444454544445333444445454444433
+34444454544445333444445454454433

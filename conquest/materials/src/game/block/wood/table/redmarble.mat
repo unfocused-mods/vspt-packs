@@ -1,0 +1,153 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/table/redmarble
+domain = game
+contract = 1.1
+size = 64x64
+tile = clamp
+normal_strength = 0.3
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest table with a red marble top (block/wood/table/redmarble). 64x64 UV ATLAS of the Conquest table model (shapes block/wood/table.json and table-marble.json, which use it at twice the shape's 32 unit texture size), not a tiling face: tile = clamp, and neighbouring regions of the image are not neighbours on the model, so relief is kept low. Regions: (A) top left, x0-31 y0-5, the apron seen from the side: horizontal boards 5 texels deep, with iron corner brackets at both ends on the plain and marble tables; (B) x1-7 and x24-30 y6-31, the two faces of a leg (vertical grain, the outer column of each face is painted shade) and x8-23 y8-11, the stretcher bar between legs; (C) top right, x32-63 y0-31, the table top seen from above: a frame (top and bottom boards, left and right strips) round a panel; (D) bottom right, x32-63 y32-63, the underside of the same top, very dark. The rest is empty (alpha 0) and is '.' in every grid. In addition (E) the marble slab itself, x3-28 y38-63 of the bottom left (shape table-marble.json, element top2, its up face): a pale pink with rust-red veins and a red-brown rim polished marble square with its painted vein pattern, rim one texel on the left, top and right and two at the bottom, as in the done polished marble sheets. THE WOODEN PARTS ARE NORMAL'S DRAWING: I compared the pixels with block/wood/table/normal where both are opaque and the wood parts hold (luminance correlation 0.99 or more, identical alpha; the apron strip and the stretcher are a few percent darker in tone, nothing moved), and laid normal's reading on this art on enlargements of each quarter (every gap and bracket texel outlined over the pixels, all of them sitting on dark lines and grey iron). So: w = @wood.plank f0 for every board, frame, leg and stretcher; g = @wood.plank-gap at height 2 on the same rows and columns as normal (top face rows 3, 7, 15, 24 and column 35, underside rows 35, 39, 47, 56, 60 and column 35, the apron's lower edge row 5); i = @metal.worked for the grey corner brackets and nails, with one difference: here the two mirror nails (38,31) and (57,31) ARE painted grey (blue to red ratio 0.8 or more), so they are iron, completing the symmetric set that normal lacks. The wood grain relief is this sheet's own (init --height detail, clamped 3-5), the shaded leg edges (x7, x24) and stretcher rows 8 and 11 at 3. MARBLE: f = @stone.polished-high (r0.27: marble takes a mirror polish, as polishedrock/whitemarble, greenmarble and redmarble), e = @stone.polished-edge for the sawn rim; the face is held flat at 4 because the veins and cloudy patches are colour in the stone, not relief; the rim is 3 (arris) and 2 on the left column and bottom row (the joint), as in the polishedrock sheets. Veins stay f0 colour on the one finish; none is an open crack, so no @stone.crevice. Same rim and finish as polishedrock/redmarble. normal_strength is 0.3, between the planks' 0.35 and polished stone's 0.2, because one sheet has one strength: the marble face is flat so only its rim shows the value, and the wood at 0.3 is still fine and subtle. HOW THE GRIDS WERE MADE: as for normal (enlargements, lists typed in, alpha for the empty texels, outlines checked over the art); the slab's rim read from enlargements of the slab.
+
+[legend]
+w = @wood.plank f0   # planed table-top boards, frame, legs and stretcher, lit and in shade alike
+g = @wood.plank-gap   # the dark joints between boards and the seam between frame and panel, low
+i = @metal.worked   # grey iron corner brackets and nails
+f = @stone.polished-high   # the polished marble top; veins and patches stay colour
+e = @stone.polished-edge   # the sawn arris round the marble slab and its dark joint
+
+[surface]
+iiiwwwiwwwwwwwwwwwwwwwwwwiwwwiiiiiiwwwiwwwwwwwwwwwwwwwwwwiwwwiii
+iiiiiiwwwwwwwwwwwwwwwwwwwwiiiiiiiiiwwiwwwwwwwwwwwwwwwwwwwwiwwiii
+iiiiwwwwwwwwwwwwwwwwwwwwwwwwiiiiiiwgwwwwwwwwwwwwwwwwwwwwwwwwwwii
+iiiiiiwwwwwwwwwwwwwwwwwwwwiiiiiiwwwggggggggggggggggggggggggggwww
+iiiwwwiwwwwwwwwwwwwwwwwwwiwwwiiiwwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+ggggggggggggggggggggggggggggggggwiwgwwwwwwwwwwwwwwwwwwwwwwwwwwiw
+.wwwwwww................wwwwwww.iwwgwwwwwwwwwwwwwwwwwwwwwwwwwwwi
+.wwwwwww................wwwwwww.wwwggggggggggggggggggggggggggwww
+.wwwwwwwwwwwwwwwwwwwwwwwwwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwwwwwwwwwwwwwwwwwwwwwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwwwwwwwwwwwwwwwwwwwwwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwwwwwwwwwwwwwwwwwwwwwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwggggggggggggggggggggggggggwww
+.wwwwwww................wwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwggggggggggggggggggggggggggwww
+.wwwwwww................wwwwwww.iwwgwwwwwwwwwwwwwwwwwwwwwwwwwwwi
+.wwwwwww................wwwwwww.wiwgwwwwwwwwwwwwwwwwwwwwwwwwwwiw
+.wwwwwww................wwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+.wwwwwww................wwwwwww.iiwgwwwwwwwwwwwwwwwwwwwwwwwwwwii
+.wwwwwww................wwwwwww.iiigwiwwwwwwwwwwwwwwwwwwwwiwwiii
+.wwwwwww................wwwwwww.iiigwwiwwwwwwwwwwwwwwwwwwiwwwiii
+................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+................................wwwggggggggggggggggggggggggggwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+................................wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...eeeeeeeeeeeeeeeeeeeeeeeeee...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwggggggggggggggggggggggggggwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwggggggggggggggggggggggggggwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwggggggggggggggggggggggggggwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwgwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...effffffffffffffffffffffffe...wwwggggggggggggggggggggggggggwww
+...effffffffffffffffffffffffe...wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...eeeeeeeeeeeeeeeeeeeeeeeeee...wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+...eeeeeeeeeeeeeeeeeeeeeeeeee...wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+
+[height]
+5553335444544555444444544533355555533553444554544555545545533555
+5555553445444434444555554355555555533533444544445445444434533555
+5555333444445555444443433333555555323344555454445545555444433355
+5555554444444444444555444455555533422222222222222222222222222333
+5553335444444334444444444533355534423434445455554444444444443533
+2222222222222222222222222222222245424554554555454555554555543553
+.3333333................3333333.54524555455444555544444445443535
+.4444443................3334443.33422222222222222222222222222533
+.545544333333333333333333435555.54523555455445555555445554434544
+.444544344555555555444443534535.54524444444544443544443334443544
+.454544344444444444444443533535.44524555555544435544555555543544
+.454544333333333333333333434545.54523444344444544443334553433534
+.4545443................3434535.44524333444444544433443333333543
+.3545443................3435533.54525555555544445555555555544544
+.3445433................3435534.44424334334334444344333444433553
+.4445433................3345435.44422222222222222222222222222543
+.5445433................3445535.45425545555555535555555555554553
+.5445433................3445435.35425534544444444454544554543453
+.4444443................3444435.45424434434445534443333333333544
+.4544443................3444544.45424444444433344444333444443553
+.3554443................3544534.55425544454455544455554455554553
+.3454343................3534534.55524434344355454334444434443443
+.3453543................3543535.35524545555545554544445544444543
+.4454543................3544535.34524444444443334344444444443543
+.3554433................3444534.44422222222222222222222222222533
+.3544533................3444534.54524554444355555555554445454545
+.4554533................3454535.35524555555554555544544555553553
+.3443533................3354534.33323543443433343433533343343333
+.4453433................3353534.33323333333333333333333333333333
+.4555543................3454554.55325555555555555555555555554355
+.4343433................3343544.55523544555555555455444443533555
+.3343433................3343433.55524453454544454444444445443555
+................................33333333333443433344444433433333
+................................33333434444444444444444333333333
+................................44444444444444444444444444444444
+................................44522222222222222222222222222444
+................................44424444444444444444444444444444
+................................44424444444444444444544444444544
+...23333333333333333333333333...44524444444444444444444444444444
+...24444444444444444444444443...44522222222222222222222222222444
+...24444444444444444444444443...54424444444444444444444444444444
+...24444444444444444444444443...44424444444444444444444444444544
+...24444444444444444444444443...44424544444444444444444444444544
+...24444444444444444444444443...54424444444444444444444444444544
+...24444444444444444444444443...44424444444444444444444444444544
+...24444444444444444444444443...54425454444444444444444444444444
+...24444444444444444444444443...44424444444444444444444444444544
+...24444444444444444444444443...44422222222222222222222222222544
+...24444444444444444444444443...45425545444444444444444444444444
+...24444444444444444444444443...44424444444444444444444444444444
+...24444444444444444444444443...44424444444444444444444444444444
+...24444444444444444444444443...44424444444444444444444444444444
+...24444444444444444444444443...54425544444444444444444444444444
+...24444444444444444444444443...44424444444444444444444444444444
+...24444444444444444444444443...44424444444444444444444444444544
+...24444444444444444444444443...44524444444444444444444444444444
+...24444444444444444444444443...44422222222222222222222222222444
+...24444444444444444444444443...44524444444444444444444444454444
+...24444444444444444444444443...44524444444444444444444445544444
+...24444444444444444444444443...44424444444444444444444444444444
+...24444444444444444444444443...44422222222222222222222222222444
+...24444444444444444444444443...44444445444444544554555555455555
+...23333333333333333333333333...44444444444444444444444444444444
+...22222222222222222222222222...44444444444444444444444444444444

@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/treetrunk/fruit/cypress
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Cypress fruit-tree trunk atlas (block/wood/treetrunk/fruit/cypress, not a repeating tile): an unwrapped trunk where the top left 18 by 17 texels (x 1 to 18, rows 1 to 17) is the orange sawn end grain, framed by a one-texel dark brown bark edge (row 0, column 0, column 19, rows 18 to 19), and everything else (the rest of the left column strip and the whole right strip, x 20 to 31) is dark brown-grey bark of the side, drawn as vertical streaks. Three entries: @wood.end-grain for the orange face; @wood.bark for the bark, rim and edge; @wood.bark-furrow for the few clear dark runs in the bark (a block at x 26 to 28, rows 3 to 7; x 29, rows 12 to 15; short runs at x 4 to 5 row 22, x 23 to 25 rows 23 to 24, and x 3 to 4 rows 29 to 31). The orange face has pale and dark blotches and no clear ring lines; they are kept as luminance relief, not authored as rings. tile = clamp: it does not repeat. Relief: the orange face from its luminance within 3 to 5 (init --height luma --band 3-5 --clamp), the bark and frame from the art's fine detail (init --height detail --clamp: luminance minus its local mean, because the bark is so dark that raw luminance gives it no relief at all), furrows at 2; normal_strength 0.5. No flatten, no lift; the saturated orange is the painted colour.
+
+[legend]
+a = @wood.bark-furrow   # the dark runs in the bark
+b = @wood.bark          # bark strip and the frame round the end
+w = @wood.end-grain    # the orange sawn end
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bwwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bwwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bwwwwwwwwwwwwwwwwwwbbbbbbbaaabbb
+bwwwwwwwwwwwwwwwwwwbbbbbbbaaabbb
+bwwwwwwwwwwwwwwwwwwbbbbbbbaaabbb
+bwwwwwwwwwwwwwwwwwwbbbbbbbaaabbb
+bwwwwwwwwwwwwwwwwwwbbbbbbbaaabbb
+bwwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bwwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bwwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bwwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bwwwwwwwwwwwwwwwwwwbbbbbbbbbbabb
+bwwwwwwwwwwwwwwwwwwbbbbbbbbbbabb
+bwwwwwwwwwwwwwwwwwwbbbbbbbbbbabb
+bwwwwwwwwwwwwwwwwwwbbbbbbbbbbabb
+bwwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bwwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbaabbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbaaabbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbaabbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbaabbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbaabbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbaabbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+33333333333333333333454444444444
+33443333443344443333454435454444
+34444345455444444433454445453554
+34455435444554444533444445222544
+34455434444445533433344455222444
+34444454554454444543344445222443
+34444554445544455443344454222545
+34544444454544555443344454222544
+34445544555444555443445444444444
+34444545445444444433345444444454
+34544545545445544433445444454535
+34544545455445544444444443544544
+34543554455455544333344445444233
+34433455444555554433344444444234
+33445444444554444443345443544234
+34345554444554444443445444544233
+33554554443454444543445444444545
+33544444443354344433445444444444
+33445433333355435433444444544444
+33333333333333333333444443544455
+34444444445444445443444454444434
+44544444454454445443444454444444
+34442254445444444443454444444445
+44444444444444444444454222444444
+34545444444445554443455422544444
+34454444444534445543455343544444
+34454444444444444444455444544444
+34444444444444445443445444544444
+34544454444444445443445444544444
+34522444454544445443444444445454
+34522454454544455443554444445444
+34522444444534444443444555344444

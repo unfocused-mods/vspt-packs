@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/roofing/material/material1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest sod roof, the layer under the turf (block/soil/roofing/material/material1 of 3; the slanted sod roof patch maps it to the underside faces and the base boxes, texture key "material"; vanilla's sod roof uses very aged planks there). What the art is: weathered grey-brown timber boards standing vertically, five thin dark joints at columns 6, 12, 17, 21 and 26 (each one texel wide and unbroken from top to bottom) dividing the face into boards 3 to 6 texels wide, each board streaked with fine light and dark grain runs. It is NOT earth and straw: there are no stalks, no crumb and no earth colour anywhere, only grey wood grain, so I read it as boards (the brief expected packed earth and straw; the picture and the vanilla mapping say planks, and I say so in the report). LEGEND: b = @wood.raw (r0.80), the board faces, weathered unplaned boards, one finish for every board texel so the light and dark streaks and the dark stains (the 3x3 dark smudge at columns 13-15 rows 16-18, a smaller one at columns 28-30 rows 8-10) stay painted colour on one wood; g = @wood.plank-gap (r0.90), the joints, recessed. Not @wood.plank: nothing here is planed, it is the grey, rough, aged board of the roof frame. RELIEF: init --height detail (even tiers of the local contrast, so the painted light and dark streaks become grain steps, not slopes), board texels clamped to 3 to 5, the five joint columns set to 2 by hand, normal_strength 0.5 as other plank sheets; tile = wrap (roof underside boards repeat). No flatten, no lift. The three material tiles share the joint layout (columns 6, 12, 17, 21, 26) and differ in their grain, stains and light streaks; none is pixel-identical to another (correlation 0.7 to 0.9).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+b = @wood.raw        # weathered grey board faces, grain streaks and stains painted colour only
+g = @wood.plank-gap  # the dark joint between two boards, recessed
+
+[surface]
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+bbbbbbgbbbbbgbbbbgbbbgbbbbgbbbbb
+
+[height]
+34545424545424554245425444245444
+35445424544424444245325544244444
+34445424545424445245325454245454
+35435424554425444245324444245443
+35435424545425455255424445245443
+45335424543424454255424444245544
+35445424544424444245424544245444
+35445424545425444245424544244334
+45455424445425444255424444244444
+34345424544424444245424445244444
+34445324535424444245425445245444
+35445424545424444245424445255344
+35445424545324445245424445245444
+34345424445425445245324445245444
+34345424545324435245425445245444
+34345424545424345245425434235444
+34445424545424335245425444235444
+34545424555425335245425445244444
+44435423544325335245425445235444
+34434423545324535245425445234544
+45435423545424544245424545235444
+45534424545424555245424435235444
+35534423545324454245425435235544
+45534524545424455245425435235534
+44535423545324345245425445235444
+34444523545424444245325445235444
+34444424545424455245325444245344
+44445424545424454245424445244444
+44435424535424454245425445245344
+44445424545425453245425445245444
+34535424435424454255425445245444
+44544424545424344254425435245444

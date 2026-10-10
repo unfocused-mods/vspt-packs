@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/bauxite/sides/16
+domain = game
+contract = 1.1
+size = 32x32
+rock = bauxite
+tile = wrap
+normal_strength = 0.85
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's bauxite rock, side tile 16 of 16 (block/stone/rock/conquest/bauxite/sides/N, a connected-texture set, each tile its own painting; legend and strength as sides/1). Dark brown upper left shading to pale tan at the upper right, with a diagonal pale streak, and a plain mottled lower half. Pits and cracks: the diagonal crack from (12,2) down to (9,7), the pocket at the right edge (28-30,7-10), (2,22) and the pair (9-10,30). Bauxite takes the laterite finish through rock = bauxite: @rock.body (r0.90) for the groundmass, @rock.top for the lighter raised grain, and @stone.crevice at height 2 for the 20 texels of compact near-black pit or short crack the art draws (marked by eye in the surface grid). Broad dark weathering bands and stains are a darker tone of the same rock, so they stay @rock.body. Relief from the art's local detail (init --surface height --height detail), pits lowered by hand, normal_strength 0.85 as the rock-kinds table. No flatten: the painted light and dark are kept (contract 1.14).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @rock.body    # groundmass in the shadow of the grain
+b = @rock.body    # groundmass: the face
+c = @rock.top     # raised, lighter grain, a little worn
+x = @stone.crevice   # drawn pits and short cracks
+
+[surface]
+abbaaaccbbbbabbaaaccbccbccccbaac
+bbbbabbbccbabbbbaacbaaabbabacaab
+cbbbbbbbcbbbxxbbabcaaaccbaabccbb
+cbbbbbbbbbbbxcbaaccaccccbbcbaaaa
+bccbbbbbxxbbbbbbacbcacbcacbbbcbb
+bbbababbbbxxcbcbbaaaccbbbbaacbbb
+bbabcbccbbxbccbbbbabbcabacabbbba
+bbbccccbbxbcbbbbabcccbabaabbbbxb
+bbaaabbbbbbbbcbbaabcbbbaabcbxbxb
+bbabbbbbbbcbbbbbabccaaacbbcbxxxa
+cbbcbbbbbbbbcbcbbcccbaacbccbxxbc
+cccbbbbbbbabbbbbbbbbabbaaabbbbbb
+cccbabbbbccbbbbbaabbbcbbbbbbbbab
+cbaaabbbcbcbbbbbbabaabbbccbabbaa
+cccbbbbbbbabbbbbccbaccbcccbabcba
+bccbbbbbbbbbbbaabcabcccbabbbbbab
+bcaabbbcbccabbaacbaccbbcaabbaaab
+ccbbabbbbbcbbbaccaabccbcbbcababb
+ccbabbcbbcbabaaccabcccbbbbbbbcbb
+bbbabbbabbbbcaacaabaccbaabbbbbbb
+bbbbbbaabaaccabbaccacbaabbacbccc
+bbbbcbcbcaabbababbaacbaabbbabbbb
+abxabccccaacababcbacccbbbcccacba
+bbbbbbbccaccacbbcbbccabaaababbcb
+bbbbbcabbccaacbcbbaccaabaaacbbbb
+bbbaaaaabbbaaabcaacbaaccbccbccab
+bcbccaaaabaabaacbabbbbccabbbbbaa
+bccccabbbcaacbcccbbbbacbaaaacbbb
+ababaaccccabcacccaaacaccbbbccccb
+aaababcbbbaccccbaaabcabbbbaccbca
+ccccaaccaxxacbbaabbcaaaaaaaccbba
+cbcbacccaacbcccbacbbcbbaaabccbbb
+
+[height]
+34433355444434433355455455554335
+44443444554344443354333443435334
+54444444544422443453335543345544
+54444444444425433553555544543333
+45544444224444443545354535444544
+44434344442254544333554444335444
+44345455442455444434453435344443
+44455554424544443455543433444424
+44333444444445443345444334542424
+44344444445444443455333544542223
+54454444444454544555433545542245
+55544444443444444444344333444444
+55543444455444443344454444444434
+54333444545444444343344455434433
+55544444443444445543554555434543
+45544444444444334534555434444434
+45334445455344335435544533443334
+55443444445444355334554544534344
+55434454454343355345554444444544
+44434443444453353343554334444444
+44444433433553443553543344354555
+44445454533443434433543344434444
+34234555533534345435554445553543
+44444445535535445445534333434454
+44444534455335454435533433354444
+44433333444333453354335545545534
+45455333343343354344445534444433
+45555344453354555444435433335444
+34343355553453555333535544455554
+33343454443555543334534444355453
+55553355322354433445333333355443
+54543555335455543544544333455444

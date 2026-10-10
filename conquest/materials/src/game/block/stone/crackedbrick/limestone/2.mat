@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/crackedbrick/limestone/2
+domain = game
+contract = 1.1
+size = 32x32
+rock = limestone
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest cracked stone brick limestone, tile 2 of 3 (the 3 numbered tiles are the whole block). WHAT IT IS: despite the folder name it is not fired clay: it is dressed limestone ashlar, big pale stones in two courses with wide dark recessed joints and thin dark cracks drawn across the stones (the crack lines are the most prominent thing in these three tiles), the same masonry as aged brick limestone (done, rock = limestone, @stone.crevice joints, strength 0.5) without the moss. LEGEND: rock = limestone; s = @rock.body for the stones out to their painted outline, including the shaded rims beside a joint, dark flecks and stains and the lit patches; j = @stone.crevice for the dark painted joint channel (channel only, continuous, recessed at height 2); c = @stone.crevice at height 3 for a drawn crack across a stone, one step shallower than the joints, only where a thin dark line is drawn (a dark patch is stone). No @stone.mortar: nothing pale is painted between the stones (case 2 of the family rule, as the andesite and sandstone cracked brick); no moss, no green. RELIEF: init --height detail (3-5) for the grain of the stones, joints at 2, cracks at 3, every stone texel beside a joint or crack (eight neighbours, across the tile seam) held at 4. STRENGTH 0.5, as aged brick limestone and the other cracked brick sheets (limestone's rock-kinds.tbl 0.7 is for the rough fieldstone face; dressed ashlar is finer and the joints still read at 0.5). The painted light and dark stay in the colour (f0): no lift, no flatten. HOW THE GRID WAS MADE: read by eye on 18x enlargements (the art, a brightened copy and a map of how much darker each texel is than its 5x5 surroundings, as a guide to where thin dark lines lie), with a table of each texel's luminance against the stone median (10 = typical stone, 0 = black) to settle individual texels; joints and cracks were written down as row and column runs and single texels and laid back over the art as boxed outlines to check against the painted lines; no rectangles from a grid and no threshold readout kept as the grid. The joints are dark 2-3 texel bands (the channel is the darkest two rows, 0 to 0.3 of the median; a shaded row each side of it stays stone), so they are two texels wide here, wider than the one-texel channels of the sandstone and andesite tiles. IDENTICAL-ART CHECK: the three tiles are all different from one another and from the other cracked brick blocks, the stone brick limestone and the aged brick limestone tiles (best wrap-around shifted luminance correlation 0.53, a shared composition and not a copy: the stipple and the cracks differ texel by texel), so every reading is from this tile's own art and nothing is carried over. THIS TILE (block/stone/crackedbrick/limestone/2): two courses, a top course (rows 0-13) with a vertical at columns 7-8 and a right-hand stone with a pale triangle at columns 22-28, and a lower course (rows 16-29) of a left stone, a middle stone and a right stone. Joints (j): the horizontal band at rows 14-15 and the closing band at rows 30-31; the vertical at columns 7-8 (rows 0-13, with column 6 at rows 9-13 where the art goes black three wide); the left-edge vertical at column 0 (rows 12-29); in the lower course the vertical at column 21 (rows 16-29), the short horizontal at row 21 (columns 0-9) and the vertical at columns 8-9 (rows 16-25) with it, and the extra dark row 16 at columns 21-31. Cracks (c, 28 texels): a diagonal from (15,3) down-left to (12,8); the long crack of the right stone from (17,7) to (21,9), then down column 20 and curving to (18,13) into the band; a diagonal in the lower left stone from (10,24) down to (15,29); a short stroke at (15,16), (14,17), (14,18) below the band. Unsure: the dark texels at (0,7), (1,6), (2,5), the dark patch at (19-20,25-29) beside the column 21 joint, and the pale triangle's dark upper edge at (22-26,4-9) are read as stains and shade.
+
+[legend]
+s = @rock.body       # dressed limestone ashlar faces (rock = limestone), out to the painted outline including the shaded rim and underside beside a joint
+j = @stone.crevice    # the dark painted joint channel with no pale pointing beside it (channel only, continuous, recessed at height 2)
+c = @stone.crevice    # a crack drawn across a stone (dark line only), one step shallower than the joints, height 3
+
+[surface]
+sssssssjjsssssssssssssssssssssss
+sssssssjjsssssssssssssssssssssss
+sssssssjjsssssssssssssssssssssss
+sssssssjjsssssscssssssssssssssss
+sssssssjjsssssscssssssssssssssss
+sssssssjjsssssscssssssssssssssss
+sssssssjjssssscsssssssssssssssss
+sssssssjjsssscsssccsssssssssssss
+sssssssjjssscssssssccsssssssssss
+ssssssjjjsssssssssssccssssssssss
+ssssssjjjsssssssssssccssssssssss
+ssssssjjjssssssssssccsssssssssss
+jsssssjjjssssssssscsssssssssssss
+jsssssjjjssssssssscsssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jsssssssjsssssscsssssjjjjjjjjjjj
+jsssssssjjsssscssssssjssssssssss
+jsssssssjjsssscssssssjssssssssss
+jsssssssjjsssssssssssjssssssssss
+jsssssssjjsssssssssssjssssssssss
+jjjjjjjjjjsssssssssssjssssssssss
+jsssssssjjsssssssssssjssssssssss
+jssssssssjsssssssssssjssssssssss
+jssssssssjcssssssssssjssssssssss
+jssssssssjcssssssssssjssssssssss
+jssssssssssccssssssssjssssssssss
+jsssssssssssscsssssssjssssssssss
+jssssssssssssscssssssjssssssssss
+jsssssssssssssscsssssjssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+
+[height]
+44444442244444444444444444444444
+35453442244354344454544454534454
+44455542245555444555444455554555
+45544542244555434445445444454444
+55433442245555434555445433345433
+55333442245534434444444434434444
+53544442245444344444444354444455
+35445542245443444334443354544444
+54445442245434454443344555333354
+44345422245444534544334433344443
+44555422245554334444334354444354
+44344422245434344443344343543444
+24444422245344545434444445445554
+24444422244444444434444444444444
+22222222222222222222222222222222
+22222222222222222222222222222222
+24444444244444434444422222222222
+24455554224554344445424444444444
+24454444224444344355424544444554
+24544444224444443545424344434554
+24444444224554345435424444454434
+22222222224553554555424544444444
+24444444224544554435424544444554
+24544454424434344534424545444444
+24444434423443454445424553334544
+24544453423444444444424443444454
+24445455444334434354424544444444
+24443454454443444554424544444454
+24444445545544344444424555544454
+24444444444444434444424444444444
+22222222222222222222222222222222
+22222222222222222222222222222222

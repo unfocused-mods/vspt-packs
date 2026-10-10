@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/bark/vertical/oak3
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = The vertical tile for logs on end is the horizontal tile oak-h3 rotated 90 degrees clockwise, verified texel for texel on the PNG pixels (vertical/oak3.png == rot90cw(oak-h3.png)); so the surface and height grids are those of oak-h3 rotated the same way and the legend is unchanged. The text that follows describes oak-h3 in its own orientation (its horizontal furrows run vertically here). Oak bark, horizontal grain, fourth tile: the same dark plated bark and pale ridge-tops as oak-h, oak-h1 and oak-h2, with a large sawn-off branch stub, the big pale round disc low in the tile, where bare wood shows through the bark. Three entries, matching the other oak bark tiles and adding the one the stub needs: @wood.bark for plates and ridges, @wood.bark-furrow for the deep horizontal cracks (drawn as runs of the darkest texels; single dark texels stay bark), @wood.end-grain for the stub's cut face, which is a different substance (bare wood) with its own visible outline. Relief drafted from the art's luminance (init --height luma, dark is the furrow here), lifted one step so the furrow cores sit at 1 and stay distinct inside the broad dark zones, lone bright texels trimmed to one step above their neighbours; the stub is a flat-topped plateau 5 to 6 with its painted light as small steps, standing proud of the bark around it, and the cracks beside it were brought up to 2 so its wall is not steeper than 60 degrees. normal_strength 0.9 as in the other oak bark; no flatten, no lift. The bottom and top rows are one dark band across the wrap, so the cracks continue over the seam.
+
+[legend]
+a = @wood.bark-furrow   # deep furrows between bark plates
+b = @wood.bark          # bark plates and ridges
+w = @wood.end-grain     # sawn branch stub: the large pale round cut face of bare wood
+
+[surface]
+bbabbbbbbbbbbbbbbbbbbbbbbbabbbab
+bbabbbbbbbbbbbbbbbbabbbbbbabbbab
+abbbbbbbbbbbbbbbbbbabbbbbaabbbab
+aabbbbbbabbbbbbbbbbbbbabbbbbbbbb
+babbbbbbabbbbbbbbbbbbbabbbbbbbba
+babbbbbbabbbbbbbbbbbbbabbbbbbbba
+abbbabbbbbbbbbbbbbbbbbabbbabbbba
+abbbabbbbbbbbbbbbbbbbbaabbabbbbb
+babbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+aabbbbbwwwwwwwbbbbbbbbbbabbbbbbb
+abbbbbwwwwwwwwwbbbbbbbbbabbbbbbb
+bbbbbbwwwwwwwwwwbbbbbbbbbbbbbbba
+abbbbbwwwwwwwwwwwbbabbbbbbbbbaba
+aabbbbwwwwwwwwwwwaaabbbbbbbbbabb
+babbbwwwwwwwwwwwwaaabbbbbbbbbabb
+abbabwwwwwwwwwwwwaaabbabbbbbbbab
+abbaawwwwwwwwwwwwbaabbabbbbbbbab
+bbbbabwwwwwwwwwwwbbbbbbbbbbbbbbb
+bbbaabwwwwwwwwwwbbbbbbbbbbbbbbbb
+bbbbbbwwwwwwwwwwbbbbbbbbbbbbbbbb
+bbbbabbwwwwwwwwbbaabbbbbabbbabbb
+abbbabbbbwwwwwbabbabbbbbabbbabbb
+aabbbbbbbbbbwbaabbabbbbbaabbabbb
+aabbbbbbaabbbaaabbabbbbbaaababbb
+aabbbbbbaabbbbbbbaabbbbbbaababbb
+aabbabbbaabbbbbbbbabbbbbbaabbabb
+abbbabbbbbbbbbbbbbabbbbbbaabbabb
+abbbabbbbbbbbbbbbbabbbbbbabbbbbb
+abbbbbbbbbbbbbbbbbabbbbbbbbbbbbb
+abbbbbbbbbabbbbbbbabbbbbbbbbbbbb
+aaabbbbbbbabbbbbbbaabbbbbbbbbbab
+baabbbbbbbabbbbbbbbabbbbaaabbbab
+
+[height]
+34143434433445456533454443144314
+44143445333554455541354543144313
+14333454434655465551554751134413
+11433644144344444543541653434333
+31444543144534334533441454343341
+31443434133443445453541444444441
+13341544344444444544541344154341
+13341443444544454445541144145443
+31343544434444344545443334344333
+11444445555555434445644413334443
+13444455556555544345554414334333
+33444455555555555333475447643341
+13334455556656566331465354453141
+11434455566555566211454354444144
+31434555565565566211453544434133
+13413556565566556211351454534313
+14411555556656556311551465444413
+34431455555555666343333656434433
+43311355556556565544334444434433
+33343355655566554444333444443433
+33341335556566644114333414441433
+13341343455665423313434413441433
+11333434334454113314336311431433
+11333334113341114313546311141333
+11333334113333344113646441141344
+11331433113343444413445441143144
+13331333444444335414454641143143
+13431433343354455413435531444333
+14433343334364355413444533454334
+13333443331455446414556633443334
+11133544331355346511565534344314
+41133444431345444431454311153314

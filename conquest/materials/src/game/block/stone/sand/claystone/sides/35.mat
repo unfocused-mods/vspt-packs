@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/claystone/sides/35
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed claystone, side tile 35 of 64 (block/stone/sand/claystone/sides/N; a connected-texture set, each tile its own painting); part 2 of 3 (tiles 3, 4 and 30 to 49). Legend, strength and header match sides/1 (part 1, which sets them; see its notes for the reasons): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no rock key); p = @soil.pebble only for a pale or grey grain the art draws as a distinct small stone, each texel its own small bump, height 5, the palest (luminance 150 or more of 255) 6, and the sand touching a stone (all eight neighbours, wrapping at the tile edge) held at 4 so the stone stands out of a flat collar. @soil.sand-packed is not used (nothing is drawn as packed or crusted sand; the streaks are lie of grain) and @rock.fleck is not used (loose grains, not crystal faces). normal_strength 0.5, tile wrap, as sides/1. WHAT THIS TILE SHOWS: one stone group low right (rows 22 to 25, columns 24 to 26: grey, neutral near-white and pale pink-grey texels) and two single pale warm grains (r6 c20, r8 c17). HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5), edited only at the stones and the sand touching them; the surface grid was written by hand as all s with the stone texels p. The stones were chosen with part 1's reading: the same drawing as andesite's, basalt's, bauxite's and chalk's sand tile 35 recoloured, so each sibling's p texels were compared with claystone's pixels and each checked against claystone's own art: a texel is p where at least three of the four siblings read it as a stone, or two do and claystone's pixel is grey (chroma under about a third of luminance, against sand's two fifths) or pale (luminance about 135 or more against a tile mean of about 98), or it is a dull grey texel attached to a stone the siblings read; a lone pale or grey speck no sibling reads stays s. No threshold readout is kept as a grid. STONES (7 texels, each read from claystone's own pixels; row, column, colour, luminance of 255, relief height): (r6 c20) aa8b6f lum 144 height 5; (r8 c17) a78d74 lum 145 height 5; (r22 c24) 988480 lum 136 height 5; (r23 c24) b5b5b5 lum 181 height 6; (r24 c25) a08377 lum 136 height 5; (r25 c25) a78d74 lum 145 height 5; (r25 c26) b2a194 lum 164 height 6. LEFT AS SAND although a sibling reads them as stone (ordinary bright warm grains in claystone, or too dull to be pale, or a lone speck): (r15 c29) 98745e lum 122, read by chalk; (r15 c30) 9f7a61 lum 128, read by chalk; (r22 c23) 98745e lum 122, read by chalk; (r27 c21) a17c61 lum 130, read by chalk; (r28 c21) 9f775c lum 126, read by chalk; (r29 c13) 9f775c lum 126, read by chalk; (r29 c14) 98745e lum 122, read by chalk. Dark single texels are dark grains of the same sand, a colour and not a finish, so they stay s at the detail draft's height. CHECKED: this tile is not pixel-identical to any other claystone tile, nor a shifted crop of one (whole-tile and shifted overlaps of 64 texels or more compared against all 63 others).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose claystone sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssspsssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssspssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssspssssss
+sssssssssssssssssssssssssppsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+55444444343434455335434445444443
+53434345434343553545454445534444
+44445445345555533355334544434444
+54545354444445443354533444554444
+43544443534533544543444443445333
+44444454435544444444444543434444
+44443445534533544434543444544354
+34344444534444544444443435543444
+45543444355434434543553535443544
+53545443455434434443433445443543
+35445454444355455333355544435434
+44443344443445334454553344445553
+45334355334454443445433355434343
+45444455334444344544445355433445
+55443444444444444444443554333453
+55434535544434554344334434434553
+45333544535434554345454344345534
+44544435344454433344444334554444
+43455443533455344445544544453435
+43444454445434545445434435434534
+44443543444434344444434433444543
+34445543454544445443453444335554
+54545434355555543434443454335453
+54545444444343334443343464433434
+44433344445335453544445445444544
+44343454444454435553445445644434
+55444345455533555444444444443344
+44454335454434435533553433343445
+53355554334454534334553344454443
+43444444433445553444544344444345
+33354344453555444545543554443445
+33554433554353343445533555434554

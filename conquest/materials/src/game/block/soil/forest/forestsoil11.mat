@@ -1,0 +1,92 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/forest/forestsoil11
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest forest-floor soil, tile 1 of 8 (variant 1, ground cover pairs 11 and 12): dark humus soil with pale stone chips and a small green seedling. Soil is dark forest-floor earth (@soil.damp with the roughness raised to r0.92 to 0.84 by relief: pore floors roughest, crumb tops and crowns slightly smoother). Relief is the art's own luminance (init --height luma --surface height, tiers 2 to 6), single-texel outliers pulled to within one step, normal_strength 0.9 as the soil reference. Features cut out by hand from what is drawn, each with its own structure:  the pale stones (@soil.pebble r0.70, held at height 5 or more so each is a plateau), the seedling's leaves (@plant.turf, opaque, one step proud of the soil) and a little moss beside the lower stones (@plant.moss). No flatten, no lift (contract 1.14); the painted light and dark stay. Tiles by wrap.
+
+[legend]
+a = @soil.damp r0.92   # forest soil: pore and crack floor between crumbs
+b = @soil.damp r0.90   # low crumb
+c = @soil.damp r0.88   # crumb flank, the body of the forest soil
+d = @soil.damp r0.86   # raised crumb top
+e = @soil.damp r0.84   # crumb crown, the highest
+p = @soil.pebble       # pale grey-cream stone sitting in the soil
+g = @plant.turf        # green seedling leaves, opaque
+m = @plant.moss        # moss between the stones
+
+[surface]
+baabbbbccbbbbbcabacbbaabbcbcbbba
+aaadabbdbcabcbcdbabccacbbabcecaa
+aaaccbbccbaebbabbabcbbabbaadbcaa
+abbbbbbaccbcbaabccabaaababbbcbac
+bbbbdbbbabbcbbbbccaabdaabbccbaab
+ccbbbdbaabcbbaabaaababdappbbaaad
+bbcbbeabbbbbbaaaaaababbacppcbcab
+bccdbcbbbbaaaaabbbaabbabccpbbcab
+acabcaaaebacaaadbcbabcaabaaacbab
+baaaabbacbcbcaaaabbabcaaaaacddab
+aaabacbacccdaabaaaaaabbabbaabbac
+aaaabaabbcccedababbabaaaaabcbbbd
+ababppbabbbbeadbabbcbabbbbbbbbcc
+abbbppbpcababccabbccbaccdcbabbbc
+bbcbccbpcabbabaccabcbbbbcbacbbbb
+aabbbbabaaaabbbbbcabaaabaaabcabb
+aaabbbbbbaabbbcbbbaabbbbaaabbcba
+aabaccbbaaaaabccdbgbcggbbcbbccab
+bbbaabbbaaaaabdbbcgggggbbbaaccba
+bbbpppbbbcbaaccacbgggaaabacdbbba
+bcbppppbbbbabbcabbgggbaaaaabbcbc
+bbbbbbdabbabbaaaaagggbaabaaaeabb
+baaabdbaabbbbaababababbbbacabbcc
+baabbaaabaaabcpbbbababbbbcpaabcb
+aabaaaabcbabcppbbacbmmmppppbabca
+aaaaaaaacbaaapppbaaammcppppdaaaa
+aababdcbaaaaabppbbmbaaaabppbaaaa
+aabbbbbaaabaabcbpbbabbccbbbbbaaa
+aaabbbacccbababdcbabadbbbbbcccaa
+aabaabbaacbbbbaaaabbaababbdcdbab
+aababaabbdcbbbaabababbaabbdddbad
+aaaababbddbcbaabbbbbbbabbabccaac
+
+[height]
+32233334433333423243322334343332
+22252335342343453234424332345422
+22244334432533233234332332253422
+23333332443432234423222323334324
+33334333233433334422342233443223
+44333532234332232223234266332225
+33433623333332222223233246543423
+34453433332222233322332344633423
+24234222532422243432342232224323
+32222332434342222332342222245523
+22232432444522322222233233223324
+22223223344465232332322222343335
+23236632333363532334323333333344
+23336535423234423344324454323334
+33434435423323244234333343243333
+22333323222233333423222322234233
+22233333322333433322333322233432
+22324433222223445353464334334423
+33322333222223533466444333224432
+33355633343224424344422232453332
+34356653333233423365432222233434
+33333352332332222244432232224233
+32223432233332232323233332423344
+32233222322234533323233334622343
+22322223432345633243456556532342
+22222222432226653222444566652222
+22323543222223653343222236632222
+22333332223223435332334433333222
+22233324443232354323243333344422
+22322332243333222233223233545323
+22323223354333223232332233555325
+22223233553432233333332332344224

@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/agedbrick/andesite/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = andesite
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+
+status = done
+notes = Conquest aged brick andesite, tile 1 of 16 plus andesite1 (this sheet sets the legend, the strength and the reasons for the whole aged-brick family: this block, and the fourteen sibling rocks that follow it). WHAT IT IS: despite the folder name it is not fired clay. Enlarged, it is aged stone ashlar: dressed andesite blocks laid in courses, with dark recessed joints between them and moss growing in and along the joints. The blocks are stippled texel by texel between two or three tones like the dressed andesite in polishedrock-old/cobbled, with no honed sheen, no lighter pointing and no mortar; the only second thing the art draws is green growth. Here: a top course (rows 1-8) cut by vertical joints at columns 4 and 25, a joint band at rows 9-10 filled with moss along columns 1-24 and again at 27-29, a course (rows 11-21) with a vertical joint at columns 17-19 that is dark at rows 11-15 and a bright green moss channel at rows 16-21, the joint band at rows 22-23, and a bottom course (rows 24-31) cut at column 5 and at column 22, with moss lying against the joint at columns 18-21 and along the foot. The top joint at row 0 and the seam at rows 31/0 repeat, so the tile joins its copy. FINISH AND LEGEND: stones are s = @rock.body (rock = andesite), the finish the andesite cobblestone and drystone stones take, running to the painted outline of each block and including the shaded rim beside a joint (rim texels, dark flecks and the dark stain at rows 11-14, columns 22-26 stay stone). Joints are j = @stone.crevice, the shaded dust-filled recess, traced channel by channel (one to three texels thick, continuous, jogging where the painting jogs; a lit fleck inside a channel is still channel); no rectangles from a grid and no threshold readout, each joint and each moss patch read by eye on the enlargement. Moss is @plant.moss only where green growth is drawn: m where it lies on a block face against a joint (rows 7-8 above the band, rows 24-31 at columns 18-24), n where it fills the joint channel itself (rows 9-10, the channel at columns 17-20, rows 22-24). m and n are the same finish; n only exists so the height grid can sit moss in a channel at 3, one step above the bare joint at 2, and moss on a face one step above the stone's own grain. RELIEF: blocks flat with a fine grain from init --height detail (3-5, the stone texel beside a joint held at 4 so no block gets a lip), joints at 2. STRENGTH 0.5: lower than the 0.8 rock-kinds.tbl gives andesite (a rough fieldstone face, used by cobblestone and drystone) because ashlar faces are dressed flat and square so the grain is finer; the joints still read at 0.5, and polishedrock-old/cobbled/andesite uses the same. The painted light and dark stay in the colour (f0): no lift, no flatten. Identical-art check: tile 1 and the other 16 tiles of the block (andesite/2-16 and andesite1, a separate, paler painting) are all different art.
+
+[legend]
+s = @rock.body       # hewn andesite ashlar faces (rock = andesite)
+j = @stone.crevice   # the dark recessed joints between the blocks
+m = @plant.moss      # moss growing on the stone face beside a joint
+n = @plant.moss      # moss grown in the joint channel itself (same finish, one step above bare joint)
+
+[surface]
+jjjjjjjjjjjjjjjjjjjjjjjjjjssssss
+ssssjssssssssssssssssssssjssssss
+ssssjssssssssssssssssssssjssssss
+ssssjssssssssssssssssssssjssssss
+ssssjssssssssssssssssssssjssssss
+ssssjssssssssssssssssssssjssssss
+ssssjssssssssssssssssssssjssssss
+ssssjsssssmmmmmmmmsssmmmmjssssss
+ssssjssssmmmmmmmmmssmmmmmjssssss
+jnnnjjnnnnnnnnnnnnnnnnnnnjjjjjjj
+jjjjjjjnnnnnnnnnnjjjjjjjjjjnnnss
+sssssssssmmmmmmmmjjsssssssssssss
+sssssssssssmmmsssjjjssssssssssss
+sssssssssssssssssjjsssssssssssss
+sssssssssssssssssjjsssssssssssss
+ssssssssssssssssssjsssssssssssss
+ssssssssssssssssssnnssssssssssss
+ssssssssssssssssssnnssssssssssss
+ssssssssssssssssssnnnsssssssssss
+ssssssssssssssssssnnnsssssssssss
+ssssssssssssssssssnnnsssssssssss
+ssssssssssssssssssnnnsssssssssss
+jjjjnnjjjjjjjjjjjjnnjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjnnjjjjjjjjjjjj
+ssssnjjsssssssssssmmssjsssssssss
+ssssnjsssssssssssssmmmjsssssssss
+ssssnjsssssssssssssmmmjsssssssss
+ssssnjsssssssssssssmmmjsssssssss
+sssssjssssssssssssmmmmjsssssssss
+sssssjssssssssssssmmmmjsssssssss
+sssssjssssssssssssmmmmjmmsssssss
+sssssjssssssssssssmmmmjmmsssssss
+
+[height]
+22222222222222222222222222443344
+44442444444444444444444442445555
+34542454344443444454554542444455
+44542444443333333544344542454454
+44542444544454455533334442455453
+44542443554454455435334342434344
+45442455545433344345554542444455
+44542455455455555554555552445444
+44442444455555555544555552444444
+23332233333333333333333332222222
+22222223333333333222222222233344
+44444444455555555224444444444455
+45555455543555444222444444444333
+44444334344444434224544444434335
+43444444555443454224444444344535
+45454344434444455424444554555543
+45334445433443355433444555534433
+44445455444455445433434444343443
+55345433445434554433344433453554
+54444344454433345433345544544544
+55554455544555544433344445545554
+44444444444444444433344444444444
+22223322222222222233222222222222
+22222222222222222233222222222222
+44443224444444444455442444444444
+55443245544555544445552454544443
+43443244333333334445552454444444
+54443244454345544355552444434543
+55444245454443344455552444444453
+54444244434453554455552444444533
+54454244444554455555552554444555
+44444244444444444445542544443333

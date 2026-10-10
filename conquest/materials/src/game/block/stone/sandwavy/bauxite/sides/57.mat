@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/bauxite/sides/57
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed bauxite, side tile 57 of 64 (block/stone/sandwavy/bauxite/sides/N, a connected-texture set; part 3 of 3, matched to sides/1 in this folder, which holds the full reasons). WHAT THE ART IS: bauxite's recolour of andesite's wavy sand tile 57 (luminance correlation 0.986, no shift), and, like it, the plain bauxite sand tile 57 (correlation 0.92) darkened and streaked: dark rust-brown fine loose sand, mean linear reflectance 0.011, kept as painted (f0, no gain, no lift), with wind-blown light and dark grain streaks running up and to the right. Andesite's sandwavy sheet 57 is still only a draft, so there was no reading to carry and the ripples are read from this tile's own pixels. RIPPLES (rows, columns; each a polyline of hand-chosen corner points, 1 to 2 texels wide; lines that leave the right or top edge continue on the opposite side): crest lines run (31,14) to (17,28), (11,1) to (0,15), (7,17) to (3,23), (28,0) to (13,12), (31,26) to (26,0) wrapping the edge; dark trough lines run (25,9) to (9,30), (21,0) to (14,6), (7,0) to (5,2).  No crest is painted packed or crusted, a pale streak is a lit ripple crest. LEGEND (as sides/1): s = @soil.sand for the whole face, crest, flank and trough alike, one sand body (f0); p = @soil.pebble on (28,16), the pale grain (544637) plain bauxite sand 57 marks as pale (a69887). Three other texels of that colour, (1,13), (2,16) and (26,0), are ordinary grains in the plain set (87735c, 9e7f66), so they stay s. @soil.sand-packed is not used (no crest is drawn harder than the sand beside it), and neither is @rock.fleck or a rock key: loose grain in sand is not a rock crystal, and sand stays matte whatever it was ground from. RELIEF: normal_strength 0.5, as sides/1 and the plain sand blocks (the low end of the 0.5 to 0.7 sand range: single-texel grain turns to static above it, while two-step ripples carry themselves at 0.5). HOW THE HEIGHT GRID WAS MADE: init --clusters 4 --height detail gave the grain (tiers 3-4-5: a lighter grain a half texel up, a darker one down). I then looked at the tile's colour and at its luminance smoothed along the 45 degree streak direction (a viewing aid only, never kept) and wrote the crest and trough lines above by hand as lists of corner points, checking each on an overlay over the art; a small painter (my own, with the rules sides/1 used) applied them: crest texels (the line and the texel above it) one step up, to 5 or 6, trough texels one step down, to 2 or 3, everything between left as the draft's grain at 3-5; each of the 1 p texels is 6. The surface grid was written by hand (all s but the 1 p texels); the draft's colour clusters were discarded. Nothing was derived from a threshold.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and troughs alike
+p = @soil.pebble    # a pale grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssspsssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44433533554446554334534434545555
+45544534453566545455555454433454
+45333453433553445345544633345443
+44434555335543334343355534554444
+54454344566544344434555555344345
+33344346654345354355533443345544
+32553355544345444555445543434454
+35535655534454544534544543354534
+43466644544453454454433443545344
+43564334455543544444544544544435
+45643345544343454535544454445344
+46444355433335543444344444442444
+34344544334565443444355543434443
+44344453455554444444335433355444
+44544324546544455454444433444445
+45444334565454345445444435444543
+34333444553444444444343334356443
+55424356534554444444434454455443
+45244455444544544453344454565444
+43354654354544444335434555544445
+42354554454343443344444556333543
+23455633555444434443434663333443
+33455543444453344543446544333555
+35565354434435444544435355554455
+33554454533345444545555443544453
+56534335424445533433553434533455
+66334345335544443335634445533355
+63335444335543334466544454543553
+53334543445534346653444543456653
+44555343454344366633344443455434
+33455433544343566533534433565334
+33543444553335553333544544543344

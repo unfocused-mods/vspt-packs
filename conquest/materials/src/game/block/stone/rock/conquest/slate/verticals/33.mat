@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/slate/verticals/33
+domain = game
+contract = 1.1
+size = 32x32
+rock = slate
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest slate, vertical-run tile 33 of 36 (part 2 of 2 of the verticals set; each tile its own painting). LEGEND, STRENGTH AND HEADER MATCH verticals/1, which matches slate sides/1: rock = slate, normal_strength 0.5, tile = wrap, no flatten (contract 1.14). b = @rock.body (the slate, height 3 to 5 in the dense three-tier grain of init --height detail), e = @stone.foliated-edge at height 3 (a PARTING: a thin dark seam where the foliation has split open), x = @stone.crevice at height 2 (the black texels inside a seam and small black pits), c = @rock.top at height 5 (a pale slab bounded by seams; used only where the art draws one). @rock.fleck is not used (its slate role repeats b). This tile is a pale grey-brown slab face crossed by one main seam that runs from the top, through a knot in the middle, to the left edge. THE BROAD DARK MASSES ARE BODY: the dark pocket at the lower right (x 24-31 rows 24-29) and the dark stroke at the left edge (x 0-2 rows 19-21) are wider than three texels in both directions, so they are shade and not gaps: b at the draft's low tier, with only a one-texel line kept where the stroke meets the left edge. PARTINGS, traced: the main seam, from (11-12,2) down through (12,3-4), (13,5), (14,6-7), (15,9) and (18-19,10) into the knot at x 16-20 rows 10-15 (black at (17-18,11-12), (17-19,13), (17-20,14), (12-15,15)), then down and to the left through (9-14,16), (8-11,17), (4-8,18) and (3-4,19) to the left edge on row 20 (black at (10-11,16), (4-7,18), (0-2,20)); the second seam that falls from the top right, (27-28,0-3), (24-26,4-6), (21-25,6-8), (19-22,8-9) into the knot; the stub that leaves the knot down x 19-21 rows 16-22; the seam along the wrap on rows 31 and 0 (x 4-16 on row 0, black at (7-9,0); x 9-14 on row 31); the diagonal at the lower left from (7-8,23) down and to the left through (5-7,24), (4-5,25), (3-4,26) to (2-4,27). BODY: the pale ground, the lower-right pocket and the left-edge stroke, and single dark texels with no seam to join. NO c: no pale slab is bounded by seams on all sides. NO IDENTICAL OR OVERLAPPING TILE: no other slate side or vertical tile matches it whole or at a shift of six or more rows or columns. HOW THE GRIDS WERE MADE: init --height detail --surface height gave the draft heights, which are kept for every body texel. The surface was rewritten by hand: all b, then partings marked texel by texel along the painted dark seams. I started from a printed map of the darkest texels (luminance digits 0 and 1 of the inspect scale) as a reading aid, then deleted the isolated texels and the broad shade, and added by coordinate the half-tone texels that carry a seam across a gap, checking every choice on an overlay of the marks drawn over the upscaled art (a small coordinate-list editor applied the lists; it decides nothing). Heights of e and x were then set to 3 and 2. Painted sheen and shade are colour, not finish. A BROAD DARK AREA IS BODY, a crevice only a seam you can see as one.
+
+[legend]
+b = @rock.body    # the slate itself: fine, dense, foliated groundmass; height 3-5 grain from the art
+c = @rock.top     # raised lamina slab the art draws between two partings, a little worn smooth: height 5, flat topped
+e = @stone.foliated-edge   # a parting: the foliation split open, a thin dark seam, height 3
+x = @stone.crevice   # the deepest dark of a parting, and small black pits: height 2
+
+[surface]
+bbbbeeexxxebbeeeebbbbbbbbbbexexe
+bbbbbbeebbbbbbbebbbbbbbbbbbxebbb
+bbbbbbebbbbxebbbbbbbbbbbbbexebbb
+bbbbbbbbbbbbxbbbbbbbbbbbbbexbbbb
+bbbbbbbbbbbbxbbbbbbbbbbbbebebbbb
+bbbbbbbbbbbbbxbbbbbbbbbeeebbbbbb
+bbbbbbbbbbbbbbxbbbbbbexbeeebbbbb
+bbbbbbbbbbbbbbxbbbbbbeebxbbbbbbb
+bbbbbbbbbbbbbbbbbbbeebxebbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbebbbbbbbbbb
+bbbbbbbbbbbbbbbbbbxxebbbbbbbbbbb
+bbbbbbbbbbbbbbbbexxbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbexxbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbxxxbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbexxxxbbbbbbbbbbb
+bbbbbbbbbbbexxxxebxebbbbbbbbbbbb
+bbbbbbbbbexxeexeebbxbbbbbbbbbbbb
+bbbbbeebeexebbbbbbbxbbbbbbbbbbbb
+bbbbxxxxbebbbbbbbbbbbbbbbbbbbbbb
+bbbxxebbbbbbbbbbbbbbebbbbbbbbbbb
+xxxebbbbbbbbbbbbbbbbxbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbeebbbbbbbbbb
+bbbbbbbbbeebbbbbbbbbbxbbbbbbbbbb
+bbbbbbbxxbbbbbbbbbbbbbbbbbbbbbbb
+bbbbexxxbbbbbbbbbbbbbbebbbbbbbbb
+bbbexxebbbbbbbbbbbbbbbbebbbbbbbb
+bbbxxebbbbbbbbbbbbbbbbbebbbbbbbb
+bbeeebbbbbbbbbbbbbbbbbbbxbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbxbbbbbbb
+bbbbbbbbbbebeebbbbbbbbbebbbbbbbb
+bbbbbbbbbxebebbbbbbbbbxeebbbbbbb
+bbbbbbbbbxexebebbbbbbeebbbbbbbbb
+
+[height]
+44333332223543333444555555432323
+45555433444444534444444444423443
+54444434445235444434343355323434
+54534454435424545444445554324454
+45353345544424443444355543435554
+33444355545452445445445333435554
+33343355343444244455432433344544
+43445345545344235543433423444443
+44445545444455344553342354445545
+54535443444455535454434554555444
+55434444343444344422353544543333
+55334443345543443224455555444344
+44433444544444453224454554444444
+44544344545543455222444543434444
+33434545443545453222244434444444
+33445544544322223423444444444355
+34555544532233233552555544444544
+55444334332344444452444444444455
+54342222434544334444444444444445
+33322344435455554554344345544444
+22235455555545554445244434453454
+33445435554334543444334433334454
+45554444333333343335424554444455
+55444452234444444455543555555444
+43443222455444555445553444455433
+55532235534344444344554343443333
+55322344454555544443444344444433
+53333553455454435543435424444443
+44544544454434344533544424444444
+45533555443533454445554354443444
+55344434423434455434552334544554
+44445554523234335455433345444554

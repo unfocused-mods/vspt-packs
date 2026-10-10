@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/claystone/sides/47
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed claystone, side tile 47 of 64 (block/stone/sandwavy/claystone/sides/47; part 2 of 3 of the block, matching sides/1, which set the legend, the strength and the reasons). WHAT THE ART IS (tile 47): the same drawing as sandwavy/andesite/sides/47 (luminance correlation 0.997), basalt (0.998), bauxite (0.988) and chalk (0.996) of the same number, and a darker, higher-contrast variant of the flat sand/claystone tile 47 (0.91), painted in claystone's own clay-brown ramp (16 colours, mean luminance 60 of 255): fine loose sand with faint streaks of lighter and darker grain running up and to the right at about 45 degrees. STONES (p), 1 texel(s): 584946 (luminance 76 of 255, saturation 0.20 against 0.40 to 0.43 for the sand ramp, 1 texel(s) of that exact colour in the tile) at (24,22). In claystone's art these are colours that are not on its sand ramp (the ramp is warm clay-brown; these are greyer or paler), so each is a grain the art draws apart from the sand, read from claystone's own pixels as sides/1 reads them; the paler texels are the stone's lit face and a dull grey texel touching one is the stone's own darker half, and is p too. Height 6 where luminance is 115 or more of 255, else 5, flat tops, no collar, as sides/1. Left as sand although andesite sides/47 reads them as stones: (0,0) 785c4a lum 97, a colour of 12 texels of this tile (each is the ramp's own brightest lit-grain tone in claystone's palette, the same saturation as the rest of the ramp, where andesite's grey palette made them stand out). RIPPLES: andesite sides/47 was already done, so its crest and trough reading is carried and checked against claystone's own art: every one of andesite's crest and trough lines was laid over claystone's own pixels, smoothed along the 45 degree streak direction (a viewing aid only), and its mean over that band was measured against the smoothed tile's spread (a second aid, not kept as a grid): crest line (15,31) to (19,27) to (22,24) has no band of claystone's art under it within two texels either way, so it was not drawn; the rest were kept as they are. Light crest lines on this tile (x,y corner points, x then y, the opposite order to sides/1's row,column; a point past 0 or 31 wraps to the other edge): (24,31) to (27,27) to (30,22); (15,18) to (19,14) to (23,10) to (27,7); (0,6) to (4,2); (29,5) to (31,1). Dark ripple-foot lines: (7,16) to (10,11) to (14,8); (16,25) to (19,20) to (23,16); (21,8) to (24,3); (26,17) to (31,12). They are faint streaks of lie of grain, not painted packed crust. LEGEND as sides/1: s = @soil.sand over the whole face, crest, flank and foot alike (f0, no gain, painted light and dark kept as colour, no rock key); p = @soil.pebble only on the grains listed above; @soil.sand-packed and @rock.fleck are not used, for the reasons in sides/1. RELIEF: normal_strength 0.5 as sides/1 (the single-texel grain turns to static at 0.6 and above; the ripples, two steps high and several texels long, carry themselves at 0.5). HOW THE HEIGHT GRID WAS MADE: init --height detail gave the grain (tiers 3-4-5: a lighter grain half a texel up, a darker one half a texel down); the crest and foot lines above were then applied by a small painter that draws exactly those hand-listed segments, one texel wide, as sides/1 does: each crest texel is raised two steps (the texel's grain height plus 2, held to 5 or 6) and each foot texel lowered two (grain height minus 2, held to 2 or 3), everything between left as the grain; the stones are 6 or 5 as above. No lift and no threshold readout is kept as the grid; the lines were checked by eye on enlarged pixels and the grain is the draft's own. The surface grid is all s but the stones.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and feet alike
+p = @soil.pebble    # a grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+55335444455533555344335433355343
+54344543354533544454435533355335
+43336553355344344543444434443365
+43565553355335534533543324434465
+54655343455434443553543233545563
+35443334554534543455445234433634
+63353344433433434344332545534533
+54345454445445544335432434563445
+45445454555544254544423456554554
+43433543444442454544445464355433
+44453444433224444434445644444335
+43544544432454434444336334544345
+33544444324444435444464543544453
+34543444424345445455634544433424
+35543444244345443456344534454234
+55454544245434444463455334552344
+54454442345445545633554233424443
+43543343454444436443442443233545
+44444554444544554544424454544434
+44544454543355543434244545434434
+53554444444334454442444434434544
+33433334445435445423554545444454
+34433445435545434323544554334564
+45445453434444444235434354344654
+44445553454454345254434343455534
+34353434354454442545445443456334
+44354444434554343554354434555445
+43355344443544444344453344563444
+54345434433533554333353355535444
+34354445345433554354533455544544
+44444454345444434455344355454434
+45453354355354334344355464444345

@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/fruittree/olive/bark
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Olive trunk and branch bark, 32x32 opaque, tiling (tile = wrap). Read texel by texel on a magnified view: soft grey-pink bark in blotchy lumps two to five texels across, lighter at the bumps and darker between them, with a few dark creases that run roughly vertically (x 14-15 down the top, x 11-13 around y 9-14, x 27-30 on the right, x 3-7 on the left); it is a different drawing from breadfruit/bark (no vertical plates) but the same kind of bark, so it takes the family reading set by breadfruit (batch 307): two entries, @wood.bark (r0.90) for lumps and plates and @wood.bark-furrow (rougher, deeper) only for the drawn creases. Crease rule, as breadfruit: the darkest colour cluster of a five-cluster draft, kept only where two or more of its texels join (4-neighbour, across the tile edge too); single dark texels scattered between lumps are shadow and stay bark (134 furrow texels, 890 bark). Furrows sit at height 2; the rest keeps the init luminance draft clamped to 3-5 (dark is deep here because the painted dark really is the crease), so lumps are plateaus. No whole-texture painted shading, so no delight_columns and no round_columns: every side of a branch element samples this flat region. normal_strength 0.9 as the family bark. No flatten, no lift: the painted light and dark are kept (contract 1.14).
+
+[legend]
+a = @wood.bark-furrow   # the dark creases between bark lumps (joined dark texels)
+b = @wood.bark   # bark lumps and plates, as painted
+
+[surface]
+bbaabbbbbbbbbbaabbbbbbbbbbbbaaaa
+bbbbbbbbbbbbbbaabbbbbbbbbbbbbaab
+bbbbbbbbbbbbbbaabbbbbbbbbbbbaabb
+bbbbbbbbbbbbbbaabbbbbbbbbbbbaabb
+bbbbbbbbbbbbbbabbbbbbbbbbbbaabbb
+bbbbbbbbbbbbbaabbbbbbbbbbbbaabbb
+bbbbbbbbbbbbbaabbbbbbbbbbbbaabbb
+bbbbbbabbbbbbabbbbbbbbbbbbbbabbb
+bbbbbbabbbbababbbbbbbbbbbbbbbabb
+bbbbbbbbbbbaaabbbbbbbbbbbbbbbabb
+bbbbbbbaabbbaabbbbbbbbbbbbaababb
+bbabbbaaaabaaabbbbbbbbbbbbbbaabb
+bbabbbbabaaaabbbbbbbbbbbbbbbbabb
+bbabbbbabbaaaabbbbbbbbbbbbbbaaab
+bbabbbbbbbaaabbbbbbbbbbbbbbbbaab
+bbbabbbbbbbabbbbbbbbbbbbbbbbbbbb
+bbbaabbbbbbbabbbbbbbbbbbbbbbbbbb
+bbbaaabbbbbbabbbabbbbbbbbbbbbbbb
+bbbbababbbbbabbbabbbbbbbbbbbbbbb
+abbbbbaabbbbabbbbbbbbbbbbbbbbbbb
+abbbbbaabbbbbbbbbbbbbbbbbbbbbbbb
+abbbbaaabbbbbbbbbbbbbbbbbbbbbbbb
+abbbbababbbbbbbbbbbbbbbbbbbbbbbb
+bbbbaabbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbabbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbabbaabbbbbbbbbbbbb
+bbbbbbbbbbbbbbaaabbbbbbbbbbbbbbb
+bbabbbbbbbbbbbaabbbbbbbbbbbbbabb
+baabbbbbbbbbbbaabbbbbbbbbbbbbabb
+babbbbbbbbbbbbbabbbbabbbbbbbbbbb
+aabbbbbbbbbbbbbbbbbbabbbbbbbbabb
+
+[height]
+33223443345444224554333444452222
+33444343445443224554334454443224
+34444443444444224443343555332234
+44444434454444224443434444442244
+45444434554444234543444455422344
+44334444453442234444444454422443
+44344434444332234444434554322444
+44344423543332335544444554432434
+55444423444232345544444554443245
+54445333434222434534445544334244
+54334332233322454444444543224244
+53234322223222445444444443342244
+54244432322223455544444444343233
+54234442442222345454434444342224
+54234433442223344544444444444225
+54323344444234444444444444444334
+44322334444424444444444444444344
+34422233444425542454444544444344
+34342423454424452444434544454444
+23444322444424543444434554444443
+23443422454334543444434454445534
+24444222433445544444434454444444
+24443232344444444444444554355544
+45442243444444444444444454455544
+45442444444434434444345544444443
+44443354445444334433445444445443
+54343444454444243224455443445433
+54434444444443222344445433444435
+44244444444443223443355534454245
+42245444444344224543344544544244
+32354544443444424544244545543344
+22445444344344445544234444444243

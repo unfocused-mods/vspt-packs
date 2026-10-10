@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/brick/sandstone/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = sandstone
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest stone brick sandstone, tile 1 of 16 (this sheet sets the legend and the reasons for the whole block of 16 tiles; it follows the andesite stone brick sheet and the bauxite, chalk and granite ones). WHAT IT IS: despite the folder name it is not fired clay but dressed sandstone ashlar, tan blocks laid in courses with recessed joints, the same kind of wall as the aged brick sandstone (stone/agedbrick/sandstone) without moss (no green in any of the 16 tiles, so no moss entry). WHICH JOINT CASE (the family rule from the andesite sheet): the block paints each vertical joint as a dark line with a one or two texel PALE line beside it, and the course joints as dark bands with nothing pale beside them. The question is whether the pale line is pale pointing (then m = @stone.mortar, hue-keyed, and the dark band beside it is stone) or only the lit edge of the stone. It is the lit edge, measured: across all 16 tiles the saturation of every texel sits in one narrow band at every brightness (0.31 to 0.45, falling smoothly with brightness, the tonal ramp of one tan stone); the texels of the pale lines have the same hue (0.095) and saturation (0.37) as the other stone texels of the same brightness (0.37), whereas the pale pointing of the aged brick sandstone is a different, greyer hue (saturation 0.15 to 0.24 against 0.28 to 0.40 for stone of the same brightness). So no texel here is pointing, this is the dark channel case, and the lit edge beside a groove (the top of a block below a joint, the left edge of the block to the right of a vertical one, 20 to 40 percent brighter than the body) is stone, as on the bauxite and andesite stone brick sheets. LEGEND: s = @rock.body with rock = sandstone (rock-kinds.tbl: grit body, grit-worn raised, 0.8) for the stones out to their painted outline including shaded rims, lit edges and dark flecks; j = @stone.crevice for the joints, channel only, horizontal and vertical, continuous (a one to three texel line jogging where the painting jogs; a lit fleck inside a channel is still channel). Strength 0.5 as the andesite stone brick and sandstone aged brick sheets set (dressed ashlar has a finer grain than the 0.8 the table gives fieldstone), grain from init --height detail (3-5), the stone texel beside a joint held at 4 so no block gets a lip, joints at 2, painted light and dark stay in the colour (f0, no lift). WHAT COUNTS AS CHANNEL: the very dark texels of the course joints (black to dark brown, the darkest rows of the tile), a second row only where it is as dark as the first (a brown row beside a black one is the stone's shaded rim and stays stone), and the dark line (mid-brown to black, one texel wide, sometimes two) that runs the length of a vertical joint beside its lit edge; where the dark line fades for a few texels but the lit edge is still drawn it is bridged, and where only a short stretch of dark is drawn only that stretch is claimed. HOW THE JOINTS WERE MADE: every channel was read by eye on a 22x enlargement of this tile's own art (with a brightened copy, a per-texel luminance table used only to settle which side of a shaded edge a texel falls, and a hue and saturation print used only for the pointing question above), written as row and column spans of the texels that are channel, and drawn over the art, single and tiled, to check; no rectangles from a grid and no threshold readout kept (a typing aid turned my spans into the grid and applied joint = 2 and beside-joint = 4 to the init draft). THIS TILE: top course rows 0-8 with a vertical joint at column 14 (rows 0-8, the dark line beside the lit edge at column 15); the course joint at row 9 across with a dark patch at row 10 columns 8-13 where the next vertical joint begins and the one dark texel at row 8 column 14; a middle course (rows 10-21) with a joint at column 10 (rows 11-21, lit edge at column 11); the foot joint at rows 22-23 (row 22 across, row 23 from column 3 where the stone's shade stops); and a bottom course with a joint at column 4 (rows 24-31, dark brown to row 27 and a faint darker line below it where the lit edge at columns 5-6 is still drawn). IDENTICAL-ART CHECK: compared by luminance with the other 15 tiles (every wrap shift) and with every other rock's stone brick and aged brick tiles (every wrap shift): no whole-tile or shifted match (best 0.61 with tile 3, stipple only), so every reading is from this tile's own art.
+
+[legend]
+s = @rock.body       # sandstone ashlar faces (rock = sandstone), out to the painted outline including the shaded rim beside a joint
+j = @stone.crevice   # the dark recessed joints between the blocks, horizontal and vertical (channel only, continuous)
+
+[surface]
+ssssssssssssssjsssssssssssssssss
+ssssssssssssssjsssssssssssssssss
+ssssssssssssssjsssssssssssssssss
+ssssssssssssssjsssssssssssssssss
+ssssssssssssssjsssssssssssssssss
+ssssssssssssssjsssssssssssssssss
+ssssssssssssssjsssssssssssssssss
+ssssssssssssssjsssssssssssssssss
+ssssssssssssssjsssssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+ssssssssjjjjjjssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+ssssssssssjsssssssssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+sssjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+ssssjsssssssssssssssssssssssssss
+ssssjsssssssssssssssssssssssssss
+ssssjsssssssssssssssssssssssssss
+ssssjsssssssssssssssssssssssssss
+ssssjsssssssssssssssssssssssssss
+ssssjsssssssssssssssssssssssssss
+ssssjsssssssssssssssssssssssssss
+ssssjsssssssssssssssssssssssssss
+
+[height]
+33434443444544245554444444555454
+33443444343444244454443534333455
+34544443444454244333435543444444
+34544444444544245334434444444445
+43434444444444244345444444445555
+44334344444444245454345444444344
+43444554344444244355455444434444
+45555555555554245555545555355555
+44444444444444244444444444444444
+22222222222222222222222222222222
+44444444222222444444444444444444
+55555555442444555555555555534455
+45444543442444443454555443345554
+44344454442433433444444434445433
+54444444542443444444444444444333
+44444444442454433444444444444444
+54444443542444434544444444544444
+44444554442453345545544335444435
+44455533442453354345334455434334
+44455434442443353443354454434444
+55544555542443555553554455445455
+44444444442444444444444444444444
+22222222222222222222222222222222
+44422222222222222222222222222222
+54542444444444444444444444444444
+34442453444443344543444344544555
+44442453443444444434444555443544
+43342453343455545544455554443434
+44442444444554345444454344444544
+44542444443543344444344454444434
+44442444444543444444354454454345
+44542444455444444444434444544334

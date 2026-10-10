@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/shingles/bamboo/shingle2
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.4
+tilt = 25
+status = done
+notes = Conquest bamboo roof, shingle2. WHAT IT IS: five split bamboo culms (round poles) laid upright side by side, 5 to 6 texels wide, each painted as a round body (dark shaded edge columns, pale sheen stripe in the middle) and separated from its neighbours by a one-texel black gap column. Culm columns 3-8, 10-14, 16-21, 23-27, 29-1 across the wrap, gap columns 2, 9, 15, 22, 28. The roof tiles carry the bamboo as channels: the culms stand proud and the gaps between them are the joints. LEGEND: c = @plant.cane (r0.42, the library's waxy bamboo cane skin: the culm walls are NOT @wood.raw, because the library already has the bamboo entry that the done bamboo plank sheets planks/bamboo-side and planks/bamboo-top use, so no new entry is wanted), kept as painted (f0); n = @plant.cane-node (recessed, rougher) for the node rings; m = @wood.plank-gap for the gap columns. One finish per culm body: the sheen stripe is paint on the same cane, not a second material. No moss or lichen is drawn, none authored. RELIEF: normal_strength 0.4 and the profile of bamboo-side (round culms, stronger than wooden shingles): gap columns height 1, each culm's two edge columns 3, its interior 5, node rings 3 (recessed, as in bamboo-side). tile = wrap: the culms are continuous top to bottom and the fifth culm runs across the left-right edge. NODES (read on this tile's own pixels: the node ring shows as a short band across a culm, a dark row, a pale row and a dark row, or two of them where the ring is cut by the tile edge, with the saturation dropping; I used per-culm row profiles of luminance and saturation as an aid to my eye and checked every one on the 22x enlargement): culm 3-8 rows 14-16; culm 10-14 rows 7-8; culm 16-21 rows 1-2 (a pale row, then a dark one, seen only in this tile); culm 23-27 rows 28-29; culm 29-1 rows 17-19. The rings of the first, second, fourth and fifth culm sit where they do in shingle1. HOW THE GRID WAS MADE: gap columns and culm edges from the enlargement with ruled column numbers and the column-mean luminance table (the five gaps are the five darkest columns, 27 to 30 on a 0-99 scale, the rest 38 and above); node rows from the per-culm profiles; typed in as lists, no threshold readout kept. RELATION TO THE OTHER TILES: shingle1, shingle2 and shingle3 are one painting with the same culm and gap columns (best wrapped shift 0 for every pair, luminance correlation 0.984 to 0.991, about 60 to 67 per cent of texels within a few levels of each other) and different node rings and small shading differences; they are not pixel-identical, so each node set was read separately from its own pixels (the three node sets differ, see above), and the culm and gap columns, which are the same, were checked on each. shinglebottom1 is the shingle2 painting shifted three columns right (best shift, correlation 0.990).
+
+[legend]
+c = @plant.cane f0 # split bamboo culm wall, round body, painted sheen and shade kept
+n = @plant.cane-node f0 # node ring across a culm: recessed, rougher, no waxy sheen
+m = @wood.plank-gap # dark gap between two culms, low
+
+[surface]
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmcnnnncmcccccmccc
+ccmccccccmcccccmcnnnncmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcnnncmccccccmcccccmccc
+ccmccccccmcnnncmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmcnnnncmcccccmccccccmcccccmccc
+ccmcnnnncmcccccmccccccmcccccmccc
+ccmcnnnncmcccccmccccccmcccccmccc
+ncmccccccmcccccmccccccmcccccmcnn
+ncmccccccmcccccmccccccmcccccmcnn
+ncmccccccmcccccmccccccmcccccmcnn
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcnnncmccc
+ccmccccccmcccccmccccccmcnnncmccc
+ccmccccccmcccccmccccccmcccccmccc
+ccmccccccmcccccmccccccmcccccmccc
+
+[height]
+53135555313555313555531355531355
+53135555313555313333331355531355
+53135555313555313333331355531355
+53135555313555313555531355531355
+53135555313555313555531355531355
+53135555313555313555531355531355
+53135555313555313555531355531355
+53135555313333313555531355531355
+53135555313333313555531355531355
+53135555313555313555531355531355
+53135555313555313555531355531355
+53135555313555313555531355531355
+53135555313555313555531355531355
+53135555313555313555531355531355
+53133333313555313555531355531355
+53133333313555313555531355531355
+53133333313555313555531355531355
+33135555313555313555531355531333
+33135555313555313555531355531333
+33135555313555313555531355531333
+53135555313555313555531355531355
+53135555313555313555531355531355
+53135555313555313555531355531355
+53135555313555313555531355531355
+53135555313555313555531355531355
+53135555313555313555531355531355
+53135555313555313555531355531355
+53135555313555313555531355531355
+53135555313555313555531333331355
+53135555313555313555531333331355
+53135555313555313555531355531355
+53135555313555313555531355531355

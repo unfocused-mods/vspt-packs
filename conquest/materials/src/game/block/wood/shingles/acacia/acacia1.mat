@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/shingles/acacia/acacia1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest acacia roof shingles, tile 1 of 6 (acacia1). LEGEND, HEADER AND METHOD FOR ALL SIX ACACIA SHINGLE TILES (set in this batch, one block, one legend; the other species' shingle tiles in later batches should match it). Conquest's wooden roof shingles in warm orange-brown acacia: three overlapping courses of split shingles in a 32 texel tile, each shingle 5 to 13 texels wide with fine vertical grain streaks, laid so each course's lower ends overhang the next course, which is dark where they shade it. WHAT IS WHAT. s = @wood.raw f0 (r0.80): every shingle face and its lit lower edge. Shingles are split (cleft) wood, not planed, so the rough-sawn/split entry wood.raw is used and not wood.plank; wood.txt has no shake entry, and wood.raw is the nearest (the aged planks, debarked logs and the done sheets of other split or unplaned wood use it); colour stays as painted (f0, nothing lifted, the orange is the acacia's own). g = @wood.plank-gap (r0.90, height 2): (1) the one-texel dark joint between two shingles of a course, running the whole height of that shingle's face, and (2) the shadow line under each course's overlap, one to three texels tall across the whole width, the dark rows where the lower course disappears under the upper. No moss, lichen or paint is drawn in any acacia tile, so none is authored. RELIEF: normal_strength 0.5 (as the slate shingle sheets, a roofing form), tile = wrap (a roof is continuous, and the row at the edge of the tile continues the course across it). Heights start from init --height detail (fine local detail, tiers 3 to 5, which follows each shingle's vertical grain), then by hand: shadow rows and joints to 2 (the step down from the overlap edge), the top row of each face under a shadow line to 3 (its shaded top, still s), and each course's lit lower rows, the overhanging edge, raised to at least 5, so every shingle reads as a plate whose lower edge stands proud over a recessed shadow line, as in the slate sheets. Where a shingle in a course is a texel or two longer than its neighbours its lit bottom hangs into the shadow row: those texels stay s at 5 and the rest of that row is g (the exact texels are listed per tile). HOW THE GRIDS WERE MADE: from enlargements with ruled row and column numbers and per-column and per-row luminance tables as an aid to my eye; every joint column and shadow row was chosen by looking at it (a joint is a column far darker than its course along its whole height, a shadow row is a row dark across its width, a one-sided column such as the short joint at a2 (14,4-8) is only drawn where the art shows it), typed in as lists, and checked on the review image; no threshold output was kept as a grid. Tile by tile the courses are staggered differently, so none shares a grid with another: no two acacia tiles are pixel-identical nor shifted crops of one another (checked, with wrap). THIS TILE (acacia1): lit lower ends of the lowest course at rows 0-1 (joints at columns 0, 7, 13, 18, 24); shadow line rows 2-3; course A rows 4-14 (joints columns 7, 15, 24, 31; lit lower edge rows 13-14, with the shingles at columns 0-1, 8-13 and 16-18 hanging into row 15); shadow line rows 15-17 (row 16 whole; row 17 dark only at columns 8-13, under the longer shingles, the rest of row 17 is the shaded top of the next face); course B rows 18-27 (joints columns 6, 13, 19, 28; lit edge rows 26-28, row 28 lit at columns 0-5, 7-11 and 30-31 only); shadow line rows 28-30 (rows 29 and 30 whole); row 31 is the shaded top of the face that continues to rows 0-1.
+
+[legend]
+s = @wood.raw f0 # split acacia shingle face and its lit lower edge
+g = @wood.plank-gap # gap between two shingles of a course, and the shadow line under each course's overlap, low
+
+[surface]
+gssssssgsssssgssssgsssssgsssssss
+gssssssgsssssgssssgsssssgsssssss
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+ssggggggssssssggsssggggggggggggg
+gggggggggggggggggggggggggggggggg
+ssssssssggggggssssssssssssssssss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgsssssggggggggggggggggggss
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+ssssssssssssssssssssssssssssssss
+
+[height]
+25555552555552555525555525555555
+25555552555552555525555525555555
+22222222222222222222222222222222
+22222222222222222222222222222222
+33333332333333323333333323333332
+44445442544444425444445425544452
+44445542544444425445545425544452
+54444442544445525444545425444452
+44544432554444425434544425444552
+44454452444444425445445425434442
+44444442544344525434445325434452
+45443442444444425434445425444452
+44454442544444425444545525444442
+55555552555555525555555525555552
+55555552555555525555555525555552
+55222222555555225552222222222222
+22222222222222222222222222222222
+33333333222222333333333333333333
+54444424444542544452444454442454
+54455524444542544452444454452454
+44444525444542544452444454452454
+54444424444532544452444454452454
+54454525444532544442444454352454
+44444425444532544452444454452354
+34444525444532544442444454452354
+34444525434532544442544554452354
+55555525555552555552555555552555
+55555525555552555552555555552555
+55555525555522222222222222222255
+22222222222222222222222222222222
+22222222222222222222222222222222
+33333333333333333333333333333333

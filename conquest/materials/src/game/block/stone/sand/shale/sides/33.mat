@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/shale/sides/33
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's sand made of crushed shale, side tile 33 of 64 (block/stone/sand/shale/sides/N; a connected-texture set, each tile its own painting); part 2 of 3 (tiles 3, 4, 30 to 49), matching part 1's legend and rule set by sides/1. WHAT THE ART IS: the same drawing as the done sand blocks of number 33 (shale's luminance correlates 0.98 or better with basalt, granite and the others of this number), recoloured to shale's neutral warm grey-brown (tile mean about #716b60): plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand), and, now and then, a pale or grey 1 to 4 texel grain drawn as a small stone. No ripple crests, no crust, no packed or baked sand, no gravel: one body. LEGEND (matches sides/1 and the ten done sand blocks): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no flatten, no rock key); p = @soil.pebble only on pale or grey grains the art draws as distinct small stones, each texel its own small bump: height 5, height 6 on a texel of mean RGB 150 or more of 255, and the sand touching a stone (all eight neighbours, wrapping at the tile edge) held at 4. @soil.sand-packed is NOT used: nothing is drawn as packed or crusted sand, and the streaks are lie of grain, not a hardened crest. @rock.fleck and a rock key are NOT used: the grains are loose stones in sand, not crystal faces in a rock. Strength 0.5, as sides/1: the grain is single-texel and every texel differs from its neighbours by a step, and above 0.6 the grazing-light panel reads as static. No lift: the base colour is the art as painted. STONES (p), written as (column,row) with shale's own colour: (21,4) 97958d; (17,6) 9e9b95 (height 6); (13,9) a4a29d (height 6); (30,12) 9e9b95 (height 6); (31,12) 979288; (24,22) 87807d; (25,22) 807d78; (24,23) 9f9f9f (height 6); (25,23) 9e9d9b (height 6); (2,26) 979288; (26,26) 97958d. Each is a texel paler or greyer than the sand around it (luminance 124 to 161 of 255 against a tile mean of 105) or the shade or lit texel beside such a one; the stones were picked by the part 1 rule (ten done sibling sands read the same number, five or more agreeing and shale's own pixel 1.3 times the mean or more; or a grey or pale texel attached to a stone they read; or two to four reading a pale and grey texel), each checked against shale's own pixels enlarged. Texels that touch (adjacent or diagonal) are one grain, a lit top with its shade beside it. LEFT AS SAND: single-sibling reads (chalk and others) of tan texels, e.g. (1,2), (6,4), (15,10), stay sand. Two grains sit as pairs (30,12) with (31,12), and (24,23) with (25,23), with their grey shade texels (24,22) and (25,22) above them, read by nine siblings. HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down; it carries the faint streaks), edited only at the stones (5, or 6 where listed) and the sand touching them (4); the surface grid is all s with the stone texels p, typed in as coordinates from my reading of tile 33's own pixels against the done siblings' readings of side tile 33; no threshold readout is kept as a grid, and no lift was added. CHECKED: no tile of shale's 64 has the same pixels as side tile 33 or is a shifted crop of it (compared at every offset up to 20 texels with 100 or more overlapping texels; the best pair matched under 11 percent of the overlap). Read from shale's own pixels.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose shale sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssspssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssspssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssspssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssspp
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sspssssssssssssssssssssssspsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+45553343434544433345543444444453
+34543434433455533455433434433354
+44433454544434344534443553435434
+43444435345534443444444434455444
+44445435354455554443454434544444
+34333444544345444443444355444355
+44355344344434334643553453345355
+34444455335434434444334444454445
+53445554455444455443355544454455
+34545433444346444444453344444333
+33444335543344434345543445543345
+44355545443444444535544445533444
+44344453444454344543434444443465
+44433444434434435344334444344444
+43555344554434554345544444444553
+44455444445345554335444434455334
+34344343444455343444533444553355
+45554345534344434335433454434554
+44444444445444355555444454444444
+44335455435335444444444554434543
+44544434434445445554543334445433
+45434444555554334443353444444434
+55344554334434455433454455435545
+43344444544434445543444466434453
+53545554454454455444454444443433
+44444533534554444334544334444444
+34543345544433544345533354543444
+44443434443454434445434544443343
+55334354344553344453334544344554
+55435454445444345554354544444533
+54333543454344445543434543445533
+54335544454345455433345545555433

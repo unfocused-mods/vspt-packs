@@ -1,0 +1,84 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/quad/debarked/pine/7
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.45
+round_columns = 10 x2 offset -0.5
+tilt = 25
+status = done
+notes = block/wood/quad/debarked/pine/7: Quad bundle of four small debarked pine logs (2x2), one side face: two vertical rounded log fronts side by side, each 16 texels wide, with a 3-texel dark joint where they touch (columns 14 to 16, and 30, 31, 0 across the tile edge). Each front is the rounded outer face of a small log, not a split face: bare pine wood, tan-brown with darker resinous streaks, fine vertical grain, painted dark at both edges of each log and light near its centre. Legend, strength and header follow the done acacia quad sheets and the done debarked pine sheet (@wood.raw in three entries): a = r0.86 for the recessed grain lines and the joint, b = the face between lines, c = r0.74 for raised, smoother grain strands; normal_strength 0.45, tile = wrap, no flatten, no lift, no delight: the painted dark rims and light centres stay in the colour as drawn. The roundness is in the height, not in round_columns (that is one cylinder across the whole tile and these tiles hold two): one shallow profile per log (3 at the edges, 4, then 5 over the middle three, the joint 2) with the grain steps on top (strand +1, line -1, so 2 to 6). How the grids were made: I read each column of the luminance grid (inspect-style, transposed, 36 levels, absolute over the tile) beside the 22x enlargement of each log and wrote down by hand the runs where a texel is a drawn dark grain line or a pale strand against its own column; everything else is face. A scratch editor only turned my lists into the grids (surface = my lists, height = profile + step); no threshold or recipe chose a texel, and no finish is cut out by brightness. This is the same drawing as pine/4 (luminance correlation 0.95; roughly 40 percent of texels differ exactly), read here from its own pixels: where the two agree the readings agree, where they differ this tile follows its own art. Notable: a dark grain line down column 25 of the right log (rows 5 to 18, deepest at rows 7, 8 and 15), where pine/4 has a pale strand; the rest as pine/4: strands at 6, 7, 9, 24, 26, 27, lines at 3, 8, 12.  No pixel-identical or shifted match among the done debarked, treetrunk and bark/vertical pine tiles, or the acacia and aged quad tiles (checked over rotations, mirrors and shifts). Update 2026-10-10: the two-log roundness described above has moved out of the height grid into the header, round_columns = 10 x2 offset -0.5 (one cylinder per log, its seams on the joints). The log profile was taken back out of [height] column by column (new = old - profile + 4), so the grid now holds only the drawn relief: face 4, strands 5, grain lines 3, the joint as deep below the log's edge as before. Surface grid and legend unchanged.
+
+[legend]
+a = @wood.raw r0.86   # recessed: the joint where the two logs touch, dark grain lines and checks
+b = @wood.raw         # the log's bare face between grain lines
+c = @wood.raw r0.74   # raised, paler grain strands, smoother
+
+[surface]
+abbbbbccccbbbbaaabbabbbbccbbbbaa
+abbbbbccccbbbbaaabbabbbbccbbbbaa
+abbbbbccacbbbbaaabbbbbbccccbbbaa
+abbbbbacacbbbbaaabbbbbbcbccbbbaa
+abbbbbacacababaaabbbbcbcbbccbbaa
+abbbbbacacababaaabbbbcbbaaccbbaa
+abbabbbbacbbabaaabbbbcbbaaccbbaa
+abbabbbbacbbabaaabbbbcbbaacccbaa
+abbabbbbacbbabaaabbbbcbbaabccbaa
+abbabbbbacababaaabbbbcbbaabccbaa
+abbabbbbacababaaabbbbcbbbabbcbaa
+abbabbbbbcbbabaaabbbbbbbbabbcbaa
+abbabbbbbcbbbbaaabbbbbbbbabbbbaa
+abbabbbbbcbbbbaaabbbbbbbbabbbbaa
+abbbbbbbbcbbbbaaabbaabbbbabbbbaa
+abbbbbbbbccbbbaaabbaabbbbabbbbaa
+abbbbbbbbccbbbaaabbaabbbbabbbbaa
+abbbbbbbbccbbbaaabbaabbbbabbbbaa
+abbabbbcbcbbabaaabbbbbbbbabbbbaa
+abbacbccbcbbabaaabbbbbbbbbbbbbaa
+abbacaccbcbbabaaabbbbbbbcbbbbbaa
+abbacaccbcbbbbaaabbbbbbbcbabbbaa
+abbacaccbccbbbaaabbbbbbbcbabbbaa
+abbacbccbccbbbaaabbbbbbbcbababaa
+abbbbbccbcbbabaaabbbbbbbcbaaabaa
+abbbbbccbcbbabaaabbbbbbbcbaaabaa
+abbbbbbcbcbbabaaabbbbbbbcbaaabaa
+abbbbbbcbcbbabaaabbaabbbcbaaabaa
+abbbbbbbbcbbabaaabbaabbccbbabbaa
+abbbbbbbbcbbbbaaabbabbbccbbabbaa
+abbbbbbbbcbbbbaaabbabbbccbbbbbaa
+abbbbbbbbcbbbbaaabbabbbccbbbbbaa
+
+[height]
+34444455554444333443444455444433
+34444455554444333443444455444433
+34444455354444333444444555544433
+34444435354444333444444545544433
+34444435353434333444454544554433
+34444435353434333444454433554433
+34434444354434333444454433554433
+34434444354434333444454432555433
+34434444354434333444454432455433
+34434444353434333444454433455433
+34434444353434333444454443445433
+34434444454434333444444443445433
+34434444454444333444444443444433
+34434444454444333444444443444433
+34444444454444333443344443444433
+34444444455444333443344442444433
+34444444455444333443344443444433
+34444444455444333443344443444433
+34434445454434333444444443444433
+34435455454434333444444444444433
+34435355454434333444444454444433
+34435355454444333444444454344433
+34435355455444333444444454344433
+34435455455444333444444454343433
+34444455454434333444444454333433
+34444455454434333444444454333433
+34444445454434333444444454333433
+34444445454434333443344454333433
+34444444454434333443344554434433
+34444444454444333443444554434433
+34444444454444333443444554444433
+34444444454444333443444554444433

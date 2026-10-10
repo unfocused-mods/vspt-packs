@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/chert/sides/6
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed chert, side tile 6 of 64 (block/stone/sand/chert/sides/N; part 3 of 3, authored to the legend of sides/1, which sets chert's, and of the andesite, basalt and bauxite sands, each tile read from its own art). WHAT THE ART IS: the same drawing as the sibling sands of this number (luminance correlation with andesite's 0.993, basalt's 0.996, bauxite's 0.992) recoloured in chert's warm light brown-tan (typical texel 8c6c55): plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand), dark single-texel specks, and now and then a pale or grey grain of 1 to 3 texels. No ripple crests, no crust, no large pebbles, so the block is one body. This tile has no stone texels. THIS TILE: No stones. Basalt, andesite and bauxite mark none and chert's art agrees: the nearest candidates are 24,22 (8f7a74, a dull mauve-grey only a little paler than the sand around it, 1.2 times the tile's mean luminance) and 22,23 (a39589, a pale grey-tan, 1.4 times the mean, single and not unmistakable); both are the faint end of the grey stone that tiles 5 and 7 draw at this spot, here left as sand, as are 5,2 (ad9582) and the other single pale-tan texels, which carry the sand's own hue. So the tile is one body of s and its height is the detail grain alone. The build's 'one finish across the whole texture' warning is left on purpose, as on the sibling sands of this number: nothing in the tile is a second structure, and a finish cut out of the sand by brightness is what the brief rules out. LEGEND (identical to sides/1): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no lift, no rock key); p = @soil.pebble only on pale or grey grains drawn as distinct small stones, each texel its own small bump (height 5, the palest texel of a multi-texel grain or a near-white single grain 6, the sand touching a stone held at 4). @soil.sand-packed is not used because nothing is drawn as packed or crusted, and @rock.fleck is not used because these are loose grains in sand, not crystal faces in a rock; the dark specks are darker grains of the same sand and stay s, a half texel down in the relief. HOW THE STONES WERE PICKED: as in sides/1, from chert's own pixels with the siblings' same-numbered tiles as a cross-check: a texel is a stone when it is clearly paler than the sand AND drawn grey or pink-grey rather than tan, or beside such a one in the same grain; a single texel must be unmistakably pale (about 1.4 times the tile's mean luminance or more, with R-B well under the sand's 55). RELIEF: normal_strength 0.5, as sides/1 (single-texel grain reads as static at 0.6 and above). The height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down), kept as drawn because it carries the diagonal streaks; no broad lift and no threshold readout; the stone texels and the sand touching them were then set by hand as above. The tile does not duplicate or shift-overlap any other tile of the chert set (compared with all 64 at every offset with 144 or more overlapping texels).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey mineral grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+45444435534444333433445544433344
+54345444335355354434435333433444
+43444554544444443544434334345533
+54444333444444434455444344553344
+44435444344334454344453455444444
+34444443445444454444444444443355
+45455453444544434445444344434555
+44444344445545435544445554454443
+44533344433533444534445443455433
+54444535545344544554435445454443
+55543355334454433353534453434355
+44334553334454335354335343344433
+33545543345534444454454453444555
+44354443454343345554353444544555
+44343443433555544434444443335545
+34434544445555433434345554445445
+43444533555534444433544335345445
+45544333544433535555434545545444
+55434334343334444354445445434334
+44444455444445444333354544543434
+35435444434544444434444543445345
+45444345444435355434543433343443
+53355345445444443445543354445554
+54445354344344443455445354445443
+44335543333335445455334454334444
+43455444444555544444433543445444
+34434433445453345344445443444434
+34433334554443355434434433555454
+54344445553335455434454434543345
+43343454433435533434545435543444
+33434553533554543554434445444455
+34455533533555334555434554445545

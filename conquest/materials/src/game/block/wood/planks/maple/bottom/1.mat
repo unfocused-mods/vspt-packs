@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/planks/maple/bottom/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest maple planks, bottom variant 1 (underside / ceiling view): a lit timber frame around a recessed panel of horizontal boards. The beam runs across the top (rows 0-3, the last row its painted shade) and the posts down the sides (columns 0-1 and 30-31, which tile into a 4-texel post); a one-texel dark groove under the beam (row 4, right across) and down each side (columns 2 and 29) separates them from the panel. In the panel, board grooves at rows 10-11 (two-texel band, as in the tops) and row 21, a short butt joint at column 17 (rows 5-9) and a long one at column 26 (rows 22-31). The panel's grain matches maple tops 3 and 6 (detail correlation 0.97), the same painting inset and darkened at the edges. One timber, @wood.plank: the frame (beam and the two post columns) is raised one texel (5-6), the panel is recessed one texel (2-4); the grooves, the gaps between boards and the joints are @wood.plank-gap at height 1. No nail or peg heads are drawn. The painted shadow under the beam and down both sides is the artist's AO and stays in the colour (f0); the recess is also real height, so the renderer adds light-dependent shadow on top. Panel grain from the art's detail (init --height detail, clamped 3-5, then lowered). normal_strength 0.35 as the oak, birch and pine bottoms.
+
+[legend]
+m = @wood.plank-gap # grooves, gaps between boards and butt joints, low and dark
+b = @wood.plank # planed maple board and frame wood
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+bbmbbbbbbbbbbbbbbmbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbmbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbmbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbmbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbmbbbbbbbbbbbmbb
+bbmmmmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbmmmmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmmmmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+
+[height]
+55555555555555555555555566556555
+66666655555556555555555555555666
+66666666666666666666666666666666
+55555555555555555555555555555555
+11111111111111111111111111111111
+65133333333333333133333333333166
+65133343333333232133333333332156
+65133333334443343134334333333156
+65143333333333343134344334443156
+65144444434444443144444433333156
+65111111111111111111111111111156
+65111111111111111111111111111156
+65144443444444444444444444444156
+65133344444333333333333333333156
+65143333443333333233333333333156
+65133333323333233222333333333156
+65143333433344444333432333333156
+65133333323323333333333333332156
+65133233333333333223323323222156
+65133334433333333333434434433156
+65133343333433444444444344433156
+65111111111111111111111111111156
+65144333333333343434344444144156
+65133344434333334344444344133156
+65134334343434333334333333133156
+65133233333333333322233334134156
+65133333334333334343322234133156
+65133443233222223223333334133156
+65133333333333343333333334133156
+65133333333333334333333334133156
+65123223222222232223322224122156
+55133443344444443444444444133155

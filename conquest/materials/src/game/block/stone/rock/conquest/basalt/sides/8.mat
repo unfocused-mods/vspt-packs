@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/basalt/sides/8
+domain = game
+contract = 1.1
+size = 32x32
+rock = basalt
+tile = wrap
+normal_strength = 0.8
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's basalt rock, side tile 8 of 16 (a connected-texture set, each tile its own painting). Dark brown basalt, finely mottled, with paler, warmer weathered patches (centre, x 11-19, y 5-9; the bottom rows, y 28-31, from the left edge to x 3 and across the right half; the lower right, x 24-30, y 29-31) and black pits and vesicles in several groups: a group at the top left corner (x 0-3, y 0-1), a row at the top right (x 25-28, y 0-2), a group at the right edge (x 29-31, y 7-9) and its neighbours (x 25-31, y 17-19), and scatters through the middle. @stone.crevice, height 2 with a shaded rim at 3, marks only what the art draws as a hole, pit or crack, chosen texel by texel from the enlarged tile (not from a luminance cut-off): the black groups, a group of 6 at (x 0-3, y 0-1); a group of 4 at (x 25-28, y 2); a group of 7 at (x 29-31, y 7-9); a pair at (x 25, y 11-12); a group of 3 at (x 16-17, y 12-13); a pair at (x 8, y 17-18); a group of 5 at (x 26-28, y 18-19); a pair at (x 30-31, y 17-18); a group of 3 at (x 11-13, y 19-20), and the single pits at (26,0), (15,1), (10,3), (8,4), (14,4), (31,4), (1,7), (11,9), (4,17), (8,26) (44 texels in all). The many other dark texels (the dark-brown grain, and painted shade that is darker than its surroundings but not drawn black) are the groundmass's own dark grain, not holes, and stay @rock.body (basalt's finish is the same rough, matte rock everywhere, so @rock.fleck is not used); where the draft left runs of one height (rows 0, 5, 8, 9, 14, 18, 24 and 29) their grain was read from the art by eye, texel by texel. @rock.top is the raised, lighter grain. No green is drawn in this tile. Relief from the art's local detail, normal_strength 0.8 as basalt. No flatten: the painted dark stays, as the vanilla basalt is dark.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @rock.body    # groundmass in the shadow of the grain, and the shaded rim of the cracks and pits
+b = @rock.body    # groundmass: the face
+c = @rock.top     # raised, lighter grain, a little worn
+x = @stone.crevice   # the drawn cracks and pits
+
+[surface]
+xxxxabccbbbaccbabbbbbbaabaxaabba
+xxaaabcbbbccbbaxabbbbabbbaaaabba
+aababbbbccababbabcbaaabbaxxxxaac
+abcbbbcbaaxabaabbbabbccbbaaaabaa
+acccbbbaxaabcaxacbabcbcbacbcccax
+bbbbbbbbabcbcbacbbcccaaabbbbccca
+babbbcbcccccbcccacbbacccbbabbaab
+axabbbbbcbbbaacaabcccbcbbbbbaxxa
+aabbbbabbaaaaabbaacccbbbbbbbaxxx
+abbbbbbbbaaxaaccbbbbbbaabbbbbaxx
+bcbbbccbabbabaccbaaabbbbbacbbaaa
+aabbabbbbccbcbcbbabbbccbaxacbaac
+abbbbaabbcbbbbbbaxabaaabaxacbabc
+abcbcccbcaabbbbaxxaacacbbabbcbcc
+abbcccbbbbbbbbbbaaccbcccbbabaabc
+bacbbccbbcbbabbbbccbbccaabcbbacc
+bbbaabcbacbbbabaabbbaaabcbcccaca
+accaxabaxaccbccaacabbacbbbaaacax
+acbaacbaxaaabccbacabcaabbaxxxaxa
+bbbccbcaabaxaabbbccabbbcbaxxacab
+cabcbbaacccaxxacccbbbcccabaabccc
+babbbaabbbcbaabbabbbccccabbbbacb
+baabbccccbbbabbbaaabbcccbbccaabb
+babacbcbbbbaabbbbcbbbbcbbbbaabcb
+baacbbbbbccbbabcbbaaaaaaabbbabcb
+bbccbbbaabcbccbbabbbbbbaababbcba
+bcccbcbaxabbbbbccbccbbbbbcbabaaa
+ccbbbbcaabbbcbbcbbbbaaccabaabbba
+aaaaaabccabcbbbabcbbbcbbbcbcbbbc
+abbbaabbbabbaaabbabbcbbbcccccccb
+bbbcccbcabbbacbccbbbbcbcabbcbccc
+aaaacbbaabcbcbbbbbcbbbcbbcabcbcb
+
+[height]
+22223455444355535433533343233443
+22333454445544323444434443333443
+33434444553434434543334432222335
+34544454332343344434455443333433
+35554443233453235434545435455532
+33544354355454354455533344445553
+43444545555545553544355544344334
+32344444544433533455545444443223
+33444434433333443355554453333222
+35334453433233554444443344444322
+45444554344343554333444443544333
+33443444455454544344455432354335
+34444334454444443234333432354345
+34545554533444432233535443445455
+34455555433354333355455544343345
+43544554454434444554455334544355
+44433454354443433444333454555353
+35532343235545533534435444333532
+35433543233345543534533443222323
+44455453343233444553444543223534
+53454433555322355544455534334555
+43444334445433443444555534444354
+43344555544434443334455544553344
+43435454444334444544445444433454
+43354444455443454445443534443454
+44554443345455443444444334344543
+45554543234444455455444445434333
+55444453344454454444335534334443
+33333345534544434544454445454445
+34443344434433344344544434545434
+44455545344435455444454534454555
+33335443345454444454445445345454

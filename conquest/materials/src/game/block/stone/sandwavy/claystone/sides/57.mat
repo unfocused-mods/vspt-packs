@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/claystone/sides/57
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed claystone, side tile 57 of 64 (block/stone/sandwavy/claystone/sides/N; part 3 of 3, authored to the legend, header and conventions of sides/1, which is done; each tile read from its own art). WHAT THE ART IS: fine, loose, warm clay-brown sand grain (mean sRGB 74/56/43, luminance mean 59 of 255) with wind-blown diagonal streaks of lighter and darker grain; the same painting as sandwavy/andesite/sides/57 recoloured (luminance correlation 0.996), so that reading carries where claystone's own pixels agree. RIPPLES run up and to the right at 45 degrees. Crest lines (raised two steps from the grain, held to 5 or 6), as texel runs of the height marks, ignoring wrap: (23,21) to (28,16). Ripple-foot lines (lowered two steps, held to 3 or 2): (13,21) to (17,18), (21,16) to (27,10) (rows 22 to 31 not listed: they are sheet 1, see OVERLAP).  STONES: none. No texel is a pale or hue-apart grain standing apart from the sand, so the sheet has one finish; the one-finish build warning is deliberate. The four rarest-colour texels (rgb 745948, lum 94) are the top lit step of the sand, not stones: the same position in tile 1 is the lit sand colour 7a5b48 used by 24 texels there, and they are only 12 above the brightest common colour here. The andesite sheet had them as stones. OVERLAP: rows 22 to 31 of this tile are the same painting as rows 0 to 9 of tile 1 (one column shifted; luminance correlation of the strips 0.89 to 0.97 row by row, about half the texels the same pixel colour), and sheet 1 is done. So in those 10 rows the [height] is sheet 1's, texel for texel (103 texels differ from the carried andesite reading), grain and ripple lines alike; stones are judged from this tile's own colours (sheet 1 has none in the strip). @soil.sand-packed is not used: no crest is painted packed or crusted. DUPLICATE CHECK: against the other 63 wavy and 64 plain claystone side tiles under all 1024 wrap shifts, no tile shares more than 12% of its texels with this one except as OVERLAP says (chance with this quantised palette is 6 to 8%). LEGEND (as sides/1): s = @soil.sand for the whole face, crest, flank and foot alike (f0, no gain, no lift, painted light and dark kept as colour); p = @soil.pebble ONLY on grains painted in a colour the sand never uses, found as exact colours that occur in a handful of texels and are clearly paler (about 25 or more luminance above the brightest common sand colour) or clearly greyer (chroma under about 0.36 of luminance, where the sand's own colours are 0.39 and above) than the sand; height 5, or 6 where luminance is 115 or more, flat tops, no collar. A lit-grain colour the sand does use stays s. No rock key. RELIEF: normal_strength 0.5, tile = wrap, as sides/1. HOW THE GRIDS WERE MADE: not drawn afresh. The done sandwavy/andesite/sides/57 sheet reads the same drawing, and its crest and foot marks were carried over, then checked against this art: (1) init --height detail on this texture gives the grain (3 to 5) from this art; the carried height differs from that draft at 83 of 1024 texels, by one or two steps, all in runs along the 45 degree lines, round a stone or in the overlap strip; (2) outside the overlap strip, on this art smoothed along the 45 degree streak direction (a viewing aid, never kept) the crest texels sit on bright streaks (mean z-score 0.56) and the foot texels on dark ones (-0.61), and I looked at an overlay of the marks on this art; (3) I re-read the stones in this art's own colours (above) and took away the andesite sheet's hold of the touching sand at 4, since sides/1 has no collar. The surface grid is all s but the stones. No threshold or luminance band produced any grid I kept; the ripple marks are readings by eye made for the andesite sheet, which I checked but did not redraw, so they are approximate positions.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and feet alike
+p = @soil.pebble    # a grain painted in a colour the sand never uses, standing apart from the sand
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+35533533554445334444534444545455
+45554534454555545445555454443444
+45333444434444445445544534344443
+44433455334443344444344434454444
+54433344554444344444444555444345
+33344345544334354344333444445444
+32553344444345444444445543434454
+35543545534454544334544543354533
+53455544544353444454433443545343
+43354344455553544444534544544445
+44543345444343454535543454435555
+35444355433335543444344443343344
+34344544334555443444355542444443
+45345453455444344354335423355454
+54554334544344455454434334544445
+45444434554454345445443445444543
+34333544443443434434323434355433
+55434355444554544444434444553443
+45344444344544533255544455555444
+54354534344544332355434565344445
+53354564354343335434344655333543
+33454633555443344443434664433443
+34354443444443334543445444333553
+35553354444434433442444355554454
+44444454434445433524544443444553
+45444445434445534234443444543453
+55334345435544442434634445533333
+44345644335543424456544444444443
+43436544444534245563444543455554
+44565444454342355643344444444434
+33655433544424456543544433465344
+35543444554245664343544444644345

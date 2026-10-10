@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/metal/paperlantern_on
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+emissive_nits = 1500
+emissive_ref_level = 21
+emissive_flicker = 0.05 5
+status = done
+notes = Paper lantern block, lit state: the same ribbed paper shade and blackened frame as paperlantern_off, with a candle glowing behind the paper, so the surface and height grids are the unlit sheet's exactly (the pleat rows, the seams at columns 7 and 24 and the mirrored corner brackets were checked to be in the same texels in both pictures; only the paint differs). Legend: f is the frame, @metal.tarnish as in the vanilla sheet (flat near-black art, no bare-metal highlight: a blackened cage, dielectric, m0, glows not at all, e0); c, p and v are the paper, @emitter.paper-glow (r0.85, the library's diffused-light entry): the whole paper glows because the candle lights all of it from behind, so one emission level e0.85 on crest, body and fold alike; the pleat shading is already painted into the base colour (crests near white, folds creamier), and giving the folds a lower e on top of it would double that contrast, so the only step is the two seams (s, e0.65): a rib sits between the flame and the paper there, which is why the art paints them darker. Emission follows the vanilla sheet's decisions: emissive_nits 1500 for diffused paper-lantern glow (docs/material-values.md), emissive_ref_level 21 (the lantern's lightHsv level), flicker 0.05 at 5 Hz, and no emissive_kelvin, because the painted warm cream and the cooler white of the crests are the colours the artist chose for the glow, as for stained glass. g0.8 on the paper brings the near-white crests under the 0.9 reflectance ceiling evenly, so the painted proportions stay. No translucency, as in the vanilla sheets. Roughness and relief as in the unlit sheet (crest r0.78 / fold r0.86, normal_strength 0.5).
+
+[legend]
+f = @metal.tarnish                # frame ring and corner brackets: blackened cage, raised to 5, not glowing
+c = @emitter.paper-glow r0.78 g0.8 e0.85    # paper pleat crest, height 5
+p = @emitter.paper-glow g0.8 e0.85          # paper pleat body, height 4
+v = @emitter.paper-glow r0.86 g0.8 e0.85    # paper pleat fold, height 3
+s = @emitter.paper-glow r0.86 g0.8 e0.65    # paper seam over a rib: the rib blocks some light, so dimmer
+
+[surface]
+ffffffffffffffffffffffffffffffff
+fpffppfsppppppppppppppppsfppffpf
+ffvvfvvsvvvvvvvvvvvvvvvvsppfppff
+ffpppppsvvvvvvvvvvvvvvvvsvvvvvff
+fcfccccsppppppppppppppppsvvvvfvf
+fvvvvvvsppppppppppppppppsccccccf
+ffvvvvvsvvvvvvvvvvvvvvvvsvvvvvff
+fccccccsppppppppppppppppsppppppf
+fppppppsccccccccccccccccsccccccf
+fvvvvvvsvvvvvvvvvvvvvvvvsvvvvvvf
+fccccccsppppppppppppppppsppppppf
+fppppppsccccccccccccccccsccccccf
+fvvvvvvsppppppppppppppppsppppppf
+fccccccsccccccccccccccccsppppppf
+fppppppsccccccccccccccccsccccccf
+fvvvvvvsppppppppppppppppsppppppf
+fccccccsppppppppppppppppsppppppf
+fccccccsppppppppppppppppsppppppf
+fccccccsccccccccccccccccsccccccf
+fvvvvvvsvvvvvvvvvvvvvvvvsppppppf
+fccccccsppppppppppppppppsppppppf
+fccccccsccccccccccccccccsccccccf
+fvvvvvvsvvvvvvvvvvvvvvvvsppppppf
+fppppppsvvvvvvvvvvvvvvvvsvvvvvvf
+fccccccsccccccccccccccccsccccccf
+ffvvvvvsvvvvvvvvvvvvvvvvspppppff
+fppppppsvvvvvvvvvvvvvvvvsvvvvvvf
+fcfccccsccccccccccccccccsppppfpf
+ffvvvvvsvvvvvvvvvvvvvvvvspppppff
+ffvvfvvsvvvvvvvvvvvvvvvvsvvfvvff
+fpffppfsppppppppppppppppsfppffpf
+ffffffffffffffffffffffffffffffff
+
+[height]
+55555555555555555555555555555555
+54554453444444444444444435445545
+55335333333333333333333334454455
+55444443333333333333333333333355
+55555553444444444444444433333535
+53333333444444444444444435555555
+55333333333333333333333333333355
+55555553444444444444444434444445
+54444443555555555555555535555555
+53333333333333333333333333333335
+55555553444444444444444434444445
+54444443555555555555555535555555
+53333333444444444444444434444445
+55555553555555555555555534444445
+54444443555555555555555535555555
+53333333444444444444444434444445
+55555553444444444444444434444445
+55555553444444444444444434444445
+55555553555555555555555535555555
+53333333333333333333333334444445
+55555553444444444444444434444445
+55555553555555555555555535555555
+53333333333333333333333334444445
+54444443333333333333333333333335
+55555553555555555555555535555555
+55333333333333333333333334444455
+54444443333333333333333333333335
+55555553555555555555555534444545
+55333333333333333333333334444455
+55335333333333333333333333353355
+54554453444444444444444435445545
+55555555555555555555555555555555

@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/meteorite-iron/sides/4
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 1.0
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's 'meteorite-iron' rock, side tile 4 of 4 (a connected-texture set, each tile its own painting). The speckled peach and grey stone with dark diagonal streaks; a black block at the top (x 15-18, y 3-6) and a black grain cluster right of centre (x 20-24, y 14-17). The painting is ROCK, not metal: a coarse speckle of peach, cream and brown-pink grains with grey grains and black mineral grains, running in short diagonal streaks, like a pink granite or gneiss. There are no drawn metal faces, no bright grey plates, no polish: the colours are those of a stone, so every texel is a dielectric (m0). Metal would only be defensible if the art drew bare iron (flat bright grey-white facets); it does not, and a metal finish on this palette would turn the peach grains into salmon-pink mirror. rock-kinds.tbl maps meteorite-iron to metal.cast, so this sheet does NOT set rock = and uses @stone entries directly: @stone.rough for the groundmass, @stone.rough-worn on the raised paler grains, @stone.fleck-glossy only on the black grains that are drawn as distinct crystals, chosen texel by texel from the enlarged tile: (20,2); (17,3); (19,3); (15,4); (16,4); (17,4); (16,5); (17,5); (18,5); (16,6); (22,14); (23,14); (20,15); (23,15); (24,15); (5,17); (22,17); (23,17); (24,17); (13,24); (8,25); (9,26); (9,27); (15,27); (8,31) (25 texels; they are minerals, not holes, so no relief step). The orange-brown patches (iron-oxide staining) are painted colour and stay body. Relief from the art's local detail (three tiers of grain), normal_strength 1.0 as the table gives meteorite-iron (rough rock). No flatten: painted light and dark kept.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @stone.rough       # groundmass in the shadow of the grain
+b = @stone.rough       # groundmass: the face
+c = @stone.rough-worn  # raised, paler grain, a little worn
+f = @stone.fleck-glossy   # the black mineral grains the art paints as distinct dark crystals
+
+[surface]
+bccbbbacbbcabbccbbbbbcbbbbaabbba
+abcccbcaabbcbabbcbbbcbabbcbabbba
+bbbacbcbcabaacbabbbafabccccaabaa
+bbabcbbbabbbcabbbfbfbcbbbbcaacbb
+caaaaccaccbbbcbfffbbcababbbbbccb
+ccbbabccccbbbabbfffbccbbbcbaacba
+aabccbaabbbcbbbbfacccbcacbcbaabc
+aaabbcbabbbabcccbbacaacbbabbcabc
+cbbaaacbabababbbcbcaacccaaabcbac
+ccbcacabcbcbcbbcbbbabaacccbbbaaa
+bcbbcbaabbbcbbabbbbbcbaaabacbbba
+cabbbbcccabacbbbabaabbcaaaabcbbc
+cacaabbcbcbcbbbbbcabbbcbbcbbbcba
+babcbbaabcbabbbbbbbbabbcbccbbacb
+bbacccabaabaabbbbbbbbbffcbbbabbc
+babacccbbbbccbccbbbbfbbffbbacbab
+cbcabacccccccbbbbbbbbbbbbbaacbbb
+cbbcafaccbbbaaabbbcbbbfffbcbcbac
+bbbbaabaaccabaaabbcbcbcbababbcbb
+cccbbbbbbcbbcacabbbbccbbbbbacbab
+aabcbbbaabcabcacbcaaaaabbbccabaa
+abbbcbbbccabbcbccbaabbbbcbbbbbcb
+ccbabaabbccbbcaccbabcccbbcbbbbba
+aacccbbaccbbbaaaaaccbabcabcbbbca
+babbabcbcccbafbcbaaccbcbaabcbcbb
+bbabcaaafcbbbbcbccabbccaaabaaabc
+cbbbccbaafcbbbbbcbaaaaabbbaaabba
+bbabaccbbfabbbbfbbbcaacccccbabcb
+bbbbbbccbbbbacbaaabcbbbabbbbcaab
+cbbbabbccbbbcbbcbbababbacbcbaabb
+bacbbcbaabbbaacbaabbbabcaaccbbbc
+babbcbbafbccbbacbccabcbbcbacbbab
+
+[height]
+45544435445344554444454444334443
+34555453344543445444543445434443
+44435454534335434443334555533433
+44345444344453444443454444533544
+53333553554445444444534344444554
+55443455554443444334554445433543
+33455433444544443355545354543345
+33344543444345554435335443445345
+54433354343434445453355533345435
+55453534545454454443433555444333
+45445433444544344444543334354443
+53444455534354443433445333345445
+53533445454544444534445445444543
+43454433454344444444344545544354
+44355534334334444444443354443445
+43435554444554554444444434435434
+54534355555554444444444444335444
+54453335544433344454444444545435
+44443343355343334454545434344544
+55544444454453534444554444435434
+33454443345345354533333444553433
+34445444553445455433444454444454
+55434334455445355434555445444443
+33555443554443333355434534544453
+43443454555433454335545433454544
+44345333354444545534455333433345
+54445543335444445433333444333443
+44343554433444434445335555543454
+44444455444435433345444344445334
+54443445544454454434344354543344
+43544543344433543344434533554445
+43445443345544354553454454354434

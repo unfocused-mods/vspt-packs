@@ -1,0 +1,84 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/cobblestone/obsidian/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = obsidian
+tile = wrap
+normal_strength = 0.3
+tilt = 25
+status = done
+notes = Conquest's obsidian cobblestone, tile 1 of 16 (block/stone/cobblestone/obsidian/N, one block, every tile its own painting; none identical, rotated, mirrored or a shifted crop of another, and none the same drawing as the granite, basalt or chalk cobble). The art is dark, flaky, layered slabs of obsidian (near-black to slate grey and plum, with horizontal strata and silvery-grey light painted on the fracture faces) laid in rough courses, with a pale cream-olive joint filling the gaps between them. Three entries. s = @rock.body: every stone, through rock = obsidian to stone.obsidian-face (r0.15, dielectric), so the slabs are glossy glass; the silvery-grey patches and lit streaks on a stone are painted light on its fracture faces, with no outline or grain of their own, so they stay colour and take the same finish as the dark glass around them (the rock sides sheet obsidian/sides/1 made the same call); no @rock.top, since nothing here is a worn or ridged structure of its own. m = @stone.mortar: the pale joint, lighter than the stone, so it was traced by hue and brightness (cream-olive, against the plum-grey or pinkish-tan of a stone streak), not by luminance depth. Where a joint runs on from cream into a pinker, shaded stretch (rows 10-11 left of this tile, rows 22-23 left) it stays mortar, because it is one continuous bed. k = @stone.crevice: only short near-black cracks one texel wide and small pits, never a broad dark area (a big near-black mass is a dark stone and stays glass). HOW THE GRIDS WERE MADE: every mortar and crack texel was read by eye from the art enlarged and brightened (with a warmth view, a cream-hue view and a brightness view beside it as aids, never kept as the grid), row by row, following where each joint really runs: bed joints, the vertical and diagonal joints between slabs, the small patches where two joints meet; the stones are the cells between them, not rectangles. Each outline was then overlaid on the art and corrected. No init draft, no threshold grid, nothing copied from another sheet. Heights follow that grid: stones one plateau at 4, mortar 2 (one texel under the stones), crevice 1. Stone faces are left flat on purpose: obsidian is glass, the sides sheet shows the same restraint, and the painted strata stay in the colour (f0, no gain; the near-black art ships exactly as painted). normal_strength 0.3: the sides used 0.25 for one-step seams; here the joint is a two-step drop, so 0.3 gives a comparable gentle bevel and keeps obsidian the smoothest cobble of the family (granite 0.9, basalt 0.8, chalk 0.6). On this tile: bed joints at rows 10-11 (the whole width) and 21-23, a vertical joint x14-16 rows 12-20, the small cream patches at the top (x8-12, x23-27) that wrap from the bottom joint at rows 30-31; rows 7-8 x0-18 are a near-black ribbon between slabs, kept as glass one step low (3) rather than as crevice; k is the thin crack at row 15 x6-11 running into row 16 x0-2, and the pit at row 28 x24-26; the lit grey patch at rows 24-25 x23-31 is a broad shoulder, one step up (5). The other 15 tiles use this legend, strength and reading. Library pass (2026-10-10): the cracks and pits in the glass moved from @stone.crevice to @stone.obsidian-fissure, a crack in volcanic glass, duller than the glass but not packed with dust like a crack in granular rock.
+
+[legend]
+s = @rock.body       # the stone: obsidian glass slabs, their painted grey light included
+m = @stone.mortar    # pale cream-olive lime mortar in the joints, traced by hue (lighter than the stone)
+k = @stone.obsidian-fissure # short near-black cracks, one texel wide, and small pits
+
+[surface]
+ssssssssmmmssssssssssssssssmssss
+ssssssssmmmmssssssssssssssmmssss
+sssssssmmmmmmssssssssssmmmmsssss
+sssssssssmmmmsmmsssssssmmmssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssmsssssssssss
+ssssssssssssssssssssmsssssssssss
+ssssssssssssssssssssmmssssssssss
+ssssssssssssssssssssmmmsssssssss
+sssssssssssssssssssmmmmsssssssss
+mmmmmmmmmmsssmmmmmmmmmmmmmmmmsss
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+ssssssssmmmmssssssssssssssssssss
+ssssssssssssssmmmsssssssssssssss
+ssssssssssssssmmmsssssssssssssss
+sssssskkkkkkssmmmsssssssssssssss
+kkksssssssssssmmmsssssssssssssss
+ssssssssssssssmmssssssssssssssss
+ssssssssssssssmmssssssssssssssss
+ssssssssssssssmmmmssssssssssssss
+sssssssssssssmmmmmmsssssssssssmm
+sssssssssmmmmmmmmmmmmmmmmmmssmmm
+ssmmmmmmmmmmmmmmmmmmmsmmmmssssss
+mmmmmmmmmmmmmmmmmmmmmsssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssskkksssss
+ssssssssssssssssssssssssssssmmmm
+ssssssssssssssssssssssmmmmmmmmmm
+sssssssssssssssssssmmmmmmmmmmmmm
+
+[height]
+44444444222444444444444444424444
+44444444222244444444444444224444
+44444442222224444444444222244444
+44444444422224224444444222444444
+44444444444444444444444444444444
+44444444444444444444244444444444
+44444444444444444444244444444444
+33333333333333333334224444444444
+33333333333333333334222444444444
+44444444444444444442222444444444
+22222222224442222222222222222444
+22222222222222222222222222222222
+44444444222244444444444444444444
+44444444444444222444444444444444
+44444444444444222444444444444444
+44444411111144222444444444444444
+11144444444444222444444444444444
+44444444444444224444444444444444
+44444444444444224444444444444444
+44444444444444222244444444444444
+44444444444442222224444444444422
+44444444422222222222222222244222
+44222222222222222222242222444444
+22222222222222222222244444444444
+44444444444444444444444555555444
+44444444444444444444444455555555
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444411144444
+44444444444444444444444444442222
+44444444444444444444442222222222
+44444444444444444442222222222222

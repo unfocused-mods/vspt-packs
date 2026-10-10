@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/roofing/grasstop/2
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.6
+tilt = 25
+tinted = true
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = block/soil/roofing/grasstop/2: Conquest sod roof grass top, texture key shingle1 of the slanted sod roof (blocktype slantedroofing sod; the game picks one of the seven grasstop tiles per face). What it is: the turf laid on the roof's slope, an OPAQUE 32x32 mat of grass seen from above, drawn as grey-scale with pastel pink, green and lilac speckle. The shape sets climateColorMap climatePlantTint and seasonColorMap seasonalGrass on these elements, so tinted = true: the game multiplies it by the climate and season tint and the painting only gives light and dark. READ: dense one-texel speckle; no blade, tuft outline or crease is drawn. The only shapes in it are a few near-white dabs of two or more connected texels. LEGEND (a mat, as grasscoverage normal-top and the forest overlays; not blades, so no translucency): b = @plant.turf (r0.78), the mat, every texel not listed below, one finish; t = @plant.turf-tip (r0.66), height 5, only on the near-white dabs listed by hand. No @plant.turf-base: no crease is drawn (the dark texels are single speckle with no shape), so nothing is a base. Relief: init --height detail grain (the art's local luminance contrast in even tiers), body clamped to 3-5, strength 0.6 as the grass-mat family, tile = wrap (the roof slope is a continuous face). No flatten, no lift. HOW THE GRID WAS MADE: by hand, read on a 24x enlargement of the plain art; an earlier pass that took every locally bright or dark block from a contrast aid was thrown away. The texel lists were typed from the enlargement (a contrast listing was used only to read their exact coordinates). TILE 2 of 7: no dab is drawn (the brightest texels are single or paired speckle with no shape), so the whole tile is one body, b = @plant.turf, all 1024 texels, and the one-finish build warning is correct for it.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+b = @plant.turf      # the grass mat: every texel, one finish (no tuft or crease is drawn on this tile)
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+44454534455545444535454445554544
+34545333444445445454543355445453
+35545455344345335354444543343545
+35454344534444445344444553534434
+35345444453454345345343434544544
+53335444555454344345534345544344
+54344534444345544445544355344445
+43554443443343534444334454435355
+34534555445554434535354345344334
+44333445545354444344334443445444
+45355543343445445435344544344534
+43443354434345334444335433545554
+34554444444435343534454443454553
+44544443554435444455554454444354
+34433444355445455454444544444444
+33534534335455334553334444445444
+34443544444543343534445335453455
+44445344445435555333555353444445
+44455435553344455335343343354433
+44445334543354434334444453444344
+44444334433453343444544544343544
+44434453443453345444435444534554
+34344444443343555545554534544545
+34435454543344445533544434534534
+45444345544555444444334535534534
+55344443533554534544434534534444
+44345544333534444444344534443434
+53455544335544443443445453444443
+53453445445445443544443454454444
+53453455345453435544334554443344
+44443353333433444443344433343444
+43344453433443344443434333533544

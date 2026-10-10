@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/limestone/sides/25
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed limestone, side tile 25 of 64 (block/stone/sandwavy/limestone/sides/N; a connected-texture set, part 1 of 3: the legend is set in sides/1.mat and this sheet matches it, each tile read from its own art). WHAT THE ART IS: the same painting as andesite sandwavy 25 (luminance correlation 0.9974; claystone 0.9984, chalk 0.9973) recoloured to limestone's dark warm brown (median texel 494039), that is the plain sand of this number darkened with ripple relief: fine loose sand with wind-blown diagonal streaks of lighter and darker grain running up and to the right at 45 degrees. Smoothed along that direction (a viewing aid, never kept) the streaks join into ripple lines, light crests and dark troughs 1 to 2 texels wide. No exact or shifted copy of this art (offsets to 12 texels, 150 or more overlapping texels) exists among the other 63 limestone sandwavy tiles. LEGEND (as sides/1): s = @soil.sand over the whole face, crest, flank and trough alike (f0, no gain, no rock key, no lift: the art is dark and is left as drawn); p = @soil.pebble only on a grain the art draws as a distinct small stone, each texel its own bump, height 6. @soil.sand-packed and @rock.fleck are not used (nothing is drawn as crust, and loose grains are not crystals). PEBBLES, read from limestone's own pixels with the andesite sibling's and the plain limestone sand's marks as the cross-check: There are no pebbles. The andesite sheet marks (28,16) (61564b), but in limestone it is no brighter than its neighbours, inside the broad lit area at the bottom of the tile, and limestone's tile has no texel above 1.35 times the median, so it stays s; the whole face is s. The build's warning 'one finish across the whole texture' is left on purpose: this is one sand body, and nothing drawn here (no stone, no crust) earns a second finish; the andesite siblings of the same kind carry the same warning. RELIEF: normal_strength 0.5, as sides/1 and the seven done sandwavy blocks (single-texel grain is static above it; the ripples are two steps high and several texels long and carry at 0.5). HOW THE HEIGHT GRID WAS MADE: init --height detail from limestone's own pixels (the fine light and dark, tiers 3-4-5, the grain, kept as limestone's own). The ripple lines were carried from the done andesite sibling's sheet, whose crest texels stand at height 6 and trough texels at 2, because the art is the same drawing; a scratch script copied those cell positions (not its grain) into this sheet's frame, and I checked them against limestone's own pixels: on the tile's luminance smoothed along the streak direction the crest cells average +0.7 and the trough cells -1.4 standard deviations from the median, and I went over an overlay of both sets on limestone's art by eye. Crest texels go two steps up (grain 3 or 4 becomes 5 or 6, grain 5 becomes 6), trough texels two steps down (5 becomes 3, 4 or 3 become 2), everything between stays the draft's own grain; there are 198 crest texels and 95 trough texels. The longest crest lines (row,col from the lower end to the upper end; the tile wraps): (30,24) to (13,17); (17,1) to (0,22); (31,9) to (0,9); (29,16) to (19,25). The longest troughs: (20,17) to (8,29); (10,16) to (4,26); (25,9) to (18,16); (12,8) to (7,14). The pebble texels are 6 with surface p. The surface grid is all s but the pebbles. No threshold readout is kept as a grid.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and troughs alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44534344564454664344446334434444
+45545434643553655344466334444343
+43334336434663434646663444453355
+44434546336624436666344544445435
+44444446566243466544456663255544
+34543465432536633434666652254445
+33445333423466343456662222355445
+44335634444662334666622243443344
+45546533456625456662222554542254
+44446444463224554222234554322223
+34363445662243352224334542222534
+44554456322455343435445445223555
+34434463225665344445544425234456
+43335664563634544634443252443563
+55556645663434666534442225446664
+54466435535456634554442224466344
+33633333334463344453322554444445
+46654444345664544443222445333543
+44445444545664422442255444443544
+44444444536654225552254666445664
+54422446666442554222446663356633
+53254466664522343343445633466354
+22246564335422354544466644366443
+24566354343224566634666554665442
+44663454342546663445666336345534
+66664534522666644336634455334346
+66634444446635544336344455333363
+66334435436663434336343444436633
+44443434333633355666444444466644
+54425643466644556664544546666344
+53246444466343355444454566644335
+52365454563343353333344544544344

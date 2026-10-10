@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/polishedrockslab/slate4
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+rock = slate
+normal_strength = 0.2
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest polished slate slab, tile slate4: two half-height honed slate slabs per block face, one above the other, each framed like the full polished slate block. SHAPE: the painting is the full block's painting with the joint cut in, so every row of this tile that has an equal row in polishedrock/slate4 (read first) takes that row's reading: that is rows 0-12 and 19-31 here. The joint rows, which have no equal block row, are read from the art as the block's own rows would be: row 13 is the upper slab's lit lower lip with its corners rounded as the block's row 29 (arris at columns 2 and 29), rows 14-16 are the dark ring and joint (arris, joint, arris, as the block's rows 30, 31, 30), and rows 17 and 18 are the lower slab's top lip as the block's rows 2 and 3, again with the corners rounded. The ring on the left and right is two texels wide (columns 0-1 and 30-31) as in the block. WHAT THE ART SHOWS: dark grey slate stipple with a pale lip round each slab and a thin dark crack running down the upper right of the upper slab (rows 2-5, columns 19-22) and again at the top of the lower slab (rows 17-18, columns 20-21), and a chip or notch at the lower left of the lower slab (rows 25-28, columns 2-7), all drawn dark and all @stone.crevice. WHY THESE ENTRIES: the slab is the same stone cut in two, so both faces are the one finish of the full block: @stone.polished-satin (r0.33), the lighter polish slate takes (slate's own cleavage sheen @stone.slate-face is for the unworked split face), f0 and no lift, rock = slate, strength 0.2. ONE FINISH PER BODY: hairlines, stipple and pale lip are colour in the stone; the drawn chip or crack texels (@stone.crevice, d, at height 2: the darkest, below the block's own cut-off) are the only texels with a recess; the ring (arris 3, joint and outer ring 2, @stone.polished-edge) is the only other finish, where the art draws it dark. RELIEF: the block's grain carried, a very fine 3-5 band with the painted lip held at 4 so paint is not read as a ridge; the joint rows follow the same rule. SIBLINGS: checked by 6x6 block hashing at every offset with wrap against every slate, shale, sandstone, redmarble and phyllite tile of the polishedrock sets, and row by row against the block: identical rows carried as above; no shifted crop of any other tile.
+
+[legend]
+f = @stone.polished-satin   # the honed slate face of each slab, hairlines, stipple and the painted pale lip kept in the colour
+e = @stone.polished-edge   # the sawn arris round each slab and the dark joint between the two slabs, where the art draws them
+d = @stone.crevice   # the drawn chip or crack in the slab face
+
+[surface]
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeffffffffffffffffffdfffffffeee
+eeffffffffffffffffffdfffffffffee
+eefffffffffffffffffdffffffffffee
+eefffffffffffffffffdffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeeffffffffffffffffffffffffffeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeffffffffffffffffffdfffffffeee
+eeffffffffffffffffffdfffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffddffffffffffffffffffffffee
+eefffdffffffffffffffffffffffffee
+eeffdfffffffffffffffffffffffffee
+eeddffffffffffffffffffffffffffee
+eeeffffffffffffffffffffffffffeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+
+[height]
+22222222222222222222222222222222
+23333333333333333333333333333332
+23344444444444444444424444444332
+23444444444444444444244444444432
+23444444444444444442444444444432
+23444345444444344442544444544432
+23444544444445443443534443444432
+23444434444444554444534444344432
+23444554444444344543354444544432
+23444354444444345543445443344432
+23444445345444444444444444444432
+23444355445445445434544444344432
+23444435434444444434455444444432
+23344444444444444444444444444332
+23333333333333333333333333333332
+22222222222222222222222222222222
+23333333333333333333333333333332
+23344444444444444444424444444332
+23444444444444444444244444444432
+23444344444444454543443455444432
+23444434544444444454445554544432
+23444344444444444455444455544432
+23444444444444344444534334444432
+23444444444444444353443444444432
+23444543334544444453454445444432
+23444522544444444334455443344432
+23444255343444445543454433344432
+23442444444444444444444444444432
+23224444444444444444444444444432
+23344444444444444444444444444332
+23333333333333333333333333333332
+22222222222222222222222222222222

@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/workbench/front
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest workbench, front face: two drawers in the cabinet front. Same cabinet frame in all four side faces (front, back, left, right), each read from its own art: an iron corner bracket at the top left (a plate 3 texels wide and 5 tall with two straps and two rivets), the top apron rail (rows 0-4), a two-texel dark joint under it (rows 5-6), a post at each side (columns 0-4 and 30-31, with a dark joint column at 5 and 29 where the post meets the recessed panel), a sill board (rows 26-28) over a one-texel gap (row 25) and the black void under the bench (rows 29-31). Between the posts: the upper drawer front (rows 7-13: a lit top rail at row 7, a recessed panel with a dark shade column at col 7, a lit bottom rail at row 13), a two-texel dark gap between the drawers (rows 14-15), the lower drawer front (rows 16-24, same build), then the sill gap and sill. Each panel carries one iron drawer knob in the middle: a plus of dark grey with a bright centre (rows 9-11 and 20-22, cols 15-18). The upper drawer also shows two single dark brown texels at (9,10) and (25,10) near the ends of the panel; their colour is the wood's own dark brown, so they are read as wooden treenails (@wood.end-grain, a step proud), not iron, as in the plank sheets. Substances: drawer fronts, rails and frame are @wood.plank at normal_strength 0.35 (planed boards), grain from the art; the gaps and joints are @wood.plank-gap (drawer gap row 15 at height 2, row 14, the post joints and the drawer shade columns at 3); the black void under the bench is the same dark entry recessed; the knobs and the corner bracket are @metal.worked, one finish, standing at height 5. Painted light and dark kept (f0).
+
+[legend]
+b = @wood.plank   # planed bench wood: frame, posts, rails, boards, drawer faces, treated as one timber
+m = @wood.plank-gap   # the dark joints and gap lines: under the top rail, round the posts, between the shelves and drawers
+v = @wood.plank-gap   # the shaded interior of the open compartments and the void under the bench, painted near black, recessed
+i = @metal.worked   # iron fittings: corner brackets and rivets, drawer knobs, tool heads and fixings
+e = @wood.end-grain   # the two dark pegs (treenails) on the upper drawer front
+
+[surface]
+iiibbbibbbbbbbbbbbbbbbbbbbbbbbbb
+iiiiiibbbbbbbbbbbbbbbbbbbbbbbbbb
+iiiibbbbbbbbbbbbbbbbbbbbbbbbbbbb
+iiiiiibbbbbbbbbbbbbbbbbbbbbbbbbb
+iiibbbibbbbbbbbbbbbbbbbbbbbbbbbb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+bbbbbmbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmbmbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmbmbbbbbbbbiibbbbbbbbbbbmbb
+bbbbbmbmbebbbbbiiiibbbbbbebbbmbb
+bbbbbmbmbbbbbbbbiibbbbbbbbbbbmbb
+bbbbbmbmbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmbmbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbbbbmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbbbbmbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmbmbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmbmbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmbmbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmbmbbbbbbbbiibbbbbbbbbbbmbb
+bbbbbmbmbbbbbbbiiiibbbbbbbbbbmbb
+bbbbbmbmbbbbbbbbiibbbbbbbbbbbmbb
+bbbbbmbmbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbbbbmbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmvvvvvvvvvvvvvvvvvvvvvvvmbb
+mbbbbmvvvvvvvvvvvvvvvvvvvvvvvmbb
+bbbbbmvvvvvvvvvvvvvvvvvvvvvvvmbb
+
+[height]
+55533454444445554444444444445554
+55555534454444444445555454444444
+55553344444454554444444544454544
+55555544444444444444444444444444
+55533354444444444444444444444444
+33333333333333333333333333333333
+22222222222222222222222222222222
+45545345555555555555555555555344
+35545353343433333333333333445344
+35444353334333345544444454444354
+35444353445554455554444454444354
+35444353555555535535555555544354
+35444343444444334344444444444354
+35445353555555555555555555555354
+35445333333333333333333333333354
+35444322222222222222222222222354
+35444345555555555555555555554354
+35444353334333333433333333444354
+35444353444444444444444444444354
+35445353444444344334444444444355
+35444353443443445544454444444354
+35444353454554455554444444444354
+35444353555555535535555555544354
+35444353444444443434444444444354
+35443354444454545444554444444354
+35454322222222222222222222222354
+35454355555545555555555555555355
+34344355555555554554554554455344
+34434344444444444444444444444344
+45555333333333333333333333333355
+23334333333333333333333333333344
+34444333333333333333333333333344

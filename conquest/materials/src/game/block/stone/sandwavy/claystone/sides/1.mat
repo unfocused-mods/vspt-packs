@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/claystone/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed claystone, side tile 1 of 64 (block/stone/sandwavy/claystone/sides/N; a connected-texture set; tiles 2 and 10 to 29 are in this part, 30 to 64 are parts 2 and 3, which match THIS sheet). THIS SHEET SETS THE LEGEND AND HEADER FOR THE BLOCK. WHAT THE ART IS: the same painting as the done andesite, basalt and bauxite wavy sand of this number, recoloured to claystone's dark warm clay-brown (mean sRGB #4f3c2f here, #7c5c49 for the plain sand/claystone tile it is darkened from; luminance mean 63 of 255): luminance correlation of this tile with sandwavy/andesite 0.998, with basalt 0.998, with bauxite 0.989, and 0.92 with the plain sand/claystone tile 1 (the wavy set is that sand darkened and re-contrasted with ripple relief, grain for grain). So the sibling readings carry wherever claystone's own pixels agree, and every line below was checked against claystone's pixels. It is a fine loose sand grain with wind-blown diagonal streaks of lighter and darker grain running up and to the right at 45 degrees; smoothed along that direction the streaks join into ripple lines, light crest lines and dark foot lines (the trough along a ripple's lee), 1 to 2 texels wide, 3 to 25 texels long, about 6 texels apart across the rows, many continuing across the tile edge. LEGEND (parts 2 and 3 match): s = @soil.sand over the whole face, crest, flank and foot alike (f0, no gain, no flatten, no lift: the painted light and dark stay colour and the base colour panel is the original); p = @soil.pebble ONLY on texels that stand apart from the sand: a grain painted in a colour the sand never uses, found as exact pixel colours that occur only a handful of times in the tile (1 to 7 texels) and are clearly paler or greyer than the sand's own lit grain. A pale grain that shares the exact colour of the dozens of lit sand grains around it is a lit grain of sand and stays s (on several tiles the plain claystone sheet has pebbles where the wavy art has only that lit-grain colour; the sheet says which). A stone texel is height 5, and 6 where its luminance is 115 or more of 255 (a lit face), flat tops, no collar. @soil.sand-packed is NOT used: no crest is painted as crust or packed sand, and a lit streak is a lit ripple crest, not a harder one (the plain sand sets decide the same). @rock.fleck and a rock key are NOT used: loose grains in sand are not rock crystals, and sand keeps sand's matte finish whatever it was ground from. RELIEF: normal_strength 0.5, the low end of the 0.5 to 0.7 sand range, as the plain claystone sand and the andesite, basalt and bauxite wavy sets use it: the single-texel grain stays on top of the ripples and turns to static at 0.6 and above, while the ripples (two steps high, several texels long) carry themselves at 0.5. HOW THE HEIGHT GRID WAS MADE (every tile of the block the same way): it starts from init --height detail (the art's fine light and dark in three tiers, 3-4-5: a lighter grain half a texel up, a darker one half a texel down; that is the grain). The ripple lines are then read as line segments (row,column corner points, wrapping at the tile edge): each crest line the art draws is raised two steps (the texel's grain height plus 2, held to 5 or 6) and each ripple-foot line lowered two steps (grain height minus 2, held to 2 or 3), everything between left as the grain. I read the lines by eye from the art and from its luminance smoothed along the 45 degree streak direction (a viewing aid only, never kept), took the segments the done andesite and bauxite sheets name in their notes as the starting reading, scored each against claystone's own pixels (the luminance on the line against 3 and 4 texels either side of it, at column shifts of up to 2 texels, again a viewing aid only), nudged a line where claystone's streak lies a texel or two beside it, dropped the ones that do not lie on a streak in claystone's art, and wrote the segment lists by hand into a scratch file; a small painter applied them to the draft. No threshold readout is kept as the grid and nothing else was derived from the art by a program. The surface grid is all s but the hand-listed stone texels. RIPPLE LINES READ ON TILE 1 (row,column corner points; a line that leaves the tile continues on the opposite edge): crest lines (31,8) to (20,18), (20,18) to (8,28), (31,15) to (23,23), (21,25) to (12,31), (12,31) to (5,6), (14,10) to (4,21); ripple-foot lines (1,20) to (8,13), (8,13) to (12,9), (12,9) to (19,1). STONES (p), 4 texels: 86746c (luminance 119 of 255, chroma 0.22 of luminance against about 0.5 for the sand), all 4 texels of that exact colour in the tile, at (22,24), (23,24), (24,24), (24,25). Each is paler or greyer than the sand's lit grain and in a colour the sand does not use; height 6 where luminance is 115 or more, else 5. The build's warning about a single finish across the whole texture, if shown, is deliberate: tile 1 is one sand body and its relief carries the ripples.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and feet alike
+p = @soil.pebble    # a grain painted in a colour the sand never uses, standing apart from the sand
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+33435444344444333454344544433355
+43555335444443443344244435555445
+34444445443444543352454444344455
+34544444543444553423444344454345
+35533434543554444243463444553333
+34434564433554342445654444444444
+44343654444453424556344454345555
+44456544445434235564334444444443
+43365543354442445654354443346534
+53554344455424566434354444464434
+45443355543245634344444455654444
+55544354432456334435543355644355
+35444555323565344434445546433356
+44335454244644335445435563344465
+44544342446434545345334654334563
+45545424554334554435546334454644
+44432244444445444444464433456334
+55324455344444333345633354555355
+44255444434445445555635545453443
+42345543445344444456335434644434
+44354444444545434553334434645554
+44454544455544335654443546434444
+34344443544444336533354553335334
+34444344434334465533345653345445
+44554455544545545533456355344445
+44454434535556453345565333443444
+55334433543456534334544333443444
+54344444433453544456334445533443
+43345534544643333565334434433543
+44455445436553343643344444443553
+34444433464444456553455443444554
+34544344653344465533444533455334

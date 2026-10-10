@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/bark/vertical/birch3
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = The vertical tile for logs on end is the horizontal tile birch-h3 rotated 90 degrees clockwise, verified texel for texel on the PNG pixels (vertical/birch3.png == rot90cw(birch-h3.png)); so the surface and height grids are those of birch-h3 rotated the same way and the legend is unchanged. The text that follows describes birch-h3 in its own orientation (its horizontal furrows run vertically here). Birch bark, horizontal grain, fourth tile: mostly pale papery bark (@wood.bark-paper, r0.60, no albedo floor) with the dark rough bark showing in a few places. Same three entries and strength as birch-h and birch-h1: @wood.bark for the exposed dark bark, @wood.bark-furrow for its darkest cores. The splits follow the painted brown, not the paper's own light: a dark band at the upper left (grey-brown, brown at its left end) that continues over the seam from a darker band at the right edge, a small brown patch at the left of row 13 to 14, two small brown scars at columns 17 and 21 (rows 20 to 21), and the broad warm-brown band along rows 24 to 27, darkest at both ends and from column 14 to 19, which also wraps over the seam. The tan strips (rows 27 to 31) and the tan-brown strips at row 12 are paper, a darker tone of it: they do not carry the dark brown of the splits. The grey-brown texels of the upper left band are marked bark because they are darker than any paper and continue the brown texels at the band's ends. Relief drafted from luminance with init --height luma --band 1-6, then set by substance: paper 3 to 6, dark bark 2 to 3, darkest cores 1. normal_strength 0.9 as birch-h. No flatten, no lift.
+
+[legend]
+f = @wood.bark-furrow   # the darkest cores of the exposed dark bark, deepest
+d = @wood.bark          # dark rough bark showing where the paper has split away
+p = @wood.bark-paper    # pale papery birch bark, peeling in horizontal strips
+
+[surface]
+ppppffffpppppppppppppppdffdppppp
+ppppdffdpppppppppppppppddddppppp
+ppppfddpppppppppppppppppdddppppp
+pppppddpppppppppppppppppddpppppp
+pppppdppppppppppppdpppppddpppppp
+pppppppppppppppppddppppppdpppppp
+pppppppppppppppppddppppppdpppppp
+ppppppdppppppppppddppppppdpppppp
+ppppppdppppppppppdfppppppdpppppp
+ppppppdppppppppppppppppppppppppp
+ppppppdppppppppppppppppppppppppp
+ppppppdppppppppppppppppppppppppp
+ppdppppppppppppppppppppppppppppp
+ppdppddppppppppppppppppppppppppp
+ppdppdfppppppppppppppppppppppppp
+ppdppffppppppppppppppppppppppppp
+ppdppffppppppppppppppppppppppppp
+pppppdfdppddpppppppppppppppppppp
+ppppppfdpppppppppppppppppppppppp
+ppppppfdpppppppppppppppppppppppp
+pppppppdpppppppppppppppppppppppp
+ppppppppppddpppppppppppppppppppp
+ppppfppppppppppppppppppppppppppp
+ppppdppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppp
+ppppppdfppppppppppppppppdppppppp
+pppppdffppppppppppppppppdddppppp
+pppppdfdppppppppppppppppfddppppp
+pppppffdppppppppppppppppffdppppp
+
+[height]
+44531111345366464566664211244443
+34432112444465466655664222243343
+33441224445465466655555422233343
+33453223445464335343556522333443
+33453233565455555325655422344443
+43453434556465343225565432465443
+43453435445344355224545532565443
+43443323445565645223534532554443
+33543424445656445214564542565443
+33333425435456544435664544365443
+43333325456456454435565655455443
+43333324454455445434564554455443
+43233334353456434433354654334543
+33233223344455455433365654345443
+33233213355666454553355655445443
+33233113356665464445454544545543
+33233113354355554345355535535543
+33333212342244455455464545555443
+33333312333344465445453655545433
+33333312344345656545564655555433
+33433432345554465445455445555433
+33333433432244453345544443346433
+33331333343355355544655555456433
+33432544353455465344643455455433
+33333544344455465545654445455334
+33343534333344464434654444444333
+33354433333334343444544434445443
+33343433334345354554664334344443
+33343421344344444344543323344453
+54333211343333355455564322245544
+43333212355344344555464312245443
+54453112346354355555553411245554

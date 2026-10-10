@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/fence/wattle/wicker1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Wattle fence panel, wicker1: the woven side of a withy fence, 32x32 and tiling vertically (shaded row 31 meets the lit row 0), ten withies over and under one central stake. Over withies: rows 3-6, 10-11, 16-18, 22-24, 29-31; behind: rows 0-1, 7-9, 13-15, 19-21, 25-28; open gaps rows 2 and 12. A pale knot at (12-13, 4-5) is a small bump. Read by eye on the enlargement, to the same reading as the wattle door and post (batch 262): withies are peeled willow rods, each a lit top row with one or two flank rows below it, and where one rod sits on the next a near-black shaded row (the gap, recessed, @plant.stem r0.88 because it is the same wood in shadow). Withies and the vertical four-texel stake (columns 14-17) are @plant.stem, the library twig entry (opaque), chosen over @wood.raw because these are whole unsawn rods, not boards. The weave alternates over and under, read from the stake columns: a withy that passes OVER shows its own colour unbroken across columns 14-17 (its heights ride one step above the rest of the row); one that passes BEHIND shows the stake's own lit-left, dark-right columns in front (height 5-6); in the open gap rows (transparent) only the stake shows, low (3-4). Relief: lit row 5, flank 4, shade 3; the light fibre streaks painted on the lit rows are short raised plateaus, ranges picked by eye from the colour grid. normal_strength 0.7 as the door. No flatten, no lift, the dark art stays dark (contract 1.14). Alpha decides what is there: transparent texels are the open gaps and the rod ends. tile = wrap.
+
+[legend]
+w = @plant.stem          # a withy: a peeled willow rod, a lit top row and one or two flank rows, woven over or under the stake
+s = @plant.stem          # the stake, four texels wide, that the withies are woven round: the same wood as the withies
+g = @plant.stem r0.88    # the shaded gap between two withies: the same wood, recessed and in shadow, so a little rougher
+
+[surface]
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+..............ssss..............
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+gggggggggggggggggggggggggggggggg
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+ggggggggggggggssssgggggg........
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+..............ssss..............
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+ggggggggggggggssssgggggggggggggg
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+gggggggggggggggggggggggggggggggg
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+....ggggggggggssssgggggggggggggg
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+gg............gggggggggggggggggg
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+ggggggggggggggssssgggggggg......
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+gggggggggggggggggggggggggggggggg
+
+[height]
+55665655555555566555555556555666
+44444444444444566544444444444444
+..............3443..............
+55555556666656666665555655555555
+44444444555566555555455554444444
+44444444444555555544555544444444
+33333333333333444433333333333333
+66666655555555566555555556665555
+44544444444444566544444444444444
+333333333333335665333333........
+66655555556666666666666656656665
+44444444455554555555454545455444
+..............3443..............
+66556666655555566555556655555665
+55544444444444566544444444444444
+33333333333333566533333333333333
+55555555555666666665555655555555
+44444444444444555555555444444444
+33333333333333444433333333333333
+56655555555555566555555566666665
+44444444444444566544444444444444
+....3333333333566533333333333333
+55555555566666666666666666655555
+44444444445544555545555554444444
+33............444433333333333333
+56666555665555566555565555555555
+44444444444444566544444444444444
+44444444444444566544444444444444
+33333333333333566533333333......
+55555555556666666666666666666665
+44444444444444555544444444444444
+33333333333333444433333333333333

@@ -1,0 +1,84 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/quad/debarked/maple/5
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.45
+round_columns = 10 x2 offset 0
+tilt = 25
+status = done
+notes = block/wood/quad/debarked/maple/5: Quad bundle of four small debarked maple logs (2x2), one side face: two vertical round log fronts side by side, each 16 texels wide, with a dark joint where they touch (columns 14 to 17, and 31 and 0 across the tile edge). Each front is the rounded outer face of a small log, not a split face (none of the sixteen maple side tiles is a flat split face; all show the same painted cylinder): warm tan wood with fine paler and darker streaks, brightest tan along each crest and darker brown at the shoulders. Read as the finished quad debarked acacia (batch 265) reads it, with the same legend, strength and height profile: a = @wood.raw r0.86 for the recessed grain lines and the joint, b = @wood.raw for the face, c = @wood.raw r0.74 for raised, paler, smoother grain strands. normal_strength 0.45, tile = wrap, no round_columns (that is one cylinder across the whole tile, wrong for two logs), so the roundness is in the height: joint 2, shoulders 3, flanks 4, crest 5, and the grain steps +1 (strand) or -1 (grain line) on top. The painted dark shoulders and light crest stay in the colour as drawn: no delight, no flatten, no lift. What this tile draws, beyond the cylinder: a dark line on the left log at col 10 (rows 5 to 13), a dark line on the right log at col 22 (rows 3 to 12), a pale strand at col 20 (rows 3 to 14) and a bright flank at col 29. Near copy of maple/1 (mean pixel difference 3.4 of 255: the same painting, not the same pixels), so they share the profile; each is read from its own pixels. Not a copy or crop of debarked/maple, debarked/maple1 to 3 or treetrunk/maple (compared over all shifts and the eight rotations and flips). How the grid was made: I wrote each log's column profile by hand from the column means and the enlargement; the strands and lines are runs along a column that I read against that column's own typical value and against its neighbours on the enlargement (long runs of seven rows or more, and short features of two rows or more); a scratch writer only turned my lists into the grids, and a texel is c where it stands above its profile and a where it sits below it, so no patch is cut out by brightness. Update 2026-10-10: the two-log roundness described above has moved out of the height grid into the header, round_columns = 10 x2 offset 0 (one cylinder per log, its seams on the joints). The log profile was taken back out of [height] column by column (new = old - profile + 4), so the grid now holds only the drawn relief: face 4, strands 5, grain lines 3, the joint as deep below the log's edge as before. Surface grid and legend unchanged.
+
+[legend]
+a = @wood.raw r0.86   # recessed grain lines, and the dark joint where the two logs touch
+b = @wood.raw         # the logs' face between grain lines
+c = @wood.raw r0.74   # raised, paler grain strands, smoother
+
+[surface]
+abbbabbbbbbbbbaaaabbcbbbbbbbcbba
+abbbabbbbbbbbbaaaabbcbbbbbbbcbba
+abbbaabbbbbbbcaaaabbcbbbbbbbbbba
+abbbaabbbbbbbcaaaabbcbabbbbbbbba
+abbbaaabbbabbcaaaabbcbababbbbcba
+abbbaaabbbabbcaaaabbcbababbbbcba
+abbbabbbbbabbcaaaabbcbabbbbbbcba
+abbbabbbbbabbcaaaabbcbabbbbabcba
+abbbabbbbbabbcaaaabbcbaabbbabcba
+abbbcbbbbbabbcaaaabbcbaabbbbbcba
+abbbcbbbbbabbcaaaabbcbaabbbbbcca
+abbbbbbbbbabbcaaaabbcbaabbbbbcca
+abbbbbbbbbabbbaaaabbcbaabbbbbcba
+abbbbbbbbbabbbaaaabbcbbabbbbbcba
+abbbbbbbbbbbbbaaaabbcbbabbbbbcba
+abbbbbbbbbbbbbaaaabccbbabbbbbaba
+abbbbbbbbbbbbbaaaabccbbbbbbbbaba
+abbbbbcbbbbbbbaaaabbcbbbbbbbbaba
+abbbbbcbbbbbbbaaaabbcbbbbbbbbaba
+abbbbbcbbbbbbbaaaabbcbbbbbbbbcba
+abbbbbbbbbbbbbaaaabacbbbbbbbbcba
+abbbbbbbbbbbbbaaaabacbbbbbbbbcba
+abbbbbbbbbbbbbaaaabacbbbbbcbbcba
+abbbbbabbbbbbbaaaabacbbbbbcbbcba
+abbbbbabbbbbbbaaaabbcabbbbcbbcba
+abbbbbbbbbbbbbaaaabbcabbbbbbbcba
+abbbbbbbbbbbbbaaaabbcabbbbbbbcba
+abbbbbbbbbbbbbaaaabbcaabbbabbcba
+abbbbbbbbbbbbbaaaabbcaabbbabbbba
+abbbbbbbbbbbbbaaaabbcabbbbabbbba
+abbbbbbbbbbbbbaaaabbcabcbbbbbbba
+abbbbbbbbbbbbbaaaabbbbbcbbbbbbba
+
+[height]
+34443444444444333344544444445443
+34443444444444333344544444445443
+34443344444445333344544444444443
+34443344444445333344543444444443
+34443334443445333344543434444543
+34443334442445333344543434444543
+34443444442445333344543444444543
+34443444442445333344543444434543
+34443444442445333344543244434543
+34445444442445333344543244444543
+34445444442445333344543244444553
+34444444442445333344543244444553
+34444444442444333344543244444543
+34444444442444333344544344444543
+34444444444444333344544344444543
+34444444444444333345544344444343
+34444444444444333345544444444343
+34444454444444333344544444444343
+34444454444444333344544444444343
+34444454444444333344544444444543
+34444444444444333343544444444543
+34444444444444333343544444444543
+34444444444444333343544444544643
+34444434444444333343544444544643
+34444434444444333344534444544643
+34444444444444333344534444444643
+34444444444444333344534444444543
+34444444444444333344533444344543
+34444444444444333344533444344443
+34444444444444333344534444344443
+34444444444444333344534544444443
+34444444444444333344444544444443

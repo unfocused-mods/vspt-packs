@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/cobblestone/bauxite/sides/13
+domain = game
+contract = 1.1
+size = 32x32
+rock = bauxite
+tile = wrap
+normal_strength = 0.85
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest bauxite cobblestone, side tile 13 of 16, painted as dark rust-brown, layered (strata) bauxite stones in an olive, earthy mortar. Layered slabs with lit tan stripes at rows 2-8, a dark double stone at rows 9-17 under an olive pale band (rows 1-3), a pale olive bed at rows 18-20 (left) and rows 21-23 (right), a big brown pillow at the lower left (rows 21-25) and an olive band at rows 27-29. The black row 9 and rows 13-17 are crevice. Three entries, as in the basalt cobblestone: the stone (@rock.body through rock = bauxite), the mortar (@stone.mortar, the olive and pale-green texels, traced by hue because it is lighter than the stone, so luminance says nothing about depth) and the near-black gaps (@stone.crevice, the black shadow lines and one- to three-texel gaps where a stone meets the joint or another stone). Every outline was traced texel by texel from the art, none is a rectangle; a bright warm strip lying on top of a stone's upper edge is its painted edge light and stays stone, while a bright strip that is olive in hue, or that carries on into an olive bed, is mortar. Mortar sits at height 2, crevice at 1, the stones keep init's --height detail grain (3-5) with a lit rim (a 5 right under or beside a non-stone texel) held at 4 so it does not lip. f0 and no @rock.top (nothing reads as a worn face). normal_strength 0.85, bauxite's natural strength in rock-kinds.tbl; the joint steps already carry the form. Unsure: the split between a dark olive stone shade and mortar where the art is mid-toned olive (read by hue first, then by brightness), and which of the very dark brown runs are crevice rather than stone shade; long black runs were kept as crevice only where they form a continuous line. After a first pass the very dark runs were pruned by one rule: a run of dark texels stays crevice only where it holds a near-black texel (the darkest two clusters of the art); a run of merely very dark brown is stone shade and went back to stone, so the pits are not wider than the art draws them.
+
+[legend]
+s = @rock.body       # bauxite cobbles
+m = @stone.mortar    # olive earthy mortar between the stones
+k = @stone.crevice   # the near-black shadowed gaps along and between the stones
+
+[surface]
+ssssssssskksssssssssssskksssssss
+kkkssssmmmmmmmmmmmmmmmmmmmmmmmmm
+sssssssssssssssssssmmmmmmmmmmmmm
+ssssssssssssssssssssmmmmmmmmmmmm
+ssssssssssssssssssssssssmmmskkss
+sssssssssssssssssssssssssssskkss
+ssssssssssssssssssssssssssssssmm
+ssssssssssssssssssssssssssssmmms
+sssssssssssssssssssssssssssmmmmm
+kkkkksssssskkkkskkksssmmssssssss
+ssmmmmmmmmmmssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssskkkkksss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sskkksssssssssssssssssssssssssmm
+sskkkksssssssssssssssssssssssssm
+mmmmmmmmmmmmsssssssssssssssssssm
+mmmmmmmmmmmmmmmmmssssssssssssskk
+msssssssmmmmmmmmmmmsssssssssssss
+ssssssssssssssssssmmmmmmmmmmmmmm
+sssssssssssssssssssmmmmmmmmmmmmm
+sssssssssssssssssssmmmmsssssssss
+ssssssssssssssssssssmmssssssssss
+ssssssssssssssssssssssssssssssss
+mmskkkssssssssssssmmssssssssssss
+mmmmmmmssssssssssmmmssssssssssss
+mmmmmmmmmmsssssmmmmmmmmmmmmmmmss
+sssssmmmmmsssssssssmmmmmmmmsssss
+ssskkkssmmssssssssssssssmmmskkss
+kkkkkkksmmssssssssssssssssmmkkks
+
+[height]
+44444443311344444443333113333334
+11144442222222222222222222222222
+33444454444333333342222222222222
+45555543345555555543222222222222
+33333333333333333333344422231133
+55555555554333344445444444431133
+44444433345555555555443343333322
+34444444443443344444444543342224
+44444444444444444333334444422222
+11111444444111141114342244444444
+44222222222234454445544444333444
+44444444444455444444344444555444
+44344554444445344444555554444554
+35444444444444545444444411111344
+34444444444444444333343444444444
+34444444444444444444444444444455
+33111444444444445555544444544322
+34111133333333444444444444554442
+22222222222233333334554444444442
+22222222222222222334444433344311
+23333333222222222224333344433333
+44444444433333444422222222222222
+44444444444333444432222222222222
+44444444444444434332222333334444
+44454444444444444344223455555444
+33444444444444444345333455444444
+22311133444444443322333333334433
+22222223344444444222333333344444
+22222222224444422222222222222244
+43333222224344444442222222234444
+44411134224444444433333322241144
+11111113224344444333333333221114

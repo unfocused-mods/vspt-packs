@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/polishedrock-old/cobbled/andesite/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = andesite
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest "old polished rock, cobbled" andesite, side tile 1 of 18 (this tile sets the legend, the strength and the reasons for the whole block: sides 1-18 and top 1-8, and it is the pattern the sibling rocks claystone, conglomerate, granite, limestone and sandstone follow). WHAT IT IS: coursed dressed ashlar. Flat-faced hewn andesite blocks laid in courses of different heights, each block with its own light-and-dark mottling, separated by dark recessed joints. Here: a top course (rows 0-3) split by the vertical joint at column 18, the joint along row 4, a course of three small blocks (rows 5-8, vertical joints at columns 3 and 30), the thick joint band at rows 9-10, a course of blocks at rows 11-15 with the tall block on the right (columns 27-31, rows 10-21), the joint band at rows 15-17, a course at rows 17-21, the three-row joint band at rows 22-24 and the bottom course (rows 25-31) with its verticals at columns 18 and 23 and the joint along row 29 on the right; the column-18 joint at rows 28-31 continues over the seam into rows 0-3, so the tile repeats. FINISH, AND WHY IT IS NOT HONED: the stone faces are a hewn (dressed, not polished) face, so they are s = @rock.body (rock = andesite), the same finish the andesite cobblestone and drystone stones take. A honed face (@stone.polished-high or polished-satin, as in block/stone/polishedrock/andesite) is drawn as a smooth slab: a soft painted sheen, a few long light lines, almost no texel noise. These faces are the opposite: every block is stippled texel by texel between two or three tones with scattered bright flecks and no sheen gradient or specular streak anywhere, which is how Conquest paints a rough-hewn grain. A second finish needs visible structure and the art draws none (no mortar, no lighter pointing, no moss), so the joints are the only other entry: j = @stone.crevice, the shaded recess. The joints are only the painted dark channel, traced channel by channel from the enlargement and the per-texel luminance beside it and checked with an overlay (no rectangles from a grid, no threshold readout): they are one to three texels thick and jog where the painting jogs. The painted shaded rim of each block (the texels next to a joint, at about a third of the block's brightness, such as rows 3 and 8) stays stone, as do the dark flecks and the dark stain at columns 23-27, rows 5-8; blocks run out to their painted outline. RELIEF: blocks flat with a fine grain (init --height detail, 3-5, the texel beside a joint held at 4 so no block gets a lip), joints at height 2. normal_strength 0.5: lower than the rock-kinds table's 0.8 for andesite (the value for a rough natural face, used by the cobblestone and drystone) because these faces are worked flat and square, so their grain is finer than a fieldstone's; the joints still read clearly at 0.5. The painted light and dark stay in the colour (f0); no lift, no flatten. Checked for identical or shifted-crop art against the other 25 tiles of the block: none identical; the partial overlaps with other tiles are noted in the sheets concerned.
+
+[legend]
+s = @rock.body       # hewn andesite ashlar faces (rock = andesite)
+j = @stone.crevice   # the dark recessed joints between the stones
+
+[surface]
+ssssssssssssssssssjsssssssssssss
+ssssssssssssssssssjsssssssssssss
+ssssssssssssssssssjsssssssssssss
+ssssssssssssssssssjsssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+sssjssssssssssssssssssssssssssjs
+sssjssssssssssssssssssssssssssjs
+sssjssssssssssssssssssssssssssjs
+sssjssssssssssssssssssssssssssjs
+jjjjjjjjjjjjjjssssjjjjjjjjjjjjjj
+jjsssjjjjjjjjjjjjjjjjjjjjjjjssss
+sssssjsssssssssssssssssssjjsssss
+sssssjjssssssssssssssssssjjsssss
+ssssssjssssssssssssssssssjjsssss
+ssssssjssssssssssssssssssjjjssss
+sssssjjjjjjjsjssssssssssjjjsssss
+sssjjjjjjjjjjjjjjjjjjjjjjjjsssss
+ssjjsjssssssjjsjjjssssssjjjsssss
+sssssssssssssssssssssssssjjjssss
+sssssssssssssssssssssssssjjjssss
+ssssssssssssssssssssssssssjjssss
+ssssssssssssssssssssssssssjjjsss
+jjjjjjjsssssssssssjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjsjjssjjjjjjjjj
+sssssssssssssssssssjjssjssssssss
+sssssssssssssssssjsssssjssssssss
+ssssssssssssssssssjssssjssssssss
+ssssssssssssssssssjjsssjssssssss
+ssssssssssssssssssjjjjjjjjjjjjjj
+ssssssssssssssssssjsssssssssssss
+ssssssssssssssssssjsssssssssssss
+
+[height]
+34444434444444445424434444534544
+54444555544344445424445544334444
+44444444455555445424445554454445
+44444444444444444424444444444444
+22222222222222222222222222222222
+44424444444444444444444444444424
+44424555554444554344555445444424
+44424455445443435445555445545424
+44424444444444344444444444444424
+22222222222222444422222222222222
+22444222222222222222222222224444
+44554244444444444444444442245444
+44444224545454454444554442244454
+33445424544555444445555442244555
+44444424444454444545445442224554
+44444222222242444444444422245544
+34422222222222222222222222245455
+34224244444422422244444422244455
+34444445444444544443444442224445
+44355545534444455554444542224555
+54355545434435455544455454224555
+44444444445434444544444444222444
+22222224444444444422222222222222
+22222222222222222222222222222222
+22222222222222222242244222222222
+44444444444444444442244244444444
+43555444444445554244444245445554
+45544444555454444424454244344555
+44444445543444355422444244444444
+44453344433343455422222222222222
+43455434344544445424444444444444
+45555445444444545424555545555554

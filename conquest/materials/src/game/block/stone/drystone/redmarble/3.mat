@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/drystone/redmarble/3
+domain = game
+contract = 1.1
+size = 32x32
+rock = redmarble
+tile = wrap
+normal_strength = 0.65
+tilt = 25
+status = done
+notes = Conquest red marble drystone, tile 3 of 4: dark red-brown and rose marble stones with pale pink faces (rows 5-6 and 15-19 in the middle, rows 10-14 at the right edge), piled dry with dark gaps. The tile is the same painting as claystone drystone 1 (luminance correlation 0.89 at shift 0), recoloured, with its own differences, so the claystone reading was a guide only; 63 texels are pixel-identical to tile 1 (the top-left corner, the left edge at rows 26-31 and scattered dark texels) and were read once and given the same joint or stone in both tiles. Joints: the strip along row 0 (cols 0-13), the two-texel band at rows 4-5 (cols 3-12), the left-edge blob at rows 8-12 (cols 0-2), the bands along rows 10-11 (cols 8-16), row 14 (cols 8-20) and rows 15-16 at the left (cols 0-10), the band along rows 20-21 (cols 9-23), the heavy band at rows 24-25 on the right (cols 20-29), the dark lines at rows 3 (cols 13-20 and 25-31), row 26 at the left (cols 0-6), row 29 (cols 5-11), row 30 (cols 12-17) and row 31 (cols 17-25), and the uprights at cols 8-9 (rows 16-24), cols 23-27 (rows 9-19), the diagonals at the bottom (cols 5-6, rows 27-31, and cols 18-20, rows 27-31) and the pockets at the right edge. Unsure: row 4 on the right (cols 25-31, about 0.22) is read as a joint two texels thick with row 3 because both rows are equally dark; the dark corner pockets at the left edge follow tile 1 where the pixels are identical.  Legend and strength are the same for all four red marble drystone tiles (authored together, matching the red marble cobblestone sides and the green marble drystone strength): s = @rock.body through rock = redmarble (stone.marble-raw), j = @stone.crevice for the open dry joints at height 2. No @stone.mortar: none of the four tiles paints a lighter filler between the stones (every joint is darker than its stones and the same red-brown hue, so there is nothing to key by hue); no @rock.top or @rock.fleck: the pale pink faces are the same marble in painted light. normal_strength 0.65 as the red and green marble cobblestones (marble's own 0.55 raised for the joint steps of a stacked cut). Stones keep init's --height detail draft clamped to 3-5, with a stone texel the draft raised to 5 directly beside a joint held at 4 (painted edge light stays in the colour, f0, not a lip). HOW THE GRID WAS MADE: I read the tile on a 24x enlargement with a coordinate ruler beside a per-texel luminance table and a dark-texel map (reading aids, not the grid), decided by eye which dark texels are the channel between two stones (the darkest continuous line, bridging a texel one shade lighter where the line plainly continues), left the shaded rim of each stone and isolated dark flecks as stone, typed the joints as row and column runs, and checked them on an enlargement with every joint texel outlined beside the untouched art, fixing runs that did not follow the painted line. A small script only expands my typed runs into the surface grid and sets those texels to height 2; no texel was classified by a threshold.
+
+[legend]
+s = @rock.body       # red marble stones, dry-laid
+j = @stone.crevice   # the open dark joints between the stones, no mortar
+
+[surface]
+jjjjjjjjjjjjjjssssssjsssssssssss
+ssssssssjjssssjsssssssssssssssss
+ssssssssjssssssssssjjsssssssssss
+jjsssssssssssjjjjjjjjssssjjjjjjj
+jsjjjjjjjjsjjssssssssssssjjjjjjj
+sssjjjjjjjjjjsssssssjjsssssssjss
+sssjjjssssssssssssssssssssssjsss
+sssjsssssssssssssssssssssssjjsss
+sjjsssssssssssjsssssssssssssjsss
+jjjsssssssssssjssssssssssssjjjjj
+jjjsssssjjjjjjjjjsssssssssssssss
+jjjjsssssjjjjjjssjjjssssjjssssss
+sjjssssssssssssssssjssssjjssssss
+sssssssssssssssssssssssssjjsssss
+ssjsssssjjjjjjjjjjjjjssjjjssssss
+jjjjjjjjjjjssssssssjjjjjjssjssss
+jjjjjjjjjjssssssssssssjjjsssjsss
+jsssssssjjsssssssssssssjjssjssss
+jjssssssjjssssssssssssjjjjjjssss
+jsssssssjjjjssssssssssssjjjsssss
+sssssssssjjjjjjjjjjjsjjjssssssss
+sjssssssjssssssjjjjjjjjjssssssss
+sssjjjjjjssjsssssssssssssssjsssj
+ssssssssjjjsssssssssssssssssjjjj
+ssssssssjjsssssssssssjjjjjjjjjss
+sssssssssjssssssssssjjjjjjjjjjss
+jjjjjjjssssssssjjjjsjjssssssssss
+sjjjjjssssssssssssjjssssssssssss
+sssssjjsssssssssssjjssssssssssss
+sssssjjjjjjjsssssssjjsssssssssss
+sssssjssssssjjjjjjssjsssssssssss
+sssssjsssssssssssjjjjjjjjjssssss
+
+[height]
+22222222222222454444244444455543
+44444444224444245454444454455443
+44544554244444434342245434444444
+22444444444442222222245442222222
+24222222224224444444444442222222
+44422222222224555444224544444244
+44422244444435554444444454442454
+54424444444443433444453345422454
+42245444444554244444443455542444
+22244434444444244555334444422222
+22244343222222222444345433444443
+22224544422222244222445422455554
+42244445544444445442445422355455
+44454555444444444444444442245455
+44244444222222222222244222435555
+22222222222444444442222224423343
+22222222224555444444442224442343
+24444444224544444445544224424454
+22445554224445545555542222224444
+24444544222244444444444422245544
+44445555422222222222422243445555
+42343333244444422222222245335554
+44422222244244444444344454424442
+44544444222444444455444444442222
+44555554224454444555422222222244
+44444344424444444444222222222245
+22222224544445422224224444444434
+32222245554445544422445444445434
+54444224444445555422444444455434
+44444222222244443442244444443354
+54454244444422222244244444443455
+44444244444444444222222222335544

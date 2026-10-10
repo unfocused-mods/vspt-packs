@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/brick/andesite/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = andesite
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+
+status = done
+notes = Conquest stone brick andesite, tile 1 of 16 (this sheet sets the legend, the strength and the reasons for the whole stone-brick family: this block, and the fourteen sibling rocks that follow it). WHAT IT IS: despite the folder name and the clay-sounding "brick" it is not fired clay. Enlarged, it is dressed stone ashlar: andesite blocks laid in courses with dark recessed joints between them, the same painting as the aged brick andesite block (stone/agedbrick/andesite) without the moss. The blocks are stippled texel by texel between two or three tones, with a lit top edge on each block where it catches the light, no honed sheen, no lighter pointing and no mortar; nothing second is drawn, so nothing second is entered. Here: a top course (rows 0-7) cut by vertical joints at column 4 and at columns 24-25, a joint band at rows 8-9 (rows 8 and 9 over most of the width, row 9 alone at columns 9-16 where the lit block edge reaches row 8, and row 8 alone at columns 29-31 where the joint steps up and the next course starts at row 9), a course (rows 10-20) cut by a vertical joint along column 18 (widening to 17-19 at rows 10-13 and at the foot), the joint band at rows 21-22, a bottom course (rows 23-29) cut at column 5 and column 22, and the foot joint at rows 30-31 which, with the top course starting lit at row 0, joins its copy across the tile seam. FINISH AND LEGEND: stones are s = @rock.body (rock = andesite), the finish the andesite cobblestone and drystone stones take, running out to the painted outline of each block and including the shaded rim beside a joint (rim texels, dark flecks and stains stay stone). Joints are j = @stone.crevice, the shaded dust-filled recess, traced channel by channel (one to three texels thick, continuous, jogging where the painting jogs; a lit fleck inside a channel is still channel); no rectangles from a grid and no threshold readout: every joint was read by eye on the enlargement (art beside a brightened copy, with the luminance table only to settle which side of a shaded edge a texel falls). NO MOSS ENTRY: the aged brick sibling draws moss and has one; this block draws none (at most two or three faintly green specks per tile, a texel or two each, which are lichen on the stone and stay s), so a moss entry would be invented. RELIEF: blocks flat with a fine grain from init --height detail (3-5, the stone texel beside a joint held at 4 so no block gets a lip), joints at 2. STRENGTH 0.5, the same as the aged brick andesite: lower than the 0.8 rock-kinds.tbl gives andesite (a rough fieldstone face, used by cobblestone and drystone) because ashlar faces are dressed flat and square so the grain is finer; the joints still read at 0.5. The painted light and dark stay in the colour (f0): no lift, no flatten. IDENTICAL-ART CHECK: the 16 tiles of this block are all different art from one another (no whole-tile or shifted match), and none is pixel-identical to the aged brick andesite tile of the same number: they share the composition (this tile is its aged counterpart one row up, same blocks and joints) but the stipple differs texel by texel, so every reading here is from this tile's own art, not carried over. JOINT RULE FOR THE FAMILY (for the fourteen sibling rocks): read what the joint is painted as. (1) Where a tile paints pale pointing between the stones, the pale lines are the joint: j = hue-keyed @stone.mortar (key it to the pointing's own hue), recessed at height 2, and the dark band that sits above a pale line is the stone's own shaded underside, so that band stays stone (s) held at 4, not joint. (2) Where the joints are dark painted channels with no pale line, the dark channel is the joint: j = @stone.crevice at height 2, channel only, the shaded rim beside it stays stone at 4. ANDESITE IS CASE (2): every joint in these 16 tiles is a dark channel (luminance about 15-60 against stone at 90-140) with no pale pointing anywhere, so the whole block uses @stone.crevice and there is no @stone.mortar entry; a lighter stone edge below a joint is the lit top face of the next block, not pointing. A sibling rock that paints pale pointing takes case (1) on those tiles and says so in its notes.
+
+[legend]
+s = @rock.body       # dressed andesite ashlar faces (rock = andesite), out to the painted outline including the shaded rim beside a joint
+j = @stone.crevice   # the dark recessed joints between the blocks (channel only, continuous)
+
+[surface]
+ssssjssssssssssssssssssssjssssss
+ssssjssssssssssssssssssssjssssss
+ssssjssssssssssssssssssssjssssss
+ssssjssssssssssssssssssssjssssss
+ssssjsssssssssssssssssssjjssssss
+ssssjsssssssssssssssssssjjssssss
+ssssjsssssssssssssssssssjjssssss
+ssssjsssssssssssssssssssjjssssss
+jjjjjjjjjssssssssjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjsss
+sssssssssssssssssjjjssssssssssss
+ssssssssssssssssssjjssssssssssss
+sssssssssssssssssjjsssssssssssss
+sssssssssssssssssjjsssssssssssss
+ssssssssssssssssssjsssssssssssss
+ssssssssssssssssssjsssssssssssss
+ssssssssssssssssssjsssssssssssss
+ssssssssssssssssssjsssssssssssss
+ssssssssssssssssssjsssssssssssss
+sssssssssssssssssjjsssssssssssss
+ssssssssssssssssjjjsssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+sssssjssssssssssssssssjsssssssss
+sssssjssssssssssssssssjsssssssss
+sssssjssssssssssssssssjsssssssss
+sssssjssssssssssssssssjsssssssss
+sssssjssssssssssssssssjsssssssss
+sssssjssssssssssssssssjsssssssss
+sssssjssssssssssssssssjsssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+
+[height]
+44442444444444444444444442444444
+34542454343443444454554542444455
+44542444444333334544344542454444
+44442444544454355534334442454453
+44542443554554455435334422444344
+45442455445333333345554422444455
+44542455445335444454555422455444
+44442444455554544444444422444444
+22222222244444444222222222222222
+22222222222222222222222222222444
+44444444444444444222444444444455
+45555554433344454422444444444433
+44433333334553334224543444434445
+33444434554444454224444444344545
+34454344543344555424444554545554
+45444444444444355424544555434434
+44445445444445445424434454344444
+54345433444434554424444433454544
+54444444444443345424445544544544
+55444455544555544224444445545455
+44444444444444442224444444444444
+22222222222222222222222222222222
+22222222222222222222222222222222
+44444244444444444444442444444444
+54454245554544544445442454544454
+43454244333334434444442454444444
+54444244454445444444542443444544
+44444244454444444444442444444444
+54444244444443544444542444444444
+44444244444444444444442444444444
+22222222222222222222222222222222
+22222222222222222222222222222222

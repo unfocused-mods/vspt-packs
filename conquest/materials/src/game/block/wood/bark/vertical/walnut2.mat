@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/bark/vertical/walnut2
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = The vertical tile for logs on end is the horizontal tile walnut-h2 rotated 90 degrees clockwise, verified texel for texel on the PNG pixels (vertical/walnut2.png == rot90cw(walnut-h2.png)); so the surface and height grids are those of walnut-h2 rotated the same way and the legend is unchanged. The text that follows describes walnut-h2 in its own orientation (its horizontal fissures run vertically here). Walnut bark, horizontal grain (the -h tiles lie on a log's side): dark brown-grey, fine-grained bark mottled in small horizontal dashes, with a few paler tan-grey ridge tops and short very dark fissures. Two entries, as the other species: @wood.bark for the bark and ridge tops, @wood.bark-furrow for the deep dark fissures (about a quarter of the tile). The pale tan patches are the same bark, only painted lighter (hue is the body's, no green or grey-white that would say lichen), so they stay @wood.bark and rise to height 5-6 as plate tops. Fissures were read by eye on the enlargement and the luminance map as the connected dark runs (a lone dark texel is mottle and is left in the body); heights come from init's luma draft with every fissure held at 2-3 and every other texel at 3 or more. normal_strength 0.9 as oak, maple, pine. No flatten, no lift: the painted dark is the walnut's colour and is kept as drawn. This tile is the shared base art of walnut-h and walnut-h3 with the large pale plate (it reads as a raised bark knot, with a darker swirl inside it that the luma height keeps) at x17-27, y5-15; outside that patch the fissures are the same reading as theirs, inside it there are none and the plate is raised to 5-6.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @wood.bark-furrow   # the deep dark fissures between bark plates
+b = @wood.bark          # bark plates, ridge tops and the mottled bark between fissures
+
+[surface]
+aabbbabbbbbbbbbbbbbbabbbbbbabbbb
+aaabbabbbbbbbbbbbbbbaabbbbaabbbb
+baabbabbbbbbbbbbbbbbaabbbaabbbbb
+bbabbbbbbbbbbbbbbbbbaaabaabbbbbb
+bbabbbbbbbbbbbbbbbbbaaaaaabbbbbb
+bbabbbbbbbbbbbbbbbbbaabaaaabbbbb
+bbbbbbabbaabbbbbabbbaabbabaaabba
+bbbbbaabbaabbbbbabbbbbbbbaaaaaba
+bbbbbaabbaabbbbbabbbbbbbbabbbaba
+bbbbbaabbaabbbbbabbbabbbbabbbbaa
+bbbbbaabbbabbbbbabbbabbbbabbbbba
+bbbbbaaabbabbbbaabbbabbbbabbbbbb
+abbbbaaabbabbbbaabbbabbbbaabbbbb
+abbbbaaabbabbbbaabbbabbbbaabbbbb
+abbbbaabbbabbbbaabbbabbbbaabbbbb
+abbaaabbbbbabbbaabbbbabbbaabbbbb
+abbaaaabbbbbbbbaabbbaaabbbabbbbb
+abbaaaaaabbbbbbaabbbbbbbbbabbbbb
+bbbbaaaaabbbbbbabbbbbbbbbbaabbba
+bbbbabaaaabbbbbabbbbbbbbbbaabbab
+bbbbabbbaabbbababbbbbbbbbbabbbab
+bbbbabbbbaaaaaabbbbbbbbbbbbbbbab
+bbbbabbbbaaaaaabbbbbbbbbbbbabbab
+bbbbbbbbbaaabaabbbbbbbbbbbbabbaa
+bbbbbbbbbabbbaaabbbbbbbbbbbabbbb
+bbbabbbbbbbbbabaabbbbbbbbbbabbbb
+bbbaabbbbbbbbabbabbbbbbbbbbbbbbb
+bbbaabbbbbbbbbbbabbbbbbbaaabbbbb
+bbbaaabbbbbbbbbbabbaabbbbaabbbbb
+bbbbaaaabbbbbbbbbbbaabbbbabbbbbb
+bbbbbaaabbbbbbbbbbbabbbbbbbbbbbb
+bbbbbabbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+22333233443363333333233333323333
+22253233343354335433223333223333
+32245233433343335444223332234333
+33244333433343334443222322334333
+33233333333333333353222222334333
+33233333333333333335223222233334
+34533323422333342334224323222332
+43533223322343332434334332222232
+33334223322433332333334332433232
+43343223322333332333234442356322
+33343223332333332333234332344552
+33333222332333322334234342345433
+23333222332333322343233432245433
+23333222332333422343233332234443
+23333223342333322343234332234344
+23322233433233322344324332233334
+23322223333433322333222335233333
+23322222234343322444443333233333
+34442222234334323555455643223332
+43332322223333323666665455223323
+33332445223332325654455655233323
+33332343422222235445654654333323
+33332633322222245465565655523323
+33333434422232234564565665525322
+33333543323442224665666666524333
+33323453344332322656664446525333
+33322343333332332366654333335334
+33322343333333432335654322233334
+33322233333333332332254332233434
+33342222334354333432233332343433
+33343222334353333332334433433333
+33343233334353333333343433333433

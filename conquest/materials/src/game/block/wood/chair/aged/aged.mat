@@ -1,0 +1,152 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/chair/aged/aged
+domain = game
+contract = 1.1
+size = 64x64
+tile = clamp
+normal_strength = 0.4
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Chair texture 'aged' (the chair-aged model, a 64x64 atlas, tile = clamp, nothing repeats). Regions: the back band (x0-27, y1-6) and the seat top (x33-61, y2-29), both old threadbare cloth with moth holes (the cutout texels, kept as holes: alpha decides); a wood rail (x0-27, y17-21); the base rail and legs (x0-25, y31-47); and the seat underside (x31-62, y31-62), grey weathered boards. Aged cloth is @cloth.burlap, the coarse very matte weave, rather than the wool of the coloured chairs, because the art is dusty, speckled and worn through; wood is @wood.plank, grey from age (colour kept, f0, no lift). The seat has a two-texel piping frame raised to 5, as the coloured chairs do; the pale frame in the art is that piping. On the underside the four dark lines across the boards (rows 38, 46, 55 and 62) are the gaps between boards, @wood.plank-gap at height 2, as in the plank sheets. Iron: four neutral blue-grey single texels on the back band at row 2 (x1, 5, 14, 24) differ in hue from the warm brown cloth, so they are tack heads (@metal.worked, raised to 6). The one near-white texel on the rail (x20, y19) is a painted glint on the wood, not a nail; it is left as wood. Grain is init --height detail (3-5), normal_strength 0.4.
+
+[legend]
+c = @cloth.burlap f0   # threadbare aged upholstery cloth: the back band and the seat cushion, with moth holes
+w = @wood.plank f0   # the aged chair's grey planed wood: rail, legs and seat underside boards
+m = @wood.plank-gap f0   # the dark course lines between the underside boards, lowered
+n = @metal.worked   # four iron tack heads on the back band
+
+[surface]
+................................................................
+cccccccccccccccccccccccccccc....................................
+cncccncccc.cccnccccc.cccnccc.....ccccccccccccccccccccccccccccc..
+cccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccc..
+cccccccccccccccccccccccccccc.....cccccccccccccccccccccccccc.cc..
+cccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccc..
+cccccccccccccccccccccccccccc.....cccc..cccccccccccccccc.cccccc..
+.................................ccccccccccccccccccccccccccccc..
+.................................ccccccccc.ccccccccccccccccccc..
+.................................cccccccccccccccccc.cccccccccc..
+.................................cc.cccccccccccccccccccccccccc..
+.................................ccccccccccccccccccccccccccccc..
+.................................cccccccccccccccccccccccc.cccc..
+.................................cccccccccccccccccccccccc.cccc..
+.................................ccccccccccccccccccccccccccccc..
+.................................cccccccccccccccccc.cccccccccc..
+.................................cccc..ccccccc..cccccccccccccc..
+wwwwwwwwwwwwwwwwwwwwwwwwwwww.....ccccccccccccccccccccccccccccc..
+wwwwwwwwwwwwwwwwwwwwwwwwwwww.....ccccccccccccccccccccccccccccc..
+wwwwwwwwwwwwwwwwwwwwwwwwwwww.....ccccccccccccc.ccccccccccccccc..
+wwwwwwwwwwwwwwwwwwwwwwwwwwww.....ccccccccccccc.ccccccccccccccc..
+wwwwwwwwwwwwwwwwwwwwwwwwwwww.....ccccccccccccccccccccccc.ccccc..
+.................................ccccccccccccccccccccccccccccc..
+.................................ccccccccccccccccccccccccccccc..
+.................................ccccccccccccccccccccccccccccc..
+.................................ccccc.ccccccccccccccccccccccc..
+.................................ccccccccccccccccccccccccccccc..
+.................................ccccccccccccccccccccccc.ccccc..
+.................................ccccccccccccccccccccccccccccc..
+.................................ccccccccccccccccccccccccccccc..
+................................................................
+wwwww................wwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+wwwww................wwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+wwwww................wwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+wwwww................wwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+wwwww................wwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+wwwww................wwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+wwwww................wwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+wwwww................wwwww.....mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm.
+wwwwwwwwwwwwwwwwwwwwwwwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+wwwwwwwwwwwwwwwwwwwwwwwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+wwwww................wwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+wwwww................wwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+wwwww................wwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+wwwww................wwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+wwwww................wwwww.....mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm.
+wwwww................wwwww.....wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+...............................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+...............................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+...............................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+...............................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+...............................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+...............................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+...............................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+...............................mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm.
+...............................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+...............................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+...............................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+...............................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+...............................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+...............................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.
+...............................mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm.
+................................................................
+
+[height]
+................................................................
+5333534344434333434343433334....................................
+5645564444.545645555.5456455.....55555555555555555555555555555..
+5434535433444545444443454553.....55555555555555555555555555555..
+4434434444544443444444443333.....55555555555555545355545555.55..
+4444444544444444444444444444.....55534353545543345553433455555..
+4444444444444444444444444444.....5554..4543433554333455.343555..
+.................................55535354535533535554443453555..
+.................................555554344.3345444453454543555..
+.................................555343435455533354.4433353555..
+.................................55.44433444355544333444553555..
+.................................55534454445544335345534344555..
+.................................555553355333544444445445.3455..
+.................................555333443454534353545343.5555..
+.................................55455554544344545443445453455..
+.................................555344444444544444.4534355555..
+.................................5554..5454434..45343444453455..
+3333333334433333333333333333.....55533443444454434354535343555..
+5555455454355545545434554555.....55553444434345455453455443555..
+5455444444444454554455445555.....5553334353545.534454534355555..
+4444455555444555454443333344.....5543454455444.544343355454555..
+3333333333333333333333343333.....55555333435453434353534.44555..
+.................................55535444544343555544334453555..
+.................................55543343435444433354545333555..
+.................................55434444555333544433434445555..
+.................................55543.53433443433353533333555..
+.................................55535455553353555453435555555..
+.................................55555555545555555455555.53555..
+.................................55555555555555555555555555555..
+.................................55555555555555555555555555555..
+................................................................
+54443................44445.....33344444444444444444444444444444.
+44444................44445.....45554555544444444444444445454544.
+54444................44445.....54445444445544445544444444554444.
+54444................44445.....44444444444444444554544444444443.
+44444................44445.....34434433433333333343444444444444.
+44444................44445.....55555545555545555554454445555555.
+54444................44444.....44444444444444444444444444444444.
+54444................44445.....22222222222222222222222222222222.
+54444444444444444444444445.....44444444444444444444444444444444.
+54443444444444444334444445.....55555555555544554555555555555555.
+44444554555554455555534445.....44444444444444544444444444434444.
+54444................44445.....34443344444444444444444444444443.
+54444................44445.....44445444444444444444444444444444.
+44444................44444.....55555555555555555555555555555555.
+44444................44444.....44444444444444433444444444444444.
+44444................44444.....22222222222222222222222222222222.
+54444................44455.....44444444544444555555555555445444.
+...............................55555555555555554444444444445555.
+...............................44544444444444434334444434444343.
+...............................44444444444434444455544445445444.
+...............................44444444444555544554555454444444.
+...............................33344444444444333334333433444444.
+...............................55555555555455555555555555555555.
+...............................44444444444445454544444445444444.
+...............................22222222222222222222222222222222.
+...............................44444444444344444444444344444444.
+...............................55555555555555555555555555544555.
+...............................44444444444444455544444444444444.
+...............................44444444444344444444444443444443.
+...............................55554545555555554544455555555555.
+...............................44444444444444444444444444434444.
+...............................22222222222222222222222222222222.
+................................................................

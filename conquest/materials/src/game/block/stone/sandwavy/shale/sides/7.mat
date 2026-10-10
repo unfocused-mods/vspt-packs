@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/shale/sides/7
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed shale, side tile 7 of 64 (block/stone/sandwavy/shale/sides/N; part 3 of 3, authored to the legend of sides/1, each tile read from its own art). WHAT THE ART IS: the same drawing as sandwavy/andesite/sides/7 and the other rocks of the block, recoloured (luminance correlation with andesite 0.992, with peridotite 0.996; with plain shale sand tile 7 0.93, the same grain darkened with ripples): a fine loose dark grey-brown sand (median luminance 65 of 255, brightest sand step about 106 to 113) with wind-blown diagonal streaks of lighter and darker grain running up and to the right at 45 degrees; smoothed along that direction the streaks join into ripple lines, a light crest and a dark foot 1 to 2 texels wide. RIPPLE LINES, read as segments in (row,col), start and end texel (a coordinate outside 0 to 31 wraps round the tile): 8 crest segments (31,14) to (18,27), (31,15) to (23,23), (30,6) to (27,9), (27,10) to (24,13), (24,20) to (18,26), (14,29) to (8,35), (30,14) to (25,19), (17,11) to (13,15); 5 foot segments (24,0) to (15,9), (24,1) to (15,10), (21,19) to (15,25), (13,6) to (11,8), (11,9) to (9,11). Each was checked on shale's own pixels smoothed along the streak direction (a viewing aid only): the mean rank of a crest segment's texels in the smoothed tile is 0.71 to 0.99 (0 darkest, 1 palest) and of a foot segment's 0.02 to 0.07, so every crest sits on a pale streak and every foot on a dark one. STONES, by the rule of sides/1 (a stone is a colour off the sand ramp: neutral grey, blue over red 0.88 or more, and rare in the set, or 1.75 times the median luminance and over; sand of the ramp's own hue that is only lighter stays sand): the 2 by 2 stone at (22,23), (22,24), (23,23), (23,24), at the place of the stone L of tile 1: (23,23) and (23,24) are 979792, luminance 151 (2.3 times the median, the palest texels of the whole set, blue over red 0.97), p, height 6; (22,23) and (22,24) are 635f59, luminance 95 (blue over red 0.90), the same neutral grey but dimmer, p, height 5. The single 979792 texel (1,25), p, height 6. Also (11,30), 635f59, the same rare grey as (22,23) and (22,24) and found nowhere else in the set: a single stone texel (p, height 5); the andesite sheet leaves it sand, but by the test of sides/1 (a neutral grey that is rare and above the ramp's middle) it is a stone. STRIP: this tile's rows 0 to 9 are the bottom rows 22 to 31 of tile 63 shifted one column (the art is 56% exactly equal there); the ripple marks of this sheet in rows 0 to 9 are the master for tile 63, whose sheet takes them from here. No other tile of the 64 is the same picture as this one: every shift of this tile over every other (all 64) shares at most 60% of its texels exactly, except the strip noted above. LEGEND (as sides/1): s = @soil.sand over the whole face, crest, flank and foot alike (matte whatever it was ground from, painted light and dark kept as drawn: f0, no gain, no lift, no rock key); p = @soil.pebble, only a texel or compact group that stands apart from the sand by the test above, each its own small bump. @soil.sand-packed is not used (nothing is painted as hardened crust) and neither is @rock.fleck. RELIEF: normal_strength 0.5 and tile = wrap, as sides/1 and every done wavy sand: the single-texel grain sits on the ripples and turns to static from 0.6, while a ripple two steps high and several texels long carries itself at 0.5. HOW THE HEIGHT GRID WAS MADE: the grain is init --height detail on shale's own pixels (luminance minus its local mean, tiers 3-4-5). The ripple lines were carried from the done sibling sheets because the drawing is the same, as sides/1 did: a helper compared the done andesite sheet's grid with andesite's own detail draft to find the 79 texels it raised or lowered, grouped them into diagonal runs and proposed a straight segment (endpoints only) through each run, adding runs that at least five of the eleven done wavy sands of this number also raised or lowered; I then checked each segment against shale's smoothed tile and the art as above; none had to be removed. A small painter applied only those segments: crest texels two steps up (56 segment texels: grain 3 or 4 becomes 5 or 6, grain 5 becomes 6), foot texels two steps down (grain 5 becomes 3, 4 or 3 become 2), everything between left as the draft's grain at 3 to 5; stone texels are 5 or 6 as written above and the sand touching a stone is held at 4 or below unless it is on a line. The surface grid is all s except the stone texels, which were picked by eye above. No grid was kept as a threshold readout and no lift is applied.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose shale sand: crests, flanks and troughs alike
+p = @soil.pebble    # a pale grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssspssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssps
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssppsssssss
+sssssssssssssssssssssssppsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44454433334434445434445534335544
+55443443344434333445444346444444
+45333455454444455444434433453433
+54355445454444444334544343434434
+44454355444344454335544444544544
+43355444433444443445544454433553
+44443344434455344553344455434553
+35544455445544344454344443444434
+34553454345334354543455543455433
+55533444344235455544455454544433
+56454445432454343344433345543344
+64543553224554443444544355433454
+44533542445433344444444554433446
+53334523454333465444345444344563
+54444444444345644344444344345643
+43444454422356534444543332553445
+43354544224464333345545424443534
+54454442245644334455444245334545
+45554322444454554544432345663433
+44344225453344554444424445555534
+44552245454444544444245466455433
+45522455555443444442335653344344
+54224444354344445334546553354444
+42245355344443454444555663454544
+22354344454336553345655333334344
+44445455543465443446663334344453
+53454445344655434565535455444444
+53553343366444344665344543334533
+55543444655333356653334543345534
+44444346554435466535554443454344
+43444465444345666334554334553334
+43445555345545665335545445543355

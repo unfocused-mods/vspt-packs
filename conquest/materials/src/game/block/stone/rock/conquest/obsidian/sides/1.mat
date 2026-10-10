@@ -1,0 +1,84 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/obsidian/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = obsidian
+tile = wrap
+normal_strength = 0.25
+tilt = 25
+status = done
+notes = Conquest's obsidian rock, side tile 1 of 16 (block/stone/rock/conquest/obsidian/sides/N, a connected-texture set; every tile is its own painting, none identical, rotated or mirrored). Obsidian is volcanic glass and the whole face is one body: rock = obsidian, so @rock.body resolves through rock-kinds.tbl to stone.obsidian-face (r0.15, dielectric). The art is near-black glass in chunky lumps: broad shell-shaped conchoidal fracture faces, dark seams between the lumps, and silvery-grey patches on the faces. Seen enlarged and brightened, the grey patches are painted light on those same fracture faces (the side of a shell turned to the light, and bright streaks along its ridges): they have no outline or grain of their own, so they stay colour and take the same finish as the black glass around them. A first pass cut them out as a dull weathered rind (@stone.rough-worn r0.65 on 10 to 25 percent of each tile), which put large matte blotches on a glossy block; that was rejected and is gone. No @rock.top: nothing on these tiles is a worn or ridged structure distinct from a lighter patch, so the obsidian-ridge finish would only be a brightness cut. Legend: b = @rock.body, the faces; s = @rock.body, the seams between lumps, the same glass one step lower (its own key only so the surface grid shows where the seams are); x = @stone.crevice, drawn fissures and pits only. The height grid is written by hand, texel by texel, from the art viewed enlarged and brightened (no init draft, no script, nothing derived from luminance): a lump face is one tier, 4, and its lit crest (the broad lit shoulder of a shell, several texels across, never a single bright texel) one step up at 5; seams 3; fissures 2. Broad near-black hollows, and the dark cores of seams that follow a lump's outline, stay seams at 3 and stay glass, because a large matte crevice patch would be another blotch. @stone.crevice is kept for the short, sharp, near-black cracks and small holes that cut into a face. On this tile: an arc of seam from the left edge at rows 7-9 up to x16-31 rows 0-3, the seam band along rows 24-25, and the two straight near-black cracks at row 25 (x2-8, and x15-21 widening into a pit from row 24 to 27) as crevice; crests on the lit lumps at x6-20 rows 29-3, x9-25 rows 5-10, x0-11 rows 11-21 and x21-31 rows 15-24. normal_strength 0.25 against the table's 0.18: the relief now sits only at the edges of broad plateaus, so each step alone carries the lump form, and 0.25 lets seams and crack walls register in the highlight with nothing like stipple; compared at 0.18, 0.25 and 0.4 in the viewer (tile 7, lamp at height 0.15) the difference is small, so it stays modest. No flatten, no gain: the near-black art ships exactly as painted. Under a point light the crevice texels (r0.95 on near-black albedo) read paler than the glossy glass beside them, since only their broad rough specular reaches the eye; that is the crevice finish, not paint. The other 15 tiles use this legend, strength and reading, each grid from its own art. Library pass (2026-10-10): the fissures moved from @stone.crevice to @stone.obsidian-fissure, a crack in volcanic glass, duller than the glass but not packed with dust like a crack in granular rock.
+
+[legend]
+b = @rock.body       # the glass: conchoidal fracture faces of the lumps, their grey painted light included
+s = @rock.body       # the dark seams between lumps: the same glass, one step lower
+x = @stone.obsidian-fissure # drawn fissures and small pits: short, sharp, near-black cracks, height 2
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbssssssbbbb
+bbbbbbbbbbbbbbbbbbbbssssssssbbbb
+bbbbbbbbbbbbbsssssssssssssssssss
+bbbbbbbbbbbbssssbbbbssbbbsssssbs
+bbbbbbbssssssbbbbbbbbbbbbbbbbbbb
+bbbbbbssssbbbbbbbbbbbbbbbbbbbbbb
+bbssssssbbbbbbbbbbbbbbbbbbbbbbbb
+bsssssbbbbbbbbbbbbbbbbbbbbbbbbbb
+sssssbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ssbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+sbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbssbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbssbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbsbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ssssssssssssssssxxssssssssbbbbbb
+ssxxxxxxxssssssxxxxxxxssssssssss
+bbbbbbbbbbbbbbbbbsxxxxsbbbbbbbbb
+bbbbbbbbbbbbbbbbbbxxbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+55444445555555555555543333334444
+44444555555555555554333333334444
+44444555554443333333333333333333
+44444555544433334444334443333343
+44444443333334444444444444444444
+44444433334444444444455444444444
+44333333444444455555555544444444
+43333344444444445555555554444444
+33333444444444555555544544444444
+33444444455555555554445445555444
+34444444445555555444444455554444
+44445554444444444444444444444444
+44455555444444444444444444444444
+44455555554444444444444444444444
+44455555555433444444444444444444
+44555555555533444444444444555554
+44455554445543444444444444455544
+55555544444444444444444444445555
+44554444444444444444445554445544
+55444444444444444444444554555444
+55444444444444444444444554455555
+55444444444444444444444444555555
+44444444444444444444444444455554
+44444444444444444444444444445554
+33333333333333332233333333444554
+33222222233333322222223333333333
+44444444444444444322223444444444
+45555555444444444422444455544444
+44555554444444444444554455554444
+44455554444444445555544454444444
+55545555444444445555554444444444
+55554444444444445555555444444444

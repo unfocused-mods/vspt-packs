@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/grasscoverage/normal/7
+domain = game
+contract = 1.1
+size = 64x32
+tile = wrap
+overlay = true
+normal_strength = 0.6
+tilt = 25
+tinted = true
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's normal grass cover, tile 7 of 16 (64x32 atlas: side fringe left, opaque top face right). Legend, normal_strength 0.6, tinted/overlay, detail-tier relief and the strand rule exactly as normal/1 (read its notes for the reasons): b = @plant.turf is the mat, c = @plant.turf-tip only on a lit pale blade strand of the side fringe, a = @plant.turf-base only on a dark gap between hanging blades, tips next to empty texels held at height 4, no flatten, no lift. A short, spiky fringe: the dark painted shade at the right (columns 17-31, rows 9-21) is shadow painted on the grass, not a form, so it stays b with the art's own darkness and gets no second finish and no pit. Only two pale blades read as strands: columns 1 and 3 rows 10-16 (c). There is no dark gap strand, so no a. The top half is all b. Tiles 8 and 16 share this silhouette; each is read from its own art.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @plant.turf-base      # shaded creases between blades (lowest)
+b = @plant.turf           # the grass mat itself: every blade texel not picked out below
+c = @plant.turf-tip       # lit blades and tufts standing proud
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bcbcbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bcbcbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bcbcbbbbb.bbbbb..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bcbcbbbbb.bbbbb..bbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bcbcbbbbb..bbbb..bbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bcbcbbbbbb.bbbbb..bbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bcbcbbbbbb...bbb..bbb..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbb....bb...bb...bbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbb..bbb...bb...bb..bbbb..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbb..bbb....b...bb..bbbb..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbb.bb...bb........b....bbb..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbb.bb...................bb...bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bb..bbb...................bb....bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bb..bbb.........................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bb...bb.........................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+b...............................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+b...............................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+b...............................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+b...............................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+b...............................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+3445453335533544453555335555454453534354435443445344334354533434
+3453533345343543545353335535545444334435443535444443433343444443
+3553535434534533535434345333353544544444345444434443555433545543
+4535433553444534534433555353344433444444453545454445543544454444
+4533544555355434533534443453454533434444444454444443434453444443
+5443544455345443534543433554443554344444444453454344445453354433
+5434543544344443445553445434444534444444545444443454544544445444
+3455434444344343454544435433534553354434544534444444444344454545
+3454445545455444453444444434433553454343434444444433544343435433
+4433443454455434.44444444444533454554435443444355533443554444334
+5535543334454444.44434444445443444444444453555445343355334444454
+5535534444445434.44444444454454433454444444533543455555335454433
+454543434.44454..44444444444355333334433345344544453444355545343
+453553445.44544..4544.444443355344445444343434533435334354345543
+353543454..4444..4444.443543355354543445543354434355555444443433
+4545534544.45544..444.443553445343454444455334444534534533443454
+4545334554...444..454..53554443444444554555455553533354433543453
+4553434544....44...54...4544.44455344544445534354533354544554454
+345434..434...44...44..4444..43353544343335354545343444343543444
+435544..444....4...44..4444..43454354334344433354454445433454534
+434.44...44........4....444..43454443555534434545443545444334534
+434.44...................44...4444344453334545545553433544433443
+44..444...................44....33344443543443334444444544444554
+44..445.........................44355554545544333444445434454454
+44...44.........................54544434445544455453344444544444
+4...............................54533444433445443354444554444555
+4...............................43333443433344545443354444444444
+4...............................35435544453443445553455543355334
+4...............................45445444554553533433454345334435
+4...............................35343434554455543544553354334544
+................................33345335433544553453354355545443
+................................45555545443444455554454344545545

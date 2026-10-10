@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/fruittree/mango/bark
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Mango trunk and branch bark, 32x32 opaque, tiling (tile = wrap). Read texel by texel on a magnified, contrast-stretched view: dark, low-contrast grey-brown bark in short vertical plates, mottled in cells of one to three texels, with thin dark vertical fissures; no moss, lichen or knots are painted. It is a different drawing from breadfruit/bark (darker, finer) but the same kind of bark, so it takes the family reading set by breadfruit (batch 307): two entries, @wood.bark (r0.90) for plates and ridges and @wood.bark-furrow (rougher, deeper) only for drawn fissures. Fissure rule, as breadfruit: the darkest colour cluster of a five-cluster draft, kept only where two or more of its texels join (4-neighbour, across the tile edge too) into a line; the single dark texels scattered in the plates are shadow inside a plate and stay bark (156 furrow texels, 868 bark). Furrows sit at height 2; plates keep the init luminance draft clamped to 3-5 (dark is deep here because the painted dark really is the furrow), so each plate is a plateau and the crests are 5. No whole-texture painted shading (no delight_columns, no round_columns): every side of a branch element samples this same flat region. normal_strength 0.9 as the family bark. No flatten, no lift: the painted light and dark are kept (contract 1.14). The mango bark and treetrunk bark are the same kind of bark but different pixels (luminance correlation 0.42 unshifted), so each is read from its own art.
+
+[legend]
+a = @wood.bark-furrow   # the thin dark vertical fissures between bark plates (joined dark texels)
+b = @wood.bark   # bark plates and ridges, as painted
+
+[surface]
+baabbabbbbbbbabbbbbbaabbbbabbbba
+bbbbbabbbabbbabbbbbbbabbbbabbbba
+bbbbabbbbabbbabbbbbbbabbbaabbbba
+bbbaabbbbbbbbabbbbbbbabbbabbbaba
+bbbbbbbbbbabbbbbbbbbbabbbabbbabb
+abbbbbbbbbabbbbbbbbbbbbbbaabbabb
+abbbbbbbbbabbbbbbbbbbbbbbabbbbbb
+aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+babbbbbbbbbbbbbbbbbbbaabbaabbbbb
+baabbbbbbbbbbbbbbbbbbbbbbaabbbbb
+baabbbbbbbbbbbbbbbbbbbbabbbabbbb
+bbabbbbbbbbabbbbbbbbbbaabbaabbbb
+bbabbbbbabbabbbbbbbbbbabbbabbbbb
+bbbbbbbbabbbbbbbbbbbbbbbbbbbbbbb
+bbbabbbbabbbabbbbbbbbbbbbbbbbbbb
+bbbabbbbabbbabbbbababbbbbbbbbabb
+bbbabbbbbbbbbbbbbababbbbbaabbabb
+bbbabbbbbbbbbbbbbabbbbbbbbbbbaab
+bbbabbbbbbbbbbbbbbbbbbbbbbabbbba
+bbbbabbbbbbbbbbbbbbbbbbbbbabbbba
+abbbabbbbbbbbbbbbbbbbbbbbbbbbbbb
+abbbabbbbbbbbbbbbbbbbbabbbbbbabb
+aabbabbbbabbbbbbbbbbbbabbbbbbabb
+abbbbbbbbabbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbabbbbbb
+baabbbbbbbbbbabbbabbbbbababbbbbb
+baabbbbbbbbbbabbbabbbbbabaabbbbb
+baaabbbbbbbbbbbbbbbbbbbabaabbabb
+bbaabbbbbbbbbbbbbabbbbbbbbbbbaab
+baaabbbbbbbbabbbbabbbbbbbbbbbbab
+bbbabbbbabbbabbbaabbbbbbbaabbbaa
+bbbabbbbabbbbabbaabbbabbbabbbbaa
+
+[height]
+42243244443442444344224343243432
+43443244424442434334424443233332
+43442344424442444444424442234342
+43422344444442444444524442334242
+33444344442554453444524442444234
+23444334442454444443334442234244
+23444434552443544445444342444345
+22445434454343444345433354445344
+42345444343344434444322342234333
+42244443444454435444443342244433
+32244454444454435444543244323434
+43244354454244444344442243224434
+44244444254244454434442443233344
+33434343245444454454444343444454
+34424444245424454354444443444354
+33423444245424454252444444344244
+43423443455533554242444442244244
+44524453444543444254444444344223
+44424444435544454344553433244442
+34432444445443444344553343243342
+25442444345444453444453443344453
+23542454345344453443442444434244
+22442444424444443343442444434244
+23444344424444444334443444434343
+44344344534544534334444442444444
+42244343444442544234434242344444
+32244444445542454245434242244344
+42224444445543444444534242244244
+44225444445444543244433443444224
+42225444345424543244434343344323
+44324434245524542244444442244422
+44324444245432542244424442344422

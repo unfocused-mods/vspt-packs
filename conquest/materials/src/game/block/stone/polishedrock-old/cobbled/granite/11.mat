@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/polishedrock-old/cobbled/granite/11
+domain = game
+contract = 1.1
+size = 32x32
+rock = granite
+tile = wrap
+normal_strength = 0.6
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest "old polished rock, cobbled" granite, side tile 11 of 18. WHAT IT IS: Smooth, sawn-looking stones in the lower left and speckled rubble in the upper right, with long joints along rows 14 and 21 and a two-row piece at rows 22 on the right. A thin dark diagonal crack drawn across the pale stone at rows 18-20 (columns 2-6) is its own entry c, shallower than a joint, running into the row-21 joint. LONGEST CHANNELS in this sheet: row 21 columns 0-29; row 14 columns 0-12; row 3 columns 19-30; row 28 columns 16-26; row 14 columns 21-31; row 20 columns 19-28; row 2 columns 24-31; row 13 columns 0-7. Vertical: column 16 rows 20-31; column 27 rows 9-14; column 21 rows 17-22. READING: this is the same drawing as andesite side tile 11, recoloured (luminance correlation above 0.98). Its joint grid (241 texels) was carried and every texel checked against granite's own art; I had also traced this tile independently before comparing: 110 of my 121 texels fall in their grid, which marks 241, so my trace was the sparser reading overall of the same low-contrast channels. Left out as clearly bright stone in granite's art: (14,20). Added from my own reading because granite's art draws a dark channel there that the andesite grid does not mark: (6,19), (6,20), (7,18), (7,19), (18,5), (18,6), (19,4), (19,5), (20,2), (20,4), (28,17). FINISH: the stone faces are s = @rock.body (rock = granite): these are hewn, not honed, blocks, drawn as a stipple of two or three tones with scattered bright flecks and no sheen gradient or streak, the same reading the andesite block of this cut takes and the same finish the granite cobblestone and drystone stones take. A second finish needs visible structure, and the art draws none (no mortar, no pointing, no moss), so the joints are the only other entry, j = @stone.crevice, the shaded recess. The joints are only the painted dark channel, no rectangles from a grid and no threshold readout: they are one to three texels thick and jog where the painting jogs. The painted shaded rim of a stone next to a joint stays stone, and so do dark flecks and stains: stones run out to their painted outline. RELIEF: init --height detail (3-5) for the grain, joints at height 2, the texel beside a joint held at 4 so no stone gets a lip. normal_strength 0.6: the andesite block uses 0.5 against the rock-kinds value of 0.8 (worked faces are flatter and finer than a fieldstone), and the same proportion on granite's table value of 1.0 gives 0.6. The painted light and dark stay in the colour (f0); no lift, no flatten. Checked for identical or shifted-crop art against the other 25 tiles of this block: none identical and no overlap of 100 or more texels that matches above 80%. CRACK HARMONISED: the thin dark diagonal crack drawn across the pale stone at rows 18-20 (columns 2-6), which is the same drawing in all six rocks of this cut, was harmonised across the cut, so every rock now reads the same 6 texels as c at height 3, the rest left as stone; this supersedes any earlier line of these notes that reads it differently.
+
+[legend]
+s = @rock.body       # hewn granite faces (rock = granite)
+j = @stone.crevice   # the dark recessed joints
+c = @stone.crevice   # a hairline crack drawn across a stone, shallower than a joint
+
+[surface]
+sssssssssjjsssssssssssssssssssss
+ssssssssssjjssssssssssssssssssss
+ssssssssssjjssssssssssssjjjjjjjj
+sssssjjjsssjjjssjssjjjjjjjjjjjjs
+ssssssssssssjssssssjjjjsjssjjjjs
+ssssssssjjjjssssssssjjssjjssssss
+sssssssssssjsssssssjjsssssssssss
+ssssssssssjjssssssjjsssssssjjjss
+sssssssssjjsssssssssssssssssjsss
+sssssssssjsssssssssssssssssjssss
+ssssssssjssjjjssssssssssssjjjsss
+ssssssssssjssssssssssssssjjjssss
+sssssssssssjjjjssssssssssssjjsss
+jjjjjjjjsssjssjjjjjsssjssjsjjjjj
+jjjjjjjjjjjjjssjjsjjsjjjjjjjjjjj
+sssssssssssssssssssssjssssssssss
+ssssssssssssssssssssjsssssssssss
+sssssssssssssssssssssjssssssssss
+sssssccssssssssssssssjssssssssss
+ssssccsssssssssssssssjssssssssss
+sscscssssssssssjjssjjjjjjjjjjsss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjss
+jjjjjsssssssssssjjjjjjjssjjjjjjj
+ssssssssssssssssjssjjsssssjjssss
+ssssssssssssssssjssjjssssssjssjj
+ssssssssssssssssjssssjssssssjjss
+ssssssssssssssssjjjsssssssssjsss
+ssssssssssssssssjsssssssssssjjjj
+ssssssssssssssssjjjjjjjjjjjssjjj
+ssssssssssssssssjssssssssjjjjsss
+ssssssssssssssssjssssssssjssssss
+ssssssssssssssssjssssssssjssssss
+
+[height]
+33334333322443344433344554445444
+34444435442234534344454444444444
+34544443442244443443344422222222
+44444222454222442442222222222224
+33444444444424453442222424422224
+33444344222244444454224422444444
+43555455344244555342244444544444
+44545555442244444322455344422244
+44344445422444334444444454442444
+44444443424444345544444444424444
+55554444244222455344444344222433
+53544543442444444444443442224553
+44444443454222244444444554422443
+22222222444244222224542442422222
+22222222222224422422422222222222
+44434444444444443443424444444444
+45545554444434344454245544453444
+45445434434334445334424343545555
+44344334455454544445424553444555
+34443334545555544444424444443443
+44343444344433422442222222222444
+22222222222222222222222222222244
+22222444344444442222222442222222
+43334555555554342442244444224444
+43444544354555342442244544424422
+55544433345553542444424553442244
+55443454555533442224445555542444
+44454555533333442443444444442222
+44435553334444442222222222244222
+44454433343555542444444442222443
+44454445545544442355554542444555
+54455555544544542454555542443355

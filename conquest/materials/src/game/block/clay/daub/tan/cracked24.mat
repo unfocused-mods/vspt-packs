@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/clay/daub/tan/cracked24
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest tan daub (wattle-and-daub infill: pale sandy tan lime-earth render), cracked variant 24: a mottled, matte tan render with a crevice mass in the upper left (rows 0-9, cols 0-13), a crack at the right edge (rows 11-14, cols 28-31), a vertical crack at the lower left centre (rows 17-20, cols 11-14) and short runs along the bottom. The render is one body (@clay.raw, the tan colour as painted, no lift); the cracks as drawn (the darkest texels, joined runs only, no lone speck kept) are their own dusty finish (@clay.raw-cracked) and sit low at height 2, with the texels beside them held at 3. Everything else gets relief grain from the art's local detail (init --height detail, clamped 3-5), so the mottle reads as slightly trowelled crumbs; f0, the painted light and dark stay in the colour. normal_strength 0.7: a render is less lumpy than soil, as for brown, ash and green cracked. Same drawing as ash cracked24 recoloured, not a re-noised different picture like browngolden (luminance rank order of the 1024 texels matches ash cracked24 with Spearman rho 0.995; the best other ash tile reaches only 0.26), so the surface grid is ash cracked24's, carried exactly after laying its crack texels over this tan tile on a ruled enlargement (a rule every 8 texels, beside the plain art) and looking at every run against the tan art: each run sits on the darkest joined texels here too, no run needed moving, and nothing was read fresh. The height grid is this tile's own: the tan art carries a little per-texel noise that ash lacks (its detail draft equals ash's on about 93 percent of the texels away from the cracks), so the grain comes from this tile's own init --height detail draft, with the crack tiers 2 and 3 laid over the carried crack texels.
+
+[legend]
+b = @clay.raw # lime-earth render, matte
+c = @clay.raw-cracked # shrinkage cracks, dusty and low
+
+[surface]
+bbbbbbbbccbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbccccbbbbbbbbbbbbbbbbbbbbb
+bbbbbbccbbccbbbbbbbbbbbbbbbbbbbb
+bbbbbbccbbbcbbbbbbbbbbbbbbbbbbbb
+bbbbbccbcbcbbbbbbbbbbbbbbbbbbbbb
+bbbbccbbcbbcbbbbbbbbbbbbbbbbbbbb
+bbcccbbbccccbbbbbbbbbbbbbbbbbbcc
+ccccccbcbbccccbbbbbbbbbbbbbbbbbb
+bbbbccccbcccbbbbbbbbbbbbbbbbbbbb
+bbbbbcbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbcccc
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbccbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbccb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbcbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbcbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbcbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbccbbbbcccbbbbbbbbbb
+bbbbbbbbbbbbcccbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbcbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbcbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbcbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbcbbbbbbbccbbcccbbbbbbbbbbbbb
+bbbbcbbbbbbcccbbccbbbbbbbbbbbbbb
+
+[height]
+54543543223333543355434555434344
+44544432222354435345345443435545
+34444322332234434444534434344444
+44455322353234454444443435444435
+34553223232345444345533555345454
+44332233233235444443543454333533
+33222353222233544435444555455322
+22222232332222344345434445454333
+33332222322233444434444333444535
+43543233533344434434434444544335
+44554355344444454555533555553333
+34444444454444444544354454332222
+44344445453445444345345454532233
+44345444444344444445433335553223
+45534333443434444444443545532335
+54455445444444333443544444443554
+45444455444334434433435443344543
+34453444543234543455455353345334
+44533345443323355553333543444444
+43334443543532234532223453445554
+44454545553322233543335444544444
+45554543554333334444454554344434
+43444433333455344454433444454533
+43444434344454433355323454435544
+44543445344545344434323554344444
+44533435455444544444323334354433
+44354444344344343554434543344455
+43444545434455535444435555444445
+34435344454454443443345444445455
+44443344434533533335545334534435
+43432354443322332223454333344334
+43432355333222332234443354553534

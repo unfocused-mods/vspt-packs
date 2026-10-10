@@ -1,0 +1,94 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/candle
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.25
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest candle atlas (32x32, clamp, nothing repeats; the wax/candle, bunch and clutter candle-stub shapes sample small pieces of it by UV): the tall cream candle stick at x8-15 y12-26, the dripping wax strips along the top, the star-shaped pool and the rectangular and round wax faces, a black cast-iron holder (the base at x6-16 y27-31 and the black plate with brass flecks at x23-31 y7-24), the wick, and three loose dark wick pieces at the top left. Entries: w = @misc.wax f0 for every cream, tan or olive texel (the darker olive towards the foot of the stick is painted shade, kept as colour, not another substance); k = @misc.cloth for the wick cord and the loose wick pieces; m = @metal.cast, one finish for the whole holder, the few brass-gold flecks included, because there is no second metal body to give a finish to (the build lifts the dark iron to F0 with one gain, so it ships lighter than painted, as the aged torch holder does). Height: init --height detail grain clamped 3 to 5; normal_strength 0.25 because wax is smooth. The drips are painted shapes on the model, no relief added. LIT candle: the flame is the four texels at x11-12 y9-10 (the shapes put glow 196 on these faces), tiered by the art's own colour: the lighter orange (12,10) @emitter.core, the two orange texels (11,9) and (12,9) @emitter.body, the dark brown-orange base (11,10) @emitter.edge, and the black texel (11,11) is the wick (cloth, not emitting). emissive_nits 8000, emissive_kelvin 1900 and flicker 0.08 5 as the bowl lamp and the candle row of docs/material-values.md; the flame is flat (height 4), the mask shapes it. The wax is painted darker here than in candle-unlit (ece2b2 against d7c996 at the stick's top), kept as painted; the painted warm glow around the flame is not marked emissive.
+emissive_nits = 8000
+emissive_kelvin = 1900
+emissive_flicker = 0.08 5
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+w = @misc.wax f0          # candle wax: the stick, the drips, the pools and the discs, art as painted
+k = @misc.cloth f0        # the wick cord and the three loose wick pieces at the top left, dark
+m = @metal.cast f0        # the dark cast-iron candle holder: the black base at the bottom and the black plate on the right, with a few brass flecks
+F = @emitter.core         # flame: the hottest lighter orange texel
+B = @emitter.body         # flame body
+E = @emitter.edge         # flame: the darker, cooler texel at its base
+
+
+[surface]
+......wwwwwww.wwww.wwww..wwwwwww
+k.k.k.wwwwwww.w.ww.wwww..wwwwwww
+......wwwwww..w..w.w.w...wwwwww.
+......w.ww.w.....w...w...w.ww.w.
+......w.ww.w.........w.....ww.w.
+........ww.w...............ww.w.
+........ww..................w...
+.........w.....w.....w.mmmmmmmmm
+.........w.....ww.w.ww.mmmmmmmmm
+...........BB...wwwwwwwmmmmmmmmm
+...........EF...wwwww..mmmmmmmmm
+...........k...wwwwwww.mmmmmmmmm
+........wwwwwww.wwwww..mmmmmmmmm
+........wwwwwwwwwwwwww.mmmmmmmmm
+........wwwwwww.w.ww.w.mmmmmmmmm
+........wwwwwww....w...mmmmmmmmm
+........wwwwwww........mmmmmmmmm
+........wwwwwwwwwwwwww.mmmmmmmmm
+........wwwwwwwwwwwwww.mmmmmmmmm
+........wwwwwwwwwwwwww.mmmmmmmmm
+........wwwwwwwwwwwwww.mmmmmmmmm
+........wwwwwwwwwwwwww.mmmmmmmmm
+........wwwwwwwwwwwwww.mmmmmmmmm
+........wwwwwwwwwwwwww.mmmmmmmmm
+........wwwwwww........mmmmmmmmm
+........wwwwwww....wwww...wwwww.
+........wwwwwww...wwwwww.wwwwwww
+.......mmmmmmmmm..wwwwww.wwwwwww
+.......mmmmmmmmm..wwwwww.wwwwwww
+........mmmmmmm...wwwwww.wwwwwww
+......mmmmmmmmmmm..wwww..wwwwwww
+.......mmmmmmmmm..........wwwww.
+
+[height]
+......5455445.4355.5445..4455445
+4.4.3.5544435.4.34.4435..4544435
+......434433..4..4.4.3...434433.
+......5.54.4.....4...3...4.54.4.
+......4.54.4.........4.....54.4.
+........44.4...............55.5.
+........34..................5...
+.........5.....3.....5.333333333
+.........5.....34.5.45.344444434
+...........44...5334555344444444
+...........44...55545..344444444
+...........3...4345535.344444444
+........5555555.33434..344444444
+........45555455454545.344444444
+........3434434.5.43.5.344444444
+........3434434....3...344444444
+........5444434........344444444
+........43444335545445.344554444
+........44444335534555.344445444
+........45444435555435.344443443
+........34544335445535.344444454
+........34444335434345.344444453
+........35543335444445.344444444
+........53535335554335.333353333
+........5354433........333333333
+........4455444....4455...55555.
+........5555555...453455.5555555
+.......334333333..545543.5455433
+.......333333334..534553.4345535
+........4444444...443434.3334344
+......44445444443..4444..5444444
+.......444444444..........55434.

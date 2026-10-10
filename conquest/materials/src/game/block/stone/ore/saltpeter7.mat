@@ -1,0 +1,85 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/ore/saltpeter7
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.8
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Tile 7: pale left and right sides with a branching tan vein through the centre. A diagonal run of darker texels falls from (23,1) to (14,12) but it is the darkest part of a wide tan vein, not an edged crack, so all 11 candidates stayed crust; no v entry, one finish (the build warns; right for it). The art has a vertical seam between its left and right edges; kept as painted. Saltpeter (potassium nitrate) crust on rock, a full opaque block face (not an overlay: the whole tile is painted crust, no host texture shows under it, so no overlay flag). The pale lobes and the tan seams between them are one substance (same hue; the tan is only crust in shadow), so they share one finish, @stone.crust (r0.90, the library entry made for saltpeter), and differ only in height: pale lobe tops stand at 5, the tan seams run down to 3. Relief is the grain of the art itself: init --height luma with --band 3-5, which maps the painted light and dark of lobes and veins to height. Entries: c = @stone.crust. How the crevice entry was chosen: a darkness listing first flagged candidate texels, then every one was judged by eye on the 22x enlargement with the art beside it. @stone.crevice (v, r0.95, height 2) is kept only where the art draws a crack or pit as structure: a dark olive line or a dark spot with a shape. A texel that is only the crust's own shadow or the darkest point of a tan vein went back to crust c, with its height from the luma draft; single dark specks and pairs inside veins went back too. Counts: v kept 0, returned to crust 11. normal_strength 0.8: a crust on rock is coarse but not as sharp as bare stone. f0, art untouched. Checked against the 15 siblings (and the four mineral tiles): no tile is identical to another, shifted or rotated.
+
+[legend]
+c = @stone.crust      # the saltpeter crust: pale lobes and the tan seams between them are one matte body (a seam is only crust in shadow)
+
+[surface]
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccc
+
+[height]
+44444444444455444443334333345555
+44434444443444444444333334454445
+44445444444444444444433334444555
+44444444444444334444433334545554
+44444444444444444443333334545555
+45444444445544545433333444444555
+44444444455445544333334444545545
+43334444444444433333343444555545
+44444444333444333333444445555455
+45444444344334333334444455555555
+44444444454443333334444555555555
+45444444443333333334444555545455
+44444444333333333344334555555555
+44444443333443333344433455555555
+44444433334444333334333345555555
+44454444444444434444443334455555
+44434443344444444444454434455554
+44434454445444444454455544445544
+55445445554444444444445554444455
+44445445444454455443444554334555
+44444444455454444454444543345555
+44444444445444445554445434454445
+44444455555444444454455444455544
+44555444455554544454455544555544
+54555444455555554443454445554444
+44554454444455554443444455555455
+44444554444555444443444454555555
+44555444454444444444444445444455
+44554433333333444444444454544554
+44444333333333333333444555555454
+33433333344444444433344555545554
+33334445555555554444344555555554

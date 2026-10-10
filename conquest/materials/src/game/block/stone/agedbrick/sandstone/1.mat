@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/agedbrick/sandstone/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = sandstone
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = FAMILY AND LEGEND (shared by all 17 sheets). Conquest aged brick sandstone. WHAT IT IS: despite the folder name it is not fired clay: it is aged sandstone masonry, dressed and rubble stones in courses, laid in pale grey-beige lime pointing that is recessed between them. Unlike the andesite aged-brick sheets (dark joints), the sandstone art draws its joints LIGHT: a 1-2 texel pale, low-saturation line between brown stones, with the stone's own painted shade (a dark rim along the bottom or side of a stone) next to it. There is NO green growth anywhere in this block (no texel has green above red; the olive stones in 11 and 13-16 are olive-brown stone, not moss), so there is no moss entry. LEGEND (the same in all 17 sheets; tile 1 holds the reasons): rock = sandstone; s = @rock.body, the stones out to their painted outline including each stone's shaded rim and any lit bevel (rock-kinds.tbl: grit body); j = @stone.mortar, the pale pointing in the recessed joint channel only, continuous, 1-3 texels thick, jogging where the painting jogs, a darker fleck inside a channel still channel. @stone.mortar and @stone.crevice are both r0.95, so the choice is for the maintainers' benefit: the joint here is lime pointing, so it is named mortar; sandstone1 has dark joints and uses @stone.crevice. RELIEF: stone grain from init --height detail (3-5), the stone texel beside a joint held at 4 (no lip), joints at 2; the moss heights (5 and 3) are not needed. normal_strength 0.5 as the andesite family (the rock table gives sandstone 0.8, but dressed ashlar and rubble faces are finer and the joints still read at 0.5). The painted light and dark stay in the colour: f0, no lift, no flatten. HOW THE JOINTS WERE MADE: read by eye on a 28x enlargement, the 2x2 tiling (to follow channels across the tile edge), the per-texel luminance and a low-saturation map (pale pointing is the only low-saturation thing in the art) used as a guide to where a pale line lies; every channel was then written texel by texel as row spans and checked by drawing the outlines over the art, single and tiled. No rectangles from a grid and no threshold readout kept; the surface grid is the hand-written list of joint texels, and only the height grid's joint=2 and beside-joint=4 steps were applied by a small script from that list. GRANITE CHECK (coordinator's note): granite aged brick tiles of the same numbers are the same layouts recoloured (luminance correlation with the sandstone tile of the same number: 1 0.45, 2 0.71, 3 0.57, 4 0.59, 5 0.62, 6 0.09, 7 0.00, 8 0.35, 9 0.62, 10 0.22, 11 0.09, 12 0.69, 13 0.93, 14 0.84, 15 0.47, 16 0.83, sandstone1 -0.08; 6, 7, 10, 11 and sandstone1 are not the same drawing as granite's and were read fresh; no shifted crop matches either). Granite's sheets trace the DARK shaded undersides of the stones as the joint; against sandstone's art those texels are the stones' own shaded rims (they sit directly beside a pale pointing line, are brown not grey, and are 2-4 texels thick), so they stay stone here, as the brief's 'stones to their painted outline including shaded rims' says, and only the pale pointing channel is joint. Where granite's dark channel has no pale line beside it and sandstone's art shows the same dark gap, the gap was kept as joint. THIS TILE (block/stone/agedbrick/sandstone/1, tile 1 of 16): a large rounded stone (rows 10-23, columns 1-23) between a joint at rows 8-9 above and the joint at row 24 below, a vertical joint at column 24 on its right (it jogs to column 25 below row 24) and a thin pale line along its left edge at column 0; courses of smaller stones above (rows 0-7, vertical joints at columns 14 and 29-31) and below (rows 25-31, joints at columns 5 and 25). The very dark corner at rows 8-9, columns 0-3 and the dark side of the big stone (columns 20-23) are shaded stone.
+
+[legend]
+s = @rock.body       # sandstone ashlar and rubble faces (rock = sandstone)
+j = @stone.mortar     # the pale lime pointing in the recessed joints between the stones
+
+[surface]
+ssssssssssssssjjssssssssssssssss
+ssssssssssssssjjsssssssssssssjjj
+ssssssssssssssjssssssssssssssjjj
+ssssssssssssssjssssssssssssssjjj
+ssssssssssssssjssssssssssssssjjj
+ssssssssssssssjssssssssssssssjjj
+ssssssssssssssjssssssssssssssjjj
+sssssssssssssjjssssssssssssssjjj
+sssssssssssssssjjjjjssssssssssss
+sssjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjsssssssssssssssssssjjsssssss
+jjssssssssssssssssssssssjsssssss
+jsssssssssssssssssssssssjsssssss
+jsssssssssssssssssssssssjsssssss
+jsssssssssssssssssssssssjsssssss
+jsssssssssssssssssssssssjsssssss
+jsssssssssssssssssssssssjsssssss
+jsssssssssssssssssssssssjsssssss
+jsssssssssssssssssssssssjsssssss
+jsssssssssssssssssssssssjsssssss
+jsssssssssssssssssssssssjsssssss
+jsssssssssssssssssssssssjsssssss
+jjssssssssssssssssssssssjsssssss
+jjjjjsssssssssssssssssssjsssssss
+sssjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+sssssjjjssssssssssssssssjjjsssss
+sssssjsssssssssssssssssssjssssss
+sssssjsssssssssssssssssssjssssss
+sssssjsssssssssssssssssssjssssss
+sssssjsssssssssssssssssssjssssss
+sssssjsssssssssssssssssssjssssss
+sssssjsssssssssssssssssssjssssss
+
+[height]
+33544444444544224555544454553444
+44554444344444224444544555444222
+45544444444544244335545544444222
+45444444444554244444544434444222
+45534444444444244334333444534222
+45434444544444245444444443554222
+44554554445544243344445544554222
+44544343445442244444334444534222
+33344444444444422222444444444444
+44422222222222222222222222222222
+22224444444444444444444224444444
+22444333433444433444343424343344
+24334543444444444444453424444434
+24344454445444444444443424343434
+24444444445444444444443424544444
+24444444444444444444543424444444
+24444543444444444444443424344444
+24544554444444444444444424344444
+24454543444454444444443424454544
+24455434445444544544443424454444
+24344455444544444444454424454434
+24334344444454444454454424455434
+22444333343434333434443424343334
+22222444444444444444444424444444
+44422222222222222222222222222222
+33344222444444444444444422244444
+44334244333333433354443342433434
+44334243343454545344455442435544
+44444244444554445444444442434544
+44534244444544345444444442434444
+44434244444543444434444442434444
+44544244445443444444434342434334

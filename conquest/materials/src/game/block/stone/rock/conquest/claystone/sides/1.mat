@@ -1,0 +1,85 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/claystone/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = claystone
+tile = wrap
+normal_strength = 0.7
+tilt = 25
+status = done
+notes = LEGEND AND HEADER FOR THE WHOLE CLAYSTONE SIDES SET (set here, in part 1 of 3; later parts match it). Conquest's claystone rock, side tile 1 of 64 (a connected-texture set, each tile its own painting): a red-brown to tan fissile mudstone in horizontal beds, the pale beds (rows 5-12 and 14-27 here) separated by thin, dark, iron-red bedding joints. THE LEGEND: rock = claystone, so @rock.body and @rock.top resolve to stone.mudrock and stone.mudrock-worn (r0.90 and r0.85, matte, fine-grained, the same finish shale has). a = @rock.body at height 3 (the groundmass in the shadow of the grain, the dark laminae and the shaded lip beside a joint), b = @rock.body at height 4 (the face), c = @rock.top at height 5 (the raised, paler grain of a bed, a little worn smooth), x = @stone.crevice at height 2 (the dark bedding joints and pits), with a shaded rim at 3 on the lip beside a joint. Same four keys and the same a/b/c = height tiers as the granite, basalt, limestone and sandstone sides. Not used: @rock.fleck (claystone's fleck role is mudrock again, and the art draws no distinct glossy grains; a fleck entry would only repeat the body). THE STRENGTH: normal_strength 0.7, from the claystone row of rock-kinds.tbl (0.7, the same as shale and limestone): a fine-grained mudstone is smoother than granite or andesite but still has a lamina grain, so the relief is the art's local detail, three tiers, kept shallow. No flatten: the painted bedding contrast (pale beds against dark joints) is the texture and stays in the colour. THE JOINTS: what is a joint and what is only a dark bed. Only the thin, very dark, coherent seams are @stone.crevice: here row 0 x 8-23 and row 1 x 0-6 (the seam that the tile above carries on), the stepped joint at row 13 x 18-31 into row 14 x 7-12, a short crack up from it at (20,11)-(20,12), a small pit at (11-12,9), and the two-texel joint across the bottom (rows 29-30, the whole width, which the tile below carries on; row 31 is its mid-dark lip, kept at height 3 as body, and row 0 picks the seam up again on the other side). The broad darker bed in rows 2-4 and the shaded strip above the bottom joint (rows 27-28) are the same rock in shade, so they stay @rock.body at height 3, never crevice: a bed is not a gap. Relief and surface tiers started from init --height detail --surface height and were then corrected by hand at the joints.
+
+[legend]
+a = @rock.body    # groundmass in the shadow of the grain, the dark laminae and the shaded lip beside a joint: lowest tier
+b = @rock.body    # groundmass: the face
+c = @rock.top     # raised, paler grain of a bed, a little worn
+x = @stone.crevice   # the dark bedding joints, the short crack and the pit
+
+[surface]
+bbbbbbbbxxxxxxxxxxxxxxxxbbbbbaab
+xxxxxxxbbccccccccccccbccccbbbbcc
+aaaaacbbbbbbcccbcbccbbbbbbbbbcbb
+bbabbbbbaaaaaaaaaabbabbabbbaaaaa
+aabbabcbbbabaaaaaaaaaaaabaaaaaba
+ccccbccccbccccbbcbbbbbbbccbbbbbb
+bccbbbbbbccccccccccccccbcccbbbcc
+bbcbbbbbbbcbbbbbbbbbbbbbbbbcccbb
+bbbbbbbbbbaaabbaaacababbaaabbbbb
+bbccbbcbbbaxxaabbbbababbcbbccbbb
+aabcbbbabbbcaaabbbcbbccccccbcbbc
+babbaabbbccccccbbbcbxbcbccbbbbbc
+cbbbbbbcccccccccbbbaxaabbbabbbbb
+bbbbbbbbbbaaaabbbaxxxxxxxxxxxxxx
+babaaaaxxxxxxaaabbcbbbcbbbcbcbcc
+aaaaabbbbccbcbcbbbbbbccccccccbbb
+abcccccccccbcccbbbbcbbbbbbbbabbb
+ccbbbcccbbbbbbbcbbbabbbbbcbbccbb
+ccbaaaabbbbbbaabbcbbbbbabbbcccbb
+bcbbbbaabcccccaabcbbbbbbbaabaaab
+bbbcccaaaaabbbbbbcbbbbbbbbaaaaaa
+bbbbbabccbabaaabbbbbbbbbbbbbbbbb
+ccbbbbbbbbbbbcbbbbabbbbbbccbbcbb
+abbacbbabbcbbbbbbbbcbabcbbabbcbc
+baabaaaaabbbbbbccbbbbaabbbbabbbb
+bbccccccbbbbbbbbccbcbbbcbbbbcbbc
+cbbabcbbbbccccccbcccccccccccccbc
+ccccccbcbbbcccbbcaaaaaaaaaaabaaa
+cccccccccbbbaaaaaabbbaaaabbbbbaa
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+baabaaaaabaaaabbaaaaaaaaaaaaaaab
+
+[height]
+44444444222222222222222244444334
+22222224455555555555545555444455
+33333544444455545455444444444544
+44344444333333333344344344433333
+33443454443433333333333343333343
+55554555545555445444444455444444
+45544444455555555555555455544455
+44544444445444444444444444455544
+44444444443334433353434433344444
+44554454443223344443434454455444
+33454443444533344454455555545445
+43443344455555544454245455444445
+54444445555555554443323344444344
+44444444443333444322222222222222
+43433332222223334454445444545455
+33333444455454544444455555555444
+34555555555455544445444444443444
+55444555444444454443444445445544
+55433334444443344544444344455544
+45444433455555334544444443343334
+44455533333444444544444444333333
+44444345543433344444444444444444
+55444444444445444434444445544544
+34435443445444444445434544344545
+43343333344444455444433444434444
+44555555444444445545444544445445
+54434544445555554555555555555545
+55555545444555445333333333334333
+55555555544433333344433334444433
+22222222222222222222222222222222
+22222222222222222222222222222222
+43343333343333443333333333333334

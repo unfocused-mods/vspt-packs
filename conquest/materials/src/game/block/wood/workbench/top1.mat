@@ -1,0 +1,91 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/workbench/top1
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest workbench top, variant 1: a handsaw lying across the bench with sawdust round it. The work surface of the bench: a frame of two stiles (cols 0-2 and 29-31) and two rails (rows 0-2 and 29-31) round four boards 3, 7, 8 and 3 texels deep (rows 4-6, 8-14, 16-23, 25-27), separated by dark gap lines at rows 3, 7, 15 and 24 and a softer joint at row 28, with the left stile parted from the boards by a dark column at col 3. Each corner carries a small iron plate (3x3, one texel cut away) with rivet studs on the two frame edges beside it (top left (6,0), (5,1), (1,5), (0,6) and the mirrored sets at the other three corners); the plates are identical in all four top variants. One dark brown texel at (27,30) is a wooden treenail (@wood.end-grain), as in the plank sheets. Substances: boards and frame @wood.plank, planed (normal_strength 0.35, grain from the art's fine detail, init --height detail clamped 3-5); gaps @wood.plank-gap at height 2 (row 28 at 3: it is only as dark as a joint); iron @metal.worked, flat plates and studs one step proud (5), no g, no rust drawn. Painted light and dark kept (f0, no lift). tile = clamp: the bench top is one piece. The handsaw lies diagonally from the lower left (point at (6,23)) to the upper right: a steel blade (a diagonal band 1 to 9 texels wide, (19,10) at its heel, bright on its upper edge, @metal.sheet, one finish) and a golden-tan ring handle (cols 20-28, rows 8-15) with a dark hole (cols 22-25, rows 11-12) through which the board shows (@wood.plank-worn for the grip; the hole is board). Sawdust: the pale yellow-tan texels scattered round the blade, mostly down-left of it where the saw has been working (rows 9-18 at cols 4-14 and rows 21-28 at cols 5-27), including some that lie over the gap lines at rows 15, 24 and 28. They were found by comparing top1 with top2 (the same board without the saw): the texels top1 paints markedly paler and yellower are dust, the board's own lit highlights (which top2 has too) are not. Sawdust is @wood.rotten (loose, soft, matte wood; the library has no sawdust entry, wanted: @wood.sawdust), one step proud at height 5. The shadow the saw casts on the boards stays board.
+
+[legend]
+b = @wood.plank   # planed bench-top boards, the frame rails and stiles: one timber
+m = @wood.plank-gap   # the dark gap lines between boards and round the frame, and the cut marks
+i = @metal.worked   # the iron corner plates and their rivet studs at the four corners
+e = @wood.end-grain   # the single dark treenail near the bottom right
+s = @metal.sheet   # the saw blade, thin rolled steel
+h = @wood.plank-worn   # the saw's wooden handle (a ring grip), hand-worn smooth
+p = @wood.rotten   # sawdust drifted over the boards and the gap lines on both sides of the cut
+
+[surface]
+iiibbbibbbbbbbbbbbbbbbbbbibbbiii
+iiibbibbbbbbbbbbbbbbbbbbbbibbiii
+iibmbbbbbbbbbbbbbbbbbbbbbbbbbbii
+bbbmmmmmmmmmmmmmmmmmmmmmmmmmmbbb
+bbbmbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bibmbbbbbbbbbbbbbbbbbbbbbbbbbbib
+ibbmbbbbbbbbbbbbbbbbbbbbbbbbbbbi
+bbbmmmmmmmmmmmmmmmmmmmmmmmmmmbbb
+bbbmbbbbbbbbbbbbbbbbbhhhhhbbbbbb
+bbbmbbbbpppbbbbbbbbbhhhhhhhhbbbb
+bbbmbbbbpbbpbbbbbbbshhhhhhhhhbbb
+bbbmbbppbbbpbbbbbbsshhbbbbhhhbbb
+bbbmbbppbbppbbbbbsssshhbbbhhhbbb
+bbbmbbbbbbbppppssssssbhhhhhhhbbb
+bbbmppbbppppppssssssssshhhhhbbbb
+bbbmmmmmppmmsssssssssshhhmmmmbbb
+bbbmpbbbbbpsssssssssssbbbbbbbbbb
+bbbmbbbpppssssssssssbbbbbbbbbbbb
+bbbmbbpppsssssssssbbbbbbbbbbbbbb
+bbbmbbbsssssssssbbbbbbbbbbbbbbbb
+bbbmbbssssssssbbbbpbbbbbbbbbbbbb
+bbbmbsssssssbbbbpppbbbbbbbbbbbbb
+bbbmbbssssbbbbbbppbbbbbbbbbbbbbb
+bbbmbpssbbbbpppppbbbbbbbbbbbbbbb
+bbbmmppmppppmmpppppppmpmmmmmmbbb
+ibbmbbbbppbbppbbbbbbbpbbppbbbbbi
+bibmbpbpbbbppbbbbbbbbbpbbbbbbbib
+bbbmbbbppbbpbbbbpppbbbbbppbbbbbb
+bbbmmmppmmppmmpppmmmmmmmmmppmbbb
+iibmbbbbbbbbbbbbbbbbbbbbbbbbbbii
+iiimbibbbbbbbbbbbbbbbbbbbbiebiii
+iiimbbbbbbbbbbbbbbbbbbbbbibbbiii
+
+[height]
+55543553444454444444444445533555
+55533544444444444444444444533555
+55324344444444444445444444443355
+34422222222222222222222222222333
+34424444444444444444444444443433
+45424544544445444555554455544553
+54524544444444545444444444444535
+33422222222222222222222222222543
+44424555454444444444366666333444
+44524444555444443433666666663444
+44524554554544444335654446666444
+54524455343534433355553333466344
+44424355335543333555566333664344
+54525454555555555555536566654345
+44425533555555555555555664543444
+44422222552255555555556452222544
+45425435435555555555553444444554
+45424435555555555555334444444454
+44424455555555555533334444443444
+44424335555555553343444444444544
+54424455555555333354554455554544
+54424555555533435553444444444444
+44424455553344335533444444444544
+34424555333355555444444444444544
+44422552555522555555525222222443
+54424543553355544344554455454445
+35424545334553334444445444444454
+44424445543533345553443355443433
+34433355335533555333333333553333
+55335544444445444444555554444355
+55534544444435545444444443543555
+55534444444433444444444445433555

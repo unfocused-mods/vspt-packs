@@ -1,0 +1,85 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/grassroofing/normal/top1
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.8
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest thatch roof (normal, fresh straw), edge face of a roof slab (top1 of 9, the roof pieces' 'top' faces): one picture from top to bottom, read as five bands exactly as the aged set reads its tops. Rows 0 to 8: fresh straw stems as in the slope tiles. Row 9: a dark horizontal band, a groove between the straw and the plait (height 3 for the whole row). Rows 10 to 21: a plaited diamond lattice in straw of the same hue, lit diamonds (5) between dark crossing lines (3), taken from the init detail draft of this tile's own art because the diamonds are what the luminance detail draws. Row 22: the second dark band, a groove (3). Rows 23 to 27: straw stems again. Rows 28 to 31: the painted shadow under the eave, darkening to near black (row means about 100, 83, 72, 44); that is painted occlusion, so the colour keeps it and the height is flat (rows 30 and 31 at 4, rows 28 and 29 keep the draft). LEGEND, HEADER AND METHOD as aged1 (read its notes for the reasons): s = @plant.kindling f0 (r0.85, opaque) for every texel, one straw finish, because the lattice and the bands are the same hue as the straw, so they are structure (relief), not another substance; the vanilla pack's six brightness tiers of kindling are what this pack's rule forbids. The build warns one finish across the whole texture: that is deliberate. SAME DRAWING AS THE AGED SET: the lattice rows 9 to 22 of this tile are the lattice of aged top4 (luminance correlation 1.00 over rows 10 to 21 after the fresh recolour), the normal set being the aged set's pictures in fresh straw colour with the order of the tops shuffled; the straw bands above and below the lattice and the shadow rows are not the same pixels as aged top4, so they were read from this art alone. RELIEF: init --height detail drafted the grain on this art; the groove rows and the shadow rows were then set by hand as above; and the vertical stem runs in the two straw bands were entered by hand, 27 runs (a lit stem 5, a dark gap 3, each run four or more texels in one column and read against the picture: candidate runs were listed from a per-column table of each texel's difference from its neighbours three columns either side as an aid to the eye, and each run was entered from that list after looking at the art, no grid was kept from a readout). Shorter runs and the single-texel grain keep the draft. normal_strength 0.8 as aged1, tile = clamp as the aged tops (the lattice does not repeat across 32 texels, so wrap would make a false step at the left and right seam and the painted eave shadow at the bottom does not continue into the top row).
+
+[legend]
+s = @plant.kindling f0   # straw
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+34434534444443443453545354434453
+54434444444443444453544355434453
+54545344435453434453545353534454
+34445345444453434453544354353555
+33544344434453434453543345353454
+43554344434453435453453445353443
+53534443534454435354453345353543
+53544554534454534455354445353554
+54454455455454554455555445345543
+33333333333333333333333333333333
+54344544544434553343355554444444
+54345554454454545443455455444554
+43533544444333545343345444343554
+34544344335433544353335333344354
+44444434355453434454434435455435
+54444543454454335454554355445443
+35544334353453433454533335445534
+33553345344533543355335433445345
+43443544453344544343345453353354
+55435444443334544433545454434454
+44544544444434544444454454444454
+33545444444543443455445453445354
+33333333333333333333333333333333
+54445444444554553454554344555344
+54445444444554553445455355555355
+54444344443454543455454354545354
+54453444443454543435455344544344
+43453545554444353455553345543354
+43554345354445354455444345444454
+44454445454553454444444344444444
+44444444444444444444444444444444
+44444444444444444444444444444444

@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/cobblestone/fanned/conglomerate3
+domain = game
+contract = 1.1
+size = 32x32
+rock = conglomerate
+tile = wrap
+normal_strength = 0.8
+tilt = 25
+status = done
+notes = Conquest fanned conglomerate cobblestone, tile 3 of 4: dark, rough cobbles of lithified gravel in loose arced courses, set in dark olive joints. Its own painting, lighter and softer than tile 1 (stones and shaded rims blur into each other), with the same loose layout as tile 1 but not the same pixels (correlation 0.6, no shift matches), so it was drawn from its own art. A first pass that took every near-black texel as joint broke the stones into fragments; this one draws each stone whole. 31 stones, joints 29 percent of the tile. Two entries: the stones (@rock.body through rock = conglomerate, resolving to stone.grit) and the joints (@stone.crevice: dark, dusty gaps; nothing in the art is a lighter mortar, so no @stone.mortar). How the surface was drawn (reworked after review: the first version took each stone's near-black shaded rim as joint and left stones in fragments): each stone was drawn as one whole shape, one letter per stone in a working copy, from the picture and a three-tone readout of it, with the stone running to its painted outline including the shaded lower and right rim. Where the art has no dark line between two stones I cut one by hand, and a check confirmed that no two stones touch. As a final step a helper added a one-texel rim to each stone where the texel belonged to that stone alone and added nothing that would make two stones touch; every channel left between stones is one or two texels wide, and I checked the result by overlay beside the art. Stones that cross the tile seam are drawn across it, with a joint cut where two different stones meet at x 31 and x 0. Joints sit at height 2, one texel under the stones; stone grain is init's --height detail draft (3-5), with a stone texel directly beside a joint held at 4 so the painted rim light and shade is not a raised lip (it stays in the colour, f0). No @rock.top: the pale pebbles are lighter stone, not smoother stone, and no fleck (the grit entry already carries the grain). normal_strength 0.8: conglomerate's own face is 0.75, lifted a little for the cobble cut's joint steps.
+
+[legend]
+s = @rock.body       # conglomerate cobbles
+j = @stone.crevice   # dark, dusty joints between the cobbles
+
+[surface]
+sjjssssjjssjjsssjjsssssjsssssjjj
+sjsssssjssssjjsjsssssssjsssjjjss
+sjssssjssssssjjjjssssssjjjjsjsss
+sjjsssjsssssssjsjsssssjssssssjss
+jsjjjjssssssjjsssjsssjsssssssjss
+jsssjjssssjjssssssjsjjsssssssjss
+ssssssjjjjsjsssssssjssjssssssjjj
+sssssjsssssjssssssjssssjsssjjssj
+jssssjssssssjjjjjjsssssjjjjsssss
+jssjjssssssjsssssjsssssjssjsssss
+jjjsjsssssjssssssjssjsjssssjssss
+sssssjjjjjsssssssjjjsjsssssjsssj
+ssssjsssssjsssssjssssjsssssjsssj
+ssssjssssssjjjjjsssssjjsssssjjjs
+ssssjssssssjsssjssssssjjsssjssjs
+sssjssssssjsssssjssssjsjjsjssssj
+jjjsjjssssjssssjsssssjsssjssssss
+jsssjsjjjjsssssjssjjjssssjssssss
+jsssjssssjssssssjjjssssssjssssss
+ssssjsssssjssssjsssjsssssjjsssjj
+ssssjsssssjjjjjssssjjsssjjsjjjsj
+jssjssssssjssjssssssjjsjsssssjss
+sjjjjssssjssssjssssjjsjsssssjsss
+jssssjjjjsssssjsssjssssjssssjsss
+sssssssjjssssssjsjsssssjssssjssj
+ssssssjsjssssssjjssssssjssssjjjs
+ssssssjssjsssjjsjssssssjjsjjjjjs
+sssssjsssjjsjssssjsssssjsjssjssj
+jssssjsssssjssssssjsssjssssssjss
+jjjjjsssssjsssssssjsjjjsssssjsss
+ssssjjsssjssssssssjjjjjssssssjsj
+jssjssjssjjsssssssjsssjssssssjss
+
+[height]
+42245542234224542245544244544222
+42345542355422423454454244322234
+42455423554442222444454222242345
+32244423544444242354442344454245
+23222234544422454244423455444244
+24442244442233554423224554543244
+44454322224235554442442454443222
+45544244444234344423543244422332
+24443245444322222235454222233554
+24322354543244444245454244235543
+22242343442354454244232355424453
+44454222223544443222323554324542
+45442444342444442344424545424442
+45442454454222223544422455432223
+44442454444244424444542244323423
+44424445442355442445423224244442
+22242244442454423544324442445454
+24442422223555424422244442454354
+24542444424544442223444542444444
+44432455542444423442445542244422
+44442445542222235542245422422242
+24424544432342455554224234544244
+42222444423554244442232455442454
+23433222235454244324454244442354
+44555342235444424245544235442342
+35454424245544422455454235442224
+35544424424442242354444224222223
+45444245422423354244444242442442
+24443244443245554424442354554244
+22222454542455454324222454442354
+44442244424544454322222444444242
+24424424422444454424442445444244

@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/conglomerate/verticals/9
+domain = game
+contract = 1.1
+size = 32x32
+rock = conglomerate
+tile = wrap
+normal_strength = 0.75
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's conglomerate, vertical-run tile 9 of 12 (block/stone/rock/conquest/conglomerate/verticals/N, the same rock as the sides set on vertical runs; each tile its own painting, none pixel-identical to a sibling or to a sides tile). Dark olive-brown, finely gritty conglomerate: a matrix of sand and small pebbles painted texel by texel, with a few blue-grey and pale pebbles and a scatter of dark texels. Legend as the other rock cuts (rock = conglomerate): @rock.body for the matrix and pebbles on the face and in the shadow of the grain, @rock.top for the raised, paler pebbles and grit, @stone.crevice for dark pockets where the art shows a pebble gone or a dark gap. Conglomerate's rock-kinds finish is stone.grit (matte, gritty) with no separate fleck, so @rock.fleck is not used, and the blue-grey pebbles stay body: they are the same finish and are painted as colour. normal_strength 0.75 is conglomerate's value in rock-kinds.tbl (sandstone, the same finish, uses 0.8; the sides set was still a draft when this was written, so it was set from the table). Relief from the art's local detail (init --surface height --height detail: three tiers, 3/4/5), so every grain and pebble is its own small plateau, with the pockets lowered by hand to height 2 and a shaded rim at 3. No flatten: painted light and dark kept (contract 1.14). Broad dark smudges and pale patches are painted tone, not relief, and stay body/top. Pockets: only the diagonal pair (22,23)/(23,24). The texture has almost no near-black texels, so it is nearly all body and top.
+
+[legend]
+a = @rock.body    # matrix and small pebbles in the shadow of the grain, and the shaded rim of the pits: lowest tier
+b = @rock.body    # matrix and small pebbles: the face
+c = @rock.top     # raised, paler pebbles and grit, a little worn
+x = @stone.crevice   # dark pockets where a pebble has fallen out, filled with dust
+
+[surface]
+abbaccaabcaaccbaacbbbaabbbccabbb
+bcaacbcbbbacbccbbbbbbbccccbcbbba
+cbbbbbaaaaacbbbbacbcbcabbbcbbcbb
+cbabbababbbbaabbcbbbbbbbcabaabbb
+caabcbbcbbbbcabbbcbbbbbbabcaccca
+cbcbbccccbbababbbabcbccabcccccbb
+bcccbbbabbbacbbbaababbbccaaaaaab
+bbaaabcbbbcabbbbcbaabbcaabaababb
+abcbcbcbccabbbabcbbcababbbabcbbb
+cbababbaccaabcbcbcbbaacbcccbbabb
+bbababbbaaaaaabbbcbbaabcbbbababb
+bbbcbbcbaaaccbcbbbccaabaacacbcab
+babbbbacabccbbabbbcbbcbabbaaccab
+ccccbaabbaccbabbbcbbacbbcbcbccbb
+bcaabbccbaaabababaabbabbaabbccbb
+cbabbabbcccccaaabaccbbcbbcbbabbb
+acbbbacbabccbbaabcccabbbcaabbbbb
+babaacbcabcbccbbaacbabbabccbbbcb
+baacccccaacaacbccbbabbaabbcbbcca
+accccaaccbaabbacbaccbbbaabbbbcca
+cbacbaaabcbcabaaabbcaabcbccbaaab
+cbcabcbbbcbbcbbbbaacaabbcbbbcbbb
+ccbaacbcbbacbbbbcbccbbabcbcbaaab
+ccbaaaabbbbaabbbbcbccaxacbcaabbb
+bbbbbaaaabbcbbbbbbabbaaxaabacbbb
+bbabccbbabbbbbbbcbaaaabacbabbbab
+bbcbbcbacbbababbcbbccbbbcbbbcaaa
+ccbcbbbbcbcabcacbbbcccbcbbbcacba
+cbbcbbbbcccccbbbbbbcbcabcbbbccbb
+bbbbbbcbbbcbcababbbbbaabaaacbbbc
+baabaccbbbbacbbbaacccbabcababbbb
+bcbbbbbbaaabbabcababcbacabbabaac
+
+[height]
+34435533453355433544433444553444
+45335454443545544444445555454443
+54444433333544443545453444544544
+54344343444433445444444453433444
+53345445444453444544444434535553
+54544555544343444345455345555544
+45554443444354443343444553333334
+44333454445344445433445334334344
+34545454553444345445343444345444
+54343443553345454544335455544344
+44343444333333444544334544434344
+44454454333554544455334335354534
+43444435345544344454454344335534
+55554334435543444544354454545544
+45334455433343434334434433445544
+54344344555553334355445445443444
+35444354345544334555344453344444
+43433545345455443354344345544454
+43355555335335455443443344544553
+35555335543344354355444334444553
+54354333454534333445334545543334
+54534544454454444335334454445444
+55433545443544445455443454543334
+55433334444334444545532354533444
+44444333344544444434433233435444
+44345544344444445433334354344434
+44544543544343445445544454445333
+55454444545345354445554544453543
+54454444555554444445453454445544
+44444454445453434444433433354445
+43343554444354443355543453434444
+45444444333443453434543534434335

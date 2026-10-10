@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/crackedbrick/sandstone/3
+domain = game
+contract = 1.1
+size = 32x32
+rock = sandstone
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest cracked stone brick sandstone, tile 3 of 9 (the 9 numbered tiles are the whole block). WHAT IT IS: despite the folder name it is not fired clay: it is dressed sandstone ashlar in courses with dark recessed joints and cracks drawn across some of the stones, the same masonry as stone brick sandstone. LEGEND: rock = sandstone; s = @rock.body for the stones out to their painted outline including the shaded rims and underside beside a joint, dark flecks and stains; j = @stone.crevice for the dark painted joint channel (channel only, continuous, recessed at height 2); c = @stone.crevice at height 3 for a drawn crack across a stone, one step shallower than the joints, only where a thin dark line is drawn. No @stone.mortar: the sandstone art paints no pale pointing anywhere (case 2 of the family rule); no moss, no green. RELIEF: init --height detail (3-5) for the grain of the stones, joints at 2, cracks at 3, every stone texel beside a joint or crack (eight neighbours, across the tile seam) held at 4. STRENGTH 0.5, as stone brick and aged brick sandstone and the cracked brick andesite. The painted light and dark stay in the colour (f0): no lift, no flatten. IDENTICAL-ART CHECK AND SOURCE: sandstone cracked brick 1-9 are the same nine drawings as cracked brick andesite 1-9 (luminance correlation 0.997 tile for tile: recolours), and 7-9 also correlate 0.99 with aged brick limestone 7-9. Identical art gets identical materials, so the grids start from the andesite sheets (done), and every joint and crack texel was checked against this art (an overlay of the grid on the art, and the luminance of each texel against the median of the stone). Changes from andesite are named in each tile; the general ones are that the doubled rows beside a one-texel channel are stone shade here where the art shows them as shaded stone (tiles 1-3), and cracks that the andesite sheets leave out but the art draws as dark lines (granite cracked brick, a different painting of the same layout, shows them too) are added as c. None of the nine tiles is a shifted crop of another sandstone tile or of a stone brick or aged brick sandstone tile (best correlation 0.44). THIS TILE (block/stone/crackedbrick/sandstone/3): a top course (rows 0-8) cut by verticals at columns 7 and 24, a middle course (rows 10-21) with a vertical at columns 16-17, a bottom course (rows 23-31) cut at column 8. Joints (j): the channels at rows 9 and 22 across the full width, the verticals at column 7 and column 24 (rows 0-8), column 17 (rows 10-21, two texels wide at column 16 in rows 13-18), column 0 (rows 16-21) and column 8 (rows 24-31), and row 8 at columns 23-26 where it is near black (junction of the column 24 joint). Changed from the andesite sheet: the rest of rows 8 and 21 is stone here (shaded rims, 0.4 to 1.2 of the stone median, against 0.1 to 0.5 for the channel rows). Cracks (c, 23 texels), added because the art draws them and the andesite sheet has none (each 0.2 to 0.6 of the stone median here): the V through the right-hand stone of the middle course, a diagonal from (23,19) up to (27,16) with a stem down column 26; the diagonal at the left of the middle course from (10,15) down to (4,19); a short pair at (25,3) and (26,4) out of the column 24 joint; and the stroke at columns 13-14, rows 27-31 in the bottom course.
+
+[legend]
+s = @rock.body       # dressed sandstone ashlar faces (rock = sandstone), out to the painted outline including the shaded rim and underside beside a joint
+j = @stone.crevice    # the dark painted joint channel with no pale pointing beside it (channel only, continuous, recessed at height 2)
+c = @stone.crevice    # a crack drawn across a stone (dark line only), one step shallower than the joints, height 3
+
+[surface]
+sssssssjssssssssssssssssjsssssss
+sssssssjssssssssssssssssjsssssss
+sssssssjssssssssssssssssjsssssss
+sssssssjssssssssssssssssjcssssss
+sssssssjssssssssssssssssjscsssss
+sssssssjssssssssssssssssjsssssss
+sssssssjssssssssssssssssjsssssss
+sssssssjssssssssssssssssjsssssss
+sssssssjsssssssssssssssjjjjsssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+sssssssssssssssssjssssssssssssss
+sssssssssssssssssjssssssssssssss
+sssssssssssssssssjssssssssssssss
+ssssssssssssssssjjssssssssssssss
+ssssssssssssssssjjssssssssssssss
+sssssssssscsssssjjssssssssssssss
+jsssssssscssssssjjssssssssccssss
+jsssssssscssssssjjsssssssccsssss
+jssssssccsssssssjjsssssscscsssss
+jssscccssssssssssjssssscsscsssss
+jssssssssssssssssjssssssssssssss
+jssssssssssssssssjssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+ssssssssssssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjjsssscsssssssssssssssss
+ssssssssjssssscsssssssssssssssss
+ssssssssjsssscssssssssssssssssss
+ssssssssjsssscssssssssssssssssss
+ssssssssjsssscssssssssssssssssss
+
+[height]
+45455342445544445554444424454544
+45334442454555555443433424455544
+55535442434333433545455424444544
+55555542443344445533454423445444
+34533442445545554334454424344444
+53543442443544533444544424444354
+33544542445454454544455424544544
+44444442443443433444444424444454
+44444442444444444444444222244444
+22222222222222222222222222222222
+44444444444444444244444444444444
+43455444554454554245444554555545
+43434533453343444243333434433343
+54445544544443442245434343344354
+43354444444454442244444545533454
+44553345443444542244445454444544
+24544444434444542245444444334544
+24544444434444542244444443344444
+24444443344444442244444434344444
+24543334445453344245444344344444
+24544444554444554245444444445554
+24444444444444444244444444444444
+22222222222222222222222222222222
+44444444444444444444444444444444
+55443444245355435555535435545453
+45544554245555535333345444545453
+35444444244544444335444555445553
+35354554224334344455444434444453
+45354544244444344345445444444453
+44435454245443444444444334545443
+34445444244343444454444455333453
+44345544243343433334443444444453

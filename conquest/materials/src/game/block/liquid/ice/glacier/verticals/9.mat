@@ -1,0 +1,85 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/liquid/ice/glacier/verticals/9
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+class = opaque
+normal_strength = 0.3
+tilt = 25
+emissive_nits = 0.001   # not a light: glacierice.json's glowLevel 16 would otherwise light it at about 800 nits through the renderer's fallback. Authored emission (with a zero emissive mask everywhere) wins over the flag in the shader (as vanilla glacier1)
+status = done
+notes = Glacier ice, verticals 9 of 9: the plain-ice twin of horizontals/9 (same painting, same white specks at the same texels, correlation with it 0.5 to 0.8; the horizontals add dark fracture planes and this one has none painted, so it has no a entries). Read as horizontals/1 (see its notes for the art, the ice scheme with o1 and the emissive_nits line, why there is no g, and the split): c = @ice.bubbly on the white specks and swirls of trapped air, b = @ice.body for the rest including the broad darker mottle. The height grid is deliberately flat (every texel 4): this ice takes its relief from drawn fracture planes, there are none here, and the specks and mottle are brightness, not shape; a glacier face is smooth glossy ice, so the build's flat-height warning is intended. normal_strength 0.3 is kept so the set matches. Where the horizontals paint a fracture across a speck, the speck stands here. UPDATE 2026-10-10, gain (measured; supersedes GAINS above): the ice reads too dark against the renderer's tuning. Glacier art means 0.29 to 0.33 linear (horizontals) and 0.33 to 0.36 (verticals); vanilla's glacier ships 0.47 to 0.51 and the ice scheme's target is about 0.48, so the body sat 0.14 to 0.17 under it. Shipped opaque (o1), the base colour IS the ice's diffuse albedo, so that gap is a third less light off every glacier face, while the sheen (F0 0.04 at r0.10) is the same either way. One gain, g1.47, on every entry of all 18 glacier sheets (both orientations, so a block's top and side match, and cracks with the body, so the painted proportions stay): the set's mean goes from 0.327 to 0.48 (horizontals about 0.46, verticals about 0.50). Linear gain keeps hue and the painted light and dark; only the brightest speck texels (under 1% of c, about 0.1% of all texels) reach the 0.9 ceiling. UPDATE 2026-10-10, relief (supersedes the flat height grid above): a flat face at r0.10 is a near mirror in a path tracer (GGX alpha 0.01), so a glacier wall reflected the land around it as an undistorted sheet, where vanilla's glacier, the same texture on every face, carries a fine 3-to-5 grain everywhere (mean normal tilt 5.3 degrees). This tile now has a fine speck grain from its own art: each texel the art paints darker than all four of its neighbours (by four or more 8-bit levels), or a pair of touching texels darker together than the six round them, sits one step low (3); bubbly specks never. Where such pits lined up three or more in a row (the art's diagonal dither) every second one was dropped, keeping the darkest, so no line of relief forms and no fracture is invented that the art does not draw. Half a texel at normal_strength 0.3 tilts only the pit's neighbours, about 2 degrees: the wall's reflection breaks up texel by texel, and in diffuse light it barely shows.
+
+[legend]
+a = @ice.clear g1.47 o1    # fracture plane: a dark crack line seeing into the depth of the ice
+b = @ice.body g1.47 o1     # the ice mass
+c = @ice.bubbly g1.47 o1   # white speck or swirl: trapped air
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbcbcbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbccccbbbbbbbbbbbbbbbbbbbbbbbbbb
+ccbbbbbbbbbbbbbbbbbccbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbcbbbcbcbbbbb
+bbbbbbbbbbbbbbbbbbbbbcbbbcbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbcbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbcbcccbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbcbbbcbbbbbbbbbbbb
+bbbbbbbbbbbbbbbcbbcbbbbbbbbbbbbb
+bbbbbbbbcbbbbbbcbbbbbcbbbbbbbbbb
+bbbbbbbbccbcbbbccccbcbbbbbbbbbbb
+bbbcbccbbccbbbbbbbbbbbbbbbbbbbbb
+bbccbbccccbbcbbbbbbbbbbbbbbbbbbb
+bbcccccccbccbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbcbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbccbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbccbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbcbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbcbcbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbcbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbcbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbccbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbcbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbcbbbbbbbbbbbbbbbb
+
+[height]
+44444444444444444444443444444444
+44434443444444444344444444444344
+44444444444434444444444444344444
+44444444444444444444434444444444
+44443444344444444434444434344444
+44444444444444444444444344444443
+44444444444444344444344444444444
+44444444444444444444444444444444
+44443444444444444444443444444444
+44444444444444344444444444444444
+44344444444444444444434444444444
+44444344444443444444444444444443
+44444444444444443444444443344444
+44444444444444444444444344444343
+44444444444434444444444444444444
+44444444444444444444444444444444
+44444444444444344444444444444444
+44434344444444444444444444444443
+44444444443434443444444444444444
+44444444444444444444434444444443
+44444444444444444444444444344444
+44444444444444444444444444444444
+44444434443444444444443444444444
+44444344344443444444444444444344
+44444443444444444444344444444444
+44444344444444434344434443444443
+34344444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444443444444434444444444
+44444444344444444444444444444444
+44434444443344444444444343444344

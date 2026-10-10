@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/fruittree/lychee/treetrunk
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Lychee treetrunk, 32x32, the end-cap texture of a branch or trunk stub, matched to breadfruit/treetrunk (the family reading): tile = clamp, normal_strength 0.7, THREE ENTRIES by what the texel is: w = @wood.end-grain for the square inset of cut wood (x 2-18, y 4-16 in full, rounded at the corners: its top and bottom rows start two texels in, the next ones one, 277 texels: orange-tan wood with a ring pattern and a darker check; the whole shape is w, including the darker ring texels inside it), b = @wood.bark for the pink-grey bark field around it (678 texels) and a = @wood.bark-furrow for the dark fissures (69 texels, dark texels joined into a line, as lychee/bark). The bark field is lychee/bark's picture: the 392 texels that are pixel-identical to bark (the lower rows, below y 19, and the right of the card) carry the bark sheet's fissure reading exactly (the colour rule disagreed on three of them, (29,11), (29,12), (4,29), and the bark sheet's reading was used); the repainted texels were read from their own art. The inset was marked by hue (15 to 40 degrees, saturation over 0.3), then its outline drawn by eye as the rounded rectangle above, since the ring texels fall below the hue limit. Relief from the art's luminance (init --height luma, clamped 3-5 and despiked): the sawn face keeps its rings at 3 and its one top step at 5 was brought down to 4, so the face sits flush with the bark plates; fissures are 2. No whole-texture shading. No flatten, no lift.
+
+[legend]
+a = @wood.bark-furrow   # the dark vertical fissures in the bark field (dark texels joined into a line)
+b = @wood.bark   # bark plates and ridges
+w = @wood.end-grain   # the cut face of a branch stub: orange-tan wood with growth rings
+
+[surface]
+bbbbbbbbbaabbbbbbbbbbbbbbbbbaabb
+bbbbbbbbbaabbbbbbbbbbbbbbbbbbabb
+bbbbwwwwwwwwwwwwwbbbbbbbbbbbbabb
+bbbwwwwwwwwwwwwwwwbbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbabb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbaba
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbabba
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbabba
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbabba
+bbwwwwwwwwwwwwwwwwwbbbbabbbbabbb
+bbbwwwwwwwwwwwwwwwbbbbbabbbbbbbb
+bbbbwwwwwwwwwwwwwbbbbaaabbbbbbbb
+bbbbbbbbbaabbbbbbbbbbbaabbbbbbbb
+bbbbbbbbbaabbbbbbbbbbbabbbbbbbbb
+bbbbbbbbaabbbbbbbbbbbbabbbbbbbbb
+bbbbbbbbabbbbbbbbbbbbbbbbbbbbbab
+bbbbbbbbabbbbbbbbbbbbbabbbbbbbab
+bbbbbbbbabbbbbbbbbbbbbabbbbbbbab
+bbbbbbbbabbbbbbbbbbbababbbbbbbab
+bbbbbbbbabbbbbbbbbbbabaabbbbbbab
+bbbbbbbbabbbbbbbbbbbababbbbbbbab
+bbbbbbbaabbbbbbbbbbbbbbbbbbbbbab
+bbbbabbbbbbbbbbbbbbbbbbbbbbbbbab
+bbbbbbbabbbbbbbabbbbbbbbbbbbbaab
+bbbbbbbaabbbbbbaabbbbbbbbbbbaabb
+
+[height]
+33333344322453333333333333432233
+33334553322453333333333334433233
+33334444444444444333343343433234
+33334444444444444433353343333334
+34444444444444444443353333334333
+33344443444444434443333333344333
+34444443344444333343433333334333
+35444433444443444445443333334333
+44444434444433444444453333334333
+44444334444433344445454433333333
+44444334444344344444444433353333
+33444333443344444443333333553243
+33444333333444443443333333553242
+33444334334444443443344433442332
+33444433333444444443343333442332
+33444433344444444444343333442332
+53444443344444444433343233332333
+33344444444444443333343234443333
+33334444444444433333322234433333
+33333344322453333333332234444333
+33344553322453333344342334445333
+33343553224454433343342334435333
+44433333235554433354343335545323
+33333333235555443554442335445323
+33433333234454444554332333435323
+33433343233554444555232334435323
+33333344234455553333232235433323
+33443343233455443444232335434323
+33443332233355444455333335434323
+33342443344555444445333335544323
+33333332334555323455433334333223
+33333332234455322355433334332233

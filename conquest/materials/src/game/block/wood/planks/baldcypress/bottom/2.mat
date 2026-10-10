@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/planks/baldcypress/bottom/2
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest baldcypress planks, bottom variant 2 (the underside / ceiling view; four variants 1-4 share one legend): a lit timber frame (beam rows 0-3, uprights at columns 0-1 and 30-31) around a recessed panel of three horizontal boards, black grooves under the beam (row 4) and down both sides (columns 2 and 29), gaps at rows 11 and 21, a butt joint at column 26 in the bottom board (rows 22-31). One ringed knot with a lit rim on the bottom board (rows 23-25, columns 14-19) and, where the frame cuts the dark smudge that top 2 draws at the left of the middle board, three dark texels (3,17), (3,18), (4,18), read as the same knot. It is the panel of top 2 inset by the frame. One timber, @wood.plank, as the oak, birch and pine bottoms: the frame is raised (height 5-6), the panel recessed one texel (2-4), the shadow grooves, the gaps between boards and the butt joints are @wood.plank-gap at height 1. The painted shadow under the frame (the dark rows and columns beside each groove) is the artist's ambient occlusion and stays plank with its paint (f0): the groove itself is real height, so the renderer adds light-dependent shadow on top. Panel grain from the art's detail (init --height detail, clamped 3-5, then lowered one step). normal_strength 0.35. The dark band just above a gap and the mid-dark bottom edge are the boards' shaded edges, painted lighter than the grooves, so they stay plank. No nails are drawn.
+
+[legend]
+m = @wood.plank-gap # gaps between boards, butt joints and (bottoms) the shadow grooves: low and dark
+b = @wood.plank # planed baldcypress board face and frame timber
+k = @wood.knot # drawn knots: dark ringed smudges, denser and slightly glossier than the board
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbmmmmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmmmmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmkbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmkkbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmmmmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbkkkbbbbbbbmbbmbb
+bbmbbbbbbbbbbbkkkkkkbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbkkkbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbmbbmbb
+
+[height]
+55556555555555556665555555565556
+55565655556666565555556565666666
+66666666666666666656666666666666
+55555555555555555555555555555555
+55111111111111111111111111111155
+65133333333333333223333333333156
+65133333333333333333333333333156
+65133333333333333334433333343156
+65133333333333333223333333333156
+55133333333333333333333333333156
+55133334444444444444444444334156
+55111111111111111111111111111156
+55144444444333343344444444443156
+65133333333333333333333333333156
+65133334333334333333333333333156
+65133333333322233333334343333156
+65133222233343333223222222233156
+65123344433333323333333333333156
+65122333222223333333433433333156
+65133333334444433333333332233156
+65144444444433344444444444443156
+65111111111111111111111111111156
+65144444444444444444444342143156
+65133233333234442234444343143156
+65133333333433222222223343133156
+65133333333334433222444243144156
+65133344333333334444333343143156
+65133233332233333332333342143156
+65133333343333333333333342143156
+65134333333334444444433342143156
+65133334444433333333343442143156
+65122222222222222222222222123156

@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/planks/bamboo-top
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.4
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest bamboo planks, top face: the cut ends of bundled bamboo canes seen end-on, packed in five staggered rows (rows 0-4, 7-11, 13-17, 20-24, 26-29), each cane a ring 5 to 6 texels across with a pale cut wall and a 1 to 2 texel olive hollow in the middle, tight against its neighbours with near-black voids in the gaps between rounds (the diagonal black channels, rows 5-6, 12, 18-19, 24-25 and 30-31, wrap across the tile). It is not a woven or split-cane face: these are whole hollow canes cut square. Cut wall = @wood.end-grain (fibrous cut cane, rough, matte), at height 3-5 from the art's grain (init --height detail, clamped); the hollow inside each cane = @plant.cane-node (the smooth inner wall of the tube, r0.55), recessed to 2; the voids between canes = @wood.plank-gap at height 1. The library has bamboo entries for the cane skin (@plant.cane) but the skin is not visible on an end face, so nothing of it is used here. NORMAL STRENGTH 0.4, same as the side face. HOW THE GRID WAS MADE: the texture is a busy 32x32 of overlapping rings, so I typed the rows by hand while reading the enlargement together with the inspect colour and luminance grids. Hollows are the olive blobs that sit inside a pale ring (the isolated near-black 2x2 blobs at (2-3,2-3), (8-9,1-2), (21-22,2-3), (28-29,2-3) and the 'cc'/'dd' pairs in the middle rows); voids are the near-black network between rings. A few hollows (single texels at (2,9), (16,9), (29,9), (8,15)) are lone dark dots in the art and are kept as 1-texel hollows. The least certain places: the wrap region at rows 29-31, the cane at rows 20-24 columns 17-24 (its hollow is read as (19-22,22) and (19,21)), and the cane around columns 14-18 rows 0-4 where no hollow is drawn.
+
+[legend]
+w = @wood.end-grain # cut cane wall, pale ring and rim
+h = @plant.cane-node # hollow inside the cane: smooth inner wall, recessed
+v = @wood.plank-gap # voids between the round canes, near-black
+
+[surface]
+wwwwwvwwwwwwvvwwwwwwwwwwvvvwwwww
+wwwwwwwwhhwwvvwwwwvwwwwwwvwwwwww
+wwhhwwwwhhwwvwwwwwvwwhhwwvwwhhww
+wwhhwwwwwwwwvwwwwwvwwhhwwvwwhhww
+wwwwwwvwwwwvvwwwwwvwwwwwwvwwwwww
+vwwwwvvvvvvvvvwwwvvvwwwwvvvwwwwv
+vvvvvvvvwwwwvvvvvvvvvwwwwvvvvvvv
+vwwwvvvwwwwwwvvwwwvvwwwwwwvvwwwv
+wwwwwvvwwhhwwvwwwwwvwwhhwvwwwwww
+wwhwwvvwwhhwwvwwhwwvwwhhwwvwwhww
+wwwwwvvwwwwwwvwwwwwvwwwwwwvwwwww
+vwwwvvvvwwwwvvvwwwvvvwwwwvvvwwwv
+vvvvvvvvvvvvwwwwvvvwwwwvvvvvvvvv
+wwwwwvwwwwvwwwwwwvwwwwwwvvwwwwvv
+wwwwwwwwwwwwwhhwwvwwhhwwvwwwwwwv
+wwhhwwhhhwwwwhhwwvwwhhwwvwwhhwww
+wwhhwwhhwwhwwwwwwvwwwwwwvwwhhwww
+wwwwwwvwwwvvwwwwvvvwwwwvvwwwwwww
+wwwwwvvwwwwvvvwwwwvvvvvvvvwwwwvw
+wvvvvvwwwwwwvwwwwwwvwwwwvvvvvvvv
+vvvvvvwwhhwwvwwhhwwhhwwwwvvwwwvv
+wwwvvwwwhhwwvwwhhwwhwhwwwvwwwwww
+wwwwvvwwwwwwvwwwwwwhhhhwwvwwwwww
+wwwwvvvwwwwvvvwwwwhhhwwwwvwwwwww
+wwwwvvwwwwvvvvvvvwwwwwwwvvvwwwvw
+wwwvvwwwwwwvvvvvwwwwwvvvvvvvvvvv
+vwwwwwwhhwwvwwwvwwwwwvwwwvvwwwwv
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwhhwwwwwwwwwwwwvwwwvwwwwwwwhhww
+wwwwwwwwwwvwwwwwvvvvvwwwwwwwwwww
+wwwwwwvvvvvvwwwvvvvvvvwwwvwwwwww
+vwwwwvvwwwwvvvvvvwwvvvvvvvvwwwwv
+
+[height]
+35444144544411444444545411154443
+44444444225411554415455541544444
+44224444225414455414522541452244
+44225444555414545414522541452244
+44555415454114455415455541545554
+15444111111111554111444411154541
+11111111444411111111144441111111
+14541115455541155411545554114441
+54554114522551545541452251344544
+45255114522541452551452254145254
+44554115455541445541445554144554
+14541111544411144411144541114541
+11111111111154441115444111111111
+44444145441545444154544411445411
+54555444544452254145225515455541
+45225522254452254145225414522544
+45225422552445554154555414522543
+44555414441144541115454115455544
+45454115444111444411111111545414
+41111154554414444441444411111111
+11111145225414522552255541144411
+55411455225414522552424551544544
+45541154555414455542222541453554
+53551114454111445422255541545544
+45541144441111111444444411155414
+55411444444111114444411111111111
+14444452254155414545415541144441
+44444454454444444455454454445544
+44225445554444541454145354442254
+44445444541445541111154554444454
+44455411111145411111115541445554
+14444114444111111441111111144441

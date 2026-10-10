@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/metal/shingles/shingletop/copper1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.4
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest aged copper roof shingles, the upper-course tile (copper1 of 4): two full-height shingle columns with no course edge, only the seam rolls and the gap beside each. Every texel of the copper shingles is drawn green: on all four tiles of each kind 96 percent of texels have more green than red, and none is copper-orange, so there is no bare metal in the art and nothing here is m1. A green copper roof is verdigris patina, a dielectric coating over the sheet (the vanilla pack also reads its green shingles as @metal.verdigris, m0), so the whole face is @metal.verdigris at f0 and the build lifts nothing; the metal library entry @metal.sheet (r0.40) was not used because green rolled copper would ship as a green-tinted mirror. Three entries tied to structure, not to brightness: v = the shingle face; w = the raised edges, the lit seam roll down the right side of each shingle (columns 0 and 16) and the lit lower edge of each course, patina rubbed a touch smoother (r0.62); g = the dark gap beside each seam roll (columns 1 and 17) and the shadow lap under each course, dirt-filled and low (r0.85), the same clay-roof reading as blackclay1. The blotchy turquoise and olive-yellow mottling on the faces is patina colour, not another substance, so it stays in the base colour with no flatten and no second finish. Height: the two shingles in the tile are 16 texels wide and offset by half a tile; seam rolls are raised to 6 and gaps recessed to 2 with the flank beside each roll at 3; grain on the faces is the art's own fine mottle from init --height detail, kept at 3 to 5 and left alone; normal_strength 0.4 because sheet metal wants subtle relief but the seams and course laps carry real steps. The face art overlaps shinglebottom/copper4 (same painting, bottom adds the course laps): where the pixels are identical the grain heights were carried over from that sheet (about 130 to 240 texels per tile), the rest read from this tile's own art.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+v = @metal.verdigris f0           # patinated copper shingle face: green patina over the whole sheet, art as painted
+w = @metal.verdigris r0.62 f0     # raised edges (the lit seam roll down each shingle side and the lit lower edge of each course), patina rubbed a little smoother
+g = @metal.verdigris r0.85 f0     # the dark gap between shingles and the shadow lap under each course, dirt-filled and low
+
+
+[surface]
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+wgvvvvvvvvvvvvvvwgvvvvvvvvvvvvvv
+
+[height]
+62444444445454436245444444445433
+62344445354445436245454544444533
+62355444544445436235544443435543
+62355444444545336235444444344533
+62355443444344336235544444554543
+62354444443445336235444545444543
+62355345544455336235444454444543
+62355445444455336235444544443433
+62455444544454336235444444443533
+62355444444445336245444444534443
+62445444444445336235444444344543
+62344444454445336235444444445533
+62345444444355436244454444454533
+62354444444445436234544444455533
+62354444444455436234444444454543
+62354434444445336234444443444433
+62455444544444336244544445444443
+62454444544445336245544444445543
+62444444544455336234544434444433
+62354444444545336235444444334433
+62354444444445336234554445344543
+62354444444445336235534444545543
+62355444444445336245554445455543
+62354444445455336234444544444543
+62354444444445436234544444444433
+62354444544455336235444444454533
+62455444454545336234544444544543
+62355443444345336234444444444533
+62344444443445336245544343434543
+62354444443445336235444434444533
+62355454444455436234444454445543
+62354444444445436245444544444543

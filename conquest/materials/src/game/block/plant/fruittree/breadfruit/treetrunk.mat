@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/fruittree/breadfruit/treetrunk
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Breadfruit treetrunk, 32x32, the end-cap texture of a branch or trunk stub (the same role and layout as cherry/treetrunk, the family's master drawing): a square inset of pale tan cut wood with faint growth rings (x 2-18, y 2-18, 17x17: measured by hue, the wood is 26-37 degrees, the bark 10-25), set into a field of the same soft pinkish-brown furrowed bark as bark.png (different texels, same kind). THREE ENTRIES by what the texel is: @wood.end-grain (r0.88, rougher than a plank face) for the cut face; @wood.bark for bark plates and @wood.bark-furrow for the dark fissures, using the family reading set in breadfruit/bark: only dark texels that join a neighbour into a line are furrow (they sit at 2), single dark texels are shadow in a plate and stay bark. The dark strip down column 19 beside the cut face is the painted shadow of the step, not a fissure, so it stays bark at its drafted height. Relief from the art's luminance (init --height luma, clamped 3-5 and despiked): on the cut face that is only the faint ring and check pattern, so it reads as a flat sawn face with fine rings (the drafted face came out at 5 because it is the lightest part of the art, which would stand a cut stub end proud of its bark, so the whole face was brought down one step to sit flush with the bark plates); bark plates are plateaus. normal_strength 0.7 between bark (0.9) and a sawn face (0.6), as the cherry master sits between its bark and end grain. tile = clamp: one picture of an end sampled by UV, not a repeating surface (the oak treetrunk sheet decides the same). No flatten, no lift.
+
+[legend]
+a = @wood.bark-furrow   # dark fissures in the bark field (joined dark texels)
+b = @wood.bark   # bark plates and ridges
+w = @wood.end-grain   # the cut face: growth rings and checks
+
+[surface]
+bbabbbbbbbbbbbbbbabbbbbbbbbbbbbb
+bbaabbbbbbbbbbbbbaabbbbbabbbbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbabbbbbbb
+bbwwwwwwwwwwwwwwwwwbbabbbabbbbbb
+bbwwwwwwwwwwwwwwwwwbbaabbaaabbbb
+bbwwwwwwwwwwwwwwwwwbaabbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbaabbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbaabbbbbbbbbb
+aawwwwwwwwwwwwwwwwwbaabbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbabbbbbbbbbbb
+bbwwwwwwwwwwwwwwwwwbabbbbbbbaaab
+bbwwwwwwwwwwwwwwwwwbabbbbbbbaaab
+bbwwwwwwwwwwwwwwwwwbabbbbbbbabbb
+bbwwwwwwwwwwwwwwwwwbbbbabbbaabbb
+bbwwwwwwwwwwwwwwwwwbbbbaaababbbb
+bbwwwwwwwwwwwwwwwwwbbbbbabbabbbb
+bbwwwwwwwwwwwwwwwwwbbbbbabbabbbb
+bbwwwwwwwwwwwwwwwwwbbbbbabbabbbb
+bbwwwwwwwwwwwwwwwwwbbbbbabbbaaab
+bbbbbbbbbbbabbabbbbbbbbaabbbabbb
+bbbbabbbbbbaaaaabbbbbbbbbbaabbbb
+bbbaabbbbbbbbbbbbbbbbbbbbbabbbbb
+bbbbabbbbbbbbbbbbbbbbbbbbbabbbbb
+bbbbaabbabbbbbbbbbbbbbbbbbbbbbbb
+bbbbaaababbbbbbbbbbbbbbbbbbaabbb
+bbbaabbbbbbbbbbbbbbbbbbbbbaabbbb
+bbbabbbbbbbbbbbbbbbbbbbabbbbbbbb
+bbabbbbbbbbbbbaabbbbbbbabbbbbbbb
+bbabbbbbbbbbbbabbbbbbbbabbbbbbbb
+bbabbbbbbbbbbbabbbbbbbbbbbbbbbbb
+bbbabbbbbbbbbbabbbbbbbbbbbbbbbbb
+bbbabbbbbbbbbbabbbbbbbbbbbbbbbbb
+
+[height]
+33233333333333444233343333333333
+33223333333433443223344323333333
+33334444444443333333333323333333
+33333433333333333333323332333333
+34443444444443333333322332223334
+33444444444444333333223333333334
+33444444444444433323223334333334
+33344444444444443323223334333344
+22334444444444443333223333433333
+33344444444444443323233333433333
+33444444444444444333233333332223
+33444444444444443333233333332223
+33444444444444444333233333332333
+33444444444444443333333233322333
+33444444444444444443333222323333
+33444444444444443443333323323333
+33344444434444333443333323323333
+33333443334443334433333323323333
+33333344444433444333333323332223
+33333343433234233333333223332333
+33332333333222223333333333223333
+33322333333333344333333333233333
+33332343334433344333333333233333
+43332243233433344333333333333333
+43332223233333333333344333322333
+43322333333334333333343333223333
+43323333333334333333333233333333
+33233333333333223333333233333333
+33233333333333234333333233333333
+43233333333333234344333333333333
+43323334333333233334334333333333
+33324434333333233334334333333333

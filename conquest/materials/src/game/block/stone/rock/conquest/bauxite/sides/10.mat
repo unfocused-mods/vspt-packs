@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/bauxite/sides/10
+domain = game
+contract = 1.1
+size = 32x32
+rock = bauxite
+tile = wrap
+normal_strength = 0.85
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's bauxite rock, side tile 10 of 16 (block/stone/rock/conquest/bauxite/sides/N, a connected-texture set, each tile its own painting; legend and strength as sides/1). Dark brown laterite with a pale tan patch at the centre and left, and broad dark shadowed bands along the top and bottom, which stay body. Only the near-black marks are pits: (23,20), (22,22), (18,15-16), (3,7), (8,26), the small cluster at lower left (1-3,29-31) and the pair at upper right (25-28,1-3). Bauxite takes the laterite finish through rock = bauxite: @rock.body (r0.90) for the groundmass, @rock.top for the lighter raised grain, and @stone.crevice at height 2 for the 16 texels of compact near-black pit or short crack the art draws (marked by eye in the surface grid). Broad dark weathering bands and stains are a darker tone of the same rock, so they stay @rock.body. Relief from the art's local detail (init --surface height --height detail), pits lowered by hand, and the smooth dark patches at (6-10,2-7), (0-4,24-27) and (20-24,24-26) given hand-typed grain (heights 3-5 read from the art's own colour pattern) because the drafted detail tiers left it dead flat, normal_strength 0.85 as the rock-kinds table. No flatten: the painted light and dark are kept (contract 1.14).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @rock.body    # groundmass in the shadow of the grain
+b = @rock.body    # groundmass: the face
+c = @rock.top     # raised, lighter grain, a little worn
+x = @stone.crevice   # drawn pits and short cracks
+
+[surface]
+ccccccccbbaaaaaaabcbbbbcbcbbbbbc
+cabbcabbbbabbacbcbaccabbbbbxxbbb
+bbbaaaabbbbcbbcccccccabbbbbxxaac
+aabbabaabbbbbbbbbabcaaccbxxbbabc
+aabbacbbbbbbbaaaabbcabbcbbabcbcc
+cabbbccbbbbbbabcaaccabbbbbaccbcc
+bbabbcbbbbbbaaabaabaabbbbbbcbbbb
+babxababbbbbbcbcbbbaaababbbcbbba
+bcabccbbbbbbcccbbbcaccbabaacbbab
+cccccbabbbabbbbbbbcbccbbcabbbbaa
+ccabcaaaacaaabbcccacccabcbcbbbaa
+ccacbaaabbcbccbbaaaccaacbbcbabaa
+ccaccbcbbbccabbbaabcbaccabcbbbaa
+cccbbbbbcccaabcbaccabaabcacbbbba
+baccaaaacccbabaaaccabbabbbbabbbb
+ccbbaacbcaacccaacaxbcccccbaabbba
+cbccabccaaacccaacaxbababbbcbbbaa
+ccbbabbccacccbaccacccbacaccbbbaa
+cbaaaabababccbaccbccaaacabbbacbc
+bbbaabbbcbbcbacccacbbabbaabaabcb
+aabbcccabcacabcbabcaaccxcbbbbbbb
+bbbbcccabcbbabbaaacaacbacbbbcbcb
+aacbcbaabcbaaccbacbabbxbcbabbbbc
+abbbabbbbbbacbcbbbcbcaabcbbbccbb
+bbbbbbbbbaabbaabaababbbbbbbcccbb
+bbbbbbbaabaccabbbabcbbbbbbbbbbaa
+bbbbbbbbxbbcbaccbcbcbbbbbbbbbbab
+bbbbbbcbabccbbbbcbcbbbbbcbcbcccb
+bbbbbcbaabccbbabbbbbabbbbbbbcbbb
+bbbxbbbbcbcbcabbcbbbbbbbbaabbbbb
+aaxabbabbcaccaacccbbbbcbbbbbabbb
+axxabacbcbbccaaaaaacaabbcbcbbbca
+
+[height]
+55555555443333333454444545444445
+53445344443443545435534444422444
+44433335433544555555534444422335
+33443434334444444345335542244345
+33443554334443333445344544345455
+53444554334443453355344444355455
+44344554434433343343344444454444
+43423434434445454443334344454443
+45345544444455544453554343354434
+55555434443444444454554453444433
+55345333353334455535553454544433
+55354333445455443335533544543433
+55355454445534443345435534544433
+55544444555334543553433453544443
+43553333555434333553443444434444
+55443354533555335324555554334443
+54553455333555335324343444544433
+55443445535554355355543535544433
+54333343434554355455333534443545
+44433444544543555354434433433454
+33445553453534543453355254444444
+44445553454434433353354354445454
+33545433454335543543442454344445
+34443444444354544454533454445544
+43434444433443343343434554455544
+54334443343553444345345434444433
+34353444244543554545344554444434
+44534454345544445454444454545554
+44444543345544344444344444445444
+44424444545453445444444443344444
+33234434453553355544445444443444
+32234354544553333335334454544453

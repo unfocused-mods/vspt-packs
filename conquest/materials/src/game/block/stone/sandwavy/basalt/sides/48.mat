@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/basalt/sides/48
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's wavy sand made of crushed basalt, side tile 48 of 64 (block/stone/sandwavy/basalt/sides/48; part 2 of 3 of the block; legend, strength and header match sides/1, which set them). WHAT THE ART IS (tile 48): a fine, loose sand in the same dark warm grey-brown as the rest of the set; it is the same drawing as the wavy sand of andesite tile 48 (luminance correlation 0.999, basalt a little darker) and a darker, higher-contrast variant of the flat sand of basalt tile 48, with faint 45 degree streaks of lighter and darker grain running up and to the right. Speckle with one clear long ripple, a pale band from the foot of the tile up to the right edge with a dark line beside it; the brightest grains (109) are the top grain tier, scattered singly over the tile. RIPPLES READ ON TILE 48: andesite sides/48 was already done, so its reading is carried: its crest and trough lines were laid over basalt's own pixels (smoothed along the 45 degree streak direction, a viewing aid only) and every one lies on a pale or a dark band of basalt's art, so all are kept as they are. Light crest lines (x,y, wrapping at the edges): (31,11) to (27,16) to (23,21) to (20,26) to (16,31); (8,8) to (11,4) to (15,0); (26,6) to (29,3) to (31,0). Dark trough lines: (15,10) to (19,5) to (22,1); (6,24) to (9,19) to (13,13); (23,15) to (27,11) to (31,8). (I had first read this tile from basalt's pixels alone, before the andesite sheet was done, and found the same main crests and troughs; the andesite lines follow the bands more closely, so they replaced mine.) LEGEND (as sides/1): s = @soil.sand for the whole face, crest, flank and trough alike, painted light and dark kept as colour (f0, no gain, no rock key); p = @soil.pebble for the pale grains the art draws as distinct small stones, the same grains as andesite sides/48 and the flat sand of the same number: (14,0), (21,0), (14,1), (21,1), (11,5), (24,8), (31,12), (24,21), (20,26), (29,28), (31,31); each stands 5 high, the brightest of the tile (top luminance tier) 6, its own small bump. @soil.sand-packed is not used: no crest is painted as a distinct hardened pale ridge, the crests are lit streaks of loose grain (sides/1's rule); @rock.fleck is not used, loose grains in sand are not crystal faces. RELIEF: normal_strength 0.5 as in sides/1 (single-texel grain; 0.6 and above reads as static at grazing light). HEIGHT GRID OF TILE 48: started from init --height detail (three tiers 3-4-5 of the grain; no lift, no threshold readout kept as the grid), then the crest and trough lines above were laid on by a small painter that applies exactly those hand-listed segments: crest texels (the line and the texel to its right) to 5 or 6 (grain kept above 4), trough texels to 2 or 3; pale grains 5 or 6. Everything else is the draft's own grain at 3 to 5.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose dark basalt sand: the whole face, crest, flank, trough and grain alike
+p = @soil.pebble    # a pale grain the art draws as a distinct small stone
+
+[surface]
+sssssssssssssspsssssspssssssssss
+sssssssssssssspsssssspssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssspssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssssp
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssspsssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssspss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssssp
+
+[height]
+53545335334433666333463334453356
+44545335434534654434462334443466
+34444443455335533344433355333465
+44533554344356433444344455545553
+45433444335655444444345444356644
+44445445436643445443443434455435
+44545334435534544434445544554335
+44454444456335434244443444334345
+44445344655445334344434564445453
+33444345533434353544545533445423
+45444444444443533444444334553234
+55454444455443543444455435433346
+33355344544445443443454454333366
+33344444445443445444533443434553
+33554444445434445544454434445663
+45445543445324435534545333456544
+45434444454245444333334344465335
+44434554443444555334543335653444
+54544345543433444544544446544444
+54555344424554443445444455534553
+34444555345544443545333455444344
+44444543354455433444344663344344
+35455532443433444453336643345455
+44545433453443344543356545444444
+44445434543455545534466434543334
+44454454454545544433455345534444
+44444443443444345335653345533454
+44433554334534333446634444433543
+45545555445455433465334543445643
+55435444444545333465345443355333
+54445434534433335653345533555334
+43355345444534546543355454553336

@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/grasscoverage/inventory/top_verysparse
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+overlay = true
+normal_strength = 0.6
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's inventory grass cover, top_verysparse (block/plant/grasscoverage/inventory/top_verysparse). TOP, VERY SPARSE COVER. A speckled grass top with large gaps where the soil shows (612 texels opaque, 756 soft-edged). It is the pre-tinted copy of the right half of grasscoverage/verysparse/5 (correlation 1.0, 97% the same mask), so every texel takes verysparse/5's finish and height exactly; the roughly 30 texels of that tile this icon does not cover are dropped. Identical art, identical material. INVENTORY OVERLAY, NOT A WORLD TEXTURE: this is the grass the soil block's inventory icon (and the held or dropped block) draws over the soil's side or top face, listed as an overlay in the Conquest soil patches (texturesInventory: horizontals take side_<cover>, up takes top_<cover>, over the soil's own fertility texture). It is a single 32x32 face of the icon, not a 64x32 atlas and not a tile, so tile = clamp and overlay = true. It is painted already in the grass's final olive colour (the world textures are grey and tinted by climate at run time; these are not), so tinted = false and the base colour is kept exactly as painted. LEGEND, STRENGTH AND HEADER follow the grass-cover family (grasscoverage/normal/1 holds the decision): @plant.turf, @plant.turf-base and @plant.turf-tip, not the free-blade @plant.grass entries, normal_strength 0.6, no flatten, no lift. a (rougher, height 3) only in a real dark crease, b the grass mat, c (a touch smoother, height 5) only on lit blades that form a shape. Every covered texel that touches an empty one is at least 4 so a blade tip or hole rim never sits below the soil. Texels the art draws below half alpha are empty and the soil shows.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @plant.turf-base      # shaded creases between blades (lowest)
+b = @plant.turf           # the grass mat itself: every blade texel not picked out below
+c = @plant.turf-tip       # lit blades and tufts standing proud
+
+[surface]
+b..b....bbb.......bbbbb......bbb
+bbbb...bbbb.......bbbbbb..bb.bbb
+bbbbb..bbb.bbbb..bbbaabbb.bbbbbb
+bbbbcb.bbbbbbbbbbbbaaabbb..bbbcb
+bbbbbbbbbbccbbbbbbcc.abbb..bbbbb
+bbbbbbbbbbbbbbbbbbbbbabb..bbbbbb
+b.bbbbbbbbbbbcccccaab.bb.cbbbb.b
+.....bbbbbbbbbcccbb.b.....b.....
+....cbaabbbbbbbccbb..b..........
+.......b.bbbabaaa...............
+......b.....bbbbb...............
+.....b..bbbbbbbaa...............
+.....b..bbbbbbbbb...............
+......b.bbbbbbbbbb.........bbbb.
+.....bbb.bbbbbbb..........bbbb..
+.....bbb.bbbbbbbbbbbbb......bb..
+..bb..bbbbbbaabbbaaaab....b..bb.
+..b.b..bbbbbbbbbbbb.......b.bb..
+...bbbb.bbbbbbbbbbbb........b...
+......bbbbbbbbbbbbbb......bbb.bb
+...bbbbbbbbbbbbbbbb.......bbbbbb
+..bbaa.bbbbbbb.ccaab.....b.bbbbb
+....bbbbbbbb....bbb.bb..b.b.bbbb
+......bbbb.....bbbbbbbbbbbbbbbbb
+........bbb...bbbabbbbbbbbbbbbbb
+.........baa..bbaabbbbbbbbbbbbbb
+....b..b..b.....b.bbbb.b..bbbbbb
+.bbbbb.b......bbbbbbbb...bbbbbbb
+bbbbbccbb....bbbbbbbbb....bcbccb
+bbbbbbbbbb....bbbbbbbbb...bbbbbb
+....bbbbbb....bbbb..bbbb.bbbbc.c
+....bbbbbb......bbb.bbbbbbbbb..b
+
+[height]
+4..4....444.......44454......545
+5444...4434.......434344..44.444
+44344..445.4544..44433544.444554
+344554.554435444444343445..43554
+45454454345544454555.4444..53544
+443444334344344334345454..534455
+4.4444554434455555344.44.53454.4
+.....45543434555544.5.....5.....
+....544345345545544..4..........
+.......5.44434334...............
+......4.....44344...............
+.....4..444444434...............
+.....5..544443555...............
+......4.4445545444.........4454.
+.....554.4344444..........4445..
+.....454.4345444554444......44..
+..44..4344453345433445....4..44.
+..4.4..455444444345.......5.44..
+...4445.445454434554........4...
+......44433354533544......545.45
+...4454434435345544.......545434
+..5434.4455544.55334.....4.44334
+....44545445....434.44..4.4.4435
+......4444.....45344434454445454
+........444...554345445455344535
+.........434..453444445544355344
+....4..4..4.....4.4554.5..554444
+.44445.4......55544454...4543444
+445345554....534333534....453554
+5544443344....444454434...445454
+....454434....4444..4544.53345.5
+....443344......544.454344334..4

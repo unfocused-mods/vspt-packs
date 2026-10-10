@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/clay/daub/brownlight/cracked6
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest brownlight daub (wattle-and-daub infill: light brown lime-earth render), cracked variant 6: a mottled, matte light brown render, light at the left and darker towards the right and bottom, with a few thick dark cracks: a crack running down from the top edge near col 19-22 (broken in places), a thick diagonal crack in the lower left centre, a vertical crack through the lower right, a short one heading to the right edge, and small stubs elsewhere. One render body (@clay.raw); the cracks as drawn (the darkest texels, joined runs only, read from the art by eye against a contrast-stretched copy; single dark crumbs such as (28,2) are left as paint) are @clay.raw-cracked at height 2 with their neighbours held at 3, matching cracked1 and cracked2. The wider painted shade around the cracks stays in the colour. The rest has relief grain from the art's local detail (init --height detail, clamped 3-5); f0. normal_strength 0.7 as for the other cracked tiles. Same drawing as brown and ash cracked6 recoloured (luminance rank order of the 1024 texels matches ash cracked6 with Spearman rho 0.999 and brown cracked6 with 0.999, and no other ash tile matches it better), so the surface and height grids are the ash sheet's (which are brown's, except that ash drops brown's lone specks where noted below), carried exactly after laying its crack texels over this brownlight tile on a ruled enlargement (stretched grey copy, a rule every 8 texels) and looking at every run against the brownlight art: each run sits on the darkest joined texels here too, and no run needed moving, so nothing was read fresh (the relief grain is likewise the ash sheet's init --height detail grid, carried, not recomputed on this art). One difference from brown: brown keeps a single dark texel at row 21, col 19 as a crack; it is a lone crumb with no run, so here, as in ash and blue, it is left as paint (b), and its 3x3 neighbourhood keeps the carried ash grain.
+
+[legend]
+b = @clay.raw # lime-earth render, matte
+c = @clay.raw-cracked # shrinkage cracks, dusty and low
+
+[surface]
+bbbbbbbbbbbbbbbbbbbccbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbcbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbcbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbccbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbcbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbccbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbccbbbbcbbbb
+bbbbbbbbbbbbbbbbbbbbbcbbbbcbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbcbbbbb
+bbbbbbbbbbbbbbcbbbbbbbbbbcccbbbb
+bbbbbbbbbbbbbbcbbbbbcbbbbbbbbbbb
+bbbbbbbbbbbbbbcbbbbbccbbbbbbbbbb
+bbbbbbbbbbbbbbcbbbbbcbbbbbbbbbbb
+bbbbbbbbbbbbbbccbbbccbbbbbbbbbbb
+bbbbbbccbbbbbbcbbbbbbbbbbbbbbbbb
+bbbbbbbcbbbbbbbcbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbccbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbcccbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbccccbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbccbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbccbbbbbbbbbbbcbbbbbbbbbb
+bbbbbbbcccccbbbbbbbbbcbbbccbbbbb
+bbbbbcccbbbbbbbbbbbbbccbbbbccbbc
+bbbbbbbbbbbbbbbbbbbbbbcbbbbccccb
+bbbbbbbbbbbbbbbbbbbbbcccbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbcbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbcbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bcccbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+53335445444455435432234544444543
+55545555545544444432344444444433
+45435544444454444432344535555343
+55544533444335555322355344454534
+55444344445544443433235444433433
+54434344444444443543223454434344
+55445553443444433455322344323433
+55445544444544345354323433234443
+45444544444433345455534543234544
+55443344434443235444334432223443
+55444344454443234453234443334443
+55454433534443235453223454444444
+54344445455343235543234544443433
+44344333534443223532234444454443
+55335322345553235543354443443444
+55444432345535323343343543544454
+43345533454445533332234434553443
+33354545443334455333334443434345
+35444455532223455345444345444355
+53444545432222333435445554344445
+34543444332233443334435545435445
+44444433223354554443523543345443
+54554332222234444545523432233453
+35443222333344333455322343322332
+34354333445443344344432344322223
+45433445444454455435322234333334
+45543545444333354553432343454543
+43435344534533455434532345454453
+54345444544445554335553454445343
+55455453453554545435333445453433
+33335443444343543343333333433553
+32223333433433544343344343354553

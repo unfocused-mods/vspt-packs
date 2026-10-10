@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/brick/slate/2
+domain = game
+contract = 1.1
+size = 32x32
+rock = slate
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+
+status = done
+notes = Conquest stone brick slate, tile 2 of 4. WHAT IT IS: despite the folder name it is not fired clay but dressed slate ashlar: smooth purple-grey slabs, two tall courses (rows 0-14 and rows 16-30) in a stipple of three or four close tones, parted by a one-row dark bed joint at row 15 and a foot joint at row 31 (which meets the top), the upper course cut by a thin vertical joint at column 15 and the lower course by a dark line along the right edge, column 31 (the slab beyond it starts at column 0 with a lit left edge). It is the same masonry as stone/brick/shale and andesite, but a different drawing from aged brick slate (that one has no vertical joints and a two-row bed joint at rows 14-15), so nothing is carried from it. LEGEND: s = @rock.body (rock = slate, which rock-kinds.tbl resolves to stone.slate-face, the smooth cleavage sheen); j = @stone.crevice, the joint channel only at height 2. JOINT CASE: case (2): dark painted channels; the lighter texels along the top and left of a slab (the row under each bed joint and the column right of the vertical joint, 4-6 against 3-4) are the slab's own lit edge: measured hue 23-25 degrees against the stone's 15-18, saturation 0.10 against 0.09, i.e. the same grey-purple, only lit, so not pointing and no @stone.mortar entry. RELIEF AND STRENGTH: grain from init --height detail (3-5), the stone texel beside a joint held at 4, joints at 2; normal_strength 0.5, the same as the family and the 0.5 that rock-kinds.tbl gives slate (the slate face is already smooth). f0, no lift: the art is dark and stays as painted. HOW THE GRID WAS MADE: read by eye on a 28x enlargement of this tile's own art (gain 2.2, a luminance digit in each cell), with a four-level dark print only to see which texels are black (digits 0-1) and which dark grey; the channels were then written out as ranges (a typing aid for the one-texel lines): row 15 and row 31 across the full width, column 15 rows 0-14, column 31 rows 16-30. The channels are one texel wide everywhere and continuous; the stone texel above and below a bed joint and beside a vertical joint is held at 4. The art draws two brighter texels on column 0 at rows 17-19 (lit left edge, stone). Joint channel runs of four texels or more, read from the final grid: horizontal: row 15 columns 0-31; row 31 columns 0-31. Vertical: column 15 rows 0-15; column 31 rows 15-31. 94 joint texels in all. IDENTICAL-ART CHECK: slate 1 to 4 are the same drawing in four stipples (correlation 0.68-0.73, at most 54 of 1024 texels equal, which is chance for dark art), so each is read from its own texels; none matches an aged brick slate tile (at most 25 identical texels) or any other brick tile at any wrap shift.
+
+[legend]
+s = @rock.body       # dressed slate ashlar faces (rock = slate), out to the painted outline including the lit edge texels and the shaded rim beside a joint
+j = @stone.crevice   # the dark recessed joints between the blocks (channel only, continuous; a lit fleck inside a channel is still channel)
+
+[surface]
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+sssssssssssssssssssssssssssssssj
+sssssssssssssssssssssssssssssssj
+sssssssssssssssssssssssssssssssj
+sssssssssssssssssssssssssssssssj
+sssssssssssssssssssssssssssssssj
+sssssssssssssssssssssssssssssssj
+sssssssssssssssssssssssssssssssj
+sssssssssssssssssssssssssssssssj
+sssssssssssssssssssssssssssssssj
+sssssssssssssssssssssssssssssssj
+sssssssssssssssssssssssssssssssj
+sssssssssssssssssssssssssssssssj
+sssssssssssssssssssssssssssssssj
+sssssssssssssssssssssssssssssssj
+sssssssssssssssssssssssssssssssj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+
+[height]
+44444444444444424444444444444444
+44434453455445424444444444444444
+33333345544444424334443344344445
+44443544534444424434434444443443
+44354545434534424434334544434544
+45434544443444424433445443455444
+35444444444444424535554543453345
+44444444444434424544434434444354
+34343434433444424434333444455453
+44543344444334424434444444454444
+34444444444444424334434443443444
+43344444444444424345445333444444
+44444434453334424344334445444333
+44444444544444424444344544444445
+44444444444444424444444444444444
+22222222222222222222222222222222
+44444444444444444444444444444442
+45344444345444443445454444453442
+43333454444445443444344443453342
+43334444455435554444444554453342
+43555443353333454343434454343442
+44345543354444544444343544454342
+44333335555555534444443544443342
+45444344344333434544444434543442
+45444453444333345444444445443442
+45445554454544454444444454444442
+44445443345444445334434545334442
+44444443355444455433443455433542
+44434444434444555433454455435442
+45444445444455555444345555445442
+44444444444444444444444444444442
+22222222222222222222222222222222

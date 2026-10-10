@@ -1,0 +1,92 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/metal/chandelier/chandelier
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.3
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+emissive_nits = 8000
+emissive_kelvin = 1900
+emissive_flicker = 0.08 5
+notes = chandelier atlas (clamp, nothing repeats): forged black-bronze strap and chain parts of the frame (ring bars, the hanging chain's oval links at the right, the candle sockets and their crenellated rim), one cream candle-wax block at the lower left (8x8), and a 2x2 orange flame patch in the middle. Frame: m @metal.worked (r0.42) for every metal texel, one body one finish; its wear, links and bevels are painted base colour and the height from the art's detail, normal_strength 0.3 (thin worked metal, fine and even). The sockets' dark grey square next to the wax is still the frame (shade), not a second substance. Wax: w @misc.wax (r0.42, dielectric), height held flat at 4 because a candle face is smooth; its painted light stays in the colour. Flame: only the four orange texels emit, the brightest as @emitter.core, two as @emitter.body, the darker lower-left one as @emitter.mid; emissive_nits 8000, 1900 K and flicker 0.08 5 as the done bowl-lamp sheet (candle and oil-lamp row of material-values). Faint low-alpha texels around the art are ignored as cutout edge.
+
+[legend]
+m = @metal.worked   # chandelier frame: forged black bronze bars, one finish
+w = @misc.wax      # candle wax, the cream block
+f = @emitter.core   # flame, brightest texel
+b = @emitter.body   # flame body
+c = @emitter.mid    # flame, the darker cooler texel
+
+[surface]
+.mmm....mm...........mmm..mm.mm.
+.mmm...m............mmmmm.mm.mm.
+.mmm..m.............mm.mm.mmmmm.
+.mmm..m.............mm.mm..mmm..
+..m...m.............mm.mm.......
+..m...m.............mm.mm.......
+.........m..m..m....mm.mm..mmm..
+mmmmmm....m.m.m..m.mmm.mm.mmmmm.
+mmmmmm.....mmm..m.mmmmmmm.mm.mm.
+mmmmmm.....mmm..mmmm.mmm..mm.mm.
+mmmmmm......m...mmmm......mm.mm.
+mmmmmmmmmmmmmmmmmmmm......mm.mm.
+mmmmmmmmmmmmmmmm.....mmm..mm.mm.
+....................mmmmm.mm.mm.
+.m.m.m.m.m.m.m.m....mm.mm.mmmmm.
+mmmmmmmmmmmmmmmm....mm.mm..mmm..
+mmmmmmmmmmmmmmmm....mm.mm.......
+mmmmmmmmmmmmmmmm....mm.mm.......
+mmmmmmmmmmmmmmmm....mm.mm..mmm..
+wwwwwwwwmmmmmm......mm.mm.mmmmm.
+wwwwwwwwmmmmmm.bb...mmmmm.mm.mm.
+wwwwwwwwmmmmmm.cf....mmm..mm.mm.
+wwwwwwwwmmmmmm............mm.mm.
+wwwwwwwwmmmmmm............mm.mm.
+wwwwwwwwmmmmmm.......mmm..mm.mm.
+wwwwwwwwmmmmmm......mmmmm.mm.mm.
+wwwwwwwwmm.m.m......mm.mm.mmmmm.
+mmmmmmmmmmmmmm......mm.mm..mmm..
+mmmmmmmmmmmmmm......mm.mm.......
+mmmmm...............mm.mm.......
+mmmmm...............mm.mm.......
+mmmmm...............mm.mm.......
+
+[height]
+.444....44...........444..53.53.
+.444...4............43343.53.54.
+.444..4.............53.53.44444.
+.444..4.............53.53..444..
+..4...4.............53.53.......
+..4...4.............53.53.......
+.........4..4..4....53.53..444..
+455544....4.4.4..5.543.53.53354.
+544445.....454..4.4444443.53.54.
+444444.....444..4444.444..53.53.
+444444......4...4444......53.53.
+44444444444444444444......53.53.
+4444444444444444.....434..53.53.
+....................53353.53.54.
+.5.5.5.5.5.5.5.4....53.53.44444.
+4444454444444444....53.53..444..
+4444444444444444....53.53.......
+3333333344444444....53.53.......
+3333333334444444....53.53..444..
+44444444334444......53.53.53454.
+44444444334444.54...44443.53.54.
+44444444334444.45....444..53.53.
+44444444334444............53.53.
+44444444334444............53.53.
+44444444334444.......444..53.53.
+44444444334444......43343.43.54.
+4444444434.5.5......53.53.44444.
+33333333334444......53.53..444..
+33333333334444......53.53.......
+44444...............53.53.......
+44444...............53.53.......
+54445...............43.53.......

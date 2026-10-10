@@ -1,0 +1,85 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/quad/debarked/birch/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.45
+round_columns = 10 x2 offset -0.5
+tilt = 25
+
+status = done
+notes = block/wood/quad/debarked/birch/1: Quad bundle of four small debarked birch logs (2x2), one side face: two vertical round log fronts side by side, each 16 texels wide, with a 3-texel dark joint where they touch (columns 14 to 16, and 30, 31, 0 across the tile edge); the rounded outer face of each small log, not a split face. This tile is pixel-identical to oak/1 (oak and birch share this art), so by the rule that identical art gets identical materials it carries oak/1's legend, [surface] and [height] grids exactly, copied from that sheet (@wood.raw a = r0.86 recessed lines and joint, b = face, c = r0.74 raised strands; normal_strength 0.45, tile = wrap, roundness in the height profile as in acacia/1). What it shows: pale strands col 6 rows 0 to 6, col 7 rows 15 to 23 and col 8 rows 24 to 31 on the left log; dark lines col 6 rows 12 to 24 and col 8 rows 6 to 13; on the right log a dark line col 24 rows 2 to 11 beside the pale strand col 25, a long pale strand col 27 rows 7 to 20, a dark line col 22 rows 17 to 29 and a dark patch cols 25 to 27 rows 26 to 31. See oak/1 for the reasons and how the grids were made. Update 2026-10-10: the two-log roundness described above has moved out of the height grid into the header, round_columns = 10 x2 offset -0.5 (one cylinder per log, its seams on the joints). The log profile was taken back out of [height] column by column (new = old - profile + 4), so the grid now holds only the drawn relief: face 4, strands 5, grain lines 3, the joint as deep below the log's edge as before. Surface grid and legend unchanged.
+
+[legend]
+a = @wood.raw r0.86   # recessed: the joint where the two logs touch, dark grain lines and checks
+b = @wood.raw         # the log's bare face between grain lines
+c = @wood.raw r0.74   # raised, paler grain strands, smoother
+
+[surface]
+abbbbbcbbcbcbbaaabbbbbccbcaabbaa
+abbbbbcbbcbcbbaaabbbbbccbcaabbaa
+abbbbbcbbcbcbbaaabbbbbbcbcbabbaa
+abbbbbcbbcbcbbaaabbbbcbcbcbbbbaa
+abbbbbcbbcbbbbaaabbbbcbcbcbbbbaa
+abbbbbcbbcbbbbaaabbbbcbbbcbcbbaa
+abbabbbbacbbbbaaabcabbbbbcbcbbaa
+abcabbbbacbbbbaaabcabbcbacbcbbaa
+abbabbbbacbcbbaaabcabbcbacbcbbaa
+abbabbbbacbcbbaaabbacbcbbcbcbbaa
+abbabbbbacbbbbaaabbbcbcbbcbcbbaa
+abbabbbbacbbbbaaabbbcbcbbcbcbbaa
+abbabbbbaccbbbaaabbbcbcbbcbcbbaa
+abbabbbcaccbbbaaabbbbbcbbcbcbbaa
+abbabbbcbccbbbaaabbbbbcabcbcbbaa
+abbabbbcbccbbbaaabbbbbcabbbbbbaa
+abbabbbcbccbbbaaabbbbbcbbbbbbbaa
+abbabbbcbccbabaaabbbabbbbbbbbbaa
+abbacbbcaccbabaaabbbabbbbbbbbbaa
+abbacbbcaccbabaaabbbbbbbcbbbbbaa
+abbacbbcaccbabaaabbbbbbbcbbbbbaa
+abbacbbcbccbbbaaabbbbbbbcbbbbbaa
+abbacbbcbccbbbaaabbbbbbccbbabbaa
+abcbbbbcbccbbbaaabbbbbbccbbaabaa
+abcbbbbbbccbbbaaabcbbbbccbbabcaa
+abbbbbbabccbbbaaabcbbbbccbbabcaa
+abbbbbbabccbbbaaabbbabbbcbbabcaa
+abbbbbbabccbbbaaabbbabbbcbbabcaa
+abbbabcbbccbbbaaabbbabbbbbbabcaa
+abbbbbcbbccbbbaaabbbcbbbbbbabbaa
+abbbbbcbbccbbbaaabbbcbcbbbbabbaa
+abbbbbcbbccbbbaaabbbbbcbbbbabbaa
+
+[height]
+34444454454544333444445545334433
+34444454454544333444445545334433
+34444454454544333444444545434433
+34444454454544333444454545444433
+34444454454444333444454545444433
+34444454454444333444454445454433
+34434444354444333453444445454433
+34534444354444333453445435454433
+34434444354544333453445435454433
+34434444354544333443545445454433
+34434444354444333444545445454433
+34434444354444333444545445454433
+34434444355444333444545445454433
+34434445355444333444445445454433
+34434445455444333444445345454433
+34434445455444333444445344444433
+34434445455444333444445444444433
+34434445455434333444344444444433
+34435445355434333444344444444433
+34435445355434333444444454444433
+34435445355434333444444454444433
+34435445455444333444444454444433
+34435445455444333444444554434433
+34544445455444333444444554433433
+34544444455444333454444554434533
+34444443455444333454444554434533
+34444443455444333444344454434533
+34444443455444333444344454434533
+34443454455444333444344444434533
+34444454455444333444544444434433
+34444454455444333444545444434433
+34444454455444333444445444434433

@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/clay/shingles/creamclay/creamclay8
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest cream clay roof tiles, tile 8 of 9 (creamclay8): pantiles, fired S-section clay tiles laid in three overlapping courses (about four pans wide, one dark joint column between two pans); each course's lower end overhangs the next, the shadow under that lap is painted as a dark band several rows tall, and the pans' lower ends are scalloped. The clay is pale buff to tan with a fine speckled grain, no glaze sheen, no moss, no paint, no pale pointing. LEGEND, STRENGTH AND PROFILE are exactly those of blackclay1 and the other black tiles, which set the clay shingle family: b = @clay.fired f0 (tile body, head shadow and lit tail edge, art as painted, nothing lifted or flattened), g = @clay.fired r0.82 f0 (the clay's own dark recess: the joint between two pans and the shadow band under each course, the same clay in shade and dust-filled, so only roughness rises; @stone.crevice and hue-keyed mortar are not used because no pale pointing is drawn, @clay.glazed is not used because no sheen is drawn). normal_strength 0.5 and tile = wrap (a roof is continuous). Form heights: joint columns and shadow bands 2, head rows of each course 3, mid rows 4 with the column beside each joint dropped one step and the three central columns of each pan raised one, the exposed tail row 5, then grain from init --height detail (this tile's own speckle) at plus or minus one step held between 3 and 6 so a face texel never reads as a gap. SAME DRAWING AS THE BLACK TILE: creamclay8 is blackclay8 recoloured (best luminance correlation 0.92 at zero shift, and a rank comparison of light against dark finds only the differences named below), so the black reading of joints, shadow bands and scalloped edges was laid over this tile on a ruled, brightened enlargement with row and column numbers and carried where the art agrees. Where this tile differs most of the nine: two whole pans are painted darker than black's, at columns 19 to 27, rows 4 to 14, and columns 4 to 11, rows 15 to 25, and the darkest column of each gutter sits one texel across from black's (cream 19 and 26, black 18 and 27); the gutter is two texels wide in both, and the family reading, columns 18 and 27, was kept so the two colours of one drawing stay identical. Those darker or paler pans are colour: they stay body b with the art as painted, never a separate finish. HOW THE GRIDS WERE MADE: the surface grid is the blackclay8 reading, carried after that check; the height grid was composed from it by the family pan profile with a small formatting script that applies the profile to the course rows and joint columns and adds the tool's own detail grain from this tile's art; nothing is classified by brightness. THIS TILE: three courses (the lap bands sit a row higher than in tiles 1 to 7): A rows 4 to 12 with joints at columns 4, 12, 18, 27, B rows 17 to 25 with joints at 3, 12, 19, 27, C rows 29 to 1 with joints at 4, 12, 19, 27; rows 13 to 16, 26 to 28 and 2 to 3 are the shadow lap (g). Shadow texels inside the last face rows (g): row 1 columns 3, 26; row 25 columns 30, 31. Tail texels that hang into the lap rows (b, height 5): row 2 columns 16, 17, 18, 23, 24, 25, 28, 30, 31; row 3 columns 6 to 10, 14, 15; row 13 columns 3, 5, 11, 13, 17, 19, 20, 21, 22, 28 to 31; row 14 columns 5, 28, 29; row 26 columns 2, 18, 20.
+
+[legend]
+b = @clay.fired f0           # fired clay tile face, head shadow and lit tail edge, art as painted
+g = @clay.fired r0.82 f0     # the clay's own dark recess: the shadow lap under each course and the joint between two pans, dust-filled, low
+
+[surface]
+bbbbgbbbbbbbgbbbbbbgbbbbbbbgbbbb
+bbbggbbbbbbbgbbbbbbgbbbbbbggbbbb
+ggggggggggggggggbbbggggbbbggbgbb
+ggggggbbbbbgggbbgggggggggggggggg
+bbbbgbbbbbbbgbbbbbgbbbbbbbbgbbbb
+bbbbgbbbbbbbgbbbbbgbbbbbbbbgbbbb
+bbbbgbbbbbbbgbbbbbgbbbbbbbbgbbbb
+bbbbgbbbbbbbgbbbbbgbbbbbbbbgbbbb
+bbbbgbbbbbbbgbbbbbgbbbbbbbbgbbbb
+bbbbgbbbbbbbgbbbbbgbbbbbbbbgbbbb
+bbbbgbbbbbbbgbbbbbgbbbbbbbbgbbbb
+bbbbgbbbbbbbgbbbbbgbbbbbbbbgbbbb
+bbbbgbbbbbbbgbbbbbgbbbbbbbbgbbbb
+gggbgbgggggbgbgggbgbbbbgggggbbbb
+gggggbggggggggggggggggggggggbbgg
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+bbbgbbbbbbbbgbbbbbbgbbbbbbbgbbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbgbbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbgbbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbgbbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbgbbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbgbbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbgbbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbgbbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbgbbgg
+ggbgggggggggggggggbgbggggggggggg
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+bbbbgbbbbbbbgbbbbbbgbbbbbbbgbbbb
+bbbbgbbbbbbbgbbbbbbgbbbbbbbgbbbb
+bbbbgbbbbbbbgbbbbbbgbbbbbbbgbbbb
+
+[height]
+65432356664323666432345664323556
+66522465556524666552466665225656
+22222222222222226662222665225256
+22222256655222562222222222222222
+33332334443323333323333333323333
+44332334433323333323334433323333
+65432356555323566323455554324565
+65432356665323556323465654324554
+65432356654323665323455544323554
+65332355654323666323455644323454
+64432356654323666323465544323554
+65432356664423666323455644323555
+66642556666525656523566665324656
+22262522222626222626655222225666
+22222622222222222222222222225522
+22222222222222222222222222222222
+22222222222222222222222222222222
+34323333333323333332333333323334
+33323334433323333332334433323333
+65323466644324656532346664324455
+64323456644324556432356664324455
+54323456534323656432346664323455
+64323456644323656432346654324555
+64323456644323566432346654323466
+64323466644324666432346665323555
+66524556555424665642465446524522
+22622222222222222262622222222222
+22222222222222222222222222222222
+22222222222222222222222222222222
+33332333443323434332333433323344
+34432333344423343432333444323334
+55532345665423555542344664323355

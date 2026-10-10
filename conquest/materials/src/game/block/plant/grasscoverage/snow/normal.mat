@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/grasscoverage/snow/normal
+domain = game
+contract = 1.1
+size = 64x32
+tile = wrap
+overlay = true
+normal_strength = 0.4
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's snow cover for the grass-covered soil: when snow lies on the block above, the tesselator swaps this file in for the grass atlas (TopsoilTesselator takes it as the block's "snowed" texture and sets the colour-map value to 0, so it is NOT climate-tinted: tinted is left out and the bluish-white art is the colour). overlay = true because it is drawn over the soil, whose side shows through under the fringe. 64x32 atlas like the grass cover: LEFT half is the side fringe (lumpy snow drifted over the top edge, about 11 to 14 rows deep with a rounded, blue-grey shaded lip), RIGHT half is the opaque top face (soft snow with fine diagonal wind streaks). All snow is one material, so one finish: @snow.fresh (r0.90). No second finish: the art draws no crystals to carry @snow.sparkle (an ice glint belongs on drawn crystals, not on the brightest texels), and the blue shaded lip is the same snow in shadow, painted AO. Relief is init --height detail (the local contrast in three even tiers, heights 3 to 5), which follows the wind streaks of the top and the lumps of the fringe, at normal_strength 0.4 rather than the grass cover's 0.6: snow is a soft, packed surface and the grass cover's blade-scale tilt (about 8 degrees per step) would make it read as turf. The tips of the fringe's lower lip are held at height 4, never below the soil. The build's "one finish across the whole texture" warning is left on purpose (above). The base colour reaches 0.98 linear on a few texels with no warning from the build, so no gain is applied. No flatten, no lift (contract 1.14). The legend keeps a single entry; the grass-cover family's a and c are not used.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+b = @snow.fresh      # snow: the whole cover, one finish
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+b.....bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+.........bbbbbbbbb....bbbb....bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+..........bbbbbb................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+4444444434335445333444433444434334344433344443344445334445444444
+3434454544344435443444444444454444544444444443445344335554544344
+4443434555545344555453444344445445444434443545544435445555443445
+4544333434444345443443443334444454434334543543545434544343434454
+4433454343443355444444545533444444443345444444544533443434343544
+3553455434444444344444455533345444533454444333434444444455534454
+5553334544445335345544445553355533334545343344444545444544344544
+4454544543444343444443434543455533335453344444554453445333335444
+3354545443343345333554545445544434555433444545553333455344354435
+3555535455445454553445555333555544543445545544434344544343555454
+3555345553555555555345554543555544334445454444443445443444444454
+3554345533555454455335554553335544434334443343443444543444434555
+3444444533554333335335544553334554343444333434353555543545454445
+4.....4444553434534444534554443354435544544444555354534455534444
+.........455445554....4444....4455555445554545453334344454344334
+..........444444................54543443545344533443435444544333
+................................55444444443434334554454443443555
+................................53445454434343344554544433443555
+................................44443434454445555545443344443554
+................................54433433544444544443533444544444
+................................44344434454445444534434444543354
+................................43444444554454445434333554333554
+................................34544445544544443544445533344453
+................................35444453444444444343455333445443
+................................34454554334433443344453345443544
+................................55544443344334443454543444334444
+................................55333445343345455545433443444444
+................................54434544453343453443434444445443
+................................44444433444454434335344544455445
+................................44334444533554445444344444545443
+................................44444545454543435555455433333334
+................................44444454443554435544544333454445

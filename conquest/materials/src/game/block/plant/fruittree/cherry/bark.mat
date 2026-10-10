@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/fruittree/cherry/bark
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Cherry trunk and branch bark, 32x32 opaque, tiling (tile = wrap), matched to the fruit tree family's bark reading set by breadfruit/bark (@wood.bark body, @wood.bark-furrow for drawn slits, relief from the art's luminance clamped 3-5 and despiked, slits at 2, normal_strength 0.9, no flatten, no lift). The art is smooth silvery grey-brown bark, mottled in cells two to four texels across, with the cherry's horizontal brown lenticels: short dark brown dashes, mostly two to six texels long. Nothing vertical is fissured, unlike breadfruit, so the only drawn incisions are those dashes. TWO ENTRIES: b = @wood.bark (the grey body, 955 texels) and a = @wood.bark-furrow for the dashes (69 texels): the same rule as breadfruit's fissures, only dark texels that join a neighbour into a line (dark brown, red 22 or more above blue, luminance under 75, in a run of two or more) are slit; the dark single brown texels (e.g. (21,0) and (23,0)) are shadow or a pore in a plate and stay body, as do the lighter tan brown texels beside some dashes (they are lit cork, not recess). HOW THE GRID WAS MADE: the colour rule above drafted the slit list as a starting aid; it was drawn over a x20 magnified view of the art and every marked run was checked against the dark brown dash it sits on (the dashes at y 4-6 x 16-25, y 10-13 x 11-24, y 18 x 23-27, y 20-23 x 4-8, y 28-29 x 13-18 and the short ones); none had to move. Whole-texture painted shading: unlike breadfruit, the column means ramp from 59 at x 0 to 122 at x 26 and fall to 86 at x 31, a painted shading on the left of the tile (the cherry treetrunk sheet, the same bark shifted down one row, has no such ramp). It is kept as drawn: the pack keeps the painted shading in the colour, so there is no delight_columns, no lift and no flatten, and the base colour panel matches the art; no round_columns either, because every side of a branch element samples this flat region. The height draft was made with the ramp detrended (init --detrend columns) so the dark left columns are not read as deep furrows, and the relief is unchanged. normal_strength 0.9.
+
+[legend]
+a = @wood.bark-furrow   # the drawn lenticel slits: dark brown horizontal dashes of two or more joined texels
+b = @wood.bark   # grey bark body, as painted
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+babbbbbbbbbbbbbbaabbbbaabbbbbbbb
+bbbbbbbbbbbbbbbbaabbbbbaabbbaabb
+bbbbbbbbbbbbbbbbbaaaaabbbbbbbbbb
+bbbbaabbbbbbbbbbbbbbbbbbbaabbbbb
+bbbbbbbbbbaabbbbbbbbbbbbbbbbbbbb
+bbbbbbbaabbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbaaabbbbbbbbbbbbbbbbaa
+bbbbbbbbbbbbbbbbbbbaabbbbbbbbbba
+bbbbbbbbbbbbbbbbbbaaaabbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbaabbbbbbb
+bbaabbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbaaaaabbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbaaaaabbbbabbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbaabbbbbbbbbbbbbbbabb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbabb
+bbbbaaabbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbaabbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbaabbaabbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+aaabbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+34444555555445555333333334455555
+34333335544445533343333344555555
+34333333355555544445555444555555
+22344434333344555554553344444555
+32343344554444442233432243343354
+33334555533334332233333223532234
+33344445555444433222223333553333
+44442245544343333333333332233333
+45443555532244333344433445333334
+35444432234433333334445435533434
+34433333344222333335545433444422
+33333333333444444432244443444442
+44555443343333444322223445544443
+34333444443443344433333223544433
+34223435555455555555533333344355
+33335533345555544555554555333334
+33333334445555555445554555555334
+33333333334433333445555555444555
+44433544454445445545555222224444
+34445555454445455444544444335555
+33442222233342553344444445555544
+33555555355522533555443333333234
+45555553344344333433455555533235
+44552223344344343443433333554455
+43553333444334344544444433333444
+33333322433444354544555455543334
+33353455555555554544444555545444
+55554443333355555554455555455445
+44444455445553355554555555445355
+33445554435332253224433333343334
+33443333335534443335553333344434
+22233555445544444445555555444433

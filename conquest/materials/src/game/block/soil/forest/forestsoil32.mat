@@ -1,0 +1,91 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/forest/forestsoil32
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest forest-floor soil, forestsoil32 (pair 3, variant 2): dark humus soil with three small green seedlings (a two-leaf one at the upper left, a four-leaf one at the right, a three-lobed one lower middle) and two small mats of olive moss. Soil is dark forest-floor earth (@soil.damp with the roughness raised to r0.92 to 0.84 by relief: pore floors roughest, crumb tops and crowns slightly smoother). Relief is the art's own luminance (init --height luma --surface height, tiers 2 to 6), with the few single-texel spikes pulled to within one step by hand, normal_strength 0.9 as the soil reference. Features cut out by hand from what is drawn, each with its own structure: the seedling leaves (@plant.turf, opaque, a plateau at height 5, one to two steps proud of the soil) and the olive moss clumps (@plant.moss, height 4: the 9-texel clump at the lower left and the pale grey-green one at the lower right). No flatten, no lift (contract 1.14); the painted light and dark stay. Tiles by wrap.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @soil.damp r0.92   # forest soil: pore and crack floor between crumbs
+b = @soil.damp r0.90   # low crumb
+c = @soil.damp r0.88   # crumb flank, the body of the forest soil
+d = @soil.damp r0.86   # raised crumb top
+e = @soil.damp r0.84   # crumb crown, the highest
+g = @plant.turf        # green seedling leaves, opaque
+m = @plant.moss        # moss and leaf mat
+
+[surface]
+cebbabcdeabbccdacbdddbabcbdbeccb
+dcdcbabdbcacdccccbcdccdcbbcceecc
+dccbbabbcbadcbbbbbbdbbabbbcedddd
+ccacecbabdddbbbcbbbaaaabbacbbcdb
+baaedcbabddcdccbcbbaaaababbabbcc
+bbdcdbbadbbcebaabaabbcbacbbacdaa
+bbbaacbcecbbababbcbcabaababbddbc
+ccbgbdggbdedcccbbbbdcbabbabcbcac
+edcgggggdabddcbcbbbbdabbabaccbab
+cbacggacccaccecbbccbggebaggcbbca
+bcaaggbaacabdecabbbbgggbgggabcba
+bbbabgbbbabbeecaacbaaggggggbbbcc
+cbaacabbabbccdcaabcbabggggbccdaa
+bcbbbaabbaabcbbbccbbcgggggacdcbb
+bccbbcbbcabdbdcabbbbbcgggggbcaad
+cdbbbdbbbbdcccbabagcbaaagccaaced
+bdbbbbbaabdcbcbaaaggaaaadccbceed
+ccabbbbabbccbbbaaagggaaadcbabdcc
+ecbbcbbbdbabdcbcbaggggggcbbbbcdb
+eeccbacdccabbddcggggggggcbbbdbdc
+cdcbbbbccbaabbbgggggggggaacbdbdd
+bbbabdbbcabbabbbbggggaaabacbaabe
+aaaabcdbbbbbcabbaagggaadcbbbbbee
+abaabdcbbbbcbcaaaagggacabbbbbaec
+bdcabdbaacdbbaaabcbaaababcaaabcc
+abcacdbaabbaababbbbaabmmmmbaaabb
+baacbbbbaammbabcbaaaabmmbcabaaba
+cababbbbammmmdbbacbabbbmmmabccdd
+cbbcabbaammmdbaabbbaacccaaabcbcc
+cebbabbbaaccdccbaabbaccbaaabcbcc
+eddcbababcedcbbaabbbbbbabbaabbdc
+bddcbaabceeccbbbcbbddccabbbbcbcd
+[height]
+46332345623344524355532343536443
+54543235342454444345445433446644
+54433233432543333335332333465555
+44246432355533343332222332433453
+32265432355454434332222323323344
+33545332533463223223343243324522
+33322434643323233434232232335534
+44353555356544433335432332343424
+65455555523554343333523323244323
+43245524442446433443556325543342
+34225532242356423333555355523432
+33323533323366422432255555533344
+43224233233445422343235555344522
+34333223322343334433455555245433
+34433433423535423333345555534225
+45333533335444323254322254422465
+35333332235434322255222254434665
+44233332334433322255522254323544
+64334333532354343255555543333453
+66443245442335545555555543335354
+45433334432233355555555522435355
+33323533423323333555522232432236
+22223453333342332255522543333366
+23223543333434222255524233333264
+35423532245332223432223234222344
+23424532233223233332234444322233
+32243333224432343222234434232232
+42323333244445332432333444234455
+43342332244453223332244422234344
+46332333224454432233244322234344
+65543232346543322333333233223354
+35543223466443334335544233334345

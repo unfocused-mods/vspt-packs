@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/crackedbrick/granite/3
+domain = game
+contract = 1.1
+size = 32x32
+rock = granite
+tile = wrap
+normal_strength = 0.6
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest cracked stone brick granite, tile 3 of 9 (the 9 numbered tiles are the whole block). WHAT IT IS: despite the folder name it is not fired clay: it is dressed granite ashlar in courses with recessed joints and cracks drawn across some of the stones, the same masonry as stone brick granite (stone/brick/granite, whose legend shape this follows) with cracks added. LEGEND: rock = granite; s = @rock.body for the stones out to their painted outline, including the shaded rims, the dark band above a pale pointing line (the stone's own shaded underside), dark flecks and stains and lit chips; m = @stone.mortar for the pale pointing line only, recessed at height 2; j = @stone.crevice for a dark painted joint channel where no pale line lies beside it, recessed at height 2; c = @stone.crevice at height 3 for a drawn crack across a stone, one step shallower than the joints, only where a thin dark line is drawn (a dark patch or fleck is stone). RELIEF: init --height detail (3-5) for the grain of the stones, joints at 2, cracks at 3, every stone texel beside a joint or crack (eight neighbours, across the tile seam) held at 4. STRENGTH 0.6 as granite stone brick (andesite brick 0.5 against the 0.8 rock-kinds.tbl gives andesite; the same proportion on granite's 1.0). The painted light and dark stay in the colour (f0): no lift, no flatten. SOURCE AND IDENTICAL-ART CHECK: granite cracked brick 1-9 are the same nine drawings as conglomerate cracked brick 1-9, recoloured (luminance correlation 0.995 to 0.998), so identical art gets identical materials: the joint, pointing and crack readings are carried from the done conglomerate sheets (the pale line is m and the dark band beside it stone, a dark channel with no pale line is j) and every texel was checked against this granite art (an overlay of the grid on the art, and each texel's luminance against the median of the stone). Where the granite art shows a thin dark line that the conglomerate sheet leaves stone, it is added as a crack (each such texel is 0.1 to 0.6 of the stone median; single bridging texels up to 1.1 are named), and the deviations are named in each tile. I had read tiles 1-9 independently from this art first; the two readings agree on the joints' places and differ mainly in which of two neighbouring rows is the groove where a pale line sits under a dark band, where the carried one follows the pointing rule. The tiles are not shifted crops of one another, nor of a granite stone brick or aged brick tile (best wrap-around shifted correlation 0.37 and 0.31), nor the sandstone cracked brick tiles (andesite recolours of the same layout, correlation 0.43 to 0.87, different stipple and joint paint). THIS TILE (block/stone/crackedbrick/granite/3): three courses: a top course (rows 0-8) cut by verticals at columns 7 and 24, a middle course with a vertical at column 17, a bottom course cut at column 8. Carried from conglomerate: pointing m at row 9 (columns 0-10 and 16-28) with j where it is dark (11-15 and 29-31), the pale line at row 23 across the full width (the dark row 22 above is stone), the vertical at column 17 (m at rows 9-13 and 21-23, j at 16-19, and column 16 at rows 14-19), the verticals j at columns 7 and 24 (rows 0-6 and 0-5) and column 8 (rows 24-31); the cracks at the left of the middle course, the lower stroke and the stem at column 26-27. Added from this art (each 0.2 to 0.3 of the stone median): the diagonal (26,16), (25,17), (24,18), (23,19) that makes the right-hand crack a V, and (25,3), (26,4) out of the column 24 joint.
+
+[legend]
+s = @rock.body       # dressed granite ashlar faces (rock = granite), out to the painted outline including the shaded rim and underside beside a joint
+m = @stone.mortar     # the pale pointing drawn between the stones (the palest continuous line, recessed at height 2)
+j = @stone.crevice    # the dark painted joint channel with no pale pointing beside it (channel only, continuous, recessed at height 2)
+c = @stone.crevice    # a crack drawn across a stone (dark line only), one step shallower than the joints, height 3
+
+[surface]
+sssssssjssssssssssssssssjsssssss
+sssssssjssssssssssssssssjsssssss
+sssssssjssssssssssssssssjsssssss
+sssssssjssssssssssssssssjcssssss
+sssssssjssssssssssssssssjscsssss
+sssssssjssssssssssssssssjsssssss
+sssssssjssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+mmmmmmmmmmmjjjjjmmmmmmmmmmmmmjjj
+sssssssssssssssssmssssssssssssss
+sssssssssssssssssmssssssssssssss
+sssssssssssssssssmssssssssssssss
+sssssssssssssssssmssssssssssssss
+ssssssssssssssssjsssssssssssssss
+sssssssssscsssssjsssssssssssssss
+ssssssssscssssssjjssssssssccssss
+ssssssssscssssssjjsssssssccsssss
+sssssssccsssssssjjsssssscscsssss
+sssscccsssssssssjjssssscsscsssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssmssssssssssssss
+ssssssssssssssssmmssssssssssssss
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjsssssssssssssssssssssss
+ssssssssjssssscsssssssssssssssss
+ssssssssjssssscsssssssssssssssss
+ssssssssjsssscssssssssssssssssss
+ssssssssjsssscssssssssssssssssss
+ssssssssjsssscssssssssssssssssss
+
+[height]
+44455442445544445544444424444544
+45334442454555555443433424455544
+55535442434333433545455424444544
+55555542443344445533444423444444
+34533442445545454334454424344444
+53543442443544533444544424444354
+33544542445454455544454444444544
+33433344433443433344443454334454
+44444444444444444444444444444444
+22222222222222222222222222222222
+44444444444444444244444444444444
+33455433543454554245433553555545
+44434533453344434243333434433343
+54445444544443444244434343344354
+44454444444454442444444545433454
+34553445443444542444445454444444
+34544444434444542245444444334544
+34544444434444542244444443344444
+34444443344444442244444434344444
+44443334445443442244444344344445
+45544444554444444444444444445554
+34444444444433344243344434544443
+44444444444444442244444444444444
+22222222222222222222222222222222
+44444444244444444444444444444444
+45534554245454534333345443445453
+35444444244544444335444555445553
+35344454244334344455444434444453
+45344544245444344344445444444453
+44435454244443444444444334444443
+34445444244343444454444455333453
+44345544243343433334444444444453

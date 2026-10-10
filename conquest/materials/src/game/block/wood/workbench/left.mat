@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/workbench/left
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest workbench, left face (a saw rack in the cabinet side). Same cabinet frame in all four side faces (front, back, left, right), each read from its own art: an iron corner bracket at the top left (a plate 3 texels wide and 5 tall with two straps and two rivets), the top apron rail (rows 0-4), a two-texel dark joint under it (rows 5-6), a post at each side (columns 0-4 and 30-31, with a dark joint column at 5 and 29 where the post meets the recessed panel), a sill board (rows 26-28) over a one-texel gap (row 25) and the black void under the bench (rows 29-31). The panel is the shaded compartment interior (near black, with two darker cross shelves at rows 12 and 18) holding two saws. Handsaw: a wooden handle (cols 10-14, rows 7-10, with an iron screw at (12,7) and (12,8)) over a tapering steel blade, 5 texels wide at the top (cols 10-14, rows 11-14) narrowing to 2 at the tip (cols 10-11, rows 22-23, the point at (10,24)); the toothed edge steps down its right side. Frame saw: a thin wooden bow that runs from the top (cols 18-20, rows 8-9) down cols 17-18 (rows 11-19) and diagonally to (22,23), a dark grey iron clamp at the top (cols 20-22, rows 7-9) and a steel blade hanging straight down col 23 (rows 7-23). Substances: wood is @wood.plank (0.35, f0); joints and the near-black void are @wood.plank-gap; the compartment interior is the same dark wood at height 3; the two saw blades are @metal.sheet (thin rolled steel, one finish, flat at height 5; the teeth read from the one-texel steps in the blade outline); the handle and bow are @wood.plank-worn; the iron fittings (bracket, screw, clamp) are @metal.worked. No rust is drawn on any iron. Painted light and dark kept (f0, no lift).
+
+[legend]
+b = @wood.plank   # planed bench wood: frame, posts, rails, boards, drawer faces, treated as one timber
+m = @wood.plank-gap   # the dark joints and gap lines: under the top rail, round the posts, between the shelves and drawers
+v = @wood.plank-gap   # the shaded interior of the open compartments and the void under the bench, painted near black, recessed
+i = @metal.worked   # iron fittings: corner brackets and rivets, drawer knobs, tool heads and fixings
+s = @metal.sheet   # the steel blades of the two saws, thin rolled plate
+h = @wood.plank-worn   # saw handle and the bow of the frame saw: hand-worn wood
+
+[surface]
+iiibbbibbbbbbbbbbbbbbbbbbbbbbbbb
+iiiiiibbbbbbbbbbbbbbbbbbbbbbbbbb
+iiiibbbbbbbbbbbbbbbbbbbbbbbbbbbb
+iiiiiibbbbbbbbbbbbbbbbbbbbbbbbbb
+iiibbbibbbbbbbbbbbbbbbbbbbbbbbbb
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+bbbbbmvvvvhhihvvvvvvhihsvvvvvmbb
+bbbbbmvvvvhvivhvvvhhhiisvvvvvmbb
+bbbbbmvvvvhhhhhvvvhviiisvvvvvmbb
+bbbbbmvvvvhhhhhvvvhvvvvsvvvvvmbb
+bbbbbmvvvvsvvvsvvhhvvvvsvvvvvmbb
+bbbbbmmmmmsssssmmhmmmmmsmmmmmmbb
+bbbbbmvvvvsssssvvhvvvvvsvvvvvmbb
+bbbbbmvvvvsssssvvhvvvvvsvvvvvmbb
+bbbbbmvvvvssssvvvhvvvvvsvvvvvmbb
+bbbbbmvvvvssssvvvhvvvvvsvvvvvmbb
+bbbbbmvvvvssssvvvvhvvvvsvvvvvmbb
+bbbbbmmmmmsssmmmmmhmmmmsmmmmmmbb
+bbbbbmvvvvsssvvvvvhvvvvsvvvvvmbb
+bbbbbmvvvvsssvvvvvvhvvvsvvvvvmbb
+bbbbbmvvvvsssvvvvvvhhvvsvvvvvmbb
+bbbbbmvvvvssvvvvvvvvhhvsvvvvvmbb
+bbbbbmvvvvssvvvvvvvvvhhsvvvvvmbb
+bbbbbmvvvvsvvvvvvvvvvvvvvvvvvmbb
+bbbbbmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbbbbmbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbbbbmvvvvvvvvvvvvvvvvvvvvvvvmbb
+mbbbbmvvvvvvvvvvvvvvvvvvvvvvvmbb
+bbbbbmvvvvvvvvvvvvvvvvvvvvvvvmbb
+
+[height]
+55533354445445554444444445445554
+55555534454444444445555454444444
+55553334544455554444434544455554
+55555544444444445555554444444444
+55533354444444444444444444444444
+33333333333333333333333333333333
+22222222222222222222222222222222
+45555333336656333333555533333344
+35545333336353633366555533333344
+35445333335656633363555533333355
+35445333334445433363333533333354
+35444333335333533563333533333354
+35445322225555522622222522222355
+35545333335555533633333533333355
+35545333335555533633333533333355
+35445333335555333633333533333354
+35445333335555333633333533333355
+35444333335555333363333533333354
+35445322225552222262222522222354
+35545333335553333363333533333355
+35545333335553333336333533333354
+35445333335553333336633533333354
+35445333335533333333653533333354
+35555333335533333333356533333354
+35454333335333333333333333333354
+35454322222222222222222222222354
+35454355555555555555555555555355
+34343355555555555555555555555345
+34434344444444444444444444444344
+45555333333333333333333333333355
+23334333333333333333333333333343
+34444333333333333333333333333344

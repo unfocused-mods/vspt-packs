@@ -1,0 +1,147 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/reed/basket/reedchest
+domain = game
+contract = 1.1
+size = 64x64
+tile = clamp
+normal_strength = 0.7
+tilt = 25
+status = done
+notes = The woven reed chest (shapes block/reed/basket-*.json), a 64x64 UV atlas of dark brown reed basketry, so tile = clamp. Six islands, all the same material: the big panel at the top left (x 0 to 24, y 1 to 18, the chest's side) and the thin strip under it (y 24 to 26, the same weave's top rows again), the empty rectangular frame at the top right (x 35 to 62, y 3 to 24, a reed rim; only its 3-texel band is drawn), the wide panel at the bottom left (x 1 to 27, y 37 to 58), the tall panel at the bottom right (x 46 to 63, y 33 to 63) and the small arc handle (x 38 to 43, y 56 to 60). The art draws an over-and-under basket weave: strand tops are the light texels, the gaps between strands the dark rows. No wood is drawn (the rim and handle are the same reed in the same colours), so there is no @wood entry. All three entries are @plant.straw-woven, the library's basketry finish, split only by what the weave shows: c is the gap or crease between strands (r0.82, height 3), w the strand body where it is neither (library r0.70, height 4), p the raised strand top where a strand passes over (r0.60, height 5). The relief is the over-and-under read from the art's light and dark: kept to three tiers and a gentle normal_strength 0.7 because the strands are flat and woven, not loose. Left as painted (no flatten, no lift): the dark brown stays dark. The drawing is not papyruschest recoloured (luminance correlation 0.21); papyruschest.mat uses the same layout, legend and strength.
+
+[legend]
+c = @plant.straw-woven r0.82   # gap or crease between strands, lowest
+w = @plant.straw-woven         # strand body
+p = @plant.straw-woven r0.60   # raised strand top, where a strand passes over
+
+[surface]
+................................................................
+wpppppppppppppppwppwppwpp.......................................
+wwpwwppwwpwwpwppwppwppwpw.......................................
+cwwwcwwcwwcwwcwwcwwcwwcww..........cccwwcwwcwwcwwcwccwwcwwcwwc..
+ccccccccccccccccccccccccc..........wccccccccccccccwccccccccccc..
+ppwwwpwcpppwwpwwpppwppwww..........wc.......................cc..
+wpwwwpwwwpwwcpwwwwwwwpwww..........cc.......................cc..
+cwcccccccccccwcccwccccccc..........wc.......................cc..
+wppwwpppwppwppppwpppwpppw..........wc.......................cc..
+wpwwwwwwwpwwwpwwwpwcwppww..........cc.......................cc..
+cwwccwwccpwccwwccwwccwwcc..........wc.......................cc..
+pppwwppwpppwwppwpppwpppwp..........wc.......................cc..
+wpwwwpwwwpwwwppwppwwwpwwp..........cc.......................cc..
+cwcccwcccccccwwccwcccwwcc..........cc.......................cc..
+wwwwwpwwwwwwwpwwcwwwwppww..........ww.......................wc..
+ccccwwwwcwwwwwwwwwwwwwwww..........cc.......................cc..
+ccccccccccccccccccccccccc..........wc.......................cc..
+.ccccwcccccwcccccccccccc...........wc.......................cc..
+.wwwwwwwppwwwwwwwwpwwwcc...........cc.......................cc..
+...................................wc.......................cc..
+...................................wc.......................cc..
+...................................wc.......................cc..
+...................................cc.......................cc..
+...................................cccccccccccccccwccccccccccc..
+wpppppppppppppppwppwppwpppp........ccccccccccccccccccccccccccc..
+wwpwwppwwpwwpwppwppwppwpwwp.....................................
+cwwwcwwcwwcwwcwwcwwcwwcwwcw.....................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+..............................................ccwcwwcccccccccwcc
+..............................................cccccwcccwcccwcccc
+..............................................cccccccccccccccccc
+..............................................ccwccwwwccwcccwccc
+.wwcwpwppwwpwwpcwwwpwcwwwwwc..................cccccccccccccccccc
+.wccwwccwccwcwwcwwcwwcwccccc..................cwccwwwccwcccwwccc
+.wccccccccccccccccccwccccccc..................ccccccwwcwwccccccc
+.wccccccwccwwwwwwwwwwwccwccc..................ccwcccwcccwwccwccc
+.wccccccccccccccwwccwwcccwcc..................cccccwwccwcccccccc
+.wwcccccwwccwwccwwcwwwcccwwc..................cwcccwcccwwccwcccw
+.ccccwwpppwwwpwwppwwppwwwccc..................ccwccwwwcwwwcwwccc
+.wwwcwwwwwwwpwwpppppppppwwww..................ccwcccwcccwcccwccw
+.pwcccccwwccwwccwwcwwwcccpwc..................cwccwwwcwwwcwwcccw
+.wccccccwwccwwccwwccwwcccwcc..................cccccwcccwcccwccww
+.wwcwwwwppwwppwwpwwwppwwwwwc..................ccwwcwwwwwwwccwccc
+.wwccwwwwwwwpwwwppwppwwwwwwc..................ccccccwccwwcccwwcw
+.cccccccwwccwwccwwccwwcccccc..................cwwcwwwwwwwccwcccc
+.pwcccccwcccwwccwwccwwcccpwc..................cccccwccwwcccwwwcc
+.pccwwwwwwwwppwpppwwwpwwwpcc..................cwccwwwcwwwcwwcccw
+.wcccwwwwwwwpwwwwwwwwwwwwwcc..................ccwcccwcccwcccwccw
+.pwccwccccccwwccccccwwcccpwc..................ccwccwwwcwwwcwwccc
+.wwcccccwwccwcccwwccwccccwwc..................cwcccwcccwwccwcccw
+.wccwwccwwccwwccwwcwwwwwwccc..................cccccwwccwcccccccc
+.cwcwpwppwwpwwpcwwwpwcwwwwwc...........pwpw...ccwcccwcccwwccwccc
+.cccwwccwccwcwwcwwcwwcwccccc..........pw..pw..ccccccwwcwwccccccc
+.cccccccccccccccccccwccccccc..........w....p..cwccwwwccwcccwwccc
+......................................w....w..cccccccccccccccccc
+......................................w....p..ccwccwwwccwcccwccc
+..............................................cccccccccccccccccc
+..............................................cccccwcccwcccwcccc
+..............................................ccwcwwcccccccccwcc
+
+[height]
+................................................................
+4555555555555555455455455.......................................
+4454455445445455455455454.......................................
+3444344344344344344344344..........333443443443443433443443443..
+3333333333333333333333333..........433333333333333433333333333..
+5544454355544544555455444..........43.......................33..
+4544454445443544444445444..........33.......................33..
+3433333333333433343333333..........43.......................33..
+4554455545545555455545554..........43.......................33..
+4544444445444544454345544..........33.......................33..
+3443344335433443344334433..........43.......................33..
+5554455455544554555455545..........43.......................33..
+4544454445444554554445445..........33.......................33..
+3433343333333443343334433..........33.......................33..
+4444454444444544344445544..........44.......................43..
+3333444434444444444444444..........33.......................33..
+3333333333333333333333333..........43.......................33..
+.33334333334333333333333...........43.......................33..
+.44444445544444444544433...........33.......................33..
+...................................43.......................33..
+...................................43.......................33..
+...................................43.......................33..
+...................................33.......................33..
+...................................333333333333333433333333333..
+455555555555555545545545555........333333333333333333333333333..
+445445544544545545545545445.....................................
+344434434434434434434434434.....................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+................................................................
+..............................................334344333333333433
+..............................................333334333433343333
+..............................................333333333333333333
+..............................................334334443343334333
+.443454554454453444543444443..................333333333333333333
+.433443343343443443443433333..................343344433433344333
+.433333333333333333343333333..................333333443443333333
+.433333343344444444444334333..................334333433344334333
+.433333333333333443344333433..................333334433433333333
+.443333344334433443444333443..................343334333443343334
+.333344555444544554455444333..................334334443444344333
+.444344444445445555555554444..................334333433343334334
+.543333344334433443444333543..................343344434443443334
+.433333344334433443344333433..................333334333433343344
+.443444455445544544455444443..................334434444444334333
+.443344444445444554554444443..................333333433443334434
+.333333344334433443344333333..................344344444443343333
+.543333343334433443344333543..................333334334433344433
+.533444444445545554445444533..................343344434443443334
+.433344444445444444444444433..................334333433343334334
+.543343333334433333344333543..................334334443444344333
+.443333344334333443343333443..................343334333443343334
+.433443344334433443444444333..................333334433433333333
+.343454554454453444543444443...........5454...334333433344334333
+.333443343343443443443433333..........54..54..333333443443333333
+.333333333333333333343333333..........4....5..343344433433344333
+......................................4....4..333333333333333333
+......................................4....5..334334443343334333
+..............................................333333333333333333
+..............................................333334333433343333
+..............................................334344333333333433

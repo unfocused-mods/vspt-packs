@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/peridotite/sides/40
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed peridotite, side tile 40 of 64 (block/stone/sandwavy/peridotite/sides/40; a connected-texture set, each tile its own painting); part 2 of 3 of the block, authored to the legend and header set in sides/1 (read its notes for the reasons): s = @soil.sand over the whole face (f0, no gain, no lift, no rock key: sand is matte whatever rock it was ground from), p = @soil.pebble only for a grain that stands apart from the sand, no @soil.sand-packed, no @rock.fleck, normal_strength 0.5. WHAT THE ART IS (tile 40): the same drawing as tile 40 of the done wavy sands of andesite and basalt (luminance correlation 0.997 with andesite, 0.998 with basalt), recoloured to peridotite's dark olive grey-brown (tile mean luminance 56 of 255, spread 19): a fine loose sand with pale ridges at the upper left and the right edge, a pale ridge low in the tile, and two long dark bands in the middle; its wind-blown 45 degree streaks of lighter and darker grain run up and to the right and join into ripple lines. It is not a pixel copy of any other tile of this set that was compared. RIPPLES, as (x,y) texel positions, the lines running up and to the right and wrapping at the tile edges: andesite sides/40 and basalt sides/40 were done and read this drawing, so their lines were carried and laid over peridotite's own pixels, shown beside the art both as it is and smoothed along the 45 degree streak direction (a viewing aid only); every line was checked against a pale or a dark band of peridotite's art and lies on its band, within about a texel, which the painted width of two texels covers, so all are kept. CREST lines (the pale ridges): (31,11) to (28,15) to (24,19); (9,8) to (13,3) to (15,0); (2,13) to (6,8); (24,9) to (28,3); (17,31) to (21,26) to (24,23). TROUGH (ripple foot) lines: (16,12) to (19,7) to (22,2); (8,19) to (11,15) to (15,10). Everything between is grain. STONES: p on 10 texels at (10,4), (10,5), (24,8), (31,12), (28,15), (26,17), (26,26), (13,0), (13,16), (20,26). The stones are the ten palest, greyest texels of the tile: seven of grey a09b93 (red minus blue 13 of 160) at (10,4), (10,5), (24,8), (31,12), (28,15), (26,17), (26,26), and three of 868375 (17 of 134) at (13,0), (13,16), (20,26). The slightly greyer 555449 tone of about 20 more texels is a tone of the sand's own palette, not a grain, and stays sand. LEGEND: s = @soil.sand and p = @soil.pebble as in sides/1; @soil.sand-packed and @rock.fleck are not used, as in sides/1 (no crest is drawn as hardened crust, and grains in sand are not rock crystals). RELIEF: normal_strength 0.5, as sides/1 and every other wavy sand. HOW THE HEIGHT GRID WAS MADE: init --height detail (the fine light and dark in three tiers 3, 4 and 5, which is the grain and carries the streaks) is the base; the crest and trough lines listed above were written as line segments in a scratch file and a small painter applied exactly those segments (the line and the texel to its right: a crest texel is the draft's grain plus two steps, kept at 5 or 6; a trough texel is the draft's grain minus two steps, kept at 2 or 3; a texel on both stays the draft's); the stone texels are 6. Everything else keeps the draft's grain. The surface grid is all s except the p texels. No threshold readout is kept as the grid, no broad lift is applied, and the stones were picked from a list of texel colours that I read and judged one by one, not by a rule left to run.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose dark peridotite sand: the whole face, grain, streak, crest and foot alike
+p = @soil.pebble    # a grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssspssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssspsssssssssssssssssssss
+sssssssssspsssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssssp
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssspsss
+ssssssssssssspssssssssssssssssss
+sssssssssssssssssssssssssspsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssspssssspsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+34535443454446566334553343453455
+35544534543345664344553333443455
+55444445553334553455432255433534
+53345344333346534444422545536633
+43345434436466444444422344366534
+43454445356655454454224434466545
+43554444343555444444225434654335
+44443534346555334342243446534345
+44443466566455344422434566645455
+44444665333444454522444555455443
+43446643345433522224444333553334
+53456643455444324225455534543346
+33466544554353242244344454443366
+34663343444342244454433445334466
+33544444445422445553454445444663
+44435544455225335543455533336644
+44444444442246454333344334355345
+44544454442233444334553335653344
+44444345522434344554454446645445
+34544344224555354444434466335554
+44444445455545444444434433434443
+44434553344455533345444454555444
+44545443443334334455343554444545
+44445544554345335454344466544444
+53444444454445554544354663453445
+54454445445544444443356633533445
+53444353444444534533665334633444
+43443345533543443344663334443444
+34554555544554533446533444333544
+45534434444445443456535544345434
+35433543344343433566334553355434
+55335534545443354664335445554335

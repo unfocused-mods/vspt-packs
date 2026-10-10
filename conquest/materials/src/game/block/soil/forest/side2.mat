@@ -1,0 +1,93 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/forest/side2
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest forest soil, 'side' tile 3: a full tiling forest-floor tile (no edge band): dark brown earth under a tangle of pale dry twigs (a long one running down the left, a diagonal one up to the right, a horizontal one across the lower middle), two pale grey stone chips at the left, a moss cushion on the right, and a pale-green lichen frond with dark moss and a few bright green blades along the bottom. Same legend, strength and method as side and side1 (@soil.damp raised to r0.92 to 0.84 by relief, normal_strength 0.9, init --height luma --surface height, outliers pulled within one step; no flatten, no lift, contract 1.14). The soil tiers a to e are the art's own crumbs; each cut-out is a separate substance with visible structure: moss cushions (@plant.moss, opaque, one step proud of the soil, the art's luminance kept inside as grain), lichen (@plant.lichen, the pale green fronds), twigs (@plant.stem, tan sticks raised to height 5 or 6), stone chips (@soil.pebble, height 5 or 6). Each texel of those was assigned by looking at it against the art, not by a threshold. Tiles by wrap.
+
+[legend]
+a = @soil.damp r0.92   # forest soil: pore and crack floor between crumbs
+b = @soil.damp r0.90   # low crumb
+c = @soil.damp r0.88   # crumb flank, the body of the forest soil
+d = @soil.damp r0.86   # raised crumb top
+e = @soil.damp r0.84   # crumb crown, the highest
+p = @soil.pebble       # pale grey stone chip in the soil
+m = @plant.moss        # dark olive moss cushions
+i = @plant.lichen      # pale grey-green lichen fronds growing among the moss
+w = @plant.stem        # dry twigs lying on the soil
+
+[surface]
+abbbacbbbaabcbbcccbbabaaaabbcbbb
+aaaaaaabbaaccbbcbcbcaaaaaaabbbbb
+baabbaabawabbbbccbbbaaaabbbbbbbb
+aaabbbcabwaabbbbbbcbbbbabbbbbmmm
+abbbbcaaawaaaabbbaabbwwaabbammmm
+abbcpccaawabababaaabwbbabaaammmm
+apppabbawwabbbbabaawbaaaaapbmmmm
+bpppbbbawwabbbaaaawbaaaaaaimmmmm
+abppaaaawwabbaaaawcaaaaabbmmmmmm
+abppabbbwcbbbbacwwaaaaabbammmmmm
+aapbbbbbwcabaabwwbaaaaaabbmmmmmm
+aaabbbbcwabbbbwwcaaababmmbammmmm
+aabdbbbwwabawwwcbabbabcmmmmmmmmm
+aaccbbawaaabwwbccccabmmmmmmmmmmm
+abbbbcbwbbwwabcbcbaaaaaaaabbmmmm
+bbaabbbbwwbaaaabaababbabaaaaaamm
+bcbaabbbwaaaabcaaaabdbbbcbaaaabb
+aaabaabwwabaabaabbbcwwwwwwcaabcb
+cabbbaawcababbabwcbwwwcaaaaaabbb
+bbcbbacwaaaaaabwwcabbaaaaaaaabba
+bbppppbbbbbbbwwcbaaaaabbbaaabbaa
+aappppbbbbcwbbaaaaaaaabbbbacaaab
+bibiibbbabcbaaaabaaabacdbbbaaaaa
+bibiababmmmaaaabbabaaabbbacbbbaa
+aiiiiiibmmmmaabbbbabaabbbbbbbbaa
+bbiiiiibmmmabbbbabdaabbcbbbbcbba
+iciimimmmmmmmmmmmbcbaabbbbbbbbba
+iimiiiimmabbaammmcbaaaaaabbbbbbb
+iiiibmmmmmmmmmmawwbabbabbbbbbcaa
+miiiimmmmmmmmmabwwaaaaacbbabbbbb
+mmmmmmmmmmmmmmabwaaaaaabcbbbbabb
+immmmimmmimmmmmmmmbcbaabaabcccbb
+
+[height]
+23332433322343344433232222334333
+22222223322443343434222222233333
+32233223252333344333222233333333
+22233342352233333343333233333444
+23333422252222333223355223325444
+23345442252323232223433232225444
+25652332552333323224322222534444
+35563332552333222253222222554444
+23652222552332222542222233544444
+23652333543333245522222332444444
+22533333642322356322222233554344
+22233334623333554222323453244344
+22353335523256643233234544444443
+22443325222365344442334333443344
+23333435335523434322222222333444
+33223333553222232232332322222244
+34322333522223422223433343222233
+22232235523223223334555555422343
+42333225423233235435554222222333
+33433245222222366423322222222332
+33665633333335643222223332223322
+22565633334533222222223333232223
+35355333234322223222324533322222
+35342323443222233232223332433322
+25555543333322333323223333333322
+33544543333233332352233433334332
+44544543444344444343223333333332
+55445444323322344432222223333333
+44443443344434325632332333333422
+44544443444343236622222433233333
+44434443333443236222222343333233
+44444443453344334334322322344433

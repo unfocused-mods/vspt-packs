@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/polishedrockslab/phyllite4
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+rock = phyllite
+normal_strength = 0.2
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest polished phyllite slab, tile phyllite4: two half-height honed phyllite slabs per block face, one above the other, each framed like the full polished phyllite block. SHAPE: Top slab face rows 2-13, bottom slab face rows 17-29 (row 29 is a lit lower edge), face columns 2-29; frame rows 0-1, 14-16 and 30-31 and columns 0-1 and 30-31. Each slab's face is @stone.polished-satin; the sawn arris round each slab and the dark joint between the two (rows 14-16) are @stone.polished-edge, a second finish with its own drawn structure, exactly as in the full block. WHAT THE ART SHOWS: cooler grey-brown foliated stone with horizontal streaks, a few dark mica specks (rows 25-27) and lit lower edges on rows 13 and 29. WHY THESE ENTRIES: this slab is the same stone cut in two, so the face is the one finish of its full block (polishedrock/phyllite4, read first): the lighter @stone.polished-satin (r0.33) that the library names for phyllite, a fine-grained micaceous schist, not the mirror @stone.polished-high; strength 0.2, f0 and no lift, rock = phyllite. ONE FINISH PER BODY: the foliation streaks, the bright lit edge rows and the dark mica specks are colour in the stone and stay colour; no bright or dark patch is cut out of a face by brightness, and no pit or crack is drawn, so there is no @stone.crevice entry. RELIEF: init --height detail kept as a very fine grain in the 3-5 band at normal_strength 0.2; the outermost face texels (the painted sheen lines) are held at 4 so the paint is not read as a lip or a groove; arris 3, joint and outer ring 2. SIBLINGS: checked by 6x6 block hashing, at every offset with wrap, against all tiles of the polishedrock set of phyllite (and sandstone, shale, slate, redmarble): rows 0-11 and 20-31 of this tile are pixel-identical to the same rows of the full block polishedrock/phyllite4 (the slab painting is the block painting with a joint cut in at rows 12-19, whose rows 12-15 largely repeat the block rows 28-31, a few texels repainted), so the face and frame there carry the block's reading; rows 12-18, the joint, are this tile's own. No other match, no shifted crop of another tile.
+
+[legend]
+f = @stone.polished-satin   # the honed phyllite face, painted sheen and mottle kept in the colour
+e = @stone.polished-edge   # the sawn arris round each slab and the dark joint between the two slabs, where the art draws them
+
+[surface]
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeffffffffffffffffffffffffffffee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+
+[height]
+22222222222222222222222222222222
+23333333333333333333333333333332
+23444444444444444444444444444432
+23434445555555555555555555555432
+23445444443444555555555445555432
+23455555444334433334444444435432
+23444444433344443344444444333432
+23444444455455444443444444434432
+23454434444444455445443444444432
+23454453554445455444444444444432
+23443334433444444544554435445432
+23444454444343333443455444444432
+23455555544555444434333334444432
+23444444444444444444444444444432
+23333333333333333333333333333332
+22222222222222222222222222222222
+23333333333333333333333333333332
+23444444444444444444444444444432
+23454555554555444444433444445432
+23443444444333334444444333333432
+23453544334445444444444455545432
+23454544454454544454555455555432
+23443334444334444444444444444432
+23444444443333334444444444434432
+23444444455555555544444445555432
+23443454444444444434444443345432
+23443344343434444454454444444432
+23453453444333444443444334445432
+23455555554555444444443444445432
+23444444444444444444444444444432
+23333333333333333333333333333332
+22222222222222222222222222222222

@@ -1,0 +1,84 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/liquid/ice/lake/horizontals/212
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+class = opaque
+normal_strength = 0.3
+tilt = 25
+emissive_nits = 0.001   # not a light: lakeice.json's glowLevel would otherwise light it through the renderer's fallback; authored emission (zero mask everywhere) wins over the flag (as the vanilla and glacier sheets)
+status = done
+notes = Conquest's lake ice (vanilla lakeice.json: blockmaterial Ice, transparent pass), horizontals set, part 3 of 3 of the block's 64 connected-texture tiles (this batch: 212-215, 224-231 and 240-247); the header, legend, gain and strength match part 1's tile 128 exactly. THE ART: pale blue-cyan frozen water painted as a soft cloudy mottle, with darker teal where the ice is deep, paler frost clouds and fine speckle. I read each tile on a magnified, contrast-stretched view and found no drawn crack or fracture plane on any of these 20 (the sharp edge on 229 and the dark band on 227 are the borders of a frost cloud and of a deep-ice patch, not cracks), so there is no clear-ice entry, as in part 1. The art's own alpha is an unstructured noise field and is replaced by o1. None of the 20 is an identical, rotated, flipped or shifted copy of any other tile of the 64 (checked for shifts up to 24 texels), so nothing is carried over from parts 1 and 2 and every cloud is read from its own art. THE SCHEME is part 1's: class = opaque with o1 on every entry (under the contract's glass rule a transparent-pass ice block would be a hollow pane, because faces between ice blocks are culled), @ice.* finishes, emissive_nits = 0.001 with no emissive mask so the block's glowLevel does not light it, normal_strength 0.3, tilt 25, tile = wrap, g0.83 on both entries (the art's mean of about 0.58 linear comes down to about 0.48), no f and no s. THE SPLIT follows the drawn structure: b = @ice.body for the mass, including the darker teal mottle (the depth of the ice, not a feature); c = @ice.bubbly for the frost clouds, the brightest clusters of the tile read against its own surroundings, kept where several texels touch and lone crumbs dropped, clouds that run off an edge continuing on the opposite edge. RELIEF: frost stands half a texel proud (height 5) of the smooth surface (4), a faint rim of light at strength 0.3, and the finish agrees (bubbly r0.22 against body r0.10). THIS TILE (212): pale clouds at the upper centre (rows 0-8, cols 8-17), a large one at the left centre (rows 9-20, cols 0-10) with a smaller one below it (rows 17-19, cols 6-13), and a band across the lower right and the bottom edge (rows 17-31, cols 17-31); the upper left is the teal body.
+
+[legend]
+b = @ice.body g0.83 o1      # the ice mass, including the soft darker teal mottle (depth of the ice)
+c = @ice.bubbly g0.83 o1    # pale frost cloud or swirl: trapped air and fine fractures
+
+[surface]
+bbbbbbbbbbbbbbbccbbbbbbbbbbbbbbb
+bbbbbbbbbbbcbbccbbbbbbbbbbbbbbbb
+bbbbbbbbbbccbbccbbbbbbbbbbbbbbbb
+cbbbbbbbbbcccbbcbbbbbbbbbbbbbbcc
+bbbbbbbbbbccbbbccbbbbbbbbbbbbbcc
+bbcbbbbbbbcbccbbbbbbbbbbbbbbbbbb
+bbccbbbbbcbbbbbbbbbbbbbbbbbbbbbb
+bbccbbbbccbbbbcbbbbbbbbbbbbbbbbb
+bbbbbbbbccbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbcccbbbbbbbbbbbbbbbbbbbbbbb
+bbbcbcccccbbbbbbbbbbbbbbbbbbbbbb
+bccccccbbcbbbbbbbbbbbbbbbbbbbbbb
+bbbcccccbbbbbbbbbbbbbbbbbbbbbbbb
+cbccccccbbbbbbbbbbbbbbbbbbbbbbbb
+cbbbccccccbbbbbbbbbbbbbbbbbbbbbb
+bccbbbbbccbbbbbbbbbbbbbbbbbbbbbb
+bbccbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbcbbcccbbbbbbbbbbbbbbbbbb
+bbbbbbcccbbbbbbbbbbbbbbbbbccbbbb
+ccbbbbbbccbcbbbbbbbbbbbbbccccbbb
+bccccbbbbbbbbbbbbbbbbbbbbcccbbbb
+bbbbbbbbcbbbbbbbbbbbbbbbbccccbbb
+bbbbbbbbcccbbbbbbccccccbbbcccbbb
+bbbbbbbbcbbbbbbbcccccbcbbbbbbbbb
+bbbbbbbbbbbccbbbcbcccbccccbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbcccbbbbb
+bbbbbbbbbbbbbbbbbbbbbccccbbbbccb
+bbbbbbbbbbbbbbbbbbbbccbccbbbcccc
+bbbbbbbbbbbbbbbbbbbbbbccbbbcbbcc
+bbbbbbbbbbbbbbbbbbbbbbccbcccbcbc
+bbbbbbbbbbbbbbbbbccbcbccbbbbbccc
+bbbbbbbbbbbbbbbbbbbbbbcccccccccc
+
+[height]
+44444444444444455444444444444444
+44444444444544554444444444444444
+44444444445544554444444444444444
+54444444445554454444444444444455
+44444444445544455444444444444455
+44544444445455444444444444444444
+44554444454444444444444444444444
+44554444554444544444444444444444
+44444444554444444444444444444444
+44444455544444444444444444444444
+44454555554444444444444444444444
+45555554454444444444444444444444
+44455555444444444444444444444444
+54555555444444444444444444444444
+54445555554444444444444444444444
+45544444554444444444444444444444
+44554444444444444444444444444444
+44444444544555444444444444444444
+44444455544444444444444444554444
+55444444554544444444444445555444
+45555444444444444444444445554444
+44444444544444444444444445555444
+44444444555444444555555444555444
+44444444544444445555545444444444
+44444444444554445455545555444444
+44444444444444444444444455544444
+44444444444444444444455554444554
+44444444444444444444554554445555
+44444444444444444444445544454455
+44444444444444444444445545554545
+44444444444444444554545544444555
+44444444444444444444445555555555

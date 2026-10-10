@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/clay/shingles/blackclay/blackclay1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest black clay roof tiles, nine tiles of one block (blackclay1 to blackclay9), set to one legend, one strength (0.5) and one profile; this is the first of the clay shingle family and the other colours (brown, cream, fire, gray, orange, red, tan) should match it. WHAT IT DEPICTS: pantiles, fired clay S-section roof tiles laid in three overlapping courses in a 32 texel tile, each course four pans wide (pan about 8 texels, one dark joint column between two pans). Each course's lower end overhangs the next, and the art paints the shadow under that lap as a dark band several rows tall, fading to the lit head of the pan below; the pans' lower ends are scalloped, not straight. The art is dark grey-brown fired clay with fine speckle, no glaze sheen, no moss, no paint, no pale pointing. LEGEND. b = @clay.fired f0: the tile body (the unglazed fired-clay entry; @clay.glazed is not used because no sheen is drawn across any tile, @clay.terracotta not used because it is for the earthy red colours and this is a dense black body). g = @clay.fired r0.82 f0, the clay's own dark recess and not @stone.crevice: the joint between two pans and the shadow band under each course are the same fired clay, in shade and dust-filled in the real roof, so the body entry is kept and only roughness is raised a little; hue-keyed mortar is not used because no pale pointing is drawn. f0 everywhere, nothing lifted: the painted light and dark are the texture. RELIEF. normal_strength 0.5 and tile = wrap (a roof is continuous). Form, typed by hand from enlargements ruled in rows and columns, one tile at a time: shadow band and joint columns g at height 2; the first two rows of each course (its head, tucked under the lap above) at 3; mid rows at 4; the last two rows of each course (the exposed tail, the overhanging lower edge) at 5; and across each pan a pantile section, the one column beside each joint dropped one step and the three central columns of the pan raised one step in the mid rows, so every pan is a round-backed plate whose tail stands proud over the recessed band. Fine grain on every b texel: init --height detail drafted one step of grain from the art's own speckle (luminance minus its local mean), added to the form at plus or minus one step and held between 3 and 6, so a face texel never reads as a gap. HOW THE GRIDS WERE MADE: course rows, joint columns and the scalloped edge rows were read by eye from ruled enlargements (a brightened copy, gamma 1.8, with row and column numbers) and from printed luminance digit grids and per-column and per-row tables used only as an aid to my eye; the joint columns of each course were chosen by looking at the dip in several rows of that course, and the texels of the tail edge rows (where a pan hangs below its neighbours) were typed as lists, listed below for this tile. A small formatting script only turns those typed lists into the character grids (it applies the pan profile and head and tail tiers to the rows and columns I typed); it classifies nothing by brightness. The nine tiles share one course layout (three courses at about the same rows) but are nine different paintings: no two are pixel-identical or shifted crops of each other (checked, all shifts with wrap, best luminance correlation 0.81), so each has its own joints and scallops. THIS TILE (blackclay1): three courses, A rows 4 to 14 with joints at columns 3, 11, 19, 28, B rows 17 to 26 with joints at columns 3, 12, 19, 28, C rows 29 to 1 (it wraps across the top and bottom edge) with joints at columns 3, 12, 19, 28; every other row is the shadow lap under the course above it (g). Row 1, shadow texels inside the last face row (g), listed: columns 3, 5, 7, 8, 11, 12, 15, 16, 23, 24, 25, 29, 30. Row 14, tail texels that hang into the shadow row (the scalloped lower edge of a pan, kept b at height 5), listed: columns 3, 10, 18, 20, 21, 25, 26. Row 26, tail texels that hang into the shadow row (the scalloped lower edge of a pan, kept b at height 5), listed: columns 2, 4, 5, 9, 10, 11, 13, 17, 18, 20, 21, 26, 27, 29, 30. Row 27, tail texels that hang into the shadow row (the scalloped lower edge of a pan, kept b at height 5), listed: columns 4, 11, 20, 27, 29.
+
+[legend]
+b = @clay.fired f0           # fired black clay tile face, head shadow and lit tail edge, art as painted
+g = @clay.fired r0.82 f0     # the clay's own dark recess: the shadow lap under each course and the joint between two pans, dust-filled, low
+
+[surface]
+bbbgbbbbbbbbgbbbbbbgbbbbbbbbgbbb
+bbbgbgbggbbggbbggbbgbbbgggbbgggb
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+bbbgbbbbbbbgbbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbgbbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbgbbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbgbbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbgbbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbgbbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbgbbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbgbbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbgbbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbgbbbbbbbgbbbbbbbbgbbb
+gggbggggggbgggggggbgbbgggbbggggg
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+bbbgbbbbbbbbgbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbbgbbb
+ggbgbbgggbbbgbgggbbgbbggggbbgbbg
+ggggbggggggbggggggggbggggggbgbgg
+gggggggggggggggggggggggggggggggg
+bbbgbbbbbbbbgbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbbgbbb
+bbbgbbbbbbbbgbbbbbbgbbbbbbbbgbbb
+
+[height]
+66425666666525666652566666652456
+66524252266224422642565222542225
+22222222222222222222222222222222
+22222222222222222222222222222222
+33323334333233333332333343332334
+43323334333233333332333343332334
+54323456533234665332346654432366
+54323466643235666432346664532366
+64323466643234666332345664432356
+54323566643234566332346654432366
+64323465643234566432356664432356
+55323556643234566332446654432366
+65323466643235566432356664432356
+45524666664246666542466555542465
+22262222226222222262562225622222
+22222222222222222222222222222222
+22222222222222222222222222222222
+44323334333323333332333333332333
+44323333333323333332333343332333
+54323355543323665432334664432356
+54323456644323665432335664332356
+54323366654323665432345664432366
+64323346654323566332335665432366
+55323356654324666432335664432364
+65323446654324666432335665332365
+66424566666325656642456666642466
+22626622246526222662662222662662
+22226222222622222222622222252622
+22222222222222222222222222222222
+33323333333323333332333343332333
+44323333333323344332333443332334
+65423366644323666532346664432366

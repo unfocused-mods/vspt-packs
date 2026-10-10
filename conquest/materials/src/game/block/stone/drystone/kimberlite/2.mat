@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/drystone/kimberlite/2
+domain = game
+contract = 1.1
+size = 32x32
+rock = kimberlite
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+status = done
+notes = Conquest kimberlite drystone, tile 2 of 10 (all ten share one legend and one strength): irregular, fairly flat fieldstone of grey-brown and pinkish rock laid dry, with dark open gaps of unequal width between the stones. Two entries: the stones (@rock.body through rock = kimberlite) and the gaps (@stone.crevice). The art paints the gaps near-black brown with no lighter filler (this block shares no pixels with the pale-mortared kimberlite cobblestone), so there is no mortar entry. HOW THE GRID WAS MADE: traced by hand, texel by texel, never as rectangles. I looked at a 20x enlargement of the art stretched to full contrast (for viewing only) beside a printout of which texels are near-black (average sRGB under about 48 of 255, the gaps) or dark brown (48 to 58, the shaded edge of a stone), and decided every texel by eye: a texel is a gap where it is part of a dark channel or hollow running between two stones; a stone keeps its shaded rim and its painted edge light (the dark-brown ring that follows each stone is stone, not gap), and isolated dark flecks and pits inside a stone stay stone. Wider hollows that are as dark as the channels (a missing stone, a deep joint) are gap. The grid was overlaid on the art and checked for every tile; no threshold or script produced it. Heights: gaps 2; the stones keep init's --height detail draft (3-5), and a stone texel beside a gap that the draft raised to 5 (rim of painted light) is held at 4 (applied by rule across the finished grid, then reviewed). f0: painted light and shade stay in the colour. normal_strength 0.9, as the same rock's cobblestone (kimberlite's own 1.0, with the gap steps carrying the form) and the family's granite drystone. No @rock.top or @rock.fleck: no worn or glossy faces are drawn. Gaps, main places: bands on rows 4-6 (x0-18 on rows 5-6, rising to x16-31 on row 4), row 15 (x0-20), rows 22-23 (x0-9, x8-22 and x20-29) and 29-30; uprights x20-22 rows 7-11 opening into a dark band x27-31 on rows 9-11, the left edge x0 rows 14-21, x25-31 rows 16-18 and x10-14 rows 24-29; a thin band along the top row x18-29.
+
+[legend]
+s = @rock.body       # kimberlite fieldstone, dry-laid
+j = @stone.crevice   # the dark open gaps between the stones
+
+[surface]
+ssssssssssssssssssjjjjjjjjjjjjss
+sssssssssssssssssssssssssjssssss
+sssssssssssssssssssssssssjssssss
+sssssssssssssssssssssssjjjjjssss
+ssssssssssssssssjjjjjjjjjjjjjjjj
+ssjjjjjjjjjjjjjjjjjsssjjssssssss
+jjjjjjjjjjjjsssjjjjjsjjsssssssss
+jsssssssssssssssssssjjssssssssss
+sssssssssssssssssssssjssssssssss
+ssssssssssssssssssssjsssssssjjjj
+ssssssssssssssssssssjjjsjssjjjjj
+ssssssssssssssssssjsssssssssjjjs
+ssssssssssssssssssssssssssssssjj
+ssssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjsssssssssss
+jjssssssssssssssssssssjjjsssssjj
+jssssssssssssssssssssssssjjjjjjj
+jsssssssssssssssssssssssssjjjsss
+jssssssssssssssssssssssssssjssss
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssjsssss
+jjjjjjjjjjssssssssssjjjjjjjjjjss
+ssssssssjjjjjjjjjjjjjjjsssssssss
+ssssssssssssjjjssssssssssssssjjs
+ssssssssssssjsssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssjssssssssssssssssssss
+ssssssssssjjjsssssssssssssssssss
+sssssssjjjjjjjjssjssssssssssssss
+jjjsssjjsssssssssjjjjsssjjjjsjjs
+sssssjssssssssssssssssssssssssss
+
+[height]
+55554455554455555322222222222245
+44445445554444444344444442444444
+54545444454544445445445442444444
+55554444444444444444444222223433
+44444444444444442222222222222222
+33222222222222222224442234444444
+22222222222233322222422455554454
+24444444444455544444223555445444
+44445555554445545544424554454444
+33455545544444555554233444442222
+44544434333444454443222323322222
+55545443433443444323444545542224
+44444434444444443345444444554422
+44445555544444445554434434444543
+24434444444444334444455554554454
+22222222222222222222233444444544
+22444433434444444444332223444422
+24455555555555434544554432222222
+24555554444454334344444554222444
+24554533443444344444444545424554
+24554454444444454444455555444554
+24444444445555555554444344244454
+22222222224444443333222222222244
+44444444222222222222222444444444
+55554444444422244444444544443223
+44444554445424455554444455555445
+44444445455445554444453444444445
+34444444444244555455545443444434
+44444544442224444455454555554455
+44444442222222233244433444444445
+22234422344444443222233322223223
+44444234543544454444444444444444

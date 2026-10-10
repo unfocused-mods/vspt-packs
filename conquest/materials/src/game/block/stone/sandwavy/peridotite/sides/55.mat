@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/peridotite/sides/55
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed peridotite, side tile 55 of 64 (block/stone/sandwavy/peridotite/sides/55; a connected-texture set, each tile its own painting); part 3 of 3 of the block (tiles 5 to 9 and 50 to 64), authored to the legend, header and strength set in sides/1, which sets the legend (read its notes for the reasons): s = @soil.sand over the whole face, p = @soil.pebble only for a grain that stands apart, normal_strength 0.5, tile = wrap, no lift, no rock key. WHAT THE ART IS (tile 55): the same drawing as tile 55 of the done wavy sands (luminance correlation of this tile with andesite 0.996, basalt 0.998, chert 0.997, granite 0.997, bauxite 0.994); wavy sand is the plain sand of the same number darkened with ripple relief (correlation 0.92 with the plain peridotite sand tile 55, grain for grain), recoloured to peridotite's dark olive grey-brown (tile mean luminance 57 of 255, spread 13): a fine loose sand with the wind-blown 45 degree streaks of lighter and darker grain running up and to the right, which join into ripple lines. Its longest crest is (24,31) to (10,13) (15 texels, as (row,column)). Its longest trough is (13,4) to (3,14) (11 texels, as (row,column)).  WHAT WAS READ HERE, in (row,column), from peridotite's own pixels, looking at the tile straightened along its 45 degree diagonals (each diagonal is a row of the viewing aid, so a streak is a horizontal run, and the tile wraps), beside the done wavy sands of this number (they read the same drawing: for each texel, how many of the nine drew it as crest or as trough, a candidate list, not a reading), each line kept where peridotite's own luminance along it sits above (crest) or below (trough) the diagonals two and three rows either side (by 5 or more of 255), moved by a diagonal where peridotite's band lies one row off the siblings' (as a 2 texel wide line is allowed to be), kept on the siblings' agreement alone only as the second row of a wide line, and dropped where peridotite's art does not show it. CREST lines (71 line texels in all, a line wrapping past an edge continues on the other side): (26,7) to (23,10); (24,10) to (16,18); (24,11) to (13,22); (31,17) to (26,22); (31,18) to (24,25); (31,22) to (29,24); (29,25) to (27,27); (24,31) to (10,13); (9,17) to (5,21); (25,5) to (20,10). TROUGH (ripple foot) lines (39 texels): (21,16) to (16,21); (14,24) to (10,28); (14,1) to (11,4); (12,4) to (6,10); (13,4) to (3,14); (9,9) to (4,14). Everything between is grain. STONES: three single grey grains, (26,19), (26,22), (30,27), colour 8c8b7e (red minus blue 14 on a luminance of 138, ratio 0.10); all nine siblings read them. The shaded grain above (26,19), (25,19), 555149, is read by only three siblings and stays s, as do (16,0) and (21,23). A pale texel in a crest that is tan like the sand is a lit grain and stays s. LEGEND (as sides/1): s = @soil.sand over the whole face, crest, flank and trough alike, painted light and dark kept as drawn (f0, no gain, no lift); p = @soil.pebble only on grey grains whose colour is greyer than the sand's at that brightness and that stand apart, each its own small bump. @soil.sand-packed is not used (no crest is drawn as hardened crust) and @rock.fleck is not used (grains in sand are not rock crystals). The build's one-finish warning on the sand body is intended. RELIEF: normal_strength 0.5 as every wavy sand and sides/1 (the single-texel grain turns to static at 0.6 and above, while a ripple two steps high and ten texels long carries itself at 0.5). HOW THE HEIGHT GRID WAS MADE: init --height detail (the fine light and dark in three tiers 3, 4 and 5, which is the grain and carries the streaks) is the base; the crest and trough lines above were then written as runs (diagonal and first and last texel, chosen by me by eye, not found by a program) and a small painter applied them: a crest texel is the draft's grain plus two steps (5 or 6, never above 6), a trough texel is the draft's grain minus two steps (2 or 3, never below 2), each stone texel is 6, and everything else keeps the draft's grain. The surface grid is all s but the stones. No threshold readout is kept as the grid and no broad lift is applied.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose dark peridotite sand: the whole face, grain, streak, crest and foot alike
+p = @soil.pebble    # a grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssspsspsssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssspssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+35543444553355344343333453344454
+43434444443455544435553444443444
+44545544444544344534543544433534
+43454344434343234435533554335543
+34444445554543235545443354454335
+55445435454522454543463444544435
+44435444432224334444644554443544
+44345453422244544356333553543544
+35444545322444543564345543444434
+44554532224444543655455454543355
+44454322344446553444443344442553
+44552224454563443344444444424543
+44422244444643344444335544235443
+54242554346343555443346442344435
+52353455465335544444565323444434
+43445434634445443454643455554554
+54343446433444333466424445553433
+34434564345444545663244554344444
+43455643444434456652444444334554
+35456354444444466424455444444344
+34464544436434664244444434544454
+44653334564436632435433543545533
+46443345634466435345335544535533
+65443446336654455434355534433345
+43444564456643433553344336433346
+43344634653445433545433364444344
+45445436533345543356336634455444
+55335335444543454333356335564434
+45445345345443444335554335634345
+44354355444444453346644466334343
+44533455335335434366445544463444
+55534444355543345663346333333344

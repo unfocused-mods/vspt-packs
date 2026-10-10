@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/brick/granite/4
+domain = game
+contract = 1.1
+size = 32x32
+rock = granite
+tile = wrap
+normal_strength = 0.6
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest stone brick granite, tile 4 of 16 (the 16 numbered tiles are the whole block). WHAT IT IS: despite the folder name and the clay-sounding "brick" it is not fired clay: it is dressed granite ashlar, blocks in courses with recessed pointed joints, the same masonry as the aged brick granite block without the moss, and the family reading is stone/brick/andesite/1 (read that sheet for the reasons; this block takes its legend shape with rock = granite). The one difference from andesite: andesite's art draws only dark recessed joints, while granite's art paints PALE POINTING between the stones, a continuous line about one texel wide (two where it swells at a junction or where a course joint is doubled) that is the palest thing in the tile (up to about 0.54 linear luminance against about 0.3 for the lit stone faces), with a dark band right above it that is the stone's own shaded underside. LEGEND: s = @rock.body (rock = granite) for the stones out to their painted outline, including that dark band above a pale line, the shaded rims, dark flecks and stains, and the lit chips on a stone face (pale flecks and patches that are not part of a continuous line); m = @stone.mortar for the pale pointing line only, at height 2. THE JUDGEMENT CALL: pale pointing and lit stone share a hue here (about 30-33 degrees, saturation about 0.12 for both, measured on tile 1), so it is not hue-keyed; what makes a texel pointing is that it lies on a continuous line that outlines the blocks and is brighter than any stone face around it. Where such a line carries on through one or two texels that the art shades darker (about the same brightness as the stone beside it), those texels are bridged as pointing so the joint is one continuous groove; where the line ends, the groove ends. No @stone.crevice entry: nothing in this block is a dark channel with no pale pointing in it (the dark bands are stone shade). No moss entry: the block draws no green. HOW THE GRID WAS MADE: read by eye on 24x enlargements with a ruler, beside a map of the texels bright enough to be pale lines, then the pointing line written down texel by texel (as row and column runs, the way a drawing is transcribed) and laid back over the art as a boxed overlay to check it against the painted lines; no rectangles from a grid and no threshold readout kept as the grid: every run is a line the art draws. RELIEF: init --height detail (3-5) for the grain of the stones, pointing at 2, every stone texel beside the pointing (eight neighbours, across the tile seam) held at 4 so no block gets a lip; applied from the hand surface grid. STRENGTH 0.6: andesite's stone brick takes 0.5 against the 0.8 rock-kinds.tbl gives andesite (dressed ashlar faces have a finer grain than the fieldstone face the table's strength is for), and the same proportion on granite's 1.0 gives 0.6, which is what granite's aged brick and cobbled sheets use. The painted light and dark stay in the colour (f0): no lift, no flatten. IDENTICAL-ART CHECK: the 16 granite stone-brick tiles are all different art from one another (no pair shares more than a fifth of its texels at any wrap-around shift, and the best shifted luminance correlation between two of them is 0.5); none is identical, recoloured or a shifted crop of an andesite stone-brick tile (best shifted correlation 0.33) or of an aged-brick granite tile (same-number pairs correlate up to 0.63, which is the shared composition of a horizontal-joint painting, not a copy: the stipple differs texel by texel), so every reading here is from this tile's own art and nothing is carried over from another sheet. THIS TILE: a low-contrast tile in three courses. A top course (rows 0-9) is cut by a vertical line at column 19 (rows 2-7, again at row 9), with the dark band at rows 8-9 stone. The course joint is the tan-pale line at row 10 over the full width (only part of it as pale as the other tiles' joints; the line is carried through the stretches the art lets go dim). A vertical line at column 9 (rows 11-22, with the texels (8,11) and (10,22) as fillets) divides the middle course (the dark band at rows 20-22 beside it is stone shade). The lower course joint is the pale line at row 23 over the full width, with a vertical line at column 5 (rows 24-29, fillets at (4,24) and (6,24)) under it. 93 pointing texels, the fewest in the block, because this tile has the fewest painted pale lines. Unsure: the lit beige patch at columns 22-27, rows 3-6 is read as a lit face of the stone, not pointing.
+
+[legend]
+s = @rock.body       # dressed granite ashlar faces (rock = granite), out to the painted outline including the shaded rim and underside beside a joint
+m = @stone.mortar     # the pale pointing drawn between the stones (the palest continuous line, recessed)
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssmssssssssssss
+sssssssssssssssssssmssssssssssss
+sssssssssssssssssssmssssssssssss
+sssssssssssssssssssmssssssssssss
+sssssssssssssssssssmssssssssssss
+sssssssssssssssssssmssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssmssssssssssss
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+ssssssssmmssssssssssssssssssssss
+sssssssssmssssssssssssssssssssss
+sssssssssmssssssssssssssssssssss
+sssssssssmssssssssssssssssssssss
+sssssssssmssssssssssssssssssssss
+sssssssssmssssssssssssssssssssss
+sssssssssmssssssssssssssssssssss
+sssssssssmssssssssssssssssssssss
+sssssssssmssssssssssssssssssssss
+sssssssssmssssssssssssssssssssss
+sssssssssmssssssssssssssssssssss
+sssssssssmmsssssssssssssssssssss
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+ssssmmmsssssssssssssssssssssssss
+sssssmssssssssssssssssssssssssss
+sssssmssssssssssssssssssssssssss
+sssssmssssssssssssssssssssssssss
+sssssmssssssssssssssssssssssssss
+sssssmssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+55555555555554455444445445333444
+55445434444444444444445544444444
+44444433444444444442433335433444
+43345444455444444442435455554555
+33455444444444444342445555444545
+34554344444444444342445443434453
+45443445444544444342454335444554
+55445545544444444442444444555433
+43334344334333333344433334443333
+44444444444444444442444444444444
+22222222222222222222222222222222
+44444444224444444444444444444444
+44333434424335444433345533443443
+45455544424355434444434443544443
+54455344424444435554345534554444
+54344443424454345434445334444345
+44544453424454444444454445433444
+33445453424444444444444554444444
+35433453424544454344344534445444
+45445333424344444445545434455444
+55355544424345455445444444455544
+43334343424444344433344443433333
+44444444422444444444444444444444
+22222222222222222222222222222222
+44442224444444444444444444444444
+43344244444353443334433343333333
+55444244444444454444434453454334
+55444243334454444444445444444555
+44444244343444434444444444344443
+54434243445454444444444444454444
+44444443354445444444444344554443
+33334543443354445443444344544444

@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/peridotite/sides/38
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed peridotite, side tile 38 of 64 (block/stone/sandwavy/peridotite/sides/38; a connected-texture set, each tile its own painting); part 2 of 3 of the block, authored to the legend and header set in sides/1 (read its notes for the reasons): s = @soil.sand over the whole face (f0, no gain, no lift, no rock key: sand is matte whatever rock it was ground from), p = @soil.pebble only for a grain that stands apart from the sand, no @soil.sand-packed, no @rock.fleck, normal_strength 0.5. WHAT THE ART IS (tile 38): the same drawing as tile 38 of the done wavy sands of andesite and basalt (luminance correlation 0.995 with andesite, 0.997 with basalt), recoloured to peridotite's dark olive grey-brown (tile mean luminance 52 of 255, spread 14): a fine loose sand with pale ridges at the upper right and the lower right, and dark bands to the left of them; its wind-blown 45 degree streaks of lighter and darker grain run up and to the right and join into ripple lines. It is not a pixel copy of any other tile of this set that was compared. RIPPLES, as (x,y) texel positions, the lines running up and to the right and wrapping at the tile edges: andesite sides/38 and basalt sides/38 were done and read this drawing, so their lines were carried and laid over peridotite's own pixels, shown beside the art both as it is and smoothed along the 45 degree streak direction (a viewing aid only); every line was checked against a pale or a dark band of peridotite's art and lies on its band, within about a texel, which the painted width of two texels covers, so all are kept. CREST lines (the pale ridges): (12,16) to (16,12) to (22,7); (23,8) to (27,4) to (31,0); (27,31) to (31,25). TROUGH (ripple foot) lines: (8,18) to (11,13) to (15,8); (11,31) to (16,24); (7,5) to (10,0). Everything between is grain. STONES: p on 5 texels at (3,1), (4,1), (3,2), (4,2), (3,0). The stone is the 2 by 2 block (3,1), (4,1), (3,2), (4,2), 857e73 (red minus blue 18 of 133 against 16 of 88 on the sand), with (3,0), the greyer dim 5d5a54 above it, as its flank. The two other dim grey texels, (7,5) and (24,22), touch nothing and stay sand. LEGEND: s = @soil.sand and p = @soil.pebble as in sides/1; @soil.sand-packed and @rock.fleck are not used, as in sides/1 (no crest is drawn as hardened crust, and grains in sand are not rock crystals). RELIEF: normal_strength 0.5, as sides/1 and every other wavy sand. HOW THE HEIGHT GRID WAS MADE: init --height detail (the fine light and dark in three tiers 3, 4 and 5, which is the grain and carries the streaks) is the base; the crest and trough lines listed above were written as line segments in a scratch file and a small painter applied exactly those segments (the line and the texel to its right: a crest texel is the draft's grain plus two steps, kept at 5 or 6; a trough texel is the draft's grain minus two steps, kept at 2 or 3; a texel on both stays the draft's); the stone texels are 6. Everything else keeps the draft's grain. The surface grid is all s except the p texels. No threshold readout is kept as the grid, no broad lift is applied, and the stones were picked from a list of texel colours that I read and judged one by one, not by a rule left to run.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose dark peridotite sand: the whole face, grain, streak, crest and foot alike
+p = @soil.pebble    # a grey grain the art draws as a distinct small stone
+
+[surface]
+ssspssssssssssssssssssssssssssss
+sssppsssssssssssssssssssssssssss
+sssppsssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+63363345542245434334444543434456
+33366334422444434334354453333566
+33366333322544444553345433533564
+43333334235444433455445544546643
+53353345334434433444433443566534
+55453333234434444444534354564443
+55544344444335534554455456644533
+55434444444545444433336656334453
+34344444444455322434566664355443
+45345544444444224543665444454344
+45445543444452234466653544334443
+43344344345452243664544443334355
+53344454454422346655444544454355
+55454455544234466434435455454455
+34444434442255665434454443455454
+45334444442256644444443543444354
+55454434422466344344444444453344
+34554544422554544444544534455545
+33434553235444444443444544444555
+34333554444434334454545544443354
+33434343344334554545445445444445
+44555433455435554543444443334444
+44545554443443443344344553445555
+33443355433554454445544555543555
+33433444444554442244454334333533
+64443455443343322444434353345535
+44444455333443322444453555534565
+43345444454444225453554533545455
+55344443555342234443344333345653
+55444433454423445444335344556533
+53334345343422445555444544546633
+53333445434335455454443454465333

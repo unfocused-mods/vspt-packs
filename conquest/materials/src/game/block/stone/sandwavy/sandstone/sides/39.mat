@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/sandstone/sides/39
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's wavy sand made of crushed sandstone, side tile 39 of 64 (block/stone/sandwavy/sandstone/sides/39; part 2 of 3, matching sides/1, which sets the legend, the header and the stone rule). WHAT THE ART IS (tile 39): the same drawing as sandwavy/andesite/sides/39 and sandwavy/peridotite/sides/39 (luminance correlation 1.00 with both, so a recolour, grain for grain), in sandstone's warm tan sand (mean sRGB 113,99,85): fine loose sand with faint wind-blown streaks of lighter and darker grain running up and to the right at 45 degrees. The streaks join into ripples; none is painted as packed crust. RIPPLES read from this tile (x,y): light crest lines (2,15) to (6,10) to (11,6); (15,8) to (18,5) to (22,0); (19,17) to (23,12); (31,20) to (28,25) to (24,31); (0,20) to (3,17); dark foot lines (11,27) to (15,19); (15,13) to (19,8); (26,17) to (31,12); (0,6) to (3,2). They were carried from the andesite sheet of the same number (same drawing) and each was checked against sandstone's pixels on 14x enlargements and on the tile smoothed along the 45 degree streak direction (a viewing aid, never kept as a grid). Checked against sandstone's own art: the line (20,17) to (24,12) lay on a shoulder, not on the streak, in sandstone's smoothed tile and was moved by (-1,+0); every other line was kept as andesite has it. STONES, by sides/1's rule (a stone is a texel that has gone grey, cooler than any sand texel of its brightness; a lighter texel of the sand's warm hue stays sand): here a texel counts when (r-b)/r is under 0.19 at luminance 105 or more, or under 0.24 at luminance 140 or more (the lit sand that bright is 0.246 or warmer); the dark 4a453e-type shade texels beside a stone are painted shade and stay sand. 3 texel(s) read as stone: (2,22) ab9f94 [(r-b)/r 0.13], (24,23) ab9f94 [(r-b)/r 0.13], (31,23) ab9f94 [(r-b)/r 0.13]. Andesite marks 2 further texel(s) of this tile as p ((26,3) 917d69 [0.28], (27,26) 917d69 [0.28]); in sandstone's own pixels they are sand colours (a lit grain of the sand's warm hue, as the notes of sides/1 describe), so they stay s here. LEGEND (as sides/1): s = @soil.sand over the whole face, crest, flank and trough alike (f0, no gain, no lift, no rock key); p = @soil.pebble, only the grey texels above, each its own bump at 6. @soil.sand-packed is not used (a pale ripple line is lit sand, not harder sand) and @rock.fleck is not used (loose grains, not crystals). RELIEF: normal_strength 0.5 as sides/1. HOW THE HEIGHT GRID WAS MADE: init --height detail on this tile's own pixels (the grain, tiers 3-4-5), then the ripple lines above laid over it by hand as explicit coordinates, two texels wide: 82 crest texels raised to 5 (6 where the grain was already 5), 51 foot texels lowered to 3 (2 where the grain was already 3 or lower), the stone texels at 6. Nothing else was derived from the art by a program; the surface grid is all s but the stone texels.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # loose sand: crests, flanks and troughs alike
+p = @soil.pebble    # a grey grain that stands apart from the sand's warm tan
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sspsssssssssssssssssssssssssssss
+sssssssssssssssssssssssspssssssp
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44335444445553443343335653334453
+55434444345443444353565543355344
+44323443345455555554653344545445
+45333454354454445534564444554354
+44334343544343333346544334333345
+32244455444445434565444533543444
+33344434434645455653433554435544
+44444334346544545543444453545434
+33355355655444555343344444453445
+44454455654435543433444354343355
+44344556334344543334444354444344
+54444655444344343234334444443454
+53346534555444443344444654434542
+45545534543445433544356544434522
+44555454344434345344466334444334
+35554554345545443454555344553333
+44555343444554444344664335533444
+45465354443443444345544544334445
+54654454444434543443354445444344
+45533443445545532554444444443444
+56333543454444233555454334443555
+35533554455455234444444444333465
+33644435544443334453443354345556
+44335433434432254544533364355566
+33435434555433444454445543344553
+34445334554433354444443433555544
+45534433443333454444443443565345
+34534444553234543344453345555444
+44544445443443454445553335653543
+34543335434453344544443346534543
+55544355433553335434343456534553
+35345445433543455455435565435445

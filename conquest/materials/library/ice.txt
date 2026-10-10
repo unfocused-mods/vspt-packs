@@ -1,0 +1,10 @@
+# Ice drawn as an opaque surface: lake, glacier and packed glacier ice. @ice.<name>
+# The tracer draws everything in the transparent pass as a clear, smooth, thin pane and uses alpha only
+# as a tint, so ice shipped with vanilla's blend alpha (0.58 lake, 0.70 glacier) all but vanished
+# (Chris, 2026-09-24), and a glacier, whose inner faces are culled, became a hollow shell. Ice blocks
+# now ship alpha 255 (legend token o1), which the contract's glass rule makes an opaque surface: a smooth
+# face over a scattering body, the diffuse albedo standing in for what bubbles and fractures send back.
+# The colour is the art's; set each tier's brightness with g. Targets here are minimums, deliberately low.
+clear  = r0.06 m0 a0.10  # clear ice: dark where the depth of the ice or the water under it shows, and the glossiest
+body   = r0.10 m0 a0.20  # the ordinary body of the ice
+bubbly = r0.22 m0 a0.35  # white ice full of air bubbles, fractures and hoar: brighter and a little rougher

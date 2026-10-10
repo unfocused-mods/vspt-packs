@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/chalk/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed chalk, side tile 1 of 64 (block/stone/sandwavy/chalk/sides/1; a connected-texture set, each tile its own painting); part 1 of 3, legend set in sides/1. WHAT THE ART IS: the same drawing as sandwavy/basalt/sides/1 and sandwavy/andesite/sides/1 (luminance correlation 0.995 with basalt, 0.995 with andesite), recoloured to chalk's grey-brown sand with higher contrast and a palette of its own for this tile, so it was read here from chalk's own pixels and no sheet was copied: a fine loose sand in chalk's dark warm-grey tones with faint 45 degree streaks of lighter and darker grain, one L-shaped white stone of 4 texels at (24,22), (24,23), (24,24) and (25,24) (all fff2ed, the palest texels of the tile by far) with its painted shade beneath at (24,25) and (25,25), and no other mark that stands apart. No other tile of the set is the same picture or a shifted crop of it. THIS SHEET SETS THE LEGEND AND HEADER FOR THE REST OF THE BLOCK (tiles 2 to 64; parts 2 and 3 match it). LEGEND: s = @soil.sand, the whole face, painted light and dark kept as colour (f0, no gain, no lift, no rock key: wavy sand is the plain sand of the same number darkened with ripple relief laid in, matte whatever it was ground from), and a ripple crest or foot stays s with its height set by hand; p = @soil.pebble, only a texel or compact group that stands apart from chalk's own sand: in chalk's pixels the stone colours are the palest rungs of the tile (white, cream-white or pale grey-white, luminance 190 and above), clearly above the sand's own light tone (150 to 180, a few scattered singles per tile); a texel of that sand light tone is p only when it is attached to a white stone texel (a stone's lit body) or is one of a compact vertical or horizontal pair that the done sibling sheets also read as a drawn stone; each p texel is its own small bump (5, the white tops 6). @soil.sand-packed is not used: nothing is painted as hardened crust, and a pale ripple line is lit sand, not a harder one. @rock.fleck is not used: loose grains in sand are not rock crystals, and there is no rock key, as in the plain chalk, andesite and basalt sand sets. RELIEF: normal_strength 0.5, the low end of the sand range and the value of the plain and wavy sand sheets of the other rocks: the single-texel grain is on top of the ripples and turns to static at 0.6 and above, while a ripple, two steps high and several texels long, carries itself at 0.5. HOW THE HEIGHT GRID WAS MADE: init --height detail (luminance minus its local mean, three tiers 3-4-5 by rank, which is the grain and carries the 45 degree streaks), then edited by hand in a scratch file of explicit coordinates that a small painter applied: a pebble texel 5 (white tops 6); a pale ripple crest texel 6 (the draft's grain tops out at 5, so a crest line must stand a step above it to read as a line); a dark ripple-foot line texel 2, its edge texels 3, and a broad shaded foot 3. Everything else is the draft's grain, per tile. It is not a threshold readout kept as the grid: the crest and foot lines were chosen by eye on 24x enlargements of chalk's own pixels (a listing of exact 45 degree runs of the palest and darkest quarter of the texels was used as a viewing aid to find candidates, and most candidates were rejected because no line is visible), and the pebbles by eye against chalk's own tones. HOW THIS DIFFERS FROM THE SIBLINGS: chalk is the same drawing as andesite's and basalt's wavy sand of each number (luminance correlation 0.99 and above on every tile of this part), but it is recoloured per tile, so a stone that is a distinct grey in basalt can be the sand's own tone in chalk and the other way about; each stone was therefore read from chalk's pixels and basalt's reading carried only where chalk still shows it. Where basalt reads a grey grain that is no lighter than chalk's sand, here it stays s (named in that tile's notes). The pale ripple crest of tiles 12 and 16 at the right edge is read on tile 1 as well, which basalt does not. Ripple crests are raised to 6 where basalt's sheets use 5, so that a crest is a line against the grain. THIS TILE (tile 1): STONES: the L at (24,22), (24,23), (24,24), (25,24). p texels (x,y): (24,22), (24,23), (24,24), (25,24); heights 5, white tops 6. One short pale ripple crest at the top right, (31,11) down-left through (30,12), (29,13) and (28,14) to (27,15): the same pale diagonal that tile 12 and tile 16 draw at the same place (there it runs on to (25,17)), here five texels long before it fades into the sand. Its texels are raised to 6. Basalt's sheet of this number reads no crest here; this one is read because the pale texels lie on one diagonal in chalk's higher contrast and match the neighbouring tiles' crest. Crest texels set to 6 (x,y): (31,11), (30,12), (29,13), (28,14), (27,15).
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose chalk sand: the whole face, grain, streak, crest and foot alike
+p = @soil.pebble    # a white or pale grey-white grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssspsssssss
+sssssssssssssssssssssssspsssssss
+ssssssssssssssssssssssssppssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+33435444344444333454344544433355
+43545445444443443354444435555445
+34444445453444543454454444344455
+34544444543444553443444344454345
+35534444543554444343453444553333
+34434544433554343445554444454454
+44343444444553434554344454445555
+45455544445434435554334444444443
+43345543354444445554354443345534
+53354344455434544434354444444444
+43443355543345434344444455554444
+35544354433455334435543355544356
+35444555443555344434445545433365
+44334454344544335445435553343655
+44544443444434545345334454336553
+45545434554334554445544334364444
+44434444444445444443454433455334
+55334455444444333345433354553355
+44455444444445445555435545433443
+44345444445444444455335534445434
+44354444444545444533333433445554
+44454544455544335454443433334444
+34344443544444334533354553335334
+34444344434434355533345353344445
+44554455544545345533454366334445
+34454434535554453345545333344444
+55334433543454533334344333433444
+54344444433433544455334445533443
+43345434544543333545334434433543
+44455445435553333543344444443553
+34444433454443455553455443444554
+34544444553343455533444533455334

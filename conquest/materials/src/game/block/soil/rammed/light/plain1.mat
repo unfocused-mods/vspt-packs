@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/rammed/light/plain1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.55
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest light rammed earth, plain1: pale sand-tan compacted earth in horizontal layers, a pale course across y24 to 28, a darker course around y9 to 15 right of centre, dark grit clods at (14-15,7-8) and (0-2,3-4). Lift lines read: y31 x8-15 (the dark one along the bottom edge, which meets the pale top row on wrap) and y6 x28-31. REASONS for the whole light rammed set (written here once so the striped variants in batches 237 to 239 can match): One block, one legend: all twelve plain tiles (plain1 to plain12) share it, and the thick and thin striped light rammed variants (thickheavy, thicklight, thinheavy, thinlight) follow it, so every light rammed face matches. Plain light rammed earth, one substance, @soil.packed-earth (compacted earth, matte, smoother than loose soil): finish follows relief, grain gaps r0.84, body r0.80, crumb tops r0.76, and the lift lines r0.88. Height from init --height detail (fine detail only, tiers 3 to 5: the painted light bands are the layers' colour, not relief, so luma would have turned broad bands into lumps), single outliers none; where the paint is uniformly pale or dark the draft made flat plateau runs of nine or more texels at tier 5 or 3 (a whole pale course raised, a dark one sunk, and with it a different finish patch), so in each such run only the texels on the run's own bright or dark side of its median keep the tier and the rest return to 4, leaving grain; the lift lines are recessed to 2, one step under the lowest grain. A lift line is a dark painted streak, one or two texels tall and four or more long, read by eye on the enlargement; short dark dots and clods (two to three texels) are grit and stay colour on the body, and no straw is drawn, so there is no straw entry. Broad darker or paler courses are strata colour, kept as painted, not relief. normal_strength 0.55, lower than the cob and peat sheets (0.9): rammed earth is compacted and even, and the detail draft is texel-fine, so at 0.9 the grazing lights turned to static (tried 0.9 and 0.7, checked in the review); 0.55 keeps the grain as a fine even shimmer and the lift lines as clear dark grooves. f0, no lift, no albedo floor: the painted tan keeps all its light and dark. Tiles by wrap. Checked against all siblings of the batch and found neither identical nor a shifted crop of any.
+
+[legend]
+a = @soil.packed-earth r0.84   # low grain: the gaps between crumbs and sand grains in the compacted face
+b = @soil.packed-earth         # the rammed earth itself, one body; straw and grit flecks stay colour on it
+c = @soil.packed-earth r0.76   # raised crumb tops, a little burnished by the rammer
+s = @soil.packed-earth r0.88   # lift line between two rammed layers, painted dark and recessed one step
+
+[surface]
+ccccccccbbccccbbbbcbcbbbccbbcccb
+bcbccbccbccccccbbbbbabbbbcbbbbba
+bbbbaaacaaaabaaabbbbbbbabbbbabba
+aaaabaabaacccccbbccbabbaaccbcccc
+aabbbbaabbccbcabacbbabbbbbbbbbbc
+ccbbbcbbcaaaababccbccccccbcccbbb
+cbbabcccccacccccccbccbbababassss
+ccccbbbbbbbcbcaaaaaabbbccaabbaaa
+cbbcbbabaabbabaabcbccbbcccbcbccc
+cbbabbbbbbbaacbcccbbbabbabbcbacb
+abbbabbccbbcaaaaabaaabaaabbbabab
+cbabbbbacccccbcccaaaaababbbbabab
+cbbbcbbbaabbbbbabbbbbbbbcbabbbcb
+bbbbcbbbaaaaabaabbbabbabbbbabbbb
+cbbbbaabbbbaaaaaacbbabababbbbbaa
+acabaaabbcbbbbcbbbbbccbabbbbccbb
+ccbbbcccccbabbbbabbbbcbabbbbbaaa
+cccbaaccccbbbbbbbbbbbbbbbbbabbca
+cbbbcaabbbcbbbbbbbababbbbccbccbb
+ccbcbaababbbbbbabcbabcbbccbbcbba
+bccbbccbbbbbbcbbbccbbbaaababbabb
+bbbaabccbbbbbbaabccbbcbabbaabbbb
+aabcbababbbbaaaaabbaaaaabbbabbba
+baaabbbcbaabbbbbccbbbbaabccbbbbb
+bbbbbaabbaabcbbabcbabbbcbbaaaabb
+bbcbbbbbbbbbbbbabcbacbcbcabbbbbc
+bbbcbcccccccbccbcbbaacbbbbccbccc
+bbbcccbbbccbaccbbbbcbcccccccbccc
+aaacaccbbbcbbbcbccccbcccbbcccccc
+aabaabcbbbbbccbbbbaabaaabbbbbabb
+abbaaaababbabbaabcbaababbbbbaaaa
+bbaaabcassssssssbcbbbabbaaaaaaab
+
+[height]
+55555555445555444454544455445554
+45455455455555544444344445444443
+44443335333343334444444344443443
+33334334335555544554344335545555
+33444433445545343544344444444445
+55444544533334345545555554555444
+54434555553555555545544343432222
+55554444444545333333444553344333
+54454434334434334545544555454555
+54434444444335455544434434454354
+34443445544533333433343334443434
+54344443555554555333334344443434
+54445444334444434444444454344454
+44445444333334334443443444434444
+54444334444333333544343434444433
+35343334454444544444554344445544
+55444555554344443444454344444333
+55543355554444444444444444434453
+54445334445444444434344445545544
+55454334344444434543454455445443
+45544554444445444554443334344344
+44433455444444334554454344334444
+33454343444433333443333344434443
+43334445433444445544443345544444
+44444334433454434543444544333344
+44544444444444434543545453444445
+44454555555545545443354444554555
+44455544455435544445455555554555
+33353554445444545555455544555555
+33433454444455444433433344444344
+34433334344344334543343444443333
+44333453222222224544434433333334

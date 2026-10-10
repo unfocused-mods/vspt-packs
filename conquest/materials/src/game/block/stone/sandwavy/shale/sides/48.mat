@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/shale/sides/48
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed shale, side tile 48 of 64 (block/stone/sandwavy/shale/sides/48; part 2 of 3 of this block, matching the done sheet sides/1, which sets the legend and header). WHAT THE ART IS (tile 48): the same drawing as sandwavy/andesite/sides/48 and phyllite's, recoloured (luminance correlation 0.998 with andesite's, 0.998 with phyllite's), plain shale sand darkened: fine loose dark grey-brown grain (median luminance 67 of 255) with wind-blown diagonal streaks of light and dark grain running up and to the right at 45 degrees, which join into ripple lines. No other tile of the shale set is the same picture or a shifted crop of it (every 8x8 block of this tile compared with every 8x8 block of all 64 shale sandwavy sides tiles, exact: no match). RIPPLES (x,y polylines, wrapping at the edges), carried from the done andesite and phyllite sheets of the same number (they agree line for line) because the drawing is the same, then checked line by line against shale's own pixels on the tile smoothed along the 45 degree streak direction (a viewing aid only) and on enlargements: Light crest lines: (31,11) to (27,16) to (23,21) to (20,26) to (16,31); (8,8) to (11,4) to (15,0); (26,6) to (29,3) to (31,0). Dark trough lines: (15,10) to (19,5) to (22,1); (6,24) to (9,19) to (13,13); (25,15) to (29,11) to (33,8). CHANGES FROM THE SIBLINGS, each found by checking the carried line against shale's own pixels: trough (23,15) to (27,11) to (31,8) moved 2 texels right to (25,15) to (29,11) to (33,8), that is on across the right edge to (1,8): shale's dark streak lies there. Every other carried line sits on a pale streak (crest) or a dark streak (trough) of shale's art within one texel, or, for the faintest few, on ground that does not contradict it. They are streaks of lit and shadowed grain, not painted packed crust. GRAINS: no p texel: no texel of this tile passes sides/1's test for a stone (neutral grey, blue over red 0.87 or more, and 1.75 times the median luminance or more); the palest texels are the sand's own tan lit on a crest (1.73 times the median at most, blue over red 0.86), so the face is all s and the build's one-finish warning is right for a sand. Andesite's sheet of this number also marks (11,5), (14,0), (14,1), (20,26), (21,0), (21,1), (24,8), (24,21), (29,28), (31,12), (31,31) as p; in shale's own pixels those texels are the sand's tan or under 1.75 times the median, so they stay s. LEGEND as sides/1: s = @soil.sand over the whole face, crest, flank and foot alike (f0, no gain, no lift, no rock key, painted light and dark kept as drawn); p = @soil.pebble only for a texel or compact group that stands apart from the sand by sides/1's test; @soil.sand-packed and @rock.fleck are not used, for the reasons in sides/1. RELIEF: normal_strength 0.5 as sides/1. HOW THE HEIGHT GRID WAS MADE: the grain is init --height detail on shale's own pixels (luminance minus its local mean, tiers 3-4-5); the crest and trough lines above were written out by hand as endpoint coordinates and a small painter applied only those lines 2 texels wide, as sides/1 does: crest texels two steps up (74 texels: grain 3 or 4 becomes 5 or 6, grain 5 becomes 6), trough texels two steps down (61 texels: 5 becomes 3, 4 or 3 become 2), everything between left as the draft's grain at 3 to 5; the surface grid is all s. It is not a threshold readout kept as the grid: the ripples are hand-read lines, and the stones were judged by eye on enlargements and then checked on colour.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose shale sand: crests, flanks and troughs alike
+p = @soil.pebble    # a pale grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+43545335334433665334454334453366
+44545335434536644434432334443665
+34444453455355433344223355333664
+44533554344555433442234445546633
+45433444336645444442245444366534
+44445435456544444422443434664435
+44545334455334544224445546644335
+44454444655335432244443444334355
+22445346645445332244434554445455
+23444345533444333544545533445432
+45444444443543323443444334554222
+45454444455443543444455445442266
+33355344544445443443454454522565
+43344443444422445444533445226643
+34554444445224445544554442246653
+45445543445225435534545522466344
+45434444452245444333334344663335
+44434554423444555334543336633444
+54544345522433444544544466444444
+54555344224554443445444466334553
+34444553245544443545333663444344
+44444542254455433444346653344344
+35455522443433444453356543345555
+44545422553443344543366345444444
+34445224543455545534665434543334
+44454454454544544343664345534444
+44444443443444345336633345533454
+34433554344534333466534444433543
+45545555445455433664334543445543
+55435444444545333663345443355334
+54445434534433336643345533555334
+43355345444534566443354454553335

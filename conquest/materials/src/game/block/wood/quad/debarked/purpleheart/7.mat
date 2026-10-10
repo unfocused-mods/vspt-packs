@@ -1,0 +1,84 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/quad/debarked/purpleheart/7
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.45
+round_columns = 10 x2 offset -0.5
+tilt = 25
+status = done
+notes = block/wood/quad/debarked/purpleheart/7: Quad bundle of four small debarked dusty pink-brown purpleheart logs (2x2), one side face: two vertical round log fronts side by side, each 13 texels wide (cols 1 to 13 and 17 to 29) with a dark joint where the logs touch (cols 14 to 16, and 30, 31, 0 across the tile edge). Each front is the rounded outer face of a small log, not a split face and not an end: smooth wood with fine vertical grain strands, the cylinder painted dark at both edges and light near the middle. Same reading, legend and strength as the done acacia quad sheets (batch 265) and the done debarked sheets of this species: @wood.raw, a = r0.86 for the recessed grain lines and the joint, b = the face between lines, c = r0.74 for raised, paler, smoother strands; normal_strength 0.45, tile = wrap, tilt 25. The cylinder is in the height, not in round_columns (that is one cylinder across the whole tile, wrong for two logs): each log columns follow the profile 3 3 4 4 4 5 5 5 4 4 4 3 3, the joint is 2, and grain steps sit on top (strand +1, line -1, so 2 to 6). The painted dark rims and light centres stay in the colour as drawn: no delight, no flatten, no lift. Checked for identical art: this tile is not a crop, shift, rotation or flip of the full-log debarked, treetrunk or bark art of purpleheart, redwood or walnut (nor of the 64x64 debarked/2x2/redwood-2x2), and not a recolour of any other species quad tile or of the other species of this batch (best shape correlations 0.55 to 0.67, from the shared cylinder shading alone). This tile and purpleheart/1 are near copies of one drawing (7 to 9 percent of texels differ by more than a few levels (17 to 21 percent differ at all)); each was read from its own art. Notable: the dark line at col 28 (rows 2 to 17) and pale strands at cols 26 and 28 (rows 16 to 31) on the right log, a dark line at col 13 (rows 8 to 18) on the left. How the grids were made: I read the enlargement beside a printout of each column luminance against that column own mean (five symbols, one line per column), and typed by hand, column by column, the runs of two or more rows that are a drawn dark grain line (a) or a pale strand (c); texels not in a typed run are face (b), lone texels are left as face, and noise in the rim columns where the enlargement shows no strand is left unmarked. A scratch editor only turned my typed lists into the grids (surface = my lists; height = the profile plus the step); no threshold or recipe chose a texel, and no patch is cut out by brightness: lines and strands are runs along the grain. Update 2026-10-10: the two-log roundness described above has moved out of the height grid into the header, round_columns = 10 x2 offset -0.5 (one cylinder per log, its seams on the joints). The log profile was taken back out of [height] column by column (new = old - profile + 4), so the grid now holds only the drawn relief: face 4, strands 5, grain lines 3, the joint as deep below the log's edge as before. Surface grid and legend unchanged.
+
+[legend]
+a = @wood.raw r0.86   # recessed grain lines, and the dark joint where the two logs touch
+b = @wood.raw         # the log's face between grain lines
+c = @wood.raw r0.74   # raised, paler grain strands, smoother
+
+[surface]
+abbbbbccababbcaaaabbcaabacbabbaa
+abbbcbccababbcaaaabbcaaaacbabbaa
+abbbcbccbbabbcaaaabacaaabcbaabaa
+abbccbcbbcacbbaaaacacaabbbaaabaa
+abbcbbbbacacbbaaabcabaabbaaaabaa
+abbcbbbbacacbbaaaccababbbabaacaa
+abbbbbaaabbabbaaacbababbbabaacaa
+abbbbaaaabbabbaaacbaaabcbbbbacaa
+abbbbaaaabbabaaaabbaabcccabbacaa
+abbbbaababbabaaaacbaabcbcaacacaa
+abbbaacbabbabaaaacbaabbbbaacabaa
+abbbaaccbcbaaaaaabbaabbabaacabaa
+abbbbbccccbaaaaaabbbabbababcabaa
+abbbbbbcccbabaaaabbcabbababcabaa
+abbbbbbbcbcbaaaaabbcbbbbbabbabaa
+abbbbcbbcbcbaaaaaabcbbbbaabbabaa
+abbbbcbbcbbaaaaaaabcbbcbaacbabaa
+abbbbaabcbcacaaaaabcbbccabccabaa
+abbbbaabbbcccaaaabbcbcbccbcccbaa
+abbabcabcbccbbaaabbcbcbbcbcccbaa
+abbabcabcbcbbbaaabbccbbbcbcccbaa
+abbaacaabbbcbbaaabbccbbcabcbcbaa
+abbaacaabbbcbbaaabbcbcbcabcbcbaa
+abbbbcaabbacbbaaabbcbcbbbbcbcbaa
+abbabbaabaacbbaaabbcbcbbbbcacbaa
+abbabbaababcbbaaabbbbbbbbccacbaa
+abbbbbbacabcbbaaababbbbbbccacbaa
+abbbbbbbcabcabaaabaabbbbbccbcbaa
+abbbbbcbcabbabaaabbabbbbacabcbaa
+abbbbbcccabbbbaaabbbbbbbacabcbaa
+abbbbbcccbbbbbaaabbbbbbbccabcbaa
+abbbbbcbbbbbbbaaabbbbbbbccabcbaa
+
+[height]
+34444455343445333344533435434433
+34445455343445333344533335434433
+34445455443445333343533345433433
+34455454453544333353533444333433
+34454444353544333453433443333433
+34454444353544333553434443433533
+34444433344344333543434443433533
+34444333344344333543334544443533
+34444333344343333443345553443533
+34444334344343333543345453353533
+34443354344343333543344443353433
+34443355454333333443344343353433
+34444455554333333444344343453433
+34444445554343333445344343453433
+34444444545433333445444443443433
+34444544545433333345444433443433
+34444544544333333345445433543433
+34444334545353333345445534553433
+34444334445553333445454554555433
+34434534545544333445454454555433
+34434534545444333445544454555433
+34433533444544333445544534545433
+34433533444544333445454534545433
+34444533443544333445454444545433
+34434433433544333445454444535433
+34434433434544333444444445535433
+34444443534544333434444445535433
+34444444534534333433444445545433
+34444454534434333443444435345433
+34444455534444333444444435345433
+34444455544444333444444455345433
+34444454444444333444444455345433

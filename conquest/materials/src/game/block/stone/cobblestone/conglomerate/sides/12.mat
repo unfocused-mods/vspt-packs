@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/cobblestone/conglomerate/sides/12
+domain = game
+contract = 1.1
+size = 32x32
+rock = conglomerate
+tile = wrap
+normal_strength = 0.75
+tilt = 25
+status = done
+notes = Conquest conglomerate cobblestone, side tile 12 of 16: brown weathered conglomerate cobbles in pale lime mortar: a large stone top centre (rows 0-8), a wide stone in the middle (rows 9-19), smaller stones left and right (rows 10-20) and a wide band of flat stones below (rows 21-31). Two entries: the stone (@rock.body through rock = conglomerate, which resolves to stone.grit, cemented gritty matrix, matte) and the mortar (@stone.mortar). The mortar is traced texel by texel by eye from the pale grey-white joints; it is lighter than the stone, so it is a hue and brightness reading and not a depth reading, and the grey-blue shaded texels the art paints under a stone's lower edge are mortar in shade and count as joint. Dark lower and right edges of the stones, their painted lit tops and the pale flecks inside a stone stay stone and keep their paint (f0); there is no @rock.top (nothing reads as a worn face) and no @stone.crevice (the art draws no dark gap without mortar in it). Mortar sits at height 2, the stones at 3 to 5 from init's --height detail draft, and a stone's lit top row directly under a joint is held at 4 so it does not stand as a lip along the joint. normal_strength 0.75 is conglomerate's own (rock-kinds.tbl) and matches the other cobble sheets, which take the rock's strength and let the joint steps carry the form. No pixel in this tile is identical or shifted-identical to a finished sibling sheet or to another tile of this batch, so every grid is read from its own art.
+
+[legend]
+s = @rock.body       # conglomerate cobbles
+m = @stone.mortar    # pale lime mortar joints
+
+[surface]
+ssssssmmssssssssssssssssmmmmmsss
+ssssssmmssssssssssssssssmmsssmss
+ssssssmmssssssssssssssssmmsssmmm
+ssssssmssssssssssssssssssmsssmmm
+ssssssmssssssssssssssssssmssmmmm
+sssssmmmsssssssssssssssssmmmmmss
+sssssmmmssssssssssssssssmmmmmsss
+sssmmmmmmmsssssssssssmmmsssmmsss
+mmmmmmmmmmmmmmmmmmmmmmmsssssmsss
+mmmmmmmmmmmmmmmsssssssmsssssmsss
+sssssssmmmsssssssssssssmssssmsss
+ssssssssmmmmsssssssssssmmmmmmsss
+ssssssssmmsssssssssssssssssmmsss
+ssssssmmmmssssssssssssssssmmmsss
+mmmmmmmsmsssssssssssssssssmmmmss
+mmmsssssmmssssssssssssssssmmmmmm
+mmssssssmmsssssssssssssssmmsssss
+smsssssssmmsssssssssssssmmssssss
+smsssssssmmmsssssssssmmmssssssss
+smmssssmmmmmmmmmmmmmmmmmmsssssss
+smmmmmmmsssssssssssssssmmmssssss
+smmssmmsssssssssssssssssmmssssss
+smsssmssssssssssssssssssmmssssss
+smsssmssssssssssssssssssmmssssss
+mmmmmmmssssssssssssssssssmssssss
+mmsssmssssssssssssssssssmsssssss
+smmsssssssssssssssssssssmsssssss
+smssssmmsssssssssssssssmmmsssssm
+smsssssmmmmmmmmmmmmmmmmmmmmmmmmm
+mmsssssmsssssssssmmmsssssssssssm
+mmmssssmssssssssmssssssssssssssm
+mmmmmmmmmmmmmmmmmsssssssssssssmm
+
+[height]
+33343322444445444544444322222333
+34443322334444344454554322443233
+44444322344444444444444322433222
+44444324444544445544444332333222
+34444324454444444444444332332222
+44443222344444444444444332222234
+33333222333344444443333322222334
+33322222223333333333322244322344
+22222222222222222222222433332334
+22222222222222244444442333332444
+34343342224444444444444233342444
+44444433222234444444544222222444
+44443433223444444444444434422434
+33333322224444444444444443222333
+22222223243444444444444433222233
+22244444224444444444444433222222
+22444443223344444444444332243444
+32434443322344444443333322444444
+32333333322233333333322244444444
+32233342222222222222222223344444
+42222222444444444444444222344444
+32244224444444444333444422444444
+32333234444444444455444422444555
+42333244444444455444444422444444
+22222224444444444444444442444444
+22444244444444444444444323344444
+32243343344444444444433323334344
+32444322333333433333333222333332
+32344432222222222222222222222222
+22333332344444333222444343434332
+22233332333333332333333433333332
+22222222222222222333344444444322

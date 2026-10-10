@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/shingles/slate2
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+rock = slate
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = LEGEND AND HEADER FOR ALL EIGHT SLATE TILES (set in this batch, one block, one legend). Conquest's slate roof shingles: courses of thick slate shingles laid with an overlap, the tile 32 texels tall holding about three courses (each shingle 10-17 texels wide, 10 high), tan and blue-grey slates mixed within a course, and each course staggered against the next. The art darkens under each course's overlapping lower edge, which is the shadow line. WHAT IS WHAT. s = @rock.body with rock = slate, which resolves to stone.slate-face (r0.58): every shingle face is one flat slate body whatever its colour; the tan and the blue-grey shingles are the same stone weathered differently (no moss or lichen is drawn in any tile, so none is authored), the colour stays as painted (f0, nothing lifted). x = @stone.crevice (r0.95, height 2): the dark vertical joint between two shingles of a course, one texel wide, and the shadow line under each course, one or two texels tall across the whole width, where the overlap hides the course below. The painted shade directly above each shadow line (the underside of the lower edge), the shade at the top of a tile, and the broad dark shading are not lines: they stay s at the draft's low grain height, colour only. RELIEF: normal_strength 0.5 (rock-kinds.tbl row for slate: 0.5) and tile = wrap (a roof is a continuous surface; the rows at the tile's edge read as a shadow line in every tile that has one). Heights start from init --height detail --surface height (fine local detail, tiers 3 to 5, so each shingle's face reads as its own flat plate with a lit lower rim at 5 and its dark underside at 3) and the surface was then rewritten by hand: all s, then x placed from the bands below, then x set to height 2. The joint columns and shadow rows were read on enlargements and checked against a per-column mean-luminance profile of each course (a joint is a column far darker than its course); the coordinates below are my reading of that, not a threshold applied to the grid. RULES (the same for all eight): a joint is a one-texel column that is dark along the whole height of its course; a shadow line is the darkest one or two adjacent rows between two courses (two where two adjacent rows are black, the neighbours stay s); a dark patch three or more texels thick in both directions is s. THIS TILE (slate2): courses at rows 2-12 with joints at column 8, 26, 15-25 with joints at column 1, 17, 18, 28-30 with joints at column 14. Shadow lines (x, whole width): rows 13-14, 26-27, 0-1. No other slate tile is pixel-identical to it and the shifted-crop check found no overlap except as noted; ridge1 is built from eight-texel strips of slates 4, 5 and 6 (see its sheet).
+
+[legend]
+
+s = @rock.body f0     # a slate shingle's exposed face, tan or blue-grey as painted (colour kept)
+x = @stone.crevice    # the joint between two shingles of a course and the shadow line under each course
+
+[surface]
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ssssssssxsssssssssssssssssxsssss
+ssssssssxsssssssssssssssssxsssss
+ssssssssxsssssssssssssssssxsssss
+ssssssssxsssssssssssssssssxsssss
+ssssssssxsssssssssssssssssxsssss
+ssssssssxsssssssssssssssssxsssss
+ssssssssxsssssssssssssssssxsssss
+ssssssssxsssssssssssssssssxsssss
+ssssssssxsssssssssssssssssxsssss
+ssssssssxsssssssssssssssssxsssss
+ssssssssxsssssssssssssssssxsssss
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+sxsssssssssssssssxxsssssssssssss
+sxsssssssssssssssxxsssssssssssss
+sxsssssssssssssssxxsssssssssssss
+sxsssssssssssssssxxsssssssssssss
+sxsssssssssssssssxxsssssssssssss
+sxsssssssssssssssxxsssssssssssss
+sxsssssssssssssssxxsssssssssssss
+sxsssssssssssssssxxsssssssssssss
+sxsssssssssssssssxxsssssssssssss
+sxsssssssssssssssxxsssssssssssss
+sxsssssssssssssssxxsssssssssssss
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ssssssssssssssxsssssssssssssssss
+ssssssssssssssxsssssssssssssssss
+ssssssssssssssxsssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+22222222222222222222222222222222
+22222222222222222222222222222222
+44444444244555434444444444244444
+44444554244454433444344544255444
+44455554244444454543355554255444
+44445443244435545453555554254455
+44344444245455554355534453253443
+44445444245554555435433343254444
+44444544233454433435344543254454
+44443454234534443554355454254444
+54545444245544433354433553255333
+54455554245544553544355533255544
+33454344234455555535555333235555
+22222222222222222222222222222222
+22222222222222222222222222222222
+52444444344343344223444445544544
+52555555555555555225545544544455
+52554444444554455225544454444345
+42444334434443444225444434544444
+42544345445433345225544434444555
+42543345445433345225544434344545
+52553455545555555225534434543344
+52553344333444455225544445444444
+42453453443333354225545555444444
+32345555555555554224555433354344
+42333334555444334223335455555555
+22222222222222222222222222222222
+22222222222222222222222222222222
+44444444444454254444444444444444
+45454545544444244445544444444444
+55555445544444254444545444444455
+33333334344444445444444455544454

@@ -1,0 +1,155 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/door/tall-larch
+domain = game
+contract = 1.1
+size = 64x64
+tile = clamp
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Larch tall door (block/wood/door/tall-larch) is the Conquest tall door atlas, 64x64, not a tiling face (tile = clamp), a ledged and braced plank door in pale larch. Left half (columns 0-31, rows 0-63) is the door front: boards eight texels wide with thin dark joints at columns 0, 8, 16, 24 and the shaded edge column 31; two horizontal ledges nailed across them (rows 15-20 and 58-62, a lit top row, five iron nail heads each, and a dark shadow row beneath: rows 21 and 63) and two thin dark diagonal seams (an upper one from (16,0) to (24,13) and a lower one from the right edge at row 23 down-left to (8,56)) where the brace boards meet the planks. The right half is the loose parts for the model: a pull bar (columns 38-40, rows 6-13), a ring handle with a plate (columns 33-41, rows 15-27), a dark plank (columns 37-42, rows 29-62), and three side strips (columns 43-47, 50-55 and 57-62; the middle strip carries eight iron nails 2x2 down columns 52-53 every seven rows from row 7, and the rail ends show as small light end faces at columns 43 and 48). Reading: the boards and strips are @wood.plank (r0.65, f0, nothing lifted, larch painted pale so no albedo issue) at height 3-4; the ledges and their end faces are the same wood one step higher (legend p: 4-5), because they are nailed on top of the boards; the vertical joints and the strip edge columns 50 and 57 are @wood.plank-gap at height 2; the diagonal seams are the same wood-gap finish but only one texel wide, so a shallower groove (legend d, height 3); the shadow rows under the ledges are painted shadow, kept as colour with the board height; the nails (2x2, highlight on the top left texel) and the pull bar and ring (@metal.worked, one iron body, no g, no rust) stand at 6 and 5-6. normal_strength 0.35 like the planks. The seams and nails were read by eye from the enlargement (the seam is the darkest texel in each row) and checked by overlay on the art.
+
+[legend]
+w = @wood.plank
+p = @wood.plank
+g = @wood.plank-gap
+d = @wood.plank-gap
+n = @metal.worked
+k = @metal.worked g0.3
+i = @metal.worked
+
+[surface]
+gwwwwwwwgwwwwwwwdwwwwwwwgwwwwwwg............wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwdwwwwwwwgwwwwwwg............wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgdwwwwwwgwwwwwwg............wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwdwwwwwgwwwwwwg............wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwdwwwwwgwwwwwwg............wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwdwwwwgwwwwwwg............wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwdwwwgwwwwwwg.......ki...wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwdwwwgwwwwwwg.......ki...wwww..gwknww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwdwwgwwwwwwg......ikiw..wwww..gwnnww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwdwgwwwwwwg......ikiw..wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwdwgwwwwwwg......ikiw..wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwdgwwwwwwg......ikiw..wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwdwwwwwwg.......ki...wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwdwwwwwwg.......ki...wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwgwwwwwwg............wwww..gwknww.gwwwww.
+pppppppppppppppppppppppppppppppp...iiiii...pwwwwp.gwnnww.gwwwww.
+pppppppppppppppppppppppppppppppp..iiiiiii..pwwwwp.gwwwww.gwwwww.
+pknpppppknpppppknpppppknpppppknp.iii...iii.pwwwwp.gwwwww.gwwwww.
+pnnpppppnnpppppnnpppppnnpppppnnp.ii.....ii.pwwwwp.gwwwww.gwwwww.
+pppppppppppppppppppppppppppppppp.ii.....ii.pwwwwp.gwwwww.gwwwww.
+pppppppppppppppppppppppppppppppp.ii.....ii.pwwwwp.gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwgwwwwwwg.iii...iii..wwww..gwknww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwgwwwwwwg..iikiiii...wwww..gwnnww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwgwwwwwwd...iiiii....wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwgwwwwwdg..iii.......wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwgwwwwdwg..iii.......wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwgwwwdwwg..iii.......wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwgwwwdwwg..iii.......wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwgwwdwwwg............wwww..gwknww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwgwwdwwwg.....wwwwww.wwww..gwnnww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwgwdwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwgdwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwdwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwdwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwdgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwdwgwwwwwwg.....wwwwww.wwww..gwknww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwdwgwwwwwwg.....wwwwww.wwww..gwnnww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwdwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwdwwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwdwwwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwwdwwwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgwdwwwwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwwgdwwwwwwgwwwwwwg.....wwwwww.wwww..gwknww.gwwwww.
+gwwwwwwwgwwwwwwwdwwwwwwwgwwwwwwg.....wwwwww.wwww..gwnnww.gwwwww.
+gwwwwwwwgwwwwwwwdwwwwwwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwdgwwwwwwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwwdgwwwwwwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwdwgwwwwwwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwwdwgwwwwwwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwwwdwwgwwwwwwwgwwwwwwg.....wwwwww.wwww..gwknww.gwwwww.
+gwwwwwwwgwwwdwwwgwwwwwwwgwwwwwwg.....wwwwww.wwww..gwnnww.gwwwww.
+gwwwwwwwgwwwdwwwgwwwwwwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwwdwwwwgwwwwwwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwdwwwwwgwwwwwwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgwdwwwwwgwwwwwwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwgdwwwwwwgwwwwwwwgwwwwwwg.....wwwwww.wwww..gwwwww.gwwwww.
+gwwwwwwwdwwwwwwwgwwwwwwwgwwwwwwg.....wwwwww.wwww..gwknww.gwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwgwwwwwwg.....wwwwww.wwww..gwnnww.gwwwww.
+pppppppppppppppppppppppppppppppp.....wwwwwwpwwwwp.wwwwww.wwwwww.
+pppppppppppppppppppppppppppppppp.....wwwwwwpwwwwp.wwwwww.wwwwww.
+pknpppppknpppppknpppppknpppppknp.....wwwwwwpwwwwp.wwwwww.wwwwww.
+pnnpppppnnpppppnnpppppnnpppppnnp.....wwwwwwpwwwwp.wwwwww.wwwwww.
+pppppppppppppppppppppppppppppppp.....wwwwwwpwwwwp.wwwwww.wwwwww.
+gwwwwwwwgwwwwwwwgwwwwwwwgwwwwwwg.....wwwwwwwwwwww.wwwwww.wwwwww.
+
+[height]
+24444444244444443444334424434442............3444..243344.243344.
+24444444244444443344434424434442............3443..244344.244344.
+24444444244444442344444424444442............3444..244444.244444.
+24444444244444442434444424434442............3443..244444.244444.
+24443444244444442434444424434442............3444..244434.244434.
+24444444244444442443434424434442............3443..244334.244334.
+24443444244444442443344424444442.......66...3444..244344.244444.
+24443344244444442444344424434442.......66...3444..246634.244444.
+24443344244444442444334424434442......6664..3444..246634.244434.
+24443444244344442444433424434442......6664..3443..244344.244444.
+24443444244444442444443424444442......6664..3443..244344.244444.
+24444444244444442444443324434442......6664..3443..244344.244434.
+24444444244444442444444334444442.......66...3443..244344.244434.
+24443444244444442444444434443442.......66...3444..244344.244434.
+24433333233334342433344424443442............3443..246634.244434.
+55555555555555555555555555555555...66666...534435.236634.244444.
+55555555555555555555555555555555..6666666..534435.243344.244434.
+56655555665555566555556655555665.666...666.534435.244344.244444.
+56655555665555566555556655555665.66.....66.534435.244344.244444.
+55555555555555555555555555555555.66.....66.534435.244444.244444.
+55555555555555555555555555555555.66.....66.534435.244444.244444.
+23333333243333332333333323333342.666...666..3443..246634.244444.
+24444444244434442444444424444442..6666666...3443..246634.244444.
+24444444244444442444444424444433...66666....3443..244344.244444.
+24444444244444442434444424444332..666.......3444..244444.244344.
+24444444244434442444434424443342..666.......3444..244344.244344.
+24444444244444442434444424443442..666.......3444..244444.244444.
+24444444244433442444444424433442..666.......3443..244344.244444.
+24443444244434442444444424433442............3444..246644.244444.
+24443444244434442444444424334442.....444443.4443..246634.244444.
+24443444244434442444444424344442.....444444.4444..243344.244434.
+24444444244444442444444423444442.....444444.4443..243444.244444.
+24443344243344442444444434444442.....344444.4443..244444.244434.
+24443444244444442444444334444442.....444444.4443..244444.244444.
+24443444244444442444444324444442.....444444.4443..244444.244434.
+24434434244444442444443424434442.....444443.4443..246634.244444.
+24444434244434442444433424444442.....444443.4443..246634.244444.
+24444444244444442444334424434442.....444444.4443..243344.244444.
+24434444244434442444344424434442.....444444.4443..244444.244444.
+24443444244434442443344424434442.....444444.4443..244444.244444.
+24444444244434442433444424444442.....444444.4443..244434.244434.
+24443444244444442434444424444442.....444444.4443..244344.244334.
+24433444244444442334344424443442.....444444.3443..246634.243334.
+24444444244434443344434424443442.....444444.3443..246634.244344.
+24444444244434443444444424334442.....444444.4443..243344.244444.
+24444444244434432444444424334442.....444444.4443..244444.244344.
+24444444244444432444444424444442.....344443.4444..244444.244444.
+24444444244444342444444424444442.....444443.4444..244444.244434.
+24344444244443342444444424444442.....444444.4444..244344.244444.
+24444444244433442434444424444442.....344443.4443..246634.244444.
+24444444244433442344444424444442.....344443.4444..246634.244434.
+24444434244334442444444424444442.....444443.4444..244344.244444.
+24443434244334442444444424444442.....444443.4443..244444.244434.
+24443444243334442444344424443442.....443443.3443..243444.243444.
+24444444243444442444344424443442.....444444.3444..244444.243444.
+24444444234444442444444424444442.....444444.4443..244344.244444.
+24443444344443442444444424444442.....444444.4443..246644.244444.
+23333333244433342433343424333342.....444444.4443..246634.244444.
+55555555555555555555555555555555.....344433534435.443344.344434.
+55555555555555555555555555555555.....344433534435.344444.344334.
+56655555665555566555556655555665.....444433534435.344444.344434.
+56655555665555566555556655555665.....444443534435.344444.344444.
+55555555555555555555555555555555.....444433534435.344344.344444.
+24444444244433442433344423334442.....444444434433.344344.344444.

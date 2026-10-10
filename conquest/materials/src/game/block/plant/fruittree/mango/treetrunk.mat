@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/fruittree/mango/treetrunk
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Mango treetrunk, 32x32: the end-cap texture of a branch or trunk stub, the same role and layout as breadfruit/treetrunk (the family master set by batch 307): a square inset of cut wood (x 2-18, y 2-18, 17x17, read by hue: the wood is about 40 degrees, the bark 20 to 35) with faint growth rings and a paler centre, set into a field of the same dark furrowed grey-brown bark as mango/bark.png (different texels, same kind). Three entries by what a texel is: @wood.end-grain (the cut face, rougher than a plank face), @wood.bark for bark plates and @wood.bark-furrow for the dark fissures, using the family fissure reading: only dark texels that join a neighbour into a line are furrow (height 2); a single dark texel is shadow inside a plate and stays bark. The dark strip down columns 19-21 beside the cut face is the painted shadow of the step, not a fissure, so it stays bark at its drafted height. Relief from the art's luminance (init --height luma, clamped 3-5): the cut face came out one step high because it is the lightest part of the art, which would stand a cut stub end proud of its bark, so the whole face was brought down one step to sit flush with the plates; it still keeps its own ring and check relief. normal_strength 0.7 between bark (0.9) and a sawn face, as breadfruit. tile = clamp: one picture of an end sampled by UV, not a repeating surface. No flatten, no lift.
+
+[legend]
+a = @wood.bark-furrow   # dark fissures in the bark field (joined dark texels)
+b = @wood.bark   # bark plates and ridges
+w = @wood.end-grain   # the cut face: growth rings and checks
+
+[surface]
+bbbbbbbbbbbbbbbbbbaababbbaabbbba
+bbbbbbbbbbbbbbbbbbabbabbbaabbbba
+bbwwwwwwwwwwwwwwwwwbbabbbababbba
+abwwwwwwwwwwwwwwwwwbbbbbbababbba
+abwwwwwwwwwwwwwwwwwbbbbbbabbbbbb
+bbwwwwwwwwwwwwwwwwwaabbbbbaabbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbabbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbabbabb
+bbwwwwwwwwwwwwwwwwwbbbbbbaaababb
+bbwwwwwwwwwwwwwwwwwbbbbabbabbbbb
+bbwwwwwwwwwwwwwwwwwbbbbabbbbbbba
+bbwwwwwwwwwwwwwwwwwbaaabbbabbbba
+bbwwwwwwwwwwwwwwwwwbababbbabbbbb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbbbb
+aawwwwwwwwwwwwwwwwwbbbbbbbbbaabb
+bbwwwwwwwwwwwwwwwwwaabbbbabbaabb
+bbwwwwwwwwwwwwwwwwwbbbbbbabbaabb
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbbaaa
+bbwwwwwwwwwwwwwwwwwbbbabbaabbbba
+babbbbbbbbbbbbbbbbaaababbabbbbba
+babbbbbbbbbbbbbbbbaabbbbbbbbbbbb
+abbbbbbbbbbbbbbbbbbbbbbbbabbbabb
+aabbabbbbbbabbbbbbbbbbbbbabababa
+abbbabbbbbbabbbbbabbbbbbbabababa
+bbbbbbbbbbbbbbbbbaabbabbbbbbbbbb
+bbabbbbbbbbbbabbaabbbabbbbbbbabb
+baabbbbabbbbbabbbabbbabbbbabbabb
+baabbbbabbbbbbbbbbbbbabbbbabbabb
+bbaabbbbbbbbbabbbbbbbbbbbbbbbaab
+bbaabbbbbbbbbabbaabbbbbbbbbbbaab
+bbaabbbaabbbbabbaabbabbbbbbbbbaa
+bbbabbbabbbbbabbbabbaabbbbbbbbba
+
+[height]
+33343333433433343322424342233332
+33444443544544444424324432233332
+33333333334333333334324442323342
+23333344334334433334334432323332
+23333433333333334334434432333333
+44334343344433333332233433223343
+34333343333344333334333333233344
+33444433444444443333333344234233
+33443333344434433334333342224233
+34434343344443443433333243234333
+33444443344443443434343244333332
+34343344334434433333222334234332
+33433334434444434333232433233333
+34333334434444333334344433333343
+22333333333433333334334433332243
+44333333333333334332233332332243
+33443333344444333333343332332233
+34333333334333333333343443343222
+44333333343333333333342432243332
+32444443544544443422242332333332
+32343333433433343322333433434343
+23443344334343343334433432433243
+22442334334243443333433432423242
+23432334434243434234434342424242
+33343344434343434224424343333334
+33234343434342442243324343334243
+32244342444432444244324343244234
+32234342445333444344423343244234
+43224443344442433344334334344224
+43224443334342432234334333344223
+34224442234442432234234433343322
+33323342344442443244224333333332

@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/fruittree/pear/treetrunk
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Pear treetrunk, 32x32, the end-cap texture of a branch or trunk stub, same role and layout as breadfruit/treetrunk (the family master set by batch 307): a square of tan-orange cut wood with faint growth rings (x 1-18, y 1-18, 18x18, found by hue and saturation: wood is saturated orange, the bark grey-brown) set into a field of the pear's cool grey-brown cracked-plate bark (same kind as pear/bark.png, different texels: corr 0.03 with it). Three entries by what the texel is: @wood.end-grain (r0.88) for the cut face; @wood.bark for the plates and @wood.bark-furrow for the dark cracks, using the family reading: only the darkest cluster, kept where a dark texel joins a neighbour into a line (211 furrow texels at height 2; single dark texels are shadow in a plate and stay bark). The dark texels at the face's right edge are the painted shadow of the step, and stay bark. Relief from the art luminance (init --height luma, clamped 3-5 and the face brought down one step to 3-4 so a cut stub end sits flush with its bark, as breadfruit did). normal_strength 0.7 between bark (0.9) and a sawn face. tile = clamp: one picture of an end sampled by UV, not a repeating surface. No flatten, no lift.
+
+[legend]
+a = @wood.bark-furrow   # furrows
+b = @wood.bark   # plates
+w = @wood.end-grain   # cut face
+
+[surface]
+bbbbaabbbbbbabbbbbbbbbbbbbbabbaa
+bwwwwwwwwwwwwwwwwwwbbbbaabbabbab
+bwwwwwwwwwwwwwwwwwwbabbbabaaaaab
+bwwwwwwwwwwwwwwwwwwbabbbabbbbaab
+bwwwwwwwwwwwwwwwwwwaabbaabbbbaab
+bwwwwwwwwwwwwwwwwwwbabbbbaaaaaab
+awwwwwwwwwwwwwwwwwwbabbbbbaabbbb
+awwwwwwwwwwwwwwwwwwbabbbbaabbbba
+awwwwwwwwwwwwwwwwwwbbbbbbabbabbb
+bwwwwwwwwwwwwwwwwwwbbbbbbabbabbb
+bwwwwwwwwwwwwwwwwwwbbbbbbabbbaab
+bwwwwwwwwwwwwwwwwwwbabaaabbbbbbb
+bwwwwwwwwwwwwwwwwwwaabbbabbbbbbb
+bwwwwwwwwwwwwwwwwwwbabbbabbbbbaa
+bwwwwwwwwwwwwwwwwwwbabbbabbbbbaa
+bwwwwwwwwwwwwwwwwwwbaabbaabbabaa
+bwwwwwwwwwwwwwwwwwwbaabbaabbabba
+bwwwwwwwwwwwwwwwwwwbbbbbaabbbbba
+awwwwwwwwwwwwwwwwwwbbbbbbbaaabba
+bbaabbbbaaaabbbbbbbbbaabbbbbaaaa
+baabbbbbbaabbabbbbbbbbaaabbbbaaa
+babbbbbbbabbbabbabbbbbabbbbbbbbb
+babbbbbbbaabbaaaabbbbbbbbbbbbbbb
+aaabbbbbbabbbbabbabbbbbbbbbbbabb
+abbabbabbbbbbbabbabbabbbbaabbaaa
+abbabbabbbbbbbabaaaaaabbbbabaaba
+abbabbabbbabbbbbbbabbbbbbbaabbba
+abbbbaabbbabbbabbbabbbbbbaabbbba
+bbbbaabbbbabbbabbbabbbbbbabbbbbb
+bbbbabbbbaabbbabbbbbbaaaaaaababb
+bbababbbbbbbbaaaabbaaabbbbabbabb
+bbabaabbaaababbbabbabbbbbbabbabb
+
+[height]
+53432234434323345334355345325522
+34334443344444444333335223325323
+33344444343343343344235323222224
+34344443444444443443243323443224
+44444434444344444442233223453223
+33344444444444444443243432222223
+23333444344444444444245543223543
+24444344444444444445234452233532
+24444443443444334445333342432343
+34444443434434444435433442452354
+34444433444434444435333332333223
+34444444443344333444232224433333
+34434444444444444442243424433343
+33334444334443444443233323534322
+33344444444334444343234423333322
+34444443444344444443225422332322
+34444443444444433445224322342442
+33344444443444444443335322333442
+23333443444444444343333334222332
+33223333222233334333322343332222
+32233335522342343334332223353222
+32333535423452332333352333343345
+32334535522552222333333543333354
+22233434423433245235333334343244
+23323423333334234243233332243222
+23323523333343232222223333232232
+23323323332333334324534543223332
+23433223442343233324535352233332
+33332234432344243323335432354333
+33332333422333234333322222223233
+33252333334432222332225343233234
+33232233222323442332354433234233

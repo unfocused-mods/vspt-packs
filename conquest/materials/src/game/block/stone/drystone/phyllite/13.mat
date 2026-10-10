@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/drystone/phyllite/13
+domain = game
+contract = 1.1
+size = 32x32
+rock = phyllite
+tile = wrap
+normal_strength = 0.55
+tilt = 25
+status = done
+notes = Conquest phyllite drystone, tile 13 of 16: pale grey phyllite slabs (rows 3-7, 9-14 and 17-23) between dark gaps, with a dark slab block at the bottom left (rows 27-31, cols 0-7, about 0.23 in luminance, read as stone). Joints: the full-width line along row 2 (rows 1-2 from col 7 to col 26), the band along row 8 (cols 0-23, faint about 0.29 at cols 15-20), the stepped line along rows 15-16 (row 15 at the left, row 16 from col 6 to the right edge, wrapping), the full-width black line along row 25 (with row 24 above it, cols 10-24), the line along row 30 (cols 8-25, faint) and the uprights at col 13 (rows 3-8), col 3 (rows 9-15), cols 20-21 (rows 7-23, a wide dark column), col 11 (rows 17-24), cols 8-9 (rows 26-30) and cols 25-28 (rows 26-30) at the lower right. Unsure: the wide dark column at cols 20-22 (rows 17-23) is read as two texels (cols 20-21), with col 22 left as the stone rim; the faint line along row 30 (about 0.27) is read as a joint because it runs the whole way between two slabs.  Legend and strength are the same for all 16 phyllite drystone tiles (authored together, matching the phyllite cobblestone sides): s = @rock.body through rock = phyllite (stone.phyllite-face, the silky mica finish is already in the body entry), j = @stone.crevice for the open dry joints at height 2. No @stone.mortar: no joint in this set is painted lighter than its stones, so there is no lighter filler to key by hue; no @rock.top or @rock.fleck: a paler or darker slab is a different tone of the same stone, not a smoother or glossier one. normal_strength 0.55 as the phyllite cobblestone (phyllite's own 0.45 raised 0.1 for the joint steps of a stacked cut). Stones keep init's --height detail draft clamped to 3-5, with a stone texel the draft raised to 5 directly beside a joint held at 4 (the painted edge light stays in the colour, f0, and is not a lip). HOW THE GRID WAS MADE: I read the tile on a 24x enlargement with a coordinate ruler beside a per-texel luminance table and a dark-texel map (reading aids, not the grid), decided by eye which dark texels are the channel between two stones (the darkest continuous line, one texel thick where the art paints one, two where it paints two, stepping by a row where a course bends and bridging a texel one shade lighter where the line plainly continues), left the shaded rim of every stone and dark patches that are a darker stone as stone, typed the joints as row and column runs, and checked them on an enlargement with every joint texel outlined beside the untouched art, fixing runs that did not follow the painted line. A small script only expands my typed runs into the surface grid and sets those texels to height 2; no texel was classified by a threshold.
+
+[legend]
+s = @rock.body       # phyllite stones, dry-laid
+j = @stone.crevice   # the open dark joints between the stones, no mortar
+
+[surface]
+sssssssjssssssssssssssssssjsssss
+sssssssjjjjjjjjjjjjjjjjjjjjsssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+sssssssssssssjssssssssssssssssss
+sssssssssssssjssssssssssssssssss
+sssssssssssssjssssssssssssssssss
+sssssssssssssjssssssssssssssssss
+sssssssssssssjsssjjssjssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjssssssss
+sssjjssssssssssssssssjssssssssss
+sssjssssssssssssssssjjssssssssss
+sssjssssssssssssssssjsssssssssss
+sssjssssssssssssssssjsssssssssss
+sssjssssssssssssssssjsssssssssss
+sssjssssssssssssssssjjssssssssss
+jjjjjjsssssssssssssjjjssssssssss
+jsssssjjjjjjjjjjjjjjjjjjjjjjjjjj
+sssssssssssjssssssssjjjsssssssss
+sssssssssssjssssssssjjssssssssss
+sssssssssssjssssssssjjssssssssss
+sssssssssssjssssssssjjssssssssss
+sssssssssssjssssssssjjssssssssss
+sssssssssssjssssssssjjssssssssss
+sssssssssssjssssssssjjssssssssss
+ssssssssssjjjjjjjjjjjjjjjsssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+ssssssssjjssssssssssssssssjjjsss
+ssssssssjjssssssssssssssssjjssss
+sssssssssjssssssssssssssssjsssss
+ssssssssjjsssssssssssssssjjsssss
+ssssssssjjjjjjjjjjjjjjjjjjssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44444442444444444444444444244444
+44444442222222222222222222244444
+22222222222222222222222222222222
+44444444444432444444443444443333
+44555544555542445555533444444433
+55445544445542445555533555555555
+54444344445542455444534555544444
+44444444433332333223423433443444
+22222222222222222222222233333333
+44422444444444444444424455555555
+44424454444455444444224554444444
+34424544444443344454244444444555
+44424544444445555444244444454444
+45424444443454444444245444444444
+44424444444444444444224544444444
+22222244344444444442224434433334
+23333322222222222222222222222222
+45555544444234444444222444444444
+55555555444244444444224554545554
+44445445454244444444224533444454
+55433433444244444444224544444554
+44443433454244444444224445444434
+44444454554244444444224444444444
+45555555554244444444224445444444
+44444444442222222222222224444444
+22222222222222222222222222222222
+44444444224444444444444444222344
+44444444224555544444444554224455
+34444444424544444544445544245355
+34454444224443444444444442245455
+33444454222222222222222222455455
+33344444444444444444444444445345

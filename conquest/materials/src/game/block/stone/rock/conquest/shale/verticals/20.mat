@@ -1,0 +1,90 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/shale/verticals/20
+domain = game
+contract = 1.1
+size = 32x32
+rock = shale
+tile = wrap
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's shale on vertical runs, tile 20 of 64, legend and strength exactly as verticals/1 (a/b = @rock.body at 3/4, c = @rock.top at 5, x = @stone.crevice at 2, l = @plant.lichen at 4; normal_strength 0.7, no flatten). A large pale lit slab on the left and a dark upper half: a shaded mass across the top centre (x 7-20, rows 3-9), a second dark mass to the right (x 18-29, rows 10-19) and a dark vertical channel running down between them to the bottom, with a cream lit strip inside it (x 17-20, rows 12-28). JOINTS traced along the dark runs: the two thin edges of the channel, left ((17-19, rows 10-18), (17-18,19-20), (17-19,21), (17,22-24), (16,25-26)) and right ((20-22,19), (21-22,20-22), (20-22,23-24), (21-24,25-28), (22-25,29), (24-26,30), (26-29,31)), and the short diagonal seam at the top left ((4-6,0), (3-4,1), (4-5,2), (5-6,3), (6,4), (7,5)). BROAD SHADE: faces in shadow are @rock.body marked a, one step lower than the detail draft (height 3, or 4 where the draft's grain rose to 5), so they keep their grain and are never crevice. Here, and this is most of the dark in the tile: the two big masses (about 100 texels together) and the dark right edge (x 26-31, rows 19-24). They are faces in deep shade, not gaps, so I left them at body finish rather than make a broad crevice. LICHEN: the olive-yellow texels at (20,29), (20-21,30) and (22,31) are @plant.lichen at height 4; the cream texels of the lit strip are painted light, and the orange-brown at (19,20) and (14,15) are stain, kept as colour. Grids: init --height detail --surface height draft, then joints, shade and lichen set by hand from the dark-run listing, the lum grid and the 24x enlargement.
+
+[legend]
+a = @rock.body    # groundmass in the shadow of the grain and the shaded lip beside a joint: lowest tier
+b = @rock.body    # groundmass: the face of the block
+c = @rock.top     # raised, paler grain of a block face, a little worn smooth
+x = @stone.crevice   # the dark joints between blocks, short cracks and pits
+l = @plant.lichen    # yellow-green lichen crust lying flat on the rock
+
+[surface]
+baacxxxcaaaaabaaaaaaabbbbcccbcab
+cccxxbbbabbbbabbbbbbbbbabbcbacaa
+cccbxxbcbbbbbcbbbbbcbbabbcbabcaa
+bcbccxxccaaacbcbbbbbbabbbbbabbba
+abcbccxbcaaaaaabaaaaabbbaaaabcbc
+bcbbccaxaaaaaaabaaaabbbbcccccbbb
+bbcaacccaaaaacaaaaacccbcccbbaaba
+bccabccaacccaaaacaabbabaaaaacbcb
+cccabcaaccbccaaaaaaaacbbbbbcccba
+aaaacaaaccbbabaaaaaaabbbbccaaaaa
+bbbcbaacbbccccaacxxaaccbaaaaabbb
+bcccaabbcabcccccacxxaaaaaabbbbbb
+cccbababccabbbccbxxaaaaaaaabccbb
+bbbaaccbcaaabbbabcxxaaaaaaaaaabb
+bbaacbbcabbcbcaabcxxaaaaaaaababb
+bbaccbbbcbbbcbaabcxxaaaaaaaaaabc
+babcbcabbbbbbabbccxxaaaaaaaaabcb
+bacbcbbabbcabaccccxxaaaaaaaaabbb
+acbbabaabcabaccccbxxaaabaaaaaabb
+cccabbcbcbbbbbcccxxcxxxbbbaabaaa
+ccbabbbbbbabaacccxxcbxxbbbaaaabb
+cbbbcbbbabbabaccbxxxbxxbccbbabaa
+cbbbbbbbabbbabcbaxbccxxbcccccaaa
+cbaabacccbbbbbbbaxccxxbccbcbbaaa
+bcacbabbabbbbcbcaxccxxxccbcccaaa
+cbcbbacaabbbbbccxbcbaxxxbccbccba
+bbbcbbbcccbbbaccxccabxxxxbbbccca
+bbbbbacbbbbbbabbaccabxxxxbbcbcba
+bcbcabacabaabbbabccbbxxxxbcbcbac
+cbcbbabababbcbbabccalbxxxxbcbabc
+aaababccccccbccaccbbllbcxxxbbacb
+bacbcccbbbcbbccabbccbblbbbxxxxbb
+
+[height]
+43352225333334333333344445554534
+55522444344443444444444344543533
+55542245444445444445443445434533
+45455225533354544444434444434443
+34545524533333343333344433334545
+45445532333333343333444455555444
+44533555333335333335554555443343
+45534553355533335334434333335454
+55534533554553333333354444455543
+33335333554434333333344445533333
+44454335445555335223355433333444
+45553344534555553522333333444444
+55543434553444554223333333345544
+44433554533344434522333333333344
+44335445344545334522333333334344
+44355444544454334522333333333345
+43454534444443445522333333333454
+43545443445343555522333333333444
+35443433453435555422333433333344
+55534454544444555225222444334333
+55434444443433555225422444333344
+54445444344343554222422455443433
+54444444344434543245522455555333
+54334355544444443255224554544333
+45354344344445453255222554555333
+54544353344444552454322245545543
+44454445554443552553422224445553
+44444354444443443553422224454543
+45453435343344434554422224545435
+54544343434454434553442222454345
+33343455555545535544444522244354
+43545554445445534455444444222244

@@ -1,0 +1,84 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/cobblestone/andesite/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+rock = andesite
+tile = wrap
+normal_strength = 0.8
+tilt = 25
+status = done
+notes = Conquest andesite cobblestone, side tile 1 of 25 (part 1 of the block, which sets the legend for all 25): grey-brown andesite cobbles in three courses, three wide flat-faced stones across the top, a middle course of rounded stones, a lower course of lit squared stones, separated by black gaps; the brown mortar of the art shows only as thin threads: the diagonal streak at the right edge that wraps to the left (columns 27-31 and 0-3, rows 17-23), the line along the top of the lower course (row 24) and two vertical lines (columns 5 and 25-26, rows 25-31). Why three entries: the stone is the rock through rock = andesite, so it looks like andesite in every cut; the black gaps are @stone.crevice (dust-filled joints, dark and deep-set); the brown threads are a different substance (lime mortar, brown in hue and lighter than the black gaps), so they get @stone.mortar, lower than the stones. Mortar is only given to texels that are brown in the art; the black joints around it are crevice, not mortar. Joint heights: mortar 2, crevice 1, so a deep black gap reads deeper than a mortared joint. normal_strength 0.8 is andesite's natural value in rock-kinds.tbl (basalt cobble uses the same, granite cobble 0.9). Legend as in sides/1 (one for the whole block of 25 tiles): s = the stone (@rock.body through rock = andesite), m = brown mortar (@stone.mortar), k = black gaps and joints (@stone.crevice); joints sit lower (mortar at height 2, crevice at 1), stones keep init's --height detail draft clamped to 3-5; painted edge light and shade stay in the colour (f 0), normal_strength 0.8 = andesite's own natural strength, tile = wrap. Every gap and mortar texel was traced by hand from the art (read on a smooth enlargement with per-texel luminance and warmth maps beside it, checked with an overlay of the traced texels on the art), each stone's outline is the space the joints leave; dark lum-2 texels inside a stone are shade or pits and stay stone. Unsure: where a stone's shaded edge ends and the gap begins is a judgement of one texel either way.
+
+[legend]
+s = @rock.body       # andesite cobbles
+m = @stone.mortar    # brown mortar in the joints
+k = @stone.crevice   # the black gaps and shadowed joints between the stones
+
+[surface]
+kssssssssssskkssssssssssssssksss
+ksssssssssssskssssssssssssssksss
+ksssssssssssskssssssssssssssksss
+ksssssssssssskssssssssssssssksss
+kssssssssssskkssssssssssssssksss
+ksssssssssssskssssssssssssssksss
+kssssssssssskkssssssssssssssksss
+kssssssssssskkssssssssssssssksss
+kkkkkkkkkkkkkkkssssskkkkkkkkkkkk
+kkkkkssskkkkkkkkkkkkkkkkkksssssk
+sskkksssskkksssssssssskkksssssss
+sskksssskkksssssssssssssksssssss
+ssskkssskkksssssssssssssksssssss
+sskkksssskksssssssssssssskssssss
+sskkkkkkkkkkkkkkkssssssskkssskkk
+sskkssssssskkkkkkkkkssskkkkkkkks
+kkkssssssssssssskkkkkkkkkkkkkkkk
+ksssssssssssssssskkkkssssssskmmk
+ssssssssssssssssskkksssssssskmms
+ssssssssssssssssskkksssssssskmss
+sssssssskkkkkkkkkkkkksssssssmmss
+mkkkkkkkkksssssssskkkkkkkkkkmmkk
+mmmkkkkkkkkssssssskkkkkkkkkmmmmm
+kmmmkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+ssssksmmmmmmmsssssmmssssmmmsmsss
+sssskmsssssssskkkksssssskmmsssss
+sssskmssssssssskkssssssskmmsssss
+sssskmsssssssssksssssssskmmsssss
+sssskmsssssssssksssssssskmmsssss
+sssskmsssssssssksssssssskmmsssss
+sssskmsssssssssksssssssskmmsssss
+sssskmsssssssskksssssssskmmsssss
+
+[height]
+13554544444411455555444555551355
+14554443443441553454543555441555
+15443444444441553344444544441554
+15434444444441554444444444431454
+15434444444411554444443444431545
+15444444444441544444444444441555
+14444454445511543444545444541555
+14544444445411544455544454431355
+11111111111111154454111111111111
+11111554111111111111111111555441
+55111544411145555555551115554555
+44114554111555554444455415545553
+55411454111554433344445515544533
+55111444411444434444345531545433
+54111111111111111445455511444111
+44114444444111111111444111111115
+11155555555455441111111111111111
+15555454444544454111155555541221
+45544545444544554111554445441225
+45445555445543444111555344441255
+43334444111111111111144555442245
+21111111114455555511111111112211
+22211111111545555411111111122222
+12221111111111111111111111111111
+55541322222224433322334422232555
+44541245555555111155555412235534
+54451255544455511554455312255534
+43451254443444413543445412255444
+44451245444444314543444412245444
+44441245444455415544444412255344
+44441245444445315434344412244345
+33441255445545114433344312234344

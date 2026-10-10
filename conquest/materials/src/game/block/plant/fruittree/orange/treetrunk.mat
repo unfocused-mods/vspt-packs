@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/fruittree/orange/treetrunk
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Orange treetrunk, 32x32, the end-cap texture of a branch or trunk stub (the same role and layout as breadfruit/treetrunk, the family master set by batch 307): a rounded square of cut wood (x 1-18, y 1-18, corners clipped) in warm orange-tan with a paler cambium ring round its edge and concentric growth rings round a paler centre, set into a field of the same very dark brown vertical bark strips as orange/bark.png (different texels, same kind: only 2 texels are equal). Three entries by what a texel is: w = @wood.end-grain (r0.88) for the cut face (296 texels), b = @wood.bark for bark strips and a = @wood.bark-furrow for the dark fissures, using the family fissure reading (as orange/bark): only darkest-cluster texels that join a neighbour into a line are furrow (155 texels, height 2); a single dark texel is shadow inside a strip and stays bark. The cut face was read from the colour clusters (the two lightest of six) inside the square, then every texel inside it whose neighbours are mostly wood was taken as wood too (the dark ring and check texels), while the near-black clipped corners and the dark shadow strip down column 19 beside the face are the rim and the painted step shadow, so they stay bark. Relief from the art's luminance (init --height luma, clamped 3-5): the cut face is the lightest part of the art, so it was brought down one step to sit flush with the bark strips; it keeps its own ring and check relief. normal_strength 0.7, between bark (0.9) and a sawn face, as breadfruit. tile = clamp: one picture of an end sampled by UV, not a repeating surface. No flatten, no lift.
+
+[legend]
+a = @wood.bark-furrow   # dark fissures in the bark field (joined dark texels)
+b = @wood.bark   # bark strips and ridges
+w = @wood.end-grain   # the cut face: growth rings and checks
+
+[surface]
+bbbbaabbbbbbbbbbbbbbbbbabbabbaba
+bbbbwwwwwwwwwwbbbbbbbbbabaabbaba
+bbwwwwwwwwwwwwwwwbbbbbbabbbbbbaa
+bbwwwwwwwwwwwwwwwwbabbbbbbbbbbaa
+bwwwwwwwwwwwwwwwwwbabbbbabbbbbaa
+bbwwwwwwwwwwwwwwwwwabbbbabaabbba
+awwwwwwwwwwwwwwwwwwbbbbbababbbba
+bwwwwwwwwwwwwwwwwwwbbbbabbabbaaa
+bwwwwwwwwwwwwwwwwwwbabbabaabbaab
+bwwwwwwwwwwwwwwwwwwbabbababbbaaa
+bwwwwwwwwwwwwwwwwwwbabbaababbaba
+bwwwwwwwwwwwwwwwwwwbbabbababbbbb
+bwwwwwwwwwwwwwwwwwwbbabbababbbab
+bwwwwwwwwwwwwwwwwwwbbbbbbbaaaaab
+bwwwwwwwwwwwwwwwwwwbbbbbbbbbaaab
+bbwwwwwwwwwwwwwwwwwbbbbbbbbbabbb
+bbwwwwwwwwwwwwwwwwbbbbbbbbbbabbb
+bbbwwwwwwwwwwwwwwwbbbbbbbbbaaaab
+bbbbbwwwwwwwwwwwbbbbbbbbbbbaabbb
+bbaabbbbbaaabbbbbbbbbabbbbbbbbbb
+bbbbbbbbbbbbbbbbabbbbabbbbbbbbbb
+abbbbbabbbbbbbbbabbbbabbabbbbbbb
+abbbababbbbabbbbbbabbabbabbbbbbb
+abbbababbbbabbbabbabbbbbbbbbbbba
+abbaabbbbbbabbbabbabbabbbbabbbbb
+abbbbbbbbbbabbbabbbbaabbbbabbbbb
+abbbbbbabbbbbbbabbbbbabbbbbbbbbb
+ababbbbabbbbbbbbbbbbbababbbbbabb
+ababbbbabbbbbabbbbbbbbbabbbbbabb
+ababbbbabbbbbabbbbbbbbbabbbbbabb
+abaabbbababbbabbbbbbbbbbbbbbabbb
+baabbabababbbabbbbbbbbbabbbbaabb
+
+[height]
+43432234444333344334433233233232
+43343444444444444333334232233232
+33344433343334443333334233333322
+34433443343344443332334333333322
+43434333333333344442334323333322
+34343433444443334432333324223332
+23333334444444333343333324233332
+34444334443444433344333233233222
+34333333433344333344233242233223
+34343433434434433334233232333222
+44443443434434433334234223233232
+34433443333344333343323424233333
+34434344444444333343423423233323
+33333344434443333343433433222223
+33443333333333333443433433332223
+33443333333333343433333333332333
+34344333344343334433433333332333
+33334444443333344333433333322223
+33334343444444444333433433322333
+33223333322233333334323433433333
+33333433333433442333423433433333
+23444324334334332334423323434333
+23332324334233333423323323433333
+23332323334233324323333333333342
+23322443334233324324323334233333
+23333343334233323343224334233343
+23333342434333423343324333333333
+23234342433333333443423244343233
+23233342333342433433333234343233
+23233342333342433433334234343233
+23223342324342443434334333332333
+32233232323442343444334234332233

@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/roofing/ridge4
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = block/soil/roofing/ridge4: ridge4 of 4. Conquest sod roof, texture key "ridge" of the slanted sod roof (shapes roofing/main|ridge|ridge-end sod-free: the cut sides of the turf slabs, the ridge pole and the cornice boards). The picture is two strips of weathered vertical boards 13 and 14 texels wide with the middle five columns (13 to 17) empty, because the shapes map two separate UV regions of it; empty texels are '.' in the sheet. READ: grey, rough boards with a pale tan grain streak in each, a dark shaded column on both sides of every joint, and a joint column every six texels (columns 0 and 6 on the left strip, 19 and 25 on the right) drawn in earthy brown with yellow-olive runs of moss. It is not bark and not turf: no furrowed plates, no blades, only straight boards. (The coordinator guessed the ridge might be turf or timber; the art is timber.) LEGEND, the same for all four ridge tiles and top: b = @wood.raw, every board texel including the shaded edge columns and the dark edge at columns 12 and 31, one finish for the whole wood so the painted pale and dark grain stays colour; g = @wood.plank-gap, the joint, height 2; m = @plant.moss, the olive-yellow runs inside the joints (rows 3-9, 14-17 and 20-28 in the standard joint drawing), moss in a joint stands at height 3: above the empty joint and below the board face; the brown stretches between the moss runs stay bare joint. The moss/joint call is by hue and run (the olive texels form unbroken vertical runs of 3 to 7 texels, which is what moss does in a joint); isolated single olive or brown texels stay joint. RELIEF: init --height detail, board texels clamped to 3 to 5, joints 2, moss 3, normal_strength 0.5 (planks), tile = clamp (these are cut UV regions, not a repeating face). No flatten, no lift. THIS TILE: same joint columns as ridge1 on the left strip (0 and 6, full moss drawing) but its own board grain; the right strip joints (columns 19 and 25) carry the moss drawing one row higher than ridge1's (olive rows 2-8, 13-15, 19-25 and 2-8, 14-16, 21-27), so the runs are read from this tile's own colours, not copied. Column 12 equals ridge1's dark edge.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+b = @wood.raw        # weathered grey board faces: grain streaks, light and dark painted colour only
+g = @wood.plank-gap  # the joint between two boards: dark, earthy brown, recessed
+m = @plant.moss      # moss growing in the joint: the olive-yellow runs, opaque matte mat, sits in the joint
+
+[surface]
+gbbbbbgbbbbbb.....bgbbbbbgbbbbbb
+gbbbbbgbbbbbb.....bgbbbbbgbbbbbb
+gbbbbbgbbbbbb.....bmbbbbbmbbbbbb
+mbbbbbmbbbbbb.....bmbbbbbmbbbbbb
+mbbbbbmbbbbbb.....bmbbbbbmbbbbbb
+mbbbbbmbbbbbb.....bmbbbbbmbbbbbb
+mbbbbbmbbbbbb.....bmbbbbbmbbbbbb
+mbbbbbmbbbbbb.....bmbbbbbmbbbbbb
+mbbbbbmbbbbbb.....bmbbbbbmbbbbbb
+mbbbbbmbbbbbb.....bgbbbbbgbbbbbb
+gbbbbbgbbbbbb.....bgbbbbbgbbbbbb
+gbbbbbgbbbbbb.....bgbbbbbgbbbbbb
+gbbbbbgbbbbbb.....bgbbbbbgbbbbbb
+gbbbbbgbbbbbb.....bmbbbbbgbbbbbb
+mbbbbbgbbbbbb.....bmbbbbbmbbbbbb
+mbbbbbmbbbbbb.....bmbbbbbmbbbbbb
+mbbbbbmbbbbbb.....bgbbbbbmbbbbbb
+gbbbbbmbbbbbb.....bgbbbbbgbbbbbb
+gbbbbbgbbbbbb.....bgbbbbbgbbbbbb
+gbbbbbgbbbbbb.....bmbbbbbgbbbbbb
+mbbbbbgbbbbbb.....bmbbbbbgbbbbbb
+mbbbbbgbbbbbb.....bmbbbbbmbbbbbb
+mbbbbbmbbbbbb.....bmbbbbbmbbbbbb
+mbbbbbmbbbbbb.....bmbbbbbmbbbbbb
+mbbbbbmbbbbbb.....bmbbbbbmbbbbbb
+mbbbbbmbbbbbb.....bmbbbbbmbbbbbb
+mbbbbbmbbbbbb.....bgbbbbbmbbbbbb
+gbbbbbmbbbbbb.....bgbbbbbmbbbbbb
+gbbbbbmbbbbbb.....bgbbbbbgbbbbbb
+gbbbbbgbbbbbb.....bgbbbbbgbbbbbb
+gbbbbbgbbbbbb.....bgbbbbbgbbbbbb
+gbbbbbgbbbbbb.....bgbbbbbgbbbbbb
+
+[height]
+2345442445443.....42445432335543
+2445432335543.....42445442435443
+2445442435443.....43345543445444
+3345543445444.....43355533445444
+3355533445444.....43355333345444
+3355333345444.....43345433345444
+3345433345444.....43345433345444
+3345433345444.....43355333335444
+3355333335444.....43355443445434
+3355443445434.....42345442445533
+2345442445533.....42455542345533
+2355542345533.....52445442355543
+2345442355543.....42345442355443
+2345442355443.....43445442345344
+3345442345344.....43445533345334
+3445533345334.....43445433355434
+3445433355434.....42445533355533
+2345533355533.....42445542345443
+2445542345443.....42445542345544
+2445542345544.....43445532345434
+3345532345434.....43355432355434
+3355432355434.....43445543355444
+3345543355444.....43455433355444
+3355433355444.....43355433355444
+3355433355444.....43355433355434
+3355433355434.....43345433345434
+3345433345434.....42345533345434
+2345533345434.....42445533345434
+2345533345434.....42445432345534
+2345432345534.....42445442345533
+2345442345534.....42435442345543
+2435442445543.....42445442445543

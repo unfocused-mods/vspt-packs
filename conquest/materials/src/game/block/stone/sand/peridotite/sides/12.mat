@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/peridotite/sides/12
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed peridotite, side tile 12 of 64 (block/stone/sand/peridotite/sides/N; a connected-texture set, each tile its own painting); part 1 of 3 (tiles 1, 2, 10 to 29), legend set in sides/1. WHAT THE ART IS: the same drawing as the done sand blocks of this number (luminance correlation of sides/12 with andesite 0.995, basalt 0.997, bauxite 0.992, chalk 0.985, chert 0.996, claystone 0.997, conglomerate 0.995, granite 0.996), recoloured to peridotite's dark olive grey-brown (mean sRGB about #696355, as dark as andesite's and claystone's and greener than the brown sands, with a luminance spread of about 17 of 255, a little more than theirs because the same pale grains sit on a dark body): plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand) and, now and then, a pale or grey 1 to 4 texel grain drawn as a small stone. No ripple crests, no crust, no packed or baked sand, no gravel: one body. STONES (p), written as (column,row): (11,1) b5aea3 (height 6), (19,1) b7b3aa (height 6), (29,1) b5aea3 (height 6), (11,2) a5a093, (7,6) acaaa3 (height 6), (13,10) b7b3aa (height 6), (17,28) a5a093. Each is read from peridotite's own pixels: a texel paler than the olive sand around it (luminance 160 to 179 against a tile mean of 100) and drawn grey or pink-grey (chroma under the sand's), or a texel beside such a one that belongs to the same grain. Where several sit together (adjacent or diagonal) they are one grain, a lit top with its shade texel beside it. LEFT AS SAND (read by only some siblings and not pale and grey in peridotite's own pixels): (7,4) 7c7973 read by bas; (8,6) 948c7c read by and,cha,con; (23,27) 9d978b read by che,con,gra. ALSO PALE (luminance 1.4 or more times the tile mean) BUT TAN LIKE THE SAND AND READ BY NO SIBLING, so kept s: (0,0) 948e7e, (12,0) 958e7e, (10,8) 948c7c, (30,11) 938b7e, (31,11) 948c7e, (28,13) 948e7e, (29,13) 948e7e, (27,15) 948c7c, (14,16) 948c7c, (19,17) 948c7e, (23,19) 948c7c, (30,22) 948e7e. LEGEND, as sides/1: s = @soil.sand over the whole face; p = @soil.pebble only on pale or grey grains drawn as distinct small stones, height 5 and 6 on the palest (luminance 165 or more of 255), the sand touching a stone held at 4; normal_strength 0.5; no lift, no rock key, no packed sand. HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down; it carries the faint streaks), edited by hand only at the stones and the sand touching them; the surface grid is all s with the stone texels p, written from my reading of peridotite's pixels against the eight done siblings of this number (a texel is p where at least five of them read it and peridotite's pixel stands out, or four to two do and peridotite's own pixel is clearly pale and grey, or it is a grey texel attached to a grain they read); no threshold readout is kept as a grid, and no lift was added. CHECKED: no tile of peridotite's 64 has the same pixels as this one or as a shifted crop of it (compared at every offset up to 20 texels with 100 or more overlapping texels; no pair matched even 90 percent of the overlap). Read from peridotite's own pixels.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose peridotite sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssspssssssspssssssssspss
+ssssssssssspssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssspssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssspssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssspssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+54355344344443543344434445544444
+33454353334644533346433434344643
+33554444434544444444435444344443
+34434555444443345444344554344344
+55443445335533444344444443555335
+34433344455444444444543335454354
+54454446434444444444443444443544
+54454344434435433534554554453544
+34444334445433434444435543435554
+44445544345444445444545444445333
+33454444444346453444553345433334
+34455344543544433445533455433555
+54444455443544334445543544334554
+44445454344444444345445444335533
+33344444445345444443334534455434
+44444445444344553455444443455344
+44544454344445544355453345533454
+55444444335454433345344345335444
+45344443435444434455334543354535
+44454345534443544553444534444433
+43455534435444444543545444454434
+34344334545353444533454544543445
+33544445435443345434455444534355
+45544453455543355334554334544444
+45434434433335555335543445454344
+43345544454444553345444454444444
+54344443445544544355543444444445
+43554443544545334444335533445445
+34535544445435334543434533453444
+34535344553443344443544333544444
+34454335435433455333444445544434
+44454344455334555334544554343433

@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/shale/sides/41
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's sand made of crushed shale, side tile 41 of 64 (block/stone/sand/shale/sides/N; a connected-texture set, each tile its own painting); part 2 of 3 (tiles 3, 4, 30 to 49), matching part 1's legend and rule set by sides/1. WHAT THE ART IS: the same drawing as the done sand blocks of number 41 (shale's luminance correlates 0.98 or better with basalt, granite and the others of this number), recoloured to shale's neutral warm grey-brown (tile mean about #6f6a5f): plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand), and, now and then, a pale or grey 1 to 4 texel grain drawn as a small stone. No ripple crests, no crust, no packed or baked sand, no gravel: one body. LEGEND (matches sides/1 and the ten done sand blocks): s = @soil.sand over the whole face, painted light and dark kept as colour (f0, no gain, no flatten, no rock key); p = @soil.pebble only on pale or grey grains the art draws as distinct small stones, each texel its own small bump: height 5, height 6 on a texel of mean RGB 150 or more of 255, and the sand touching a stone (all eight neighbours, wrapping at the tile edge) held at 4. @soil.sand-packed is NOT used: nothing is drawn as packed or crusted sand, and the streaks are lie of grain, not a hardened crest. @rock.fleck and a rock key are NOT used: the grains are loose stones in sand, not crystal faces in a rock. Strength 0.5, as sides/1: the grain is single-texel and every texel differs from its neighbours by a step, and above 0.6 the grazing-light panel reads as static. No lift: the base colour is the art as painted. STONES (p), written as (column,row) with shale's own colour: (3,0) a29f9a (height 6); (12,0) 8d8a80; (3,1) a29f9a (height 6); (12,1) 97948c; (23,4) 928d87; (6,8) 928d87; (2,26) 97948c; (0,28) 979087. Each is a texel paler or greyer than the sand around it (luminance 135 to 158 of 255 against a tile mean of 104) or the shade or lit texel beside such a one; the stones were picked by the part 1 rule (ten done sibling sands read the same number, five or more agreeing and shale's own pixel 1.3 times the mean or more; or a grey or pale texel attached to a stone they read; or two to four reading a pale and grey texel), each checked against shale's own pixels enlarged. Texels that touch (adjacent or diagonal) are one grain, a lit top with its shade beside it. LEFT AS SAND: (1,26) 8c8778, read by basalt, chalk and conglomerate only: tan, with chroma 20 above the sand's, beside the stone at (2,26); unread pale tan (6,21). The vertical pairs at (3,0)/(3,1) and (12,0)/(12,1) are one grain each, the second wrapping its collar at the tile's top edge. HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5: a lighter grain a half texel up, a darker one a half texel down; it carries the faint streaks), edited only at the stones (5, or 6 where listed) and the sand touching them (4); the surface grid is all s with the stone texels p, typed in as coordinates from my reading of tile 41's own pixels against the done siblings' readings of side tile 41; no threshold readout is kept as a grid, and no lift was added. CHECKED: no tile of shale's 64 has the same pixels as side tile 41 or is a shifted crop of it (compared at every offset up to 20 texels with 100 or more overlapping texels; the best pair matched under 11 percent of the overlap). Read from shale's own pixels.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose shale sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssspsssssssspsssssssssssssssssss
+ssspsssssssspsssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssspssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssspsssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sspsssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+psssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+33464333343454443344553333454354
+33464343443454554335554334345354
+54444355433444334544433345533345
+54444545534553334344434445553445
+34544444455534344544444543344453
+43333344443334455443344444445345
+44355434343444554444445544444435
+34434444534544543345545433345434
+53444454434444354444333435445454
+43444444445544444445444554545434
+33554334554444455454554343454435
+44355445443444443434344444445444
+43454354434554543444445445444354
+44533444444444444545545534344544
+54553434355444535545333433535543
+44455544445345445344334444444444
+33343334344434434444554454544543
+55553335435544354444444444443344
+44544545445454533434443534343544
+54333454434444444555355334554453
+55434553454435454453434543455433
+55343554355544445434445445353444
+53355443344444335444454443543343
+53355444443445354334533454435444
+44444434544454345444443444454434
+34444344454443344445343543444353
+34543445443535445445334444433354
+44444444444344455455455455443454
+54343444354534444434444334343534
+44354444445444454444433444534434
+53335444444433443555545545454434
+53444355544444355334533545445545

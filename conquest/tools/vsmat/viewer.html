@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>vs-rtx material viewer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#16171a; --panel:#1f2126; --line:#2f323a; --text:#e4e6ea; --dim:#9298a3; --accent:#f0a44b; --ok:#6fcf8e; --warn:#e8c45a; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, "Segoe UI", sans-serif; }
+  #app { display: grid; grid-template-columns: 260px minmax(0, 1fr) 320px; height: 100%; }
+  aside, section { min-height: 0; overflow: auto; }
+  #list { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+  #list header { padding: 10px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--panel); }
+  #list input { width: 100%; padding: 6px 8px; background: var(--bg); border: 1px solid var(--line); color: var(--text); border-radius: 4px; }
+  #count { color: var(--dim); margin-top: 6px; font-size: 12px; }
+  #items button { display: grid; grid-template-columns: 36px 1fr; gap: 8px; align-items: center; width: 100%; text-align: left; padding: 5px 10px; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--text); cursor: pointer; font: inherit; }
+  #items button:hover { background: #262930; }
+  #items button.sel { background: #2d3038; box-shadow: inset 3px 0 var(--accent); }
+  #items img { width: 32px; height: 32px; image-rendering: pixelated; background: #000; }
+  #items .name { overflow-wrap: anywhere; }
+  #items .dir { color: var(--dim); font-size: 11px; display: block; }
+  .badge { font-size: 10px; padding: 0 5px; border-radius: 8px; border: 1px solid currentColor; margin-left: 4px; vertical-align: 1px; }
+  .done { color: var(--ok); } .draft { color: var(--warn); }
+  #stage { display: flex; flex-direction: column; padding: 12px; gap: 10px; }
+  #title { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+  #wrap { position: relative; align-self: center; width: min(100%, calc(100vh - 170px)); aspect-ratio: 1; background: #000; border: 1px solid var(--line); }
+  #gl { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  #divider { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); pointer-events: none; }
+  .tag { position: absolute; top: 6px; font-size: 11px; background: #000a; padding: 1px 6px; border-radius: 3px; pointer-events: none; }
+  #readout { min-height: 34px; color: var(--dim); font-family: ui-monospace, Consolas, monospace; font-size: 12px; white-space: pre-wrap; }
+  #controls { background: var(--panel); border-left: 1px solid var(--line); padding: 12px; }
+  fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 0 0 12px; padding: 8px 10px 10px; }
+  legend { color: var(--dim); padding: 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  label { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+  label.range { display: grid; grid-template-columns: 84px 1fr 44px; }
+  label.range output { color: var(--dim); text-align: right; font-variant-numeric: tabular-nums; }
+  select, input[type=range] { width: 100%; accent-color: var(--accent); }
+  select { background: var(--bg); color: var(--text); border: 1px solid var(--line); padding: 4px; border-radius: 4px; }
+  .seg { display: flex; gap: 4px; } .seg button { flex: 1; padding: 5px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; font: inherit; }
+  .seg button.on { border-color: var(--accent); color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; } td { padding: 2px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.k { font-family: ui-monospace, Consolas, monospace; color: var(--accent); width: 18px; } td.v { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
+  #notes { white-space: pre-wrap; } .warn { color: var(--warn); margin: 2px 0; } .dim { color: var(--dim); }
+  #empty { padding: 40px; color: var(--dim); }
+  @media (max-width: 900px) { #app { grid-template-columns: 1fr; height: auto; } #list { max-height: 220px; } #wrap { width: 100%; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="list">
+    <header><input id="filter" placeholder="filter textures" autocomplete="off"><div id="count"></div></header>
+    <div id="items"></div>
+  </aside>
+  <section id="stage">
+    <div id="title"></div>
+    <div id="wrap">
+      <canvas id="gl" width="768" height="768"></canvas>
+      <div id="divider"></div><span class="tag" id="tagL" style="left:6px">before: vanilla texture, same light</span><span class="tag" id="tagR" style="right:6px">after: material maps</span>
+    </div>
+    <div id="readout">Move the pointer over the texture: the light follows it, and the texel under it is described here. Click to pin the light.</div>
+  </section>
+  <aside id="controls">
+    <fieldset><legend>Compare</legend>
+      <div class="seg" id="mode"><button data-v="split" class="on">Split</button><button data-v="before">Before</button><button data-v="after">After</button></div>
+      <label class="range">Split <input id="split" type="range" min="0" max="1" step="0.01" value="0.5"><output></output></label>
+    </fieldset>
+    <fieldset><legend>Layers (after)</legend>
+      <label><input type="checkbox" id="Ldelit" checked> De-lit base colour</label>
+      <label><input type="checkbox" id="Lnormal" checked> Normals</label>
+      <label><input type="checkbox" id="Lrough" checked> Roughness</label>
+      <label><input type="checkbox" id="Lmetal" checked> Metalness</label>
+      <label><input type="checkbox" id="Lemit" checked> Emission</label>
+    </fieldset>
+    <fieldset><legend>View</legend>
+      <select id="view">
+        <option value="0">Lit</option><option value="1">Base colour, original</option><option value="2">Base colour, de-lit</option>
+        <option value="3">Normal</option><option value="4">Height</option><option value="5">Roughness</option>
+        <option value="6">Metalness</option><option value="7">Emissive mask</option><option value="8">Translucency</option>
+      </select>
+      <label class="range">Tiling <input id="tiles" type="range" min="1" max="4" step="1" value="2"><output></output></label>
+    </fieldset>
+    <fieldset><legend>Light (absolute units)</legend>
+      <select id="light"><option value="white">White lamp, 100 cd</option><option value="torch">Torch, 100 cd at 1,900 K, half white-balanced</option><option value="sun">Sun, 100,000 lux, direction from pointer</option></select>
+      <label class="range">Height <input id="lh" type="range" min="0.05" max="2" step="0.05" value="0.5"><output></output></label>
+      <label class="range">Exposure <input id="ev" type="range" min="-10" max="6" step="0.25" value="0"><output></output></label>
+      <label><input type="checkbox" id="orbit"> Orbit the light</label>
+      <div class="dim" id="hdrnote">Radiance is computed in nits and display-mapped once for this SDR canvas. Emitters are far brighter than lit surfaces, as they will be in game; lower the exposure to see inside them.</div>
+    </fieldset>
+    <fieldset><legend>Sheet</legend><div id="notes"></div><div id="scalars" class="dim"></div><div id="warns"></div></fieldset>
+    <fieldset><legend>Legend</legend><table id="legend"></table></fieldset>
+  </aside>
+</div>
+<script src="data.js"></script>
+<script>
+"use strict";
+const DATA = (window.VSMAT || []).slice().sort((a, b) => a.id.localeCompare(b.id));
+const $ = id => document.getElementById(id);
+const canvas = $("gl"), gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false });
+
+const VS = `attribute vec2 p; varying vec2 uv; void main(){ uv = p * 0.5 + 0.5; uv.y = 1.0 - uv.y; gl_Position = vec4(p, 0.0, 1.0); }`;
+const FS = `precision highp float;
+varying vec2 uv;
+uniform sampler2D tBase, tDelit, tN, tM;
+uniform vec2 size; uniform float tiles, split, view, lightH, exposure, sunMode, nits, ambientLux;
+uniform vec3 lightPos, lightColor, emitColor; uniform float useEmitColor, intensity;
+uniform float Ldelit, Lnormal, Lrough, Lmetal, Lemit;
+const float PI = 3.14159265;
+vec3 toLin(vec3 c){ return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
+vec3 toSrgb(vec3 c){ c = clamp(c, 0.0, 1.0); return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+float lum(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+vec3 shade(vec3 P, vec3 N, vec3 albedo, float rough, float metal){
+  vec3 L; float E;
+  if (sunMode > 0.5) { L = normalize(lightPos - vec3(tiles * 0.5, tiles * 0.5, 0.0)); E = intensity; }
+  else { vec3 d = lightPos - P; float r2 = dot(d, d); L = d / sqrt(r2); E = intensity / r2; }   // lux
+  vec3 V = normalize(vec3(tiles * 0.5, tiles * 0.5, tiles * 1.6) - P);
+  float nl = max(dot(N, L), 0.0), nv = max(dot(N, V), 1e-3);
+  vec3 H = normalize(L + V); float nh = max(dot(N, H), 0.0), vh = max(dot(V, H), 0.0);
+  float a = max(rough, 0.045); a *= a; float a2 = a * a;
+  float D = a2 / (PI * pow(nh * nh * (a2 - 1.0) + 1.0, 2.0));
+  float k = a * 0.5; float G = (nl / (nl * (1.0 - k) + k)) * (nv / (nv * (1.0 - k) + k));
+  vec3 F0 = mix(vec3(0.04), albedo, metal);
+  vec3 F = F0 + (1.0 - F0) * pow(1.0 - vh, 5.0);
+  vec3 diff = albedo * (1.0 - metal) / PI;
+  vec3 spec = D * G * F / max(4.0 * nl * nv, 1e-4);
+  vec3 direct = (diff + spec) * nl * E * lightColor;
+  vec3 amb = (diff + F0 * (1.0 - rough * 0.6) / PI) * ambientLux * (0.6 + 0.4 * N.z);
+  return direct + amb;                                                            // nits
+}
+void main(){
+  vec2 w = uv * tiles;                       // world position on the face, one tile = 1 m
+  vec2 t = fract(w);
+  vec2 tc = (floor(t * size) + 0.5) / size;  // nearest texel: material inputs are per texel
+  vec4 b0 = texture2D(tBase, tc), b1 = texture2D(tDelit, tc), n = texture2D(tN, tc), m = texture2D(tM, tc);
+  float cover = step(0.5, b0.a);
+  vec3 checker = vec3(0.10 + 0.04 * mod(floor(uv.x * 32.0) + floor(uv.y * 32.0), 2.0));
+  bool after = uv.x >= split;
+  vec3 P = vec3(w, 0.0);
+  vec3 outc;
+  if (view > 0.5) {
+    if (view < 1.5) outc = b0.rgb; else if (view < 2.5) outc = b1.rgb; else if (view < 3.5) outc = n.rgb;
+    else if (view < 4.5) outc = vec3(n.a); else if (view < 5.5) outc = vec3(m.r);
+    else if (view < 6.5) outc = mix(vec3(0.12), vec3(1.0, 0.78, 0.25), m.g);
+    else if (view < 7.5) outc = vec3(m.b, m.b * m.b, 0.0); else outc = vec3(0.1, 0.3, 1.0) * (1.0 - m.a) + 0.05;
+    gl_FragColor = vec4(mix(checker, outc, cover), 1.0); return;
+  }
+  vec3 rad;
+  if (!after) rad = shade(P, vec3(0.0, 0.0, 1.0), min(toLin(b0.rgb), 0.9), 1.0, 0.0);
+  else {
+    vec3 albedo = min(toLin(Ldelit > 0.5 ? b1.rgb : b0.rgb), 0.9);
+    vec3 N = vec3(0.0, 0.0, 1.0);
+    if (Lnormal > 0.5) { N = clamp((n.rgb * 255.0 - 128.0) / 127.0, -1.0, 1.0); N.y = -N.y; N = normalize(N); }  // image y is down
+    float rough = Lrough > 0.5 ? m.r : 0.85, metal = Lmetal > 0.5 ? m.g : 0.0;
+    rad = shade(P, N, albedo, rough, metal);
+    if (Lemit > 0.5) rad += (useEmitColor > 0.5 ? emitColor : toLin(b0.rgb)) * m.b * m.b * nits;   // mask is perceptual
+  }
+  vec3 c = rad * exposure / 100.0;           // 100 nits -> 1.0 at EV 0
+  float L0 = lum(c); float Lm = L0 * (1.0 + L0 / 36.0) / (1.0 + L0);   // one luminance-based display mapping
+  c *= L0 > 1e-6 ? Lm / L0 : 1.0;
+  float over = max(max(c.r, c.g), c.b); if (over > 1.0) c = mix(c, vec3(Lm), clamp((over - 1.0) / over, 0.0, 1.0));
+  gl_FragColor = vec4(mix(checker, toSrgb(c), cover), 1.0);
+}`;
+
+function compile(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+let prog, U = {}, tex = [], cur = null, px = {}, light = [0.7, 0.6], pinned = false, raf = 0;
+function initGL(){
+  prog = gl.createProgram(); gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const n = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const u = gl.getActiveUniform(prog, i); U[u.name] = gl.getUniformLocation(prog, u.name); }
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+  ["tBase","tDelit","tN","tM"].forEach((name, i) => { tex[i] = gl.createTexture(); gl.uniform1i(U[name], i); });
+}
+function loadImage(src){ return new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = src; }); }
+function upload(i, im){ gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[i]);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST],[gl.TEXTURE_MAG_FILTER, gl.NEAREST],[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); }
+function pixels(im){ const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d"); x.drawImage(im, 0, 0); return x.getImageData(0, 0, im.width, im.height).data; }
+
+function kelvin(K){ // blackbody to linear sRGB, luminance 1 (the canvas is sRGB, so out-of-gamut reds are clipped here; not in the renderer)
+  const t = K / 100; let r, g, b;
+  r = t <= 66 ? 255 : 329.698727446 * Math.pow(t - 60, -0.1332047592);
+  g = t <= 66 ? 99.4708025861 * Math.log(t) - 161.1195681661 : 288.1221695283 * Math.pow(t - 60, -0.0755148492);
+  b = t >= 66 ? 255 : t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307;
+  const lin = [r, g, b].map(v => { v = Math.min(255, Math.max(0, v)) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+  const L = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]; return lin.map(v => v / L);
+}
+function emitColor(s){ if (s.emissiveKelvin) return kelvin(s.emissiveKelvin);
+  if (s.emissiveColor) { const c = s.emissiveColor, L = 0.2627 * c[0] + 0.678 * c[1] + 0.0593 * c[2]; return c.map(v => v / L); } return null; }
+
+function draw(time){
+  if (!cur) return;
+  const v = id => parseFloat($(id).value), on = id => $(id).checked ? 1 : 0;
+  const tiles = v("tiles"), mode = document.querySelector("#mode .on").dataset.v;
+  const split = mode === "before" ? 1.01 : mode === "after" ? -0.01 : v("split");
+  let lp = light; if ($("orbit").checked) { const a = (time || 0) / 1400; lp = [0.5 + 0.38 * Math.cos(a), 0.5 + 0.38 * Math.sin(a)]; }
+  const kind = $("light").value, sun = kind === "sun";
+  const s = cur.scalars || {}, ec = emitColor(s); let nits = s.emissiveNits || 0;
+  if (s.emissiveFlicker && $("orbit").checked) { const f = s.emissiveFlicker, x = (time || 0) / 1000 * f.hz; nits *= 1 + f.amplitude * 0.5 * (Math.sin(x * 6.283) + Math.sin(x * 2.71 + 1.3)); }
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.uniform2f(U.size, cur.w, cur.h); gl.uniform1f(U.tiles, tiles); gl.uniform1f(U.split, split); gl.uniform1f(U.view, v("view"));
+  gl.uniform3f(U.lightPos, lp[0] * tiles, lp[1] * tiles, v("lh") * (sun ? 1 : tiles * 0.5 + 0.0));
+  gl.uniform3fv(U.lightColor, kind === "torch" ? kelvin(1900).map(v => 0.5 * v + 0.5) : [1, 1, 1]);
+  gl.uniform1f(U.intensity, sun ? 100000 : 100); gl.uniform1f(U.sunMode, sun ? 1 : 0); gl.uniform1f(U.ambientLux, sun ? 15000 : 2);
+  gl.uniform1f(U.exposure, Math.pow(2, v("ev") + (sun ? -8.5 : 1.0))); gl.uniform1f(U.nits, nits);
+  gl.uniform1f(U.useEmitColor, ec ? 1 : 0); gl.uniform3fv(U.emitColor, ec || [1, 1, 1]);
+  for (const k of ["Ldelit","Lnormal","Lrough","Lmetal","Lemit"]) gl.uniform1f(U[k], on(k));
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  const lit = v("view") === 0 && mode === "split";
+  $("divider").style.display = $("tagL").style.display = $("tagR").style.display = lit ? "" : "none"; $("divider").style.left = (split * 100) + "%";
+  document.querySelectorAll("label.range").forEach(l => l.querySelector("output").textContent = l.querySelector("input").value);
+  if ($("orbit").checked) raf = requestAnimationFrame(draw);
+}
+function redraw(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+
+async function select(id){
+  const e = DATA.find(d => d.id === id) || DATA[0]; if (!e) return;
+  const [b, d, n, m] = await Promise.all([e.base, e.delit || e.base, e.n, e.m].map(loadImage));
+  cur = e; [b, d, n, m].forEach((im, i) => upload(i, im)); px = { b: pixels(b), n: pixels(n), m: pixels(m) };
+  if (location.hash.slice(1) !== e.id) history.replaceState(null, "", "#" + e.id);
+  $("title").innerHTML = e.id + ` <span class="badge ${e.status}">${e.status}</span> <span class="dim">${e.w}x${e.h}${e.delit ? ", de-lit base" : ", base unchanged"}</span>`;
+  $("notes").textContent = e.notes || "(no notes)";
+  const s = e.scalars || {}; $("scalars").textContent = Object.keys(s).length ? Object.entries(s).map(([k, v]) => k + ": " + JSON.stringify(v)).join("   ") : "";
+  $("warns").innerHTML = (e.warnings || []).map(w => `<div class="warn">${w.replace(/</g, "&lt;")}</div>`).join("");
+  $("legend").innerHTML = e.legend.map(l => `<tr><td class="k">${l.key}</td><td class="v">${l.values}</td><td>${(l.comment || "").replace(/</g, "&lt;")}</td></tr>`).join("");
+  $("Ldelit").disabled = !e.delit;
+  document.querySelectorAll("#items button").forEach(x => x.classList.toggle("sel", x.dataset.id === e.id));
+  const sel = document.querySelector("#items button.sel"); if (sel) sel.scrollIntoView({ block: "nearest" });
+  redraw();
+}
+function renderList(){
+  const q = $("filter").value.toLowerCase(), shown = DATA.filter(d => d.id.toLowerCase().includes(q));
+  $("count").textContent = `${shown.length} of ${DATA.length} textures, ${DATA.filter(d => d.status === "done").length} done`;
+  $("items").innerHTML = shown.map(d => { const i = d.id.lastIndexOf("/");
+    return `<button data-id="${d.id}"><img src="${d.base}" alt=""><span class="name">${d.id.slice(i + 1)}<span class="badge ${d.status}">${d.status}</span><span class="dir">${d.id.slice(0, i)}</span></span></button>`; }).join("");
+  document.querySelectorAll("#items button").forEach(b => b.onclick = () => select(b.dataset.id));
+  if (cur) document.querySelectorAll("#items button").forEach(x => x.classList.toggle("sel", x.dataset.id === cur.id));
+}
+function pointer(ev, click){
+  const r = canvas.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+  if (click) pinned = !pinned; if (!pinned || click) light = [x, y];
+  if (cur) { const tiles = parseFloat($("tiles").value), tx = Math.floor(((x * tiles) % 1) * cur.w), ty = Math.floor(((y * tiles) % 1) * cur.h), i = (ty * cur.w + tx) * 4;
+    if (tx >= 0 && ty >= 0 && tx < cur.w && ty < cur.h) { const key = cur.surface[ty] ? cur.surface[ty][tx] : "?", l = cur.legend.find(k => k.key === key), n = px.n, m = px.m;
+      $("readout").textContent = `texel ${tx},${ty}   legend ${key}${l ? "  " + l.comment : ""}\nroughness ${(m[i] / 255).toFixed(2)}  metal ${(m[i + 1] / 255).toFixed(0)}  emissive ${(m[i + 2] / 255).toFixed(2)}  translucency ${(1 - m[i + 3] / 255).toFixed(2)}  height ${((n[i + 3] / 255 - 0.5) * 4).toFixed(1)} texels  normal ${[0, 1, 2].map(c => ((n[i + c] - 128) / 127).toFixed(2)).join(" ")}${pinned ? "   (light pinned)" : ""}`; } }
+  redraw();
+}
+
+if (!DATA.length) { $("stage").innerHTML = '<div id="empty">No built sheets yet. Author a sheet, then run <code>vsmat.py viewer</code> again.</div>'; }
+else {
+  initGL(); renderList();
+  $("filter").oninput = renderList;
+  canvas.onpointermove = e => pointer(e, false); canvas.onclick = e => pointer(e, true);
+  document.querySelectorAll("#controls input, #controls select").forEach(el => el.addEventListener("input", redraw));
+  document.querySelectorAll("#mode button").forEach(b => b.onclick = () => { document.querySelectorAll("#mode button").forEach(x => x.classList.toggle("on", x === b)); redraw(); });
+  window.addEventListener("hashchange", () => select(decodeURIComponent(location.hash.slice(1))));
+  window.addEventListener("keydown", e => { if (e.target.tagName === "INPUT" && e.target.type === "text") return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { const ids = [...document.querySelectorAll("#items button")].map(b => b.dataset.id), i = ids.indexOf(cur && cur.id);
+      const n = ids[Math.max(0, Math.min(ids.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))]; if (n) select(n); e.preventDefault(); } });
+  select(decodeURIComponent(location.hash.slice(1)));
+}
+</script>
+</body>
+</html>

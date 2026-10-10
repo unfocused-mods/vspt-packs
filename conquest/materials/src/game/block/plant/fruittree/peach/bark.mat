@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/fruittree/peach/bark
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Peach trunk and branch bark, 32x32 opaque, tiling (tile = wrap). The family's bark reading (set by breadfruit, batch 307; orange, mango and olive agree) on a different drawing: pale to mid grey-taupe bark in short horizontal plates, mottled in cells two to six texels wide, lighter at the left of the tile and darker at the right, with thin dark horizontal cracks between the plates; no moss, lichen or knots are painted. The art is low in contrast (darkest texel about 0.08 linear) and uses a handful of palette colours, so the darkest colour cluster of an eight-cluster draft is broad mid-tone mottle, not fissures; the cracks were taken as the two darkest palette steps (linear luminance under 0.115), kept only where a dark texel joins a neighbour (4-neighbour, across the tile edge too) into a line: 40 furrow texels, 984 bark, and the broad dark zone at the right of the tile stays bark because it is tone, not a crack. Two entries as the done bark sheets: b = @wood.bark (r0.90) for plates and ridges, a = @wood.bark-furrow (rougher, deeper) only for the drawn cracks, at height 2; the rest keeps the init luminance draft (init --height luma --band 3-5), so each plate is a plateau at 3 to 5. The left-to-right light-to-dark change in the column means (about 0.30 to 0.15) is the artist's broad mottle across the whole tile, not an edge-dark log shading, so there is no delight_columns and no round_columns (they would take the painted tone away); every side of a branch element samples this same flat region. normal_strength 0.9 as the family bark. No flatten, no lift: the painted light and dark are kept (contract 1.14).
+
+[legend]
+a = @wood.bark-furrow   # the dark horizontal cracks between bark plates
+b = @wood.bark   # bark plates and ridges, as painted
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbaabbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbaabbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbaaaabbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbaab
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbabb
+bbbbbbbbbbbbbbbbbbbbbbbbbaabbbbb
+bbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaa
+bbbbbbbbbbbbbbbbbbbbbbbbbbbaaaab
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbaaabbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbaaaab
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbabbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbaaaab
+bbbbbbbbbbbbbbbbbbbbbbbbbbbabbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+43344445544344444444333344433444
+33344445444445444444434433333444
+44444444444322334445444444434444
+44444444433333444444443343322334
+43444445544434444444434334433445
+34444444444434333333443222233444
+44454445544444444444444433444444
+45544444444455455444434333344444
+44454445444444444444444443334434
+54455555543554444344444434433223
+54555554444444433333444444343234
+44555544444554444434443332233334
+44443334444444444444432222222222
+44454455444454443444444444322223
+44455555444444443344444444443334
+55555555444444432223344434443333
+54443444345544444545444444443333
+33344444444545455545555544333334
+33344454455444444444443333333333
+33455444454444333344434444333333
+34444444444444334444444444444444
+33444434444444444444444444444344
+34444445555545544445444444443344
+44444444444444444445444454433344
+44455555544444444444444344322223
+44455555544444454444434444443455
+44555544544444433444444444443445
+44444545545544444555545444432343
+44455555534443344444334444422223
+44455443334345444444344544423444
+44344444444444444444455544443444
+54455444434444444444544444444444

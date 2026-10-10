@@ -1,0 +1,151 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/door/2x4-baldcypress
+domain = game
+contract = 1.1
+size = 64x64
+tile = clamp
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest baldcypress 2x4 gate texture (block/wood/door/2x4-baldcypress), a 64x64 atlas that does not repeat (tile = clamp): boards of pale grey-tan baldcypress wood in three groups, columns 0-31, columns 36-43 (a darker, shadowed board) and columns 44-63, with a see-through gap at columns 32-35 that holds only a short dark iron bar (columns 33-34, rows 3-12) and a clear row at the bottom right (row 63, columns 52-63). All boards are one timber: @wood.plank at normal_strength 0.35 like the planks, f0, nothing lifted, relief the art's grain (init --height detail, clamped 3-5); the dark vertical lines that run the whole height between the boards (columns 10, 21, 31, 43, 51 and 63, each read on the enlargement) are the board seams, @wood.plank-gap at height 2, with a lit column on the far side of each (painted edge light, plank). Ten nail heads sit in the right group, in two columns (47 and 57) and five rows (2, 17, 31, 45 and 60; the last pair a row higher in column 57, at row 59): each a 2x2 block with a light grey head texel at its top left and three near-black ones, grey with no wood hue, so iron: @metal.worked, one finish, no gain, no rust, raised to 6, as the 2x2 gates of this pack read their nail heads. The bar in the gap (grey 42-73, neutral) is the same iron, relief clamped 4-5. The build warns that the metal mean F0 is 0.27: the painted heads are light grey (up to 126) against near-black texels and a dark bar, so the brightest texels hold the one metal gain down; left as drawn, because flattening the heads would erase the lit head that marks them, and a dark blackened-iron F0 of 0.27 is right for this iron.
+
+[legend]
+w = @wood.plank # baldcypress boards
+g = @wood.plank-gap # seams between the boards: low and dark
+i = @metal.worked # iron: the 2x2 nail heads and the short bar in the gap
+
+[surface]
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwiiwwgwwwwwiiwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg.ii.wwwwwwwgwwwiiwwgwwwwwiiwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg.ii.wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg.ii.wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg.ii.wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg.ii.wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg.ii.wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg.ii.wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg.ii.wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg.ii.wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg.ii.wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwiiwwgwwwwwiiwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwiiwwgwwwwwiiwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwiiwwgwwwwwiiwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwiiwwgwwwwwiiwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwiiwwgwwwwwiiwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwiiwwgwwwwwiiwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwiiwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwiiwwgwwwwwiiwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwiiwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwgwwwwwwwwwwwg
+wwwwwwwwwwgwwwwwwwwwwgwwwwwwwwwg....wwwwwwwgwwwwwwwg............
+
+[height]
+44454454442534445444425444444442....5454444254544452544444553552
+44444454542534445444425544454442....4454443255433452544443454552
+44444444542544445444425544444542....4344443254366352545436633452
+44444444542544334544425544444442.44.4454443254366352545336635552
+54444444552545345544425533455542.44.4454443254533552545444454452
+54444344452545345544425533455442.44.4444443254433552544445554452
+54445334452544334535425443554442.44.4444443254433542544334454452
+54445334452544334445425533454442.44.4444443254433542544334444452
+54445434452544334445425533554542.44.4444443254443542544434444552
+53445434452544434445425533444442.44.4454443254543542545434454452
+54444444352544434455425533544542.44.4344443254443542544435444552
+53454444352544435444525533444542.44.4345443254443542544534444552
+53454444352544534445525534444542.44.4344443254443542544434444552
+53444454352544434445525534444442....4344443254433452544434544352
+53444444352544434545325535444442....4444443255444552554444544352
+53444444342554444544325435444442....4444443255443552553444543352
+53454445352553444543325534444442....4444543255433552554454453352
+53444444452554444543325534444442....4444543255366452544446643452
+53444444442553444543325535444542....4444443254366452544436633552
+53444444442543444543525535444542....4344443254434552543443554452
+53344445442533444544425434444542....4345543254435552543454544452
+53455445442533454544425534444542....4345543254435542544454434442
+53454445442534454434425434444542....4344543254435442543454534442
+53444445442544444434425434444542....4444543255455542554444433452
+54444344442554444434425444444442....4344543254345442543454434452
+54454444442543454434425444444442....4344543253335442533354434452
+54443344442533454434425444444442....4444543254445542544454434452
+54444445442544454434425444444442....4444543254435442544354544552
+54444445442544354434525444444442....4444543255335442553354444552
+54444455442543354444425444444442....4444543254445442543355334552
+53344445442543354434525444444542....4444543254434542544353344542
+54345444442544354434525443434542....4444443255466442544436634542
+53354344552544345434525444445542....4444443254366442544446635552
+54355453542544345435525444444542....4444443254534532544453345542
+54444433542544345335525444344542....4454543254545532544355345542
+54344433542544345345525444344542....4444443254434532544355344542
+54345434542544345345525344344542....4444443254434532544345344552
+54344454542544345344425454444542....4444443254434532544345334452
+54344454442544345334425444443542....4344443254444532544345345552
+54354343452534445345425444443542....4344443254444532544445344552
+54454343452544445345525344443542....4345443254454532544445344542
+54454454452534545344525344454542....4345443254444532544445344542
+54454443452544445344525344453542....4345443254454532544544344542
+54344453452534544344525344453542....4345443254455532534445444552
+44444453452534445344525444554542....4345443254543532534554345552
+44444454452534445335425354353442....4345443254366332544546635552
+44444453452534545345425453353452....4345443253366342534536635552
+44433444452534544335525453354452....4345443254543542544544345552
+44454444452533544445525453354452....4345443254554542534545444552
+44444444442534544434425453553542....4345443253454532534545434552
+44444444442534545434425353353452....4345443253454532544545434552
+44444444542534545434525354353542....4345443253454432534544434552
+44444444542534544434425354453552....4345443253454532534445444552
+44544444442534544445525453453452....4345443254454532534544434542
+44444444442534544435525354453552....4344443253444442534445535542
+44443445542534444435525454543552....4344443254434532545445434552
+44544444542535444435525444444542....4444443254444532535445334542
+44543444532535444444525444453442....4344443254454532545545344552
+44544444442545545444525434543542....4344443254553532533553354542
+44543444442534544444525335544552....4345443254533532544536634542
+44544444442544544444525444443442....4345443254466432534436645442
+44443454442534534445425434453542....4345443254366432534543354552
+44454444452534534444425444454442....4345443254334542534545454442
+34454453552534545344425444444442....5345443254555532............

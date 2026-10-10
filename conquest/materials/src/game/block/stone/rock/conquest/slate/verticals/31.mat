@@ -1,0 +1,89 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/rock/conquest/slate/verticals/31
+domain = game
+contract = 1.1
+size = 32x32
+rock = slate
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest slate, vertical-run tile 31 of 36 (part 2 of 2 of the verticals set; each tile its own painting). LEGEND, STRENGTH AND HEADER MATCH verticals/1, which matches slate sides/1: rock = slate, normal_strength 0.5, tile = wrap, no flatten (contract 1.14). b = @rock.body (the slate, height 3 to 5 in the dense three-tier grain of init --height detail), e = @stone.foliated-edge at height 3 (a PARTING: a thin dark seam where the foliation has split open), x = @stone.crevice at height 2 (the black texels inside a seam and small black pits), c = @rock.top at height 5 (a pale slab bounded by seams; used only where the art draws one). @rock.fleck is not used (its slate role repeats b). This tile is a rounded pale slab at the upper middle over a lower half of mottled grain, cut by seams that fall from the top centre and rise from the lower left to the right. PARTINGS, traced: the seam along the wrap on rows 31 and 0 (x 7-15 on row 31, x 12-27 on row 0, black at (12-14,0), (23-24,0)), from which the vertical seam falls down x 13-16 rows 0-9 (black at (13,1), (13,3), (15-16,5), (14-15,6-7)) and on down and to the left through (13-14,12-13), (11-12,14-15), (10,16), (9-10,17), (8,19), (6-8,20), (5,21-22) toward the left edge; the dark diagonal that rises from (18-21,19-20) up and to the right, through (19-23,17-18) (black at (20-23,17), (20-21,18), (19-20,19)), (22-28,15-16) (black at (24-25,15), (23-24,16)), (28-29,13-14) to the right edge at (29-31,11-12); the pocket at the left edge, x 0-3 rows 24-25 (black at (0-1,24-25)); the horizontal seam on row 28 at the lower right, x 24-31 and 0-1 (black at (24,28), (26-27,28), (29-30,28)); the vertical stub at x 12-14 rows 26-29 and the short seam on rows 30-31 at x 7-8 at the bottom. MASS PASS: no dark mass wider than three texels in both directions is marked; those masses are shade, so they are b at the draft's low tier and only seams are traced as lines: the black patch at x 12-14 on rows 31-2 is now a one-texel line at x 13 (black coordinates named above inside those areas no longer apply). BODY, not partings: the rounded pale slab (x 14-25 rows 3-13) itself; the dotted dark texels along its right side, x 22-26 rows 3-9, which are single texels with no line to join; the scatter at the lower right (x 22-31 rows 23-27 and 29-30) and the single dark texels (4,3), (3,11), (0,16), (13,19), (14,20), (24,20), (22,22). NO c: the slab is bounded by seams only on its left and the dark diagonal below it; it grades into grain on the right, so it stays paler body. NO IDENTICAL OR OVERLAPPING TILE: no other slate side or vertical tile matches it whole or at a shift of six or more rows or columns. HOW THE GRIDS WERE MADE: init --height detail --surface height gave the draft heights, which are kept for every body texel. The surface was rewritten by hand: all b, then partings marked texel by texel along the painted dark seams. I started from a printed map of the darkest texels (luminance digits 0 and 1 of the inspect scale) as a reading aid, then deleted the isolated texels and the broad shade, and added by coordinate the half-tone texels that carry a seam across a gap, checking every choice on an overlay of the marks drawn over the upscaled art (a small coordinate-list editor applied the lists; it decides nothing). Heights of e and x were then set to 3 and 2. Painted sheen and shade are colour, not finish. A BROAD DARK AREA IS BODY, a crevice only a seam you can see as one.
+
+[legend]
+b = @rock.body    # the slate itself: fine, dense, foliated groundmass; height 3-5 grain from the art
+c = @rock.top     # raised lamina slab the art draws between two partings, a little worn smooth: height 5, flat topped
+e = @stone.foliated-edge   # a parting: the foliation split open, a thin dark seam, height 3
+x = @stone.crevice   # the deepest dark of a parting, and small black pits: height 2
+
+[surface]
+bbbbbbbbbbbbbxbbebbeeeexxeebbbbb
+bbbbbbbbbbbbbxbbebbbbbebxbbbbbbb
+bbbbbbbbbbbbbxbbbbbeebbxbbbbbbbb
+bbbbbbbbbbbbbxebbeeebbbbbbbbbbbb
+bbbbbbbbbbbbbeebeebbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbexbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbxxebbbbbbbbbbbbbbb
+bbbbbbbbbbbbbexeebbbbbbbbbbbbbbb
+bbbbbbbbbbbbeebebbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbebbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbebbbbbbbbbbbbbbex
+bbbbbbbbbbbbbbxbbbbbbbbbbbbbbexb
+bbbbbbbbbbbbbbeebbbbbbbbbbbbbxeb
+bbbbbbbbbbbbbxxebbbbbbbbeebbexbb
+bbbbbbbbbbbbeebbbbbbbbbbxebbxebb
+bbbbbbbbbbbebbbbbbbbbbeexxeexbbb
+bbbbbbbbbbxbbbbbbbbbbebxxbbeebbb
+bbbbbbbbbeebbbbbbbbbxxxxbbbxbbbb
+bbbbbbbbbebbbbbbbbbexxbbbbbbbbbb
+bbbbbbbbebbbbbbbbbbxxbebbbbbbbbb
+bbbbbbeeebbbbbbbbbebebbbbbbbbbbb
+bbbbbebbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbebbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+xeeebbbbbbbbbbbbbbbbbbbbbbbbbbbb
+xxeebbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbxeebbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbexbbbbbbbbbbbbbbbbbb
+eebbbbbbebbbxeebbbbbbbbbxexxexxe
+bbbbbbbebbbbebbbbbbbbbbbbbbbbbbb
+bbbbbbbeebebbbbbbbbbbbbbbbbbbbbb
+bbbbbbbeeeeeexeebbbbbbbbbbbbbbbb
+
+[height]
+34444455445432353443333223344443
+44454444445532443544443424444334
+34443444435532444443344245444454
+43443455354552355333543334444454
+44433454543443343354555434455555
+44543543354443532444444534454445
+44443544354554223444445433454344
+44443544544453233444445533354444
+54434544454433434544445543344443
+54553454443334435443444544335533
+55444543555554534444444455345532
+44333445555354244444553353455324
+44433345543344334444444533454235
+44544344334452234435454533453245
+34555544555433444443454423542355
+44445555555333444443443322332454
+33445444342344445455335224533554
+35333344433455555555222244523455
+44433335434554544343224544435444
+44444443335453334452243443355543
+44455533345543345434355434545544
+44455334555344445554454335545444
+45553334544443354334543434554444
+45533344434444333444545554434344
+23335545455544554444444553343345
+22333455555334554433444344544345
+44445444344423354444434444443455
+34344433334532444444544445544455
+33555444344523334455454423223223
+54555553454434444455544344434434
+45444443343444455445343555455554
+44434443333332334444444555555555

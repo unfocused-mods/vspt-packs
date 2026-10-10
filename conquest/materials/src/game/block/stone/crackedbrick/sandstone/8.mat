@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/crackedbrick/sandstone/8
+domain = game
+contract = 1.1
+size = 32x32
+rock = sandstone
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest cracked stone brick sandstone, tile 8 of 9 (the 9 numbered tiles are the whole block). WHAT IT IS: despite the folder name it is not fired clay: it is dressed sandstone ashlar in courses with dark recessed joints and cracks drawn across some of the stones, the same masonry as stone brick sandstone. LEGEND: rock = sandstone; s = @rock.body for the stones out to their painted outline including the shaded rims and underside beside a joint, dark flecks and stains; j = @stone.crevice for the dark painted joint channel (channel only, continuous, recessed at height 2); c = @stone.crevice at height 3 for a drawn crack across a stone, one step shallower than the joints, only where a thin dark line is drawn. No @stone.mortar: the sandstone art paints no pale pointing anywhere (case 2 of the family rule); no moss, no green. RELIEF: init --height detail (3-5) for the grain of the stones, joints at 2, cracks at 3, every stone texel beside a joint or crack (eight neighbours, across the tile seam) held at 4. STRENGTH 0.5, as stone brick and aged brick sandstone and the cracked brick andesite. The painted light and dark stay in the colour (f0): no lift, no flatten. IDENTICAL-ART CHECK AND SOURCE: sandstone cracked brick 1-9 are the same nine drawings as cracked brick andesite 1-9 (luminance correlation 0.997 tile for tile: recolours), and 7-9 also correlate 0.99 with aged brick limestone 7-9. Identical art gets identical materials, so the grids start from the andesite sheets (done), and every joint and crack texel was checked against this art (an overlay of the grid on the art, and the luminance of each texel against the median of the stone). Changes from andesite are named in each tile; the general ones are that the doubled rows beside a one-texel channel are stone shade here where the art shows them as shaded stone (tiles 1-3), and cracks that the andesite sheets leave out but the art draws as dark lines (granite cracked brick, a different painting of the same layout, shows them too) are added as c. None of the nine tiles is a shifted crop of another sandstone tile or of a stone brick or aged brick sandstone tile (best correlation 0.44). THIS TILE (block/stone/crackedbrick/sandstone/8): two courses: a top course (rows 0-14) of two stones divided at column 16 (column 15 in the lower rows), a lower course (rows 16-30) of one long stone, joints along rows 15 and 31 and the left edge. This is the aged brick limestone 8 composition. Joints (j) as the andesite sheet: rows 15 and 31, column 0 (rows 16-30), column 16 (rows 0-8) and column 15 (rows 9-14). Cracks (c, 24 texels) as the andesite sheet, checked against the art: the long crack of the top-left stone down column 12 from row 6 to row 10 and then left along rows 11-12 to column 3, and the diagonal at the lower right from (26,24) up to (29,20). Granite cracked brick 8, a different painting, carries that diagonal on to the tile edge; in this art it stops at (29,20).
+
+[legend]
+s = @rock.body       # dressed sandstone ashlar faces (rock = sandstone), out to the painted outline including the shaded rim and underside beside a joint
+j = @stone.crevice    # the dark painted joint channel with no pale pointing beside it (channel only, continuous, recessed at height 2)
+c = @stone.crevice    # a crack drawn across a stone (dark line only), one step shallower than the joints, height 3
+
+[surface]
+ssssssssssssssssjsssssssssssssss
+ssssssssssssssssjsssssssssssssss
+ssssssssssssssssjsssssssssssssss
+ssssssssssssssssjsssssssssssssss
+ssssssssssssssssjsssssssssssssss
+ssssssssssssssssjsssssssssssssss
+sssssssssssscsssjsssssssssssssss
+sssssssssssscsssjsssssssssssssss
+sssssssssssscsssjsssssssssssssss
+sssssssssssscssjssssssssssssssss
+sssssssssssccssjssssssssssssssss
+sssssssscccssssjssssssssssssssss
+sssccccccccssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+sssssssssssssssjssssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssscss
+jssssssssssssssssssssssssssscsss
+jssssssssssssssssssssssssssscsss
+jsssssssssssssssssssssssssscssss
+jsssssssssssssssssssssssssccssss
+jsssssssssssssssssssssssssscssss
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssssss
+jsssssssssssssssssssssssssssssss
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+
+[height]
+44444444444444442444444444444444
+44554355555555542454444444544535
+45433544454545542444344444454545
+43335543443434442454445454435544
+55334444534334542454444435354554
+45435444543444442454544453544445
+45344444544434542454344334453433
+44444554444434442454344444345544
+34345553454434442444554544455433
+53443543444434424443445535444533
+44453444444334424544443445534433
+44444444333444424543343445335454
+33433333333444424543445543334454
+45444444444454424455545454444454
+44444444444444424444444444444444
+22222222222222222222222222222222
+24444444444444444444444444444444
+24454543445555553455444555544444
+24554335453333433454434445444544
+24554354443443443544454444444444
+24544354444444443333444444544344
+24543454444445543334543345443444
+24533434443455543555553433443444
+24444354443344535344434554434454
+24554444453455334344455554334544
+24543454433433355433545444434444
+24443545445453555545454434444544
+24545355344533343444545345553554
+24545444544545433434344433453354
+24445444534445554454455444544354
+24444444444444444444444444444444
+22222222222222222222222222222222

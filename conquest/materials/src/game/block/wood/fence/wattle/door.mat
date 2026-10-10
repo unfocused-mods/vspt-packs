@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/fence/wattle/door
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.7
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Wattle hurdle door (block/wood/fence/wattle/door), a cutout that does not repeat (tile = clamp), 32x32: seven horizontal withies (willow rods, two texels thick: rows 5-6, 8-9, 11-12, 14-15, 17-18, 20-21, 23-24) woven round one vertical stake (columns 14-17, rows 0-30). Read by eye on the enlargement: each withy is a lit top row over a shaded second row, and the darkest rows (7, 13, 16, 22, 25) are the gaps between withies, recessed (height 2) and a little rougher (@plant.stem r0.88, the same wood in shadow). Rows 10 and 19 are transparent between the three bands (the hurdle's open gaps), only the stake shows there. The weave is over and under: withies 1, 3, 5 and 7 (rows 5-6, 11-12, 17-18, 23-24) pass OVER the stake (the withy colour runs unbroken across columns 14-17, height 6 over the stake's round), withies 2, 4 and 6 (rows 8-9, 14-15, 20-21) pass BEHIND it (the stake's own light and dark columns show, stake at 5-6 in front), and where the stake shows in a gap row it sits low (3-4). The stake is rounded (columns 14 and 17 the edges, lit on the left as painted). Withies and stake are the same wood, @plant.stem (opaque twigs and rods; chosen over @wood.raw because these are whole unsawn rods, not sawn or debarked boards; the art shows no bark pattern, so no bark entry). Heights: the withy top rows keep the fine variation of init --height detail (grain, 4 to 6); second rows rebased up one so a withy is a two-texel rod standing above its gaps with its lower texel tilting down; gap rows rebased down one. Painted light and dark stay in the colour (f0, nothing lifted). normal_strength 0.7: rods are small round things. The wattle/post, top and wicker tiles carry the same reading.
+
+[legend]
+w = @plant.stem          # a withy: a peeled-looking willow rod, two texels thick, woven over or under the stake
+s = @plant.stem          # the stake the withies are woven round: the same wood as the withies
+g = @plant.stem r0.88    # the shaded gap between two withies: the same wood, recessed and in shadow, so a little rougher
+
+[surface]
+..............ssss..............
+..............ssss..............
+..............ssss..............
+..............ssss..............
+..............ssss..............
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+ggggggggggggggssssgggggggggggggg
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+..............ssss..............
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+ggggggggggggggssssgggggggggggggg
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+ggggggggggggggssssgggggggggggggg
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+..............ssss..............
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+wwwwwwwwwwwwwwsssswwwwwwwwwwwwww
+ggggggggggggggssssgggggggggggggg
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+ggggggggggggggssssgggggggggggggg
+..............ssss..............
+..............ssss..............
+..............ssss..............
+..............ssss..............
+..............ssss..............
+................................
+
+[height]
+..............4554..............
+..............4553..............
+..............4543..............
+..............4543..............
+..............4543..............
+55555455554555566555455555444455
+55555555555666566566455566555565
+22222322222233344333223323332222
+44444444444434566544454444444445
+44444444444433565443333334444444
+..............4543..............
+55545555445555566555555555555544
+55555555555665566555555566555555
+22222222222322344322222222222222
+55545554455543566544455445454554
+44444444444444565444444444444444
+22222222222222344322222222222222
+55454445545544566555455455555555
+55555555555555566566556665555554
+..............4343..............
+54555544544444566544444454445555
+44444444444433565433443333444444
+32322222222222344322222222223332
+44554455555555566555555555554555
+55555555555555566555555555555555
+33333332322222344322222222223333
+..............4554..............
+..............4554..............
+..............4544..............
+..............4553..............
+..............4554..............
+................................

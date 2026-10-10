@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/quern/peridotite-base
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.5
+rock = peridotite
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest quern, the base stone, peridotite: the lower mill stone's side face in grey-brown peridotite, mapped onto the quern base shape (a UV face, not a tiling wall: tile = clamp, and rows 0 and 31 are not neighbours). Top to bottom: a framed panel (rows 0-19) whose border is painted as a pale lit line along the left, top and right and a dark margin outside it; a narrow dark groove (row 20); a moulded band (rows 21-24) with a lit crown on rows 22-23; a second dark groove (rows 25-26, darkest on 26); a second lit band (rows 27-30) and a dark foot (row 31). One rock throughout: rock = peridotite, b = @rock.body (resolves to stone.olivine (r0.55)) at f0, so the painted mottle, the pale framing lines and the dark margins are all colour, not finishes. Only the two grooves are a second finish, x = @stone.crevice at height 2 (rows 20 and 26 whole width, a dust-filled cut between mouldings, drawn as a dark line with pale beside it), because they are real recesses. @rock.top and @rock.fleck unused: nothing is drawn as worn or as a distinct crystal. This is hewn and moulded stone, not honed: the art has no polish sheen, so no @stone.polished-* entry. RELIEF: normal_strength 0.5, the same as the other quern tiles; the height is init --height detail (the luminance minus its local mean, tiers 3 to 5, clamp) left as drafted, so the lit crowns and pale frame lines stand at 5 and the shaded margins and foot sit at 3, with the grooves lowered a further step to 2. Read against the enlargement by eye. No other tile in this batch is pixel-identical or a shifted crop (the four bases share the layout but each is its own painting).
+
+[legend]
+
+b = @rock.body f0       # the hewn peridotite of the quern's base stone, art kept as painted
+x = @stone.crevice      # the dark grooves between the moulded bands
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+44434333334333333333333333344444
+44444444444454454454333333434444
+34444455455445555555455555444444
+34544454444445543444555555545543
+35544444444444444544443444444543
+35445444444444444433444444444543
+34445445444454344444444444445553
+35445355544454455554544444445443
+34434444444454444544444444444444
+33355443345544444444444554444444
+33544444444444444444444444444444
+35544444444444445444444444445444
+34544445454444454444454444445433
+34444444444344445433444444445443
+34554443344444454444454444445543
+34555444444454444444544444445533
+34544434455444445444554434455433
+34543445544444345444445444445443
+34544454454444555445554555555444
+35555444445454544444554444445444
+22222222222222222222222222222222
+33434333333333433333334443343333
+55455544555455443555433544444444
+55555555555555555554555555555555
+45544454455555555555555444545554
+34333333333333333334444444544443
+22222222222222222222222222222222
+33433433333343343343333333333333
+45454555455445555555455545444445
+55555555555555554555555555555555
+44455444434454443555335434454444
+33333333333333333333333333333333

@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/clay/shingles/grayclay/grayclay6
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest gray clay roof tile, tile 6 of nine (grayclay1 to grayclay9), set to one legend, one strength (0.5) and one profile, matching blackclay1 which batch 390 set for the whole clay shingle family. WHAT IT DEPICTS: a ribbed flat-pan fired clay roof in two courses (the art is a neutral grey fired clay, fine dark speckle, no glaze, no moss, no pointing). Pans are about nine texels wide; the joint between two pans repeats every 16 columns and reads left to right as a shaded flank (columns 5-6 and 21-22), a plain texel, a raised rib painted pale on its crest (columns 8 and 24), a shaded texel, and a dark groove (columns 10 and 26) with a shaded texel beside it. Each course ends in a lit tail (rows 10-11 and 23-24), a shaded lip (rows 12 and 25) and then the dark shadow the lap casts on the course below (rows 13-14 and 26-27); under each rib end a notch of shadow (rows 11-12 and 24-25, columns 6-9 and 22-25) hangs into the lap, and the rib itself shows lit again inside the second shadow row (columns 7-8 and 23-24). LEGEND (the same two entries as blackclay1): b = @clay.fired f0, the tile body, ribs, flanks and lit tails, art as painted; g = @clay.fired r0.82 f0, the clay's own dark recess and not @stone.crevice: the groove between two pans, the lap shadow band and the rib-end notches are the same fired clay in shade and dust, so only roughness rises a little; no hue-keyed mortar because no pale pointing is drawn. f0 everywhere, nothing lifted: the painted light and dark are the texture. RELIEF: normal_strength 0.5, tile = wrap (a roof is continuous). Form: lap shadow band and groove columns g at 2; rib-end notch texels g at 3; shaded lip row and the course head under the lap at 3; face at 4; the lit tail rows at 5; flank and shade columns one step down, rib crest one step up (3 to 6 on b texels). Fine grain on every b texel: init --height detail drafted one step of grain from the art's own speckle (luminance minus its local mean), added to the form at plus or minus one step and held between 3 and 6, so dark pits read as small low facets and a pale crumb stands one step proud. HOW THE GRIDS WERE MADE: the course rows, joint columns and notch texels were read by eye from ruled enlargements (a brightened copy with row and column numbers) and from printed luminance digit grids used only as an aid; I typed the row and column profiles and the notch rows once, because all nine tiles share one skeleton (column and row luminance means line up to the texel across the nine), and a small formatter expands those typed profiles into the grids and adds the drafted grain; it classifies nothing by brightness. Each tile was then checked on its own ruled enlargement with the heights and g texels drawn over the art. The nine are nine paintings: no two are identical or shifted copies (all wrap shifts compared, best exact-pixel match 42 percent), so each tile keeps its own grain and speckle. Not carried from blackclay1: that is a different drawing (rounded pantiles), only its legend, strength and tiers (shadow 2, head 3, face 4, tail 5) are matched. CARRIED FROM fireclay6: this tile is the same drawing as fireclay6 recoloured (the grey is the fireclay luminance times one factor of about 0.63 linear within 0.01, desaturated, and the alpha is identical), so the grids are fireclay6's, laid over this art on a ruled enlargement (joints, band rows, rib crests, notches and speckle all land on the same texels) and checked; the grain is fireclay6's drafted from the same speckle. Same legend, same 0.5.
+
+[legend]
+b = @clay.fired f0           # fired clay tile face, ribs, shaded flanks and lit tails, art as painted
+g = @clay.fired r0.82 f0     # the clay's own dark recess: the shadow lap under each course and the joint between two pans, dust-filled, low
+
+[surface]
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbggbgbbbbbbbbbbbbggbgbbbbb
+bbbbbbggggbgbbbbbbbbbbggggbgbbbb
+gggggggggggggggggggggggggggggggg
+gggggggbbggggggggggggggbbggggggg
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbggbgbbbbbbbbbbbbggbgbbbbb
+bbbbbbggggbgbbbbbbbbbbggggbgbbbb
+gggggggggggggggggggggggggggggggg
+gggggggbbggggggggggggggbbggggggg
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+bbbbbbbbbbgbbbbbbbbbbbbbbbgbbbbb
+
+[height]
+44444335632444454444433463234444
+44454335632454444444433563234444
+44445335632343444444433563235444
+44455335632354454434433563234345
+44444335632354455445433563234444
+55444334632443444434433463234544
+45444335632444444434433563234444
+45445335632343455444433563235444
+44444335632354455434433563234344
+44444335632353455345433563234443
+66555346652466465555635665245555
+66666553352466666566545335246656
+34444333333334333333333333334333
+22222222222222222222222222222222
+22222223422222222222222342222222
+33334334532343333333333453233333
+34334334532344344433333443234433
+44335345632354544544434563235555
+45434335632355445444433563234444
+44433335532354445444434553234444
+45444335632355345444433563234544
+55444335532355345444433553234555
+44444335632354444444433563234454
+55555446652355556555544665245665
+66666553352466666666655335246666
+33333333333334333434433333333333
+22222222222222222222222222222222
+22222223422222222222222342222222
+33333333532333333333333353233334
+55455335632344444445433563234445
+54445335632344444444433563235555
+44444335632343555544433563234454

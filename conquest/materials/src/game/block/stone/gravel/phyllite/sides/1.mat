@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/gravel/phyllite/sides/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+rock = phyllite
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest phyllite gravel, side tile 1 of 16 (the phyllite recolour of the one gravel drawing that andesite, granite and basalt share; luminance correlation 0.994 with the andesite tile): a loose mass of small warm grey phyllite pebbles and dark gaps, a big pale water-rounded pebble at the top right (cut by the tile edge, with its shadow below), a second big pale pebble bottom left (dark gap below and right of it), and an olive moss mat right of centre, rows 12-24. Entries: @soil.pebble for the mass; @rock.top (rock = phyllite, so stone.phyllite-worn) for the two big pebbles, which the art draws as one distinct smooth pale stone each; @plant.moss for the mat, traced as a shape in the picture, not by threshold. Heights: the mass starts from init's luma draft, then edited by hand: single-texel bright spikes in the mass lowered to 4 (a pebble of one texel is a small bump, not a 3-step spike), 6s in the mass capped at 5, bright clusters kept as 5 plateaus; the two big pebbles redrawn as plateaus (rim 5, inside 6) following their painted outlines, with the drawn shadow gaps under and beside them at 2; the moss as a soft mat at 3 with its darkest hollows at 2 and a few paler tufts at 4 instead of the trough the luma draft made of its dark olive. f0 so the art is untouched, normal_strength 0.9 as the granite and basalt gravel. Carried from the andesite sheet of this drawing (surface entries and heights): phyllite is a plain linear recolour of it, no texel differs from the andesite luminance by more than 18 levels after the fit, and no olive or pale feature exists in phyllite that andesite lacks (checked). Each pebble and moss outline was laid over the phyllite picture and agrees with the art.
+
+[legend]
+p = @soil.pebble        # the gravel mass: small phyllite pebbles and the gaps between them
+q = @rock.top           # large, distinct, worn phyllite pebble(s) drawn as one pale stone
+m = @plant.moss         # olive moss mat lying on the gravel
+
+[surface]
+pppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppqqqqp
+ppppppppppppppppppppppppppqqqqqq
+ppppppppppppppppppppppppppqqqqqq
+ppppppppppppppppppppppppppqqqqqq
+ppppppppppppppppppppppppppqqqqqq
+ppppppppppppppppppppppppppqqqqqq
+ppppppppppppppppppppppppppqqqqqq
+pppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppp
+ppppppppppppppppppppmmmmmmpppppp
+pppppppppppppppppppppmmmmmpppppp
+pppppppppppppppppppppmmmmmpppppp
+pppppppppppppppppppmmmmmmppppppp
+pppppppppppppppppppmmmmmmmmppppp
+ppppppppppppppppppmmmmmmmmmmpppp
+ppppppppppppppppppmmmmmmmmmppppp
+ppppppppppppppppppmmmmmmmmpppppp
+pppppppppppppppppmmmmmmmmppppppp
+ppppppppppppppppppmmmmmppppppppp
+ppppppppppppppppppmmmmmppppppppp
+ppppppppppppppppppmmmmmppppppppp
+ppppppppppppppppppmmmmmppppppppp
+ppppppppppqqpppppppppppppppppppp
+pppppppqqqqqqppppppppppppppppppp
+ppppppqqqqqqqppppppppppppppppppp
+pppppqqqqqqqpppppppppppppppppppp
+ppppppqqqqqppppppppppppppppppppp
+pppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppp
+[height]
+22222243322222322233333234233323
+22233222322333222343222223322232
+22334223324422243233222322333223
+22223333233322243233323422355553
+22223333333345333243333443566665
+22234323333335334353234532566665
+22223232322332244442223323566665
+43232332332334322223443343566665
+32222332342323332234332323566665
+22333333343332223333222434555554
+22333333343334223322333322222223
+22332243523333433322333223333333
+22233225523432332432332324423432
+22333234244343324442223333333443
+23233232233332224233333333342332
+33223444344322333234333333422223
+33332233243333332333332333323244
+33333224333333333333333333332343
+32332335343322333223333333432334
+33323333233324333234334433543233
+32334332323335422233333333553333
+33343234334434322333333233433333
+23322333344544332223332234332333
+32323433344345322232332234333333
+42233322244434323333233323344322
+32243222335533324224333323233222
+23333335556653223333452232222222
+33223356666653333434333334332233
+33233566666532343222432455322333
+23343355555223323333432334333332
+33432322232232234334333333333322
+32332334334332243233244233322233

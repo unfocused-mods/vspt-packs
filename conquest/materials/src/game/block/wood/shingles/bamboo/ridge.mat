@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/shingles/bamboo/ridge
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.4
+tilt = 25
+status = done
+notes = Conquest bamboo ridge cap (block/wood/shingles/bamboo/ridge), the capping along the ridge of the bamboo roof. It is a single piece, not a repeating face (tile = clamp), cut out at the bottom corners (alpha: row 26 columns 1-2 and 30-31, row 27 columns 1-3 and 29-31, row 28 columns 0-3 and 28-31, rows 29-31 empty; 114 texels, the rounded end of the lowest pole). WHAT IT IS: three split bamboo poles laid HORIZONTALLY along the ridge, one above the other (rows 7-11, 14-19 and 21-26), with a dark gap row between them (rows 12-13 and 20, and row 27 under the last), each pole painted round like the culms of the shingle tiles (dark shaded edge rows, pale sheen in the middle three rows), and above them a plaited lashing, rows 0-6: a zigzag of pale strips and dark gaps, which is how the art draws the binding that holds the poles on (the same plait as the small patch of the 'top' tile). The poles overlap downward in the art as the shaded edge rows say: each pole's lower edge row is dark and a gap row follows. LEGEND, as the other bamboo sheets (planks/bamboo-side, the shingle tiles of this batch): c = @plant.cane (r0.42, the library already has the bamboo entry, so no new entry is wanted; the culm walls are not @wood.raw), n = @plant.cane-node (recessed, rougher) for the node rings, m = @wood.plank-gap for the dark gaps. No moss or lichen, none authored. Colour as painted (f0). RELIEF: normal_strength 0.4 as bamboo-side; gap rows 1, pole edge rows 3, pole sheen rows 5, node rings 3, the plait at 4 with its dark texels at 2 (the plait's top rows are not round, so no profile), its last row 6 at 3. NODES: each pole has one node ring, seen as a short vertical band across it (the poles are horizontal, so the ring runs up and down): pole 1 columns 11-12 (a pale pink mark and a dark column at 12, rows 7-11), pole 2 columns 15-18 (grey-pink with a dark column at 18, rows 15-19), pole 3 columns 16-19 (pale at 17-18, dark column 19, rows 22-26). The three small dark single texels at (5,14), (5,21) and (5,28), each with a lighter neighbour at the top edge of a pole, are pits (nail or cut marks): m at height 2. HOW THE GRID WAS MADE: from a lifted 22x enlargement with ruled row and column numbers and the per-texel luminance table as an aid to my eye. The rows of the poles, gaps and edges were read by looking at the row means; the dark texels of the plait (rows 0-5) were each chosen by looking at the enlargement and typed in as lists (the near-black texels that form the diagonal strokes; the mid-dark ones, 33 to 45 on the 0-99 table, are shaded strips and stay c); no threshold readout was kept. The ridge has no pixel-identical or shifted twin among my tiles.
+
+[legend]
+c = @plant.cane f0 # split bamboo culm wall, round body, painted sheen and shade kept
+n = @plant.cane-node f0 # node ring across a culm: recessed, rougher, no waxy sheen
+m = @wood.plank-gap # dark gap between two culms, low
+
+[surface]
+ccmccccccmcccccmccccccmcccccmccc
+mccccmcccmccmmccccmcccccmmccmccm
+mmccmmmccccmmmmccmmmcccmmmccmcmm
+cmccmccmmcccmcmcmmccmmmcccmmmccm
+ccmmccccmmccmccmmccccmcccccmmccm
+ccccccccccccmcccccmccccccmcccccm
+cccccccccccccccccccccccccccccccc
+ccccccccccccnccccccccccccccccccc
+cccccccccccnnccccccccccccccccccc
+cccccccccccnnccccccccccccccccccc
+cccccccccccnnccccccccccccccccccc
+ccccccccccccnccccccccccccccccccc
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+cccccmcccccccccccccccccccccccccc
+ccccccccccccccccccnccccccccccccc
+cccccccccccccccnnnnccccccccccccc
+cccccccccccccccnnnnccccccccccccc
+cccccccccccccccnnnnccccccccccccc
+ccccccccccccccccccnccccccccccccc
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+cccccmcccccccccccccccccccccccccc
+cccccccccccccccccccncccccccccccc
+ccccccccccccccccnnnncccccccccccc
+ccccccccccccccccnnnncccccccccccc
+ccccccccccccccccnnnncccccccccccc
+c..ccccccccccccccccncccccccccc..
+m...mmmmmmmmmmmmmmmmmmmmmmmmm...
+....cmcccccccccccccccccccccc....
+................................
+................................
+................................
+
+[height]
+44244444424444424444442444442444
+24444244424422444424444422442442
+22442224444222244222444222442422
+42442442244424242244222444222442
+44224444224424422444424444422442
+44444444444424444424444442444442
+33333333333333333333333333333333
+33333333333333333333333333333333
+55555555555335555555555555555555
+55555555555335555555555555555555
+55555555555335555555555555555555
+33333333333333333333333333333333
+11111111111111111111111111111111
+11111111111111111111111111111111
+33333233333333333333333333333333
+33333333333333333333333333333333
+55555555555555533335555555555555
+55555555555555533335555555555555
+55555555555555533335555555555555
+33333333333333333333333333333333
+11111111111111111111111111111111
+33333233333333333333333333333333
+33333333333333333333333333333333
+55555555555555553333555555555555
+55555555555555553333555555555555
+55555555555555553333555555555555
+3..333333333333333333333333333..
+1...1111111111111111111111111...
+....323333333333333333333333....
+................................
+................................
+................................

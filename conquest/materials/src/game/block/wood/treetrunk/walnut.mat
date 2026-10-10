@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/treetrunk/walnut
+domain = game
+contract = 1.1
+size = 32x32
+tile = clamp
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = block/wood/treetrunk/walnut: Walnut log end (block/wood/treetrunk is the top and bottom of the log): the sawn end face, very dark brown heartwood, drawn with concentric growth rings round a centre near x15, y14 (thin dark ring lines about two to three texels apart, the rings of the lower left running as short slanted arcs), inside a darker rough bark rim about three texels wide with rounded corners. The rings only read at a low zoom or smoothed, so they were read on a smoothed, contrast-stretched enlargement and checked against the 2x2 review. Two entries split by structure, as maple, birch and pine: @wood.bark for the rim and @wood.end-grain for the face. The face and rim boundary was drawn row by row by eye (the rim is the unbroken darker frame, x0-2 / x29-31 / y0-2 / y29-31, with the face rounding off at the corners). Two checks, kept as wood and held at 2: a short one from the rim at x9-10, y3-4, and a longer near-vertical crack from the lower rim up through x11-13, y20-27 (its bright lip at x12, y25-27 is held at 4). The rings are in the heights: init's luma draft (dark ring line = low), held to 3-5 on both entries, because here the painted dark ring line really is the low line; normal_strength 0.5 (a sawn face is flat, rings are faint ridges). tile = clamp (one end, not a repeat; the rim would otherwise tile as a bark grid). This tile shares no art with walnut-h* (no identical, rotated or shifted match), so it does not embed a bark tile. No flatten, no lift; the painted walnut dark is kept.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+b = @wood.bark        # the dark bark rim round the sawn end, three texels wide
+w = @wood.end-grain  # the sawn end face: dark brown heartwood, mottled, with two short checks
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbwwwwwwwwwwwwwwwwwwwwbbbbb
+bbbbbwwwwwwwwwwwwwwwwwwwwwwwbbbb
+bbbbwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbbbwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbbwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbbwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbbwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbbwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbbwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbbwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbbbwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbbwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbwwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbwwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbwwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbwwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbwwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbwwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbbwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbbwwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbbbwwwwwwwwwwwwwwwwwwwwwwwwwbbb
+bbbwwwwwwwwwwwwwwwwwwwwwwwwwbbbb
+bbbbbbwwwwwwwwwwwwwwwwwwwwbbbbbb
+bbbbbbbwwwwwwwwwwwwwwwwwwbbbbbbb
+bbbbbbbwwwwwwwwwwwwwwwbbbbbbbbbb
+bbbbbbbbbbbbbwwwwwwwbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+33333333433443333333333333333353
+33353333333333333333333333333333
+33333333333343333333333333333333
+33333333422355554555555533433433
+33333343442355554555555435333333
+33333555433345444344333455334334
+33335544455345454444444344554333
+33334544555445433333555533454333
+33344445444355443443344443354333
+33343444444555555544444344353333
+33354444355544334344444434354333
+33354444455444455544554543353333
+33335444554445554553444454345333
+33334334554555555454345455354333
+33345533453454545454344455344333
+33545544554554555454454355343333
+33454554554553543444453344333333
+33555554554555544443544343333334
+33455454444555433444433344333333
+33454454454444444445433433343333
+33454455454422444344333533333333
+33354454455424444443335433533334
+33354435435425555333444334554334
+33334335544235443444443335433334
+33343433553245445455333455433333
+33333343354245544333335553333333
+33333334333244343434434443333333
+33333333432244554455543333333334
+33333333333334353443333333333333
+33333333333333333333333333443333
+33343333333333333333333433333434
+33343333333443333333333433333434

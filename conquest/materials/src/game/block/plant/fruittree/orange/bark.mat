@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/plant/fruittree/orange/bark
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Orange trunk and branch bark, 32x32 opaque, tiling (tile = wrap). It is the family's bark reading (set by breadfruit, batch 307; mango and olive agree): a different drawing from breadfruit's but the same kind of bark. The art is very dark chocolate-brown bark in fine vertical strips one to two texels wide, with warm tan-brown highlights on the ridges and near-black gaps between strips; no moss, lichen or knots are painted, and the column and row means do not run dark at the edges (no whole-texture painted shading, so no delight_columns and no round_columns; every side of a branch element samples this same flat region). Two entries as the done bark sheets: b = @wood.bark (r0.90) for strips and ridges, and a = @wood.bark-furrow (rougher, deeper) only for the drawn fissures. Fissure rule, as breadfruit and mango: the darkest colour cluster of a five-cluster init draft (about #181615), kept only where it joins a neighbour (4-neighbour, across the tile edge too) into a vertical line; the dark single texels scattered in the strips are shadow inside a strip and stay bark (83 furrow texels, 941 bark). Furrows sit at height 2; the rest keeps the init luminance draft (init --height luma --band 3-5, dark = deep because here the painted dark really is the furrow), so each strip is a plateau at 3 to 5. normal_strength 0.9 as the family bark. No flatten, no lift: the painted light and dark are kept (contract 1.14). The 83 furrow texels are on the art's own darkest line texels; the review's base colour panel matches the original.
+
+[legend]
+a = @wood.bark-furrow   # the dark vertical fissures between bark strips
+b = @wood.bark   # bark strips and ridges, as painted
+
+[surface]
+baabbbbabbbbbbbbbbbbbbbabbbbbbbb
+bbabbbbabbbbbbbbbbbbbbbabbabbbbb
+bbbbbbbabbbbbbbbbbbbbabbbbabbabb
+bbbabbbbbbabbbbbabbbbabbbbbbbabb
+bbbabbbbbbabbbbbabbbbabbbbbbbaab
+bbbbbbbbbbbbbbbbbbbaabbabbbbbbab
+bbbabbbbbbbbbbbbbbbbbbbabbbbbbab
+abbabbbbbbbbbbbbbbbbbbaabbbbbbab
+abbabbbbabbbbbbbbbbbbbabbabbbbab
+bababbbbabbbbbbbbbbbbbbbbabbabab
+aababbbbbbbbbbbbbbbbbbbbbbbaabab
+abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+babbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+babbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+aabbbabbbbbbbbbbbbbbbbbbbbbbbbbb
+babbbabbbbbbbbbbbbbbbbbbbaabbbbb
+bbbbbabbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbabbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbabbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbabbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbabbbbbbb
+bbbbbbbbbbbbbbbabbbbbbbbabbbbbbb
+bbbbbbbbbbbbbbbabbbbbbbaababbbbb
+bbbabbbbbbbbbbbbbbbbbbbabbabbbbb
+bbbabbbbbbbbbbbbbbbbbbbabbbbbbbb
+bbbbbbbbbbbbabbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbabbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+[height]
+32243342343453443344334255353333
+33243342443453433335434244243333
+33333432443443543534425354243233
+43323433442443552533524353344234
+43324344342443452533524343445224
+33434443343543553542244243334324
+33324444343443544435344243534324
+23324343353334443435442243445323
+23324443233434533533332342344323
+32324343244534535434443442342423
+22424354344543435443354333322324
+23334354354444443343453333333434
+32434344353444353343343343333344
+22334344344444343454343343334344
+32334344343334353343454353334343
+22333234335434454353444344344344
+32333244544543553443344332244344
+33434244453543434444334334344343
+33433243444334344544444334334343
+33333333445434443444454344333343
+34434333445354443443353433334343
+33443344445334453542353435434343
+33343344433443343432353435445434
+33344333443434433333353424334434
+33333333544533424434443424343443
+34333343433533424434433224234443
+33324344434553355344334233233443
+34324445435543433443434233333443
+34433434435524543443533343333433
+33434434334524554443434333333433
+34434434434534453343544333343433
+33334334335433443333433333343433

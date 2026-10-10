@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/dirtygravel/wetdark/plain8
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest dirty gravel, wetdark (the darkest damp state short of wetverydark), plain tile 8 of 9: dark damp brown earth with no large stones, a close scatter of small pale pebbles, and green sprigs along the left edge and lower left. It is the same drawing as dry plain8 and wet plain8 recoloured darker (luminance correlation 0.96 and 0.997), so the dry sheet's reading is carried and every texel was checked against this tile's own art on an enlargement lit up 1.8x: 102 texels of small pale stone and 0 of larger painted-outline stone (none drawn in this tile), 41 of green grass. Legend as the dry plain sheets set it, with one change: the earth is @soil.damp where dry takes @soil.dry, because damp, darker earth is the substance the art paints here and the damp entry is the library's wet-earth finish (r0.80 against 0.95). @soil.pebble for each small pale stone as its own bump, @stone.rough-worn for the larger stones (smoother, domed), @plant.grass-blade t0 for the sprigs (opaque art on soil, not a cutout). Heights keep the luma draft of the earth (2 to 5) so grain is dense, stones stand above it, sprigs at 4 to 5. The dark paint is kept as painted (f0, no lift): wetdark is meant to be dark. normal_strength 0.9 as the dry and gravel sheets.
+
+[legend]
+e = @soil.damp            # the earth: wetdark, dark damp brown dirt, one body
+p = @soil.pebble          # small pale stones set in the earth, each its own bump
+g = @plant.turf # green grass sprig, opaque art on the soil (not a cutout)  # (coordinator: turf, as the soil sheets read opaque sprigs on a block face)
+
+[surface]
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeepeeppepeeeeeeeeeeeeee
+eeeeeeeeeeeeeepeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeepeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeepegeepeeeeeeeee
+eeeeeeeeepeepppeeeeepppeeeeeeeee
+eeeeeeeeppeeepppeeeepppeeeeeeeee
+eeeeeppeppeeeeeeepggpeeeeeeeeeep
+eeeepppeeeeeeeeeeeeeeeeeeeeeeepe
+eeeppeeeeeeeeeeeppeeeeeeeeeeeeee
+eeeeeeeeeeepeeeepppeeeeeeeeeeeee
+eeeeeeeeeeppeeeegpppegpepppeeeeg
+eeeeeeeeeeeeepeeegeeeeeeeeeeeeee
+eeggeeeeeeeeeeppegeeeeeeeeeeeeee
+eeggeeeeeeeeeeeeegeeppppeeeeeeee
+eeeepppeeeeeeeeeeeeeepppeeeeeeee
+eeepppppeeeeeeeeeeeeepeeeeeeeeee
+eeeppeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeppeeeeeeeeeeeeeeeepppeeee
+eegeeepppeeeeeeeeeeeeeeeeeepeeee
+ggeeeeppeeeeeeeeeeeeeeeeeeeeeeee
+ggeeeeeeeeeeeeeeeeeeeeeeeeeeeppe
+ggegggeeeeeeeeeeeeeeeeeeeeeepppe
+ggggggeeeeeeeeeeeeeeeeeeeeeeeppe
+ggggggeeeeeeeeeeeeeeeeeeeeeeeeee
+gggeeeeeeeeeeeeeeeeeeeppeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeepeeeeeeee
+peeeepeeepeeeeegggeepeeeeeeeeeee
+eeeeppeeppeeeeeeeeeepeeeeeeeeeee
+
+[height]
+22222224334323224332333234322333
+53333325322233222222233223223443
+33444322233222342343322432223443
+44434232324532553533322432223433
+33343433224442523333333322322444
+33334232223333435233333233222332
+32223323322222234253232243322232
+32222223432223423535245245443332
+33222224353255522542555234443323
+22222223553245552222555233455433
+22223552554343443555532344444435
+22235553242323323222222354433353
+22255334232322225532223232222244
+22233432323544255652233224424322
+33232423235522225555255255523355
+32222345333245433532222234322322
+43553542222224553522233332423222
+22552232322322323522555523322332
+32225552323442332252355524524542
+33256555233343333322453222223332
+33355322233333223332232323433233
+32323235523332333222333335552245
+33522256522322322222224354452322
+55222255333322242234332233322232
+55222222233332343434343232322553
+55255522222222223334332223225652
+55555523332223322234332343223553
+55555523322222232223333433323432
+55522243223222222222225533322322
+22222342222233233343222542243222
+53223532252233255555533332233222
+33235522552232422323533333332232

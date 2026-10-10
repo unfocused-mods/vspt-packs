@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/limestone/sides/57
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's wavy sand made of crushed limestone, side tile 57 of 64 (block/stone/sandwavy/limestone/sides/57; a connected-texture set, part 3 of 3: sides/1 set the legend, the strength and the reasons, and this sheet matches them, each tile read from its own art). WHAT THE ART IS (tile 57): the same painting as sandwavy/andesite/sides/57 (luminance correlation 0.9953), basalt (0.9990), chalk (0.9971) and chert (0.9953), recoloured to limestone's own warm dark brown (mean rgb 70, 62, 54), and the darkened version of plain sand/limestone tile 57 (0.923): fine loose sand with wind-blown streaks of lighter and darker grain running up and to the right at 45 degrees; smoothed along that direction the streaks join into ripple lines, light crests and dark troughs one to two texels wide. RIPPLES READ ON THIS TILE (row,col; wrapping at the edges; lines run up and to the right). The done andesite sibling's lines for this number were laid over limestone's own pixels, smoothed along the 45 degree streak direction (a viewing aid only, looked at tiled so the lines wrap), and every line was checked by eye against a pale or dark band of limestone's art. Chief crests: (21,23) to (17,27); (31,13) to (26,20); (31,2) to (27,6). Chief troughs: (31,10) to (23,19); (21,13) to (18,17); (16,21) to (10,27); (30,0) to (26,3). Where a crest line crosses a grain that limestone's draft puts below its neighbours but that is not painted dark (1 texels: (20,24)) the line is kept through it, so the crest stays one line. Where the andesite line crosses a bright grain of limestone's draft inside a trough (1 texels: (4,3)) the grain is left at its own height. SHARED STRIP: rows 22 to 31 of this tile are the same painting as rows 0 to 9 of sides/1, one column to the left (this tile's column x is sides/1's column x+1; luminance correlation of the strip 0.951), so those rows carry the crest and trough lines of the done sides/1 sheet at their mapped places (each line texel's change over sides/1's own grain, applied to this tile's grain), and this tile's own rows 0 to 21 carry the lines read from the art. Checked afterwards, texel by texel: the strip's line texels are sides/1's at the mapped places and no others (a texel whose own grain already stands at the line's height shows no change). LEGEND as sides/1: s = @soil.sand over the whole face, crest, flank and trough alike (f0, no gain, no rock key, no lift, painted light and dark as drawn). There is NO p on this tile. No grey grain stands apart from the sand: the brightest texel (1,13) is 6f6358, 1.60 times the median lightness, with red minus blue 23, in the range of the sand's own lit tan (18, 22), so by sides/1's rule it stays s. The build's one-finish warning is therefore expected: one sand, no second substance drawn. The andesite sheet marks (1,13), (2,16), (26,0), (28,16) as pale grains; on limestone those are lit sand of the same tan as every other bright texel, so they stay s. @soil.sand-packed and @rock.fleck are not used, for sides/1's reasons: nothing is drawn as crust and a streak is a lit ripple crest, not a harder one; loose grains in sand are not crystals in a rock. RELIEF: normal_strength 0.5 as sides/1 (the single-texel grain stays on top of the ripples and reads as static at 0.6 and above; the ripples carry themselves at 0.5 because they are two steps high and several texels long), tile = wrap. HOW THE HEIGHT GRID WAS MADE: init --height detail from limestone's own pixels gave the grain (tiers 3-4-5). The crest and trough lines were then drawn on it by a small painter that only draws those hand-checked lines, as in sides/1: a crest texel goes two steps up (3 becomes 5, 4 becomes 6, 5 becomes 6), a trough texel two steps down (5 becomes 3, 4 or 3 becomes 2); everything between stays the draft's grain. 32 crest texels and 44 trough texels in all. The surface grid is all s. Nothing is a threshold readout kept as the grid: the lines were read by eye, the grain is the draft's, and the ripple lines are approximate readings, not exact crest positions.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose sand: crests, flanks and troughs alike
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+44533543554445334434534444545455
+45544534454555545455555454443454
+45333453433444445445544533344443
+44432555334443344444344434454444
+54453344554444444444444555444345
+33244345544345354344333443345444
+32553334444345444444445543434454
+25533545534454544334544543354533
+43455544544453454454433443545343
+43354344455553544444534544544445
+44543345444343454535544354425555
+35444355433335543444354443243344
+34344544334555443444355542444443
+44344453455444444353335423355444
+54544335544344455454434234544445
+45444334553454345445442445444543
+34334444443443334434324434355433
+55434355434554444444434454663443
+45344444444544542255434456655444
+44354544344544322355434566344445
+43354464454343225434444655333553
+33454633555442244443434664333443
+33354543344454444543445444433555
+35553354434335444522434355554455
+44444454533345433325544443444454
+46444435434445532233443434643454
+65324345335544422334634446533333
+53245464335543225466544464543543
+42434643445532245643444543455553
+42556443454322356533344443444434
+24465433544223665542534433456344
+33643444552336333223544444463344

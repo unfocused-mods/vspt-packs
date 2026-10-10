@@ -1,0 +1,91 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/soil/forest/forestsoil52
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest forest-floor soil, forestsoil52 (pair 5, variant 2): a leaf-litter forest floor: dark soil under a broad, blotchy mat of olive and gold dead leaves running diagonally across the tile, and a green seedling with a long horizontal leaf at the lower left. The leaf mat is plant matter (@plant.litter-dry r0.78, opaque, drier and a little smoother than the soil, about one step proud of it; the art's luminance is kept inside the mat as its grain, clamped to heights 3 to 5). It was cut by hand as coherent patches from the olive and gold hue against the red-brown soil, and the soil shows through at the edges and in the gaps. The seedling is @plant.turf, a plateau at height 5. Soil is dark forest-floor earth (@soil.damp with the roughness raised to r0.92 to 0.84 by relief: pore floors roughest, crumb tops and crowns slightly smoother). Relief is the art's own luminance (init --height luma --surface height, tiers 2 to 6), with the few single-texel spikes pulled to within one step by hand, normal_strength 0.9 as the soil reference. No flatten, no lift (contract 1.14); the painted light and dark stay. Tiles by wrap.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @soil.damp r0.92   # forest soil: pore and crack floor between crumbs
+b = @soil.damp r0.90   # low crumb
+c = @soil.damp r0.88   # crumb flank, the body of the forest soil
+d = @soil.damp r0.86   # raised crumb top
+e = @soil.damp r0.84   # crumb crown, the highest
+g = @plant.turf        # green seedling leaves, opaque
+l = @plant.litter-dry  # dry leaf and twig fragments lying on the soil: plant matter, drier and lighter than the earth
+
+[surface]
+decdbbcdeabcdcdbcbdccbabcccbecbd
+ccedbbbdbcacdccccacdccdcbacceecb
+bcdccllbccalcbalbccdllabcabddddd
+aacbbllabcblbabldlllllcbaabbbcdc
+bcbcbllbdbllcbcballllcbcbababbcc
+acdbbbldcblllllllllbccbcaaaacdaa
+abbbcblbcclldlllllllllbcaabbddbb
+baaccbddcbllllllllllllbcabccbcac
+baabcbcdbcllllllllllllababcccbab
+bcaaacabcllllcblllllllbbcabcbbca
+aaaaaballllllccbllllllbdbabbbbba
+bbbbacllllllllbbaallllccbeccdbbb
+acccacaaaallllllbabllbdeadccbdaa
+ccdbacabbaaaalllllbclclaldbbdcbb
+bddbacbbbaballllllccllaallaababd
+cccbbccbbaablllllllblcaaabcbbced
+cbbabbcdccaalllllllbccbaabcbbecb
+ccbabbbcccllllllllllbcblllclddba
+ccbabaggbdabblllllllacllllcbcbaa
+cbdcbaggbcbbbllllllllcllllllbbbb
+bbccbaggaabbaalllllllbllllllabbc
+aaccbagggggbballlllllbbllababacb
+abbcgggggggglllllllllbllbbbbcbcc
+abcggggggggglllbllllllllllllllcb
+aabbgggggaaabaaablllllllllllllbb
+baabcbgggaallbllaallllllllllllcb
+baabcdaggaacbblaallllllbbllabcbc
+bbaaaabaaababclaabllllllcbdcbdcb
+aaaaacllllllllllacbbllllbcdecbcb
+abbbabbabblllcllllccbacabcddddbc
+beddbaacceddcbabbccbbaabbbbcdcdc
+bddcaddecbbdeddeeeccbbbababcddcb
+[height]
+56453345623454534354432344436435
+44653335342454444245445432446643
+34544333442443243445332342355555
+22433432343432345343334322333454
+34343343534543432333343432323344
+24533335435443333333443422224522
+23334333444453334533333422335533
+32244355435433344545553423443424
+32234345343333343345552323444323
+34222423433334335343553342343342
+22222323545334435333453532333332
+33332455454333332233334436445333
+24442422223333333233335625443522
+44532423322223333334344235335433
+35532433323234333344552233223235
+44433443322333333333542223433465
+43323345442233333333443223433643
+44323334443335533333343433455532
+44323255352335433333243554434322
+43543255343335333334343355443333
+33443255223322333355333333352334
+22443255555332333443333432323243
+23345555555553333333333333334344
+23455555555554333333333445345543
+22335555522232223333333445554433
+32234355522333332253333355443343
+32234525522433322355533333323434
+33222232223234322333333443543543
+22222444344555332433343334564343
+23332332335334433344324234555534
+36553224465543233443322333345454
+35542556433565566644333232345543

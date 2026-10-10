@@ -1,0 +1,88 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/beehive/honeycomb-side
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.4
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Side face of the honeycomb block, pixel-identical to block/beehive/honeycomb (RGBA difference 0), so it carries exactly the same reading and grids. A slab of honeycomb: pointy-top hexagonal cells about six texels across, filled with dark amber honey, one-texel cream wax walls between them, inside a two-texel frame of bright orange wax. Two substances: o = @misc.honey (r0.2, glossy, the cell interiors) and w = @misc.wax (r0.42, walls and frame), f0 on both so the painted light and dark and the orange stay as drawn. HOW THE WALLS WERE MADE: the art draws a hexagonal grid, so I fitted the grid geometry to the art (cell pitch 6 texels across and 5.2 down, alternate rows offset by 3, found by comparing wall-line brightness with cell interiors over a few lattice parameters, then checked against the enlargement with the wall texels overlaid) and used its cell boundaries, one texel wide, as the wax walls (474 wax texels including the frame, 550 honey). The walls are therefore a regular lattice, not hand-traced run by run, and where the art's highlights on the walls are broken the walls here are still continuous; the finish is NOT cut by brightness. Height: walls 5, frame 4, honey cells 3 to 4 from the earlier init --height luma draft capped at 4 so the honey surface is not bumped by painted highlights. normal_strength 0.4; tile = wrap. 
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+o = @misc.honey f0     # honey filling the comb cells: dark amber, glossy, a flat liquid level below the walls
+w = @misc.wax f0       # beeswax: the one-texel cell walls (raised) and the orange wax frame around the comb
+
+
+[surface]
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwooowwwooowwwooowwwooowwwoooww
+wwooooowooooowooooowooooowooooww
+wwooooowooooowooooowooooowooooww
+wwooooowooooowooooowooooowooooww
+wwwooowwwooowwwooowwwooowwwoooww
+wwowwwooowwwooowwwooowwwooowwwww
+wwoowooooowooooowooooowooooowoww
+wwoowooooowooooowooooowooooowoww
+wwoowooooowooooowooooowooooowoww
+wwowwwooowwwooowwwooowwwooowwwww
+wwwwowwowwowwowwowwowwowwowwowww
+wwooooowooooowooooowooooowooooww
+wwooooowooooowooooowooooowooooww
+wwooooowooooowooooowooooowooooww
+wwooooowooooowooooowooooowooooww
+wwwwowwowwowwowwowwowwowwowwowww
+wwoowooooowooooowooooowooooowoww
+wwoowooooowooooowooooowooooowoww
+wwoowooooowooooowooooowooooowoww
+wwoowooooowooooowooooowooooowoww
+wwwwowwowwowwowwowwowwowwowwowww
+wwwooowwwooowwwooowwwooowwwoooww
+wwooooowooooowooooowooooowooooww
+wwooooowooooowooooowooooowooooww
+wwooooowooooowooooowooooowooooww
+wwwooowwwooowwwooowwwooowwwoooww
+wwowwwooowwwooowwwooowwwooowwwww
+wwoowooooowooooowooooowooooowoww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+
+[height]
+44444444444444444444444444444444
+44444444444444444444444444444444
+44533355533355533355533355533344
+44333335333335333335333335333344
+44333335333335333335333335333344
+44333335333335333335333335333344
+44533455533355533355533355533344
+44355533355533355533355533355544
+44335333335333335333335333335444
+44335333335333335333335333335444
+44345333335333335333335333335444
+44355533355533355533355533355544
+44553554553553553553553553553544
+44333345333345333335333335333344
+44333335333335333335333335333344
+44333335333335333335333335333344
+44333335333335333335333335333344
+44553553553553553553553553553544
+44445333335333335333335333335444
+44335333335333335333335333335444
+44335333335333335333335333335444
+44345333335333335333335333335444
+44553553553553553553553553553544
+44533355533355533355533355533344
+44333335333335333335333335333344
+44333335333335333335333335333344
+44333335333335333335333335333344
+44533355533355544455533355543344
+44455533455533355533355533355544
+44335333335333335333335333335444
+44444444444444444444444444444444
+44444444444444444444444444444444

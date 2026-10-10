@@ -1,0 +1,82 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/shingles/aged/aged1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest aged (weathered) wooden roof shingles, tile 1 of 6 (aged1). Legend, header and method as the acacia shingle sheets (acacia1 carries the full reasoning): s = @wood.raw f0 (r0.80) for every shingle face and every lit lower edge (split wood, no plank entry, no lift: the dark grey-brown and silvered olive of the weathered wood stays exactly as painted), g = @wood.plank-gap (r0.90, height 2) for the one-texel joint between two shingles of a course and for the dark shadow line under each course's overlap. No moss or lichen is drawn in the aged shingles (the olive-silver tint is weathered wood, not a plant), so @plant.moss is not used. normal_strength 0.5, tile = wrap, heights from init --height detail, then by hand: shadow rows and joints 2, the shaded top row of a face under a shadow row 3, each course's lit lower rows (and the longer shingles hanging into the shadow row) 5. THE ART IS NOT ACACIA: aged1 is a recolour of the walnut shingle 1 drawing (luminance correlation 0.98 to 0.99; walnut has no sheet yet). It has the same kind of course layout as acacia1 but is not the same grid: I laid the acacia1 g mask over the aged1 art to compare, its shadow band and several joints sit elsewhere (aged rows 3-4 against acacia rows 2-3 in the first tile, for one), so nothing was carried. Aged tiles are not identical to, or wrapped shifts of, one another or any other shingle tile (checked with all shifts). A shadow row here is a row dark across its width (the darkest row of the band, about 0.45 of the face luminance), while the row above it, the painted underside of the overlapping edge (about 0.7 of the face), stays s at the draft height as in the slate sheets. HOW THE GRIDS WERE MADE: from lifted 22x enlargements with ruled row and column numbers and a per-texel luminance table as an aid to my eye; every joint column and shadow row was chosen by looking at it and typed in as lists, and checked on the review image; no threshold output was kept as a grid. THIS TILE (aged1): lit lower ends rows 0-2 (joints columns 15-16 two texels wide, and 31 with 0); shadow row 4 (row 3 is the shaded underside, s); course A rows 5-14 (joints columns 7, 15, 24, 31; lit edge rows 13-14, with columns 0-2, 8-13 and 16-18 hanging into row 15); shadow rows 15 (dark except those), 16, and 17 at columns 8-13 only (the rest of row 17 is the shaded top of the next face, s at 3); course B rows 18-28 (joints columns 6, 13, 19, 28; lit edge rows 26-28, row 28 lit at columns 0-5, 7-11 and 30-31 only); shadow rows 29-30; row 31 is the shaded top of the face that continues to rows 0-2.
+
+[legend]
+s = @wood.raw f0 # split shingle face and its lit lower edge, colour as painted
+g = @wood.plank-gap # gap between two shingles of a course, and the shadow line under each course's overlap, low
+
+[surface]
+gssssssssssssssggssssssssssssssg
+gssssssssssssssggssssssssssssssg
+gssssssssssssssggssssssssssssssg
+ssssssssssssssssssssssssssssssss
+gggggggggggggggggggggggggggggggg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssssssgsssssssgssssssssgssssssg
+sssgggggssssssggsssggggggggggggg
+gggggggggggggggggggggggggggggggg
+ssssssssggggggssssssssssssssssss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgssssssgsssssgssssssssgsss
+ssssssgsssssggggggggggggggggggss
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+ssssssssssssssssssssssssssssssss
+
+[height]
+25555555555555522555555555555552
+25555555555555522555555555555552
+25555555555555522555555555555552
+44444444444444444444444444343343
+22222222222222222222222222222222
+33333332333333323333333323333332
+44555532544444525445545425544442
+54444442544344525445545325444552
+44544432554444525434544425445552
+44454452445454425445445425434442
+44444442544344525334435325434452
+45443442544444425434545425444452
+44454442544444425444445525444442
+55555552555555525555555525555552
+55555552555555525555555525555552
+55522222555555225552222222222222
+22222222222222222222222222222222
+33333333222222333333333333333333
+54444424444542544452444454442454
+54455524444542544452444454352454
+44444525444542544452444454452454
+54444424444532544452444454352354
+54454525444532544452444454352454
+44444425444532544442444354452354
+34444525444532544442443454452354
+34444425434532534442544454452354
+55555525555552555552555555552555
+55555525555552555552555555552555
+55555525555522222222222222222255
+22222222222222222222222222222222
+22222222222222222222222222222222
+33333333333333333333333333333333

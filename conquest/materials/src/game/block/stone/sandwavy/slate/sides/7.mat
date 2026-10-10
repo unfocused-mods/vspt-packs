@@ -1,0 +1,83 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sandwavy/slate/sides/7
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+status = done
+notes = Conquest's wavy sand made of crushed slate, side tile 7 of 64 (block/stone/sandwavy/slate/sides/7; part 3 of 3 of this block, matching the done sheet sides/1, which sets the legend and header; each tile is read from its own art). WHAT THE ART IS (tile 7): the same drawing as sandwavy/andesite/sides/7 and the other rocks of the block, recoloured to slate's very dark warm grey-brown (luminance correlation 0.987 to 0.999 with the 13 done sandwavy sheets of this number; 16 colours, mean luminance 33 of 255, the palest texel colour 147,143,138, the darkest 15,13,12): a fine loose sand with wind-blown diagonal streaks of lighter and darker grain running up and to the right at 45 degrees, which join into ripple lines, a light crest and a dark foot a texel or two wide. SHARED STRIP: its top ten rows (0 to 9) are the bottom ten rows (22 to 31) of sides/63, one column shifted (sides/63[y+22][x] is sides/7[y][x+1]); this sheet was written first and sides/63 read its strip from it, so the two agree there. No other tile of the slate set is the same picture or a shifted crop (compared against all 63 others under every wrap shift). THE GRAINS: (1,25) is colour 938f8a (147,143,138), luminance 143, green minus blue 5, blue over red 0.94 against 0.84 for the sand's lit rung: off the ramp and the palest texel of the tile by far, so it is p, a single stone at height 6. The 2x2 at rows 22 to 23, columns 23 to 24 is one stone: its lower pair (23,23), (23,24) is the same 938f8a, p by the same test, and its upper pair (22,23), (22,24) is 413d3a (65,61,58), luminance 62, green minus blue 3, off the ramp and touching the bright pair, so it is the same object less lit and is p with it (the lit and unlit halves of one stone, not painted shade, which lies under a grain and not above it). The lone (11,30), the same colour 413d3a, luminance 62, has no bright neighbour and does not reach 65, so it stays sand (the limestone, claystone and phyllite sheets mark it p). LEGEND as sides/1: s = @soil.sand over the whole face, crest, flank and foot alike (f0, no gain, no lift, no rock key, painted light and dark kept as drawn; the base colour panel is the original and the very dark mean is slate's own); p = @soil.pebble on 5 texel(s) ((1,25), (22,23), (22,24), (23,23), (23,24)), each its own bump raised to 6, flat top, no collar; @soil.sand-packed and @rock.fleck are not used, for the reasons in sides/1. RELIEF: normal_strength 0.5, tile = wrap, as sides/1. HOW THE HEIGHT GRID WAS MADE: init --height detail on slate's own pixels (luminance minus its local mean, tiers 3-4-5, the grain). The ripple lines were carried from the done phyllite sheet of the same number (the same drawing; its notes list its crest and foot runs as segments, and it carried them from the done conglomerate sheet) and checked against slate's own pixels on enlargements of the art and of the tile smoothed along the 45 degree streak direction (a viewing aid only, in which each crest run sits on a pale streak and each foot run on a dark one), with a numeric check of the mean smoothed value along each line against lines two and three texels to either side of it (mean over the crest runs +1.11 of the tile's standard deviation, weakest +0.67; foot runs -1.12, weakest -0.96). A small painter then stamped the segments I kept: crest texels two steps up (6, or 5 where the grain is low), foot texels two steps down (2, or 3 where the grain is high), the grains 6 with surface p, everything else the draft's grain, 3 to 5. The surface grid is all s except the stone texels, written by hand. No threshold, luminance band or cluster colour decided any texel of the surface or height grid, and the grid is not a threshold readout. The line positions are approximate readings, good to a texel. RIPPLE LINES READ (row,column of each run's two ends, wrapping past an edge): crest runs (31,13) to (23,21); (30,6) to (24,14); (12,5) to (6,12); (23,21) to (17,25); (11,24) to (6,29); (30,0) to (25,4); (31,20) to (26,24); (17,25) to (13,28); (17,11) to (13,15); (2,27) to (-1,31); (13,28) to (11,31); (24,23) to (21,26); (31,25) to (28,27); foot runs (20,4) to (11,14); (20,19) to (12,27); (13,6) to (10,10). The build's warning about a single finish across the whole texture is deliberate where it appears: this tile is one sand body and its relief carries the ripples.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose slate sand: crests, flanks and troughs alike
+p = @soil.pebble    # a grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssspssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssppsssssss
+sssssssssssssssssssssssppsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+34454433334434445434445433335664
+55443443344434333445444346446444
+45333455454444455444434333363433
+54355545454444444334544343434445
+44454355444344454335544444544544
+43355444433444443445554454433553
+44443344434465444553444455434653
+35544455445644344454344444446434
+44533454346334354543455543465433
+55333434564435455544455454644433
+55454446432454443344433346543334
+54543563324554243444544365433356
+44533642245432344444444554423665
+53334523454323465444445444246543
+54444444444245644444444442465533
+43444454442356434444554424653445
+43354544224463333445544244643534
+55454442445644334455442446334545
+45554424444454554544423355444433
+44344245453344554444234463355534
+44552345454444544442445634455433
+45544455555443444443336533544344
+54344444354344445334535665354444
+44445455344443454434553663354544
+44354344454334643334633533344444
+44456455543456443336543333344453
+53464455344665433563334465444444
+53653443346443333653354643334533
+55643344665333356433336543365534
+46444346554435465335556443654344
+63444465444345644334564334653334
+43445555345546555335645336533356

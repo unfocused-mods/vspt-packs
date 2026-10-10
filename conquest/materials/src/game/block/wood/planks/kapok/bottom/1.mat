@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/wood/planks/kapok/bottom/1
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.35
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest kapok planks, bottom variant 1 (underside / ceiling view): a lit timber frame (a beam across the top, rows 0-3, and uprights at columns 0-1 and 30-31 that tile into a 4-texel post) around a recessed panel of boards, set off by a dark shadow groove one texel under the beam (row 4) and a groove down each side (columns 2 and 29). One timber, @wood.plank: frame raised one texel (draft grain +1, 4-6), panel recessed one texel (draft grain -1, 2-4); the shadow grooves, the gaps between the boards (rows 10, 21), the butt joints and the panel's own shadow grooves are @wood.plank-gap at height 1, as the pine and birch bottoms have them. The painted shadow inside the grooves (columns 3-4 and 27-28, the row beside each groove) is the artist's AO and stays in the colour (f0). The boards: three, 5 (rows 5-9), 10 (11-20) and 10 (22-31) texels tall, one butt joint in the middle board at column 16 (rows 11-20). One small knot at (9-10,27-28) in the bottom board. Knot reading as in the kapok tops: a dark blot at least two texels tall with a halo is @wood.knot at plank height; one-texel-high dark streaks stay plank. The panel boards land on the same texels as kapok top 2 and 4 (joint column and gap rows) but their shading differs, so this is read from its own art. No nails, pegs or iron are drawn. Relief is the art's grain (init --height detail, clamped 3-5, then raised or lowered by the form), normal_strength 0.35 as the pine and birch bottoms. Checked against the other planks for identical or shifted art: none of the four kapok bottoms is identical to another or to any top (they are the top boards inside the frame with its shading), so each is read from its own art.
+
+[legend]
+m = @wood.plank-gap # gaps, joints and shadow grooves, low and dark
+b = @wood.plank # planed kapok
+k = @wood.knot # knot
+
+[surface]
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbmmmmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmmmmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbmbbbbbbbbbbbbbmbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbmbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbmbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbmbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbmbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbmbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbmbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbmbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbmbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbmbbbbbbbbbbbbmbb
+bbmmmmmmmmmmmmmmmmmmmmmmmmmmmmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbkkbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbkkbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+bbmbbbbbbbbbbbbbbbbbbbbbbbbbbmbb
+
+[height]
+66666666666666666666666666666666
+56666665555566666666666666666666
+55554555544556555556566555555555
+54445555555555555454445444444554
+44111111111111111111111111111144
+66133333333333333333333333333155
+65133333333332333333333333333156
+65133333333333333333323333333155
+65133333333344444444444444333155
+65133334444343434444344433333156
+64111111111111111111111111111146
+65133333434344431334444333333156
+65133344444344341344444343333156
+55133333222223341222222333333155
+65133222224332341433333333333155
+65133344444444221344444444333155
+65133343344433441333333333333155
+65133332222323341333333433333156
+65133333333333331433333444333156
+65133343444343431422234343333156
+65133333344443341444443333333156
+65111111111111111111111111111155
+65133333333343433443433343333156
+65133334343333333442333434333156
+65133343444444333233332222223156
+65133333333333333334343333333156
+65133333343333333333333333333156
+65133333222333333333343434343156
+65123233222222222222322232333156
+65133434444434433433333333333156
+64122223444444344433444443332145
+54122222222222222222222222222145

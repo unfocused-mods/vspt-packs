@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/stone/sand/peridotite/sides/40
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.5
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's sand made of crushed peridotite, side tile 40 of 64 (block/stone/sand/peridotite/sides/N; a connected-texture set, each tile its own painting); part 2 of 3 (tiles 3, 4, 30 to 49), written to the legend that sides/1 (part 1) set. WHAT THE ART IS: the same drawing as the done sand blocks of this number (luminance correlation of this tile, sides/40, with basalt 0.999, andesite 0.991, granite 0.996), recoloured to peridotite's dark olive grey-brown (this tile's mean sRGB about #6b6557): plain fine loose sand with faint diagonal streaks of lighter and darker grain (the lie of wind-blown sand) and a few pale or grey grains. No ripple crests, no crust, no packed sand, no gravel: one body. No other peridotite sand tile is identical to this one or a shifted crop of it (checked against all 64 for whole-tile and shifted matches). DISTINCT FEATURES: many small grey grains, none larger than two texels: r0c13, r4-5 c7, r4-5 c10 (the brightest, r5c10), r8c23-24, r12c31, r14c29/r15c28 (one diagonal grain), r16c13, r17c26, r26c20 and r26c26. STONES (p), written rRcC with their sRGB: (r0c13 9b978c); (r4c7 858585, r5c7 949494); (r4c10 b7b5b3 h6, r5c10 cececd h6); (r8c23 9b958b, r8c24 b7b5ac h6); (r12c31 acaaa0 h6); (r14c29 a09b8b, r15c28 b7b5ac h6); (r16c13 9b958b); (r17c26 c0beb7 h6); (r26c20 a5a093); (r26c26 c0beb7 h6). LEFT AS SAND, though the basalt reading of this number marks them: r1c13 948c7e (luminance 138, red minus blue 22), r6c22 a09b8b (luminance 151, red minus blue 21). r1c13, r6c22: tan like the sand around it in peridotite's own pixels (red minus blue of 20 or more, which is the sand body's own mean, against 18 or less for the stones kept; a grain-mate beside a grey stone is the one exception), a pale sand grain and not a stone.  LEGEND, matching sides/1: s = @soil.sand over the whole face (f0, no gain, no rock key), p = @soil.pebble only on the grey or pale grains above, each texel its own small bump at height 5, height 6 on the palest (luminance 165 or more of 255, sides/1's cut), and the sand touching a stone (all eight neighbours, wrapping at the tile edge) held at 4 so a stone stands out of a flat collar; a painted shadow texel below a stone keeps its detail height of 3. @soil.sand-packed and @rock.fleck are not used, as in sides/1. normal_strength 0.5, as sides/1 and every sand block done. HOW THE GRIDS WERE MADE: the height grid is init --height detail (the art's own fine light and dark in three tiers 3-4-5, so the streaks come through), edited by hand only at the stones and the sand touching them; the surface grid is all s with the stone texels p. Which texels are stones was decided by carrying the basalt reading of this number and checking every grain against peridotite's own pixels (is it paler than the sand, and grey rather than tan), not by a luminance threshold kept as the grid; no lift, no flatten, no gain.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+s = @soil.sand      # fine loose peridotite sand: the whole face, grain and streak alike
+p = @soil.pebble    # a pale or grey grain the art draws as a distinct small stone
+
+[surface]
+ssssssssssssspssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssspsspsssssssssssssssssssss
+ssssssspsspsssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssppsssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssssp
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssspss
+sssssssssssssssssssssssssssspsss
+ssssssssssssspssssssssssssssssss
+sssssssssssssssssssssssssspsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+sssssssssssssssssssspssssspsssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssss
+
+[height]
+34535444444445445334553343453455
+35543534543344445344553333433455
+55444345554444343444433455333543
+43354444433345334444444545535433
+43444435436444434444444344355534
+43453445346434444455333434445544
+44553444343434443544445434444335
+44444535345355434354443444334344
+44443454554455434453444564445455
+44444455334344454544444433455443
+43444534335433534344545333553334
+33454443354444544444455444543344
+33454543554355443444354454453346
+44543443444345344454433444434444
+33554444445453454453555445443544
+44444544445444345544455533436344
+34434444444345354333344334333345
+44545454435443454345553334633344
+44444345543434353554544544435435
+44545343434545354444434454335553
+44444445455444344444534433434444
+45434553344455443345444554455444
+34445444443434334455344544444535
+44344544554345335454344344534444
+53444434444444555554454533453445
+43454335544544544344344444433445
+53444453444434534533543344633444
+43543345433543444444443334443443
+34554555544544533435333444333554
+44434444444455444455335544345334
+45334443343343434554334553455344
+54335534545443354444435545554335
