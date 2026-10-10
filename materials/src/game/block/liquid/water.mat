@@ -1,0 +1,86 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/liquid/water
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.1
+tilt = 25
+class = liquid
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Conquest's still-water surface for the liquid class (context finds no references, so the name and folder say it). It is the first of two 32x32 frames of the water field, both tiling and both fully opaque, painted as a near-grey blue-grey (about #898d90, a very narrow luminance band of 0.25 to 0.33) because the game tints water by biome at run time: the art only carries texture, not hue. This frame is a soft, broad mottle of slightly lighter and darker patches (a few small pale glints, a few round darker cells) with only a few short pale glints and no continuous line work. THE DECISION: it is a liquid, not a solid, and the contract's liquid class (tracer-side, taken from the render pass) draws the volume, its refraction, absorption and surface; the sheet only supplies the surface's finish and the painted variation, so it ships as painted: one body, @misc.liquid-surface (r0.08, m0, the library's only liquid-surface finish, written for container fills but exactly a glossy dielectric skin), f0 so the painted mottle stays, no gain, no lift (mean linear 0.27, well under 0.9). class = liquid is written for the record. The height grid is flat (all 4) and normal_strength is low (0.1): the art draws no ripples, no waves and no foam line, only mottle, which is colour; inventing relief from it would be noise, and the renderer's own wave motion belongs to the water shader. The build's flat-height and single-finish warnings are therefore deliberate: a still liquid is one smooth substance, and cutting patches of the mottle out by brightness into another roughness would be the by-brightness split this pack forbids. water2 is the second frame (a different painting, not this one shifted: rolled, the two differ by about 3.4 on a 0-255 scale at best) and carries the same reading.
+
+[legend]
+# key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
+a = @misc.liquid-surface f0   # the whole water surface, one smooth body, painted mottle kept in the colour
+
+[surface]
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+[height]
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444
+44444444444444444444444444444444

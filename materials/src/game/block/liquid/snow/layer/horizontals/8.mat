@@ -1,0 +1,87 @@
+# vsmat sheet. Format: docs/sheet-format.md
+texture = block/liquid/snow/layer/horizontals/8
+domain = game
+contract = 1.1
+size = 32x32
+tile = wrap
+normal_strength = 0.9
+tilt = 25
+# class = opaque | cutout | thin | glass | liquid   (only to override the render pass default)
+# emissive_nits = 10000        absolute luminance in nits at e1 (see material-values.md)
+# emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
+# emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
+status = done
+notes = Snow layer, connected-set face 8 of 9 (block/liquid/snow/layer/horizontals/1 to 9). Same painting as block/liquid/snow/block/horizontals/3 (compared by pixels, at the same position: every texel agrees to within one level per channel except 12 texels in columns 0, 31, where the layer tile blends its edge columns by up to 11 levels so that it tiles more softly), so it carries that sheet's reading for every texel: wind-blown fresh snow, opaque, not an overlay. Legend and header exactly as the snow block (batch 405's sheet block/horizontals/1 sets it): f = @snow.fresh g0.96 the one body, c = @snow.crust g0.96 only the connected crest runs of a drawn drift ridge, s = @snow.sparkle g0.96 the isolated ice-crystal glints, normal_strength 0.9, tile = wrap, heights from the luminance draft at band 3 to 5 (shaded flanks 3, body 4, lit crests 5), one uniform g0.96 for the pale art, no flatten. Read the block sheet's notes for the reasons. Height edits by hand where the layer tile is lighter than the block tile by a whole tier at its edge: row 13 col 0 from 3 to 4, row 14 col 31 from 3 to 4, row 15 col 31 from 3 to 4, row 23 col 31 from 3 to 4. The 12 differing texels are the only places this tile's own art was read separately.
+
+[legend]
+f = @snow.fresh g0.96      # wind-blown fresh snow body, the whole face
+c = @snow.crust g0.96      # wind-packed crest of a drawn drift ridge: a hair smoother
+s = @snow.sparkle g0.96    # a drawn ice-crystal glint, rare
+
+[surface]
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffsfffffffffff
+ffffffffffffccffffffffffffffffff
+ffffffffffcccfffffffffffffffffff
+fffffffffcccffffffffffffffffffff
+fffffffcccscffffffffffffffffffff
+fffffffccsffffffffffffffffffffff
+fffffffcccffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffcfffffffffffffffffffffffffffff
+ccccfffffffffffffffffffffffffffc
+fffffffffffffffffffffffffffffcss
+cfffffffffffffffffffffffffffffcf
+cfffffffffffffffffffffffffffffcc
+fffffffffffffffffffffffffffffffc
+ffffffffffffffffffffffffffffffff
+ffcfffffffffffffffffffffffffffff
+fccfffffffffffffffffffffffffffff
+fcccffffffffffffffffffffffffffff
+cccfffffffffffffffffffffffffffff
+ccffffffffffffffffffffffffffffff
+cfffffffffffffffffffffffffffffff
+fffffffffffffffffffffffffffsffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+
+[height]
+44444443343333344545443444444444
+54545443343443445444434555544343
+45444433444445455544354554444333
+44444333443444545444444454545443
+44443444444445444444554445444334
+44433444444444444455554455554344
+44344544444455444555444444443433
+44445443445554554454444344434443
+44444434455545554444444445444433
+44444445555544544444444454554454
+44434445554444444444454545444443
+44444445554443443344555444444443
+44333444444434343445444544454434
+43435454544344444454455444534433
+34454455544445444444454444444434
+44544444444445544344434454444434
+55554444444345433454454443443445
+44444454444444434554444444444555
+54444445444344445544444444444454
+54444554444444444444434444444455
+44344554444444334444334444443445
+43444444444443434433444554444454
+34544444433334444444445543344444
+45544443333344444444555434445444
+45554443334344444444444344444444
+55544433344334444444444444434444
+55443333344345455444543443334444
+54443333443444454444434444345444
+44333334444444444344344444454444
+43333344344544444444444444544444
+43334444344444445555454444333333
+54444444443444445555444343444444
