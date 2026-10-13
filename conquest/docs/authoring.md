@@ -441,6 +441,44 @@ shows most, so they deserve care.
 - The texel's base colour still matters with `emissive_kelvin`: it is what the surface
   looks like when it is lit by something else, or when the block is unlit.
 
+### Lamps give vanilla's light
+
+A Conquest lamp gives the light its vanilla counterpart gives, placed and (where the renderer
+allows) held: Chris, 2026-10-13, "I want to modify the conquest materials so they act like
+vanilla for lamps, lanterns, etc. Not treat them differently" (vspt-issues#14). Conquest's
+shapes often draw a lamp's flame from a texture of its own and at another size, so copying
+vanilla's `emissive_nits` is not enough. For each lamp:
+
+1. Find vanilla's sheet for the same kind of object and take its reading: the same entry kind
+   (art-coloured, or a `k` entry as vanilla's candle sheet uses), kelvin, flicker and reference
+   level.
+2. Find which texels Conquest's shape samples for the flame (its faces' UVs, in sixteenths of
+   the texture: two texels a sixteenth on a 32 px texture) and which faces glow.
+3. Count the light both ways: pi x the sum over emitting faces of area x the emitted luminance
+   of the texels each face samples (the renderer's own count for its emitter list), and set
+   `emissive_nits` so Conquest's lamp gives vanilla's figure. Where a flame box is one texel a
+   face, give its texels one entry, uniform as vanilla's lantern and candle texels are: tiers
+   on a five-face box only raise the peak luminance for the same light.
+
+The vanilla figures, from the vs-rtx pack (2026-10-13):
+
+| Lamp | Vanilla | Light | Conquest's sheet |
+| --- | --- | --- | --- |
+| Lantern, large and small | `block/candle` texel (1,1), `e0.73 k3400` at 674,000: 359,000 nits on the flame box enlarged 2.4 times by the renderer (0.0216 m2) | 24,400 lm | `block/metal/lantern/<metal>_1`: the box is not enlarged (0.00375 m2), so 2,071,000 nits (`e0.73 k3400` at 3,886,000) |
+| Candle, chandelier | `block/candle` texels (0,0) and (0,1), 8,450 nits at 1,900 K (`k`) on the 0.4 x 0.5 x 0.4 sixteenths box | about 100 lm a flame | `block/candle`, `block/metal/chandelier/chandelier`: `e0.5 k1900` at 33,800 |
+| Torch, placed and in a holder | `block/wood/torch/flammable-lit`, art-coloured, 21,300 nits, flicker 0.15 8 | 19,400 lm from 0.64 m2 of glowing faces | `block/metal/torchholder/aged` 108,000 and `brass` 114,600: 0.23 m2 of glowing faces, much of it dark crust |
+| Oil lamp | `block/fire` on the clay lamp's flame, art-coloured, 8,000 nits, flicker 0.1 6 | 121 lm | the bowl lamps (`block/clay/bowl/*`, `*-raw`): art-coloured, 25,200 on a 0.4 sixteenths cube |
+| Paper lantern | `block/metal/paperlantern_on`, art-coloured, 1,500 nits | 550 nits over a cube face | 925: Conquest's art marks more of the face as paper, and paler |
+
+Costs to know. A small flame at a lantern's light is millions of nits: vs-rtx's decision 0023
+found, at the same lumens, far larger outliers over the lantern (relative RMS 0.78 against
+0.24 for the enlarged flame), every reflection of it a firefly, and 10 to 20 % less light in
+the room. And a lamp in a hand is sized by the renderer from the glow flag on its glowing
+area, not from these figures: a Conquest torch held asks vanilla's 10,000 lm and gives about
+68,000, against vanilla's 24,000, because its glowing area is smaller; a held Conquest lantern
+is no light at all until the renderer recognises a flame drawn from the lantern's own texture
+(vs-rtx branch `claude/conquest-lanterns`).
+
 ## Showing your work
 
 `vsmat.py viewer` builds `materials/preview/viewer/` with every sheet. Start the

@@ -59,3 +59,7 @@ change in the sheet header, not a repaint, which is why the mask stays relative.
 | Glowworms, bioluminescence, faint runes | 2-20 | texel colour | none |
 | Jonas-tech lamps and screens | 300-1000 | texel colour or `emissive_color` | none |
 
+Lamps (lanterns, candles, chandeliers, torches, oil lamps, paper lanterns) are not taken from this
+table: they are sized for vanilla's light from Conquest's own shapes (authoring.md, "Lamps give
+vanilla's light"), whose table has their figures.
+
