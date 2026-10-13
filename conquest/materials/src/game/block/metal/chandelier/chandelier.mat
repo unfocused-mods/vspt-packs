@@ -11,17 +11,14 @@ tilt = 25
 # emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
 # emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
 status = done
-emissive_nits = 8000
-emissive_kelvin = 1900
+emissive_nits = 33800
 emissive_flicker = 0.08 5
-notes = chandelier atlas (clamp, nothing repeats): forged black-bronze strap and chain parts of the frame (ring bars, the hanging chain's oval links at the right, the candle sockets and their crenellated rim), one cream candle-wax block at the lower left (8x8), and a 2x2 orange flame patch in the middle. Frame: m @metal.worked (r0.42) for every metal texel, one body one finish; its wear, links and bevels are painted base colour and the height from the art's detail, normal_strength 0.3 (thin worked metal, fine and even). The sockets' dark grey square next to the wax is still the frame (shade), not a second substance. Wax: w @misc.wax (r0.42, dielectric), height held flat at 4 because a candle face is smooth; its painted light stays in the colour. Flame: only the four orange texels emit, the brightest as @emitter.core, two as @emitter.body, the darker lower-left one as @emitter.mid; emissive_nits 8000, 1900 K and flicker 0.08 5 as the done bowl-lamp sheet (candle and oil-lamp row of material-values). Faint low-alpha texels around the art are ignored as cutout edge.
+notes = chandelier atlas (clamp, nothing repeats): forged black-bronze strap and chain parts of the frame (ring bars, the hanging chain's oval links at the right, the candle sockets and their crenellated rim), one cream candle-wax block at the lower left (8x8), and a 2x2 orange flame patch in the middle. Frame: m @metal.worked (r0.42) for every metal texel, one body one finish; its wear, links and bevels are painted base colour and the height from the art's detail, normal_strength 0.3 (thin worked metal, fine and even). The sockets' dark grey square next to the wax is still the frame (shade), not a second substance. Wax: w @misc.wax (r0.42, dielectric), height held flat at 4 because a candle face is smooth; its painted light stays in the colour. Flame: the four orange texels at x15-16 y20-21, which Conquest's chandelier candle shapes (candle1 to candle8) put each 0.4 x 0.5 x 0.4 sixteenths flame box on. Read as vanilla's chandelier flame (2026-10-13, vspt-issues#14): vanilla's chandelier flames sample block/candle texels (0,0) and (0,1), 8,450 nits at 1,900 K by a k entry, about 100 lm a flame from the same box; so one entry for the four texels, e0.5 k1900 of emissive_nits 33,800 = 8,450 nits, uniform as vanilla's texel is, no header kelvin. Flicker 0.08 5. Until 2026-10-13: core, body and mid tiers at 8,000 nits and 1,900 K. Faint low-alpha texels around the art are ignored as cutout edge.
 
 [legend]
 m = @metal.worked   # chandelier frame: forged black bronze bars, one finish
 w = @misc.wax      # candle wax, the cream block
-f = @emitter.core   # flame, brightest texel
-b = @emitter.body   # flame body
-c = @emitter.mid    # flame, the darker cooler texel
+C = @emitter.body e0.5 k1900  # the flame, all four texels: vanilla's candle flame (block/candle c, b), 8,450 nits at 1,900 K
 
 [surface]
 .mmm....mm...........mmm..mm.mm.
@@ -44,8 +41,8 @@ mmmmmmmmmmmmmmmm....mm.mm.......
 mmmmmmmmmmmmmmmm....mm.mm.......
 mmmmmmmmmmmmmmmm....mm.mm..mmm..
 wwwwwwwwmmmmmm......mm.mm.mmmmm.
-wwwwwwwwmmmmmm.bb...mmmmm.mm.mm.
-wwwwwwwwmmmmmm.cf....mmm..mm.mm.
+wwwwwwwwmmmmmm.CC...mmmmm.mm.mm.
+wwwwwwwwmmmmmm.CC....mmm..mm.mm.
 wwwwwwwwmmmmmm............mm.mm.
 wwwwwwwwmmmmmm............mm.mm.
 wwwwwwwwmmmmmm.......mmm..mm.mm.

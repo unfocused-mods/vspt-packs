@@ -11,18 +11,15 @@ tilt = 25
 # emissive_kelvin = 1900       or: emissive_color = r g b  (linear Rec.2020)
 # emissive_flicker = 0.15 8    amplitude 0-1, then rate in Hz
 status = done
-notes = Conquest candle atlas (32x32, clamp, nothing repeats; the wax/candle, bunch and clutter candle-stub shapes sample small pieces of it by UV): the tall cream candle stick at x8-15 y12-26, the dripping wax strips along the top, the star-shaped pool and the rectangular and round wax faces, a black cast-iron holder (the base at x6-16 y27-31 and the black plate with brass flecks at x23-31 y7-24), the wick, and three loose dark wick pieces at the top left. Entries: w = @misc.wax f0 for every cream, tan or olive texel (the darker olive towards the foot of the stick is painted shade, kept as colour, not another substance); k = @misc.cloth for the wick cord and the loose wick pieces; m = @metal.cast, one finish for the whole holder, the few brass-gold flecks included, because there is no second metal body to give a finish to (the build lifts the dark iron to F0 with one gain, so it ships lighter than painted, as the aged torch holder does). Height: init --height detail grain clamped 3 to 5; normal_strength 0.25 because wax is smooth. The drips are painted shapes on the model, no relief added. LIT candle: the flame is the four texels at x11-12 y9-10 (the shapes put glow 196 on these faces), tiered by the art's own colour: the lighter orange (12,10) @emitter.core, the two orange texels (11,9) and (12,9) @emitter.body, the dark brown-orange base (11,10) @emitter.edge, and the black texel (11,11) is the wick (cloth, not emitting). emissive_nits 8000, emissive_kelvin 1900 and flicker 0.08 5 as the bowl lamp and the candle row of docs/material-values.md; the flame is flat (height 4), the mask shapes it. The wax is painted darker here than in candle-unlit (ece2b2 against d7c996 at the stick's top), kept as painted; the painted warm glow around the flame is not marked emissive.
-emissive_nits = 8000
-emissive_kelvin = 1900
+notes = Conquest candle atlas (32x32, clamp, nothing repeats; the wax/candle, bunch and clutter candle-stub shapes sample small pieces of it by UV): the tall cream candle stick at x8-15 y12-26, the dripping wax strips along the top, the star-shaped pool and the rectangular and round wax faces, a black cast-iron holder (the base at x6-16 y27-31 and the black plate with brass flecks at x23-31 y7-24), the wick, and three loose dark wick pieces at the top left. Entries: w = @misc.wax f0 for every cream, tan or olive texel (the darker olive towards the foot of the stick is painted shade, kept as colour, not another substance); k = @misc.cloth for the wick cord and the loose wick pieces; m = @metal.cast, one finish for the whole holder, the few brass-gold flecks included, because there is no second metal body to give a finish to (the build lifts the dark iron to F0 with one gain, so it ships lighter than painted, as the aged torch holder does). Height: init --height detail grain clamped 3 to 5; normal_strength 0.25 because wax is smooth. The drips are painted shapes on the model, no relief added. LIT candle: the flame is the four texels at x11-12 y9-10 (the shapes put glow 196 on these faces; the black texel (11,11) is the wick, cloth, not emitting). Read as vanilla's candle flame (2026-10-13, vspt-issues#14): vanilla's candle sheet gives every candle and chandelier flame box (0.4 x 0.5 x 0.4 sixteenths) its texel (0,0) at 8,450 nits and 1,900 K by a k entry, about 100 lm a flame; Conquest's candle shapes draw the same box from these four texels (candle3 all faces on (11,10), the bunch on all four), so they are one entry, e0.5 k1900 of emissive_nits 33,800 = 8,450 nits, uniform as vanilla's one texel is (the painted tiers had put a single candle's whole box on the dim edge texel). No header kelvin, as vanilla's candle sheet. Flicker 0.08 5. Vanilla's own candle shapes (wax/candle, candle1, candle2, which Conquest leaves alone) sample texel (0,0), which Conquest's art cuts out: no material can light that. Until 2026-10-13: core, body and edge tiers at 8,000 nits and 1,900 K. The wax is painted darker here than in candle-unlit (ece2b2 against d7c996 at the stick's top), kept as painted; the painted warm glow around the flame is not marked emissive.
+emissive_nits = 33800
 emissive_flicker = 0.08 5
 [legend]
 # key = r<roughness> m<0|1> [e<emissive 0-1>] [t<translucency 0-1>]   # what it is
 w = @misc.wax f0          # candle wax: the stick, the drips, the pools and the discs, art as painted
 k = @misc.cloth f0        # the wick cord and the three loose wick pieces at the top left, dark
 m = @metal.cast f0        # the dark cast-iron candle holder: the black base at the bottom and the black plate on the right, with a few brass flecks
-F = @emitter.core         # flame: the hottest lighter orange texel
-B = @emitter.body         # flame body
-E = @emitter.edge         # flame: the darker, cooler texel at its base
+C = @emitter.body e0.5 k1900  # the flame, all four texels: vanilla's candle flame (block/candle c, b), 8,450 nits at 1,900 K
 
 
 [surface]
@@ -35,8 +32,8 @@ k.k.k.wwwwwww.w.ww.wwww..wwwwwww
 ........ww..................w...
 .........w.....w.....w.mmmmmmmmm
 .........w.....ww.w.ww.mmmmmmmmm
-...........BB...wwwwwwwmmmmmmmmm
-...........EF...wwwww..mmmmmmmmm
+...........CC...wwwwwwwmmmmmmmmm
+...........CC...wwwww..mmmmmmmmm
 ...........k...wwwwwww.mmmmmmmmm
 ........wwwwwww.wwwww..mmmmmmmmm
 ........wwwwwwwwwwwwww.mmmmmmmmm
