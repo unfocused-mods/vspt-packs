@@ -64,3 +64,7 @@ material contract, [docs/material-contract.md](docs/material-contract.md).
 A map applies only to the exact picture it was made for. When a Conquest texture is repainted, its maps are
 dropped by the renderer until they are rebuilt: re-run `vsmat build` for it (the sheet usually still fits; check the
 review image) and build the pack again. New textures need new sheets.
+
+## Changes
+
+- 0.1.1 (2026-10-13): lamps give vanilla's light (vspt-issues#14): lanterns at vanilla's lantern flame values for VS Path Tracing's enlarged flame, candles, chandeliers, torches, bowl lamps and the paper lantern sized from Conquest's own shapes; vsmat has vs-rtx's `k` token and art-luminance rule.

@@ -112,12 +112,13 @@ class LampSheetTests(unittest.TestCase):
             got = [srgb_to_lin(c) for c in (r, g, b)]
             self.assertAlmostEqual(got[1] / got[0], want[1] / want[0], delta=0.02, msg=f"{tex} texel {texel} hue")
 
-    def test_lantern_flame_gives_vanillas_lantern_light_from_its_smaller_box(self):
+    def test_lantern_flame_is_vanillas_lantern_flame(self):
         # The flame box's texels (large and small lantern shapes): vanilla's lantern flame, 359,000 nits on a box enlarged
-        # to 0.0216 m2, is 24,400 lm; this box is 0.00375 m2, so 2,071,000 nits.
+        # to 0.0216 m2, 24,400 lm; the renderer enlarges this one the same way, so the same values.
         self.check("block/metal/lantern/copper_1", [(14, 21), (13, 21), (14, 20), (13, 22), (14, 22)], 0.73, 3400)
         nits = built("block/metal/lantern/copper_1")[2]["emissiveNits"] * 0.73 ** 2
-        self.assertAlmostEqual(3.14159265 * nits * 0.00375, 24400, delta=24400 * 0.02)
+        # The renderer enlarges a lantern's flame 2.4 times wherever it is drawn (vs-rtx decision 0023, round 6).
+        self.assertAlmostEqual(3.14159265 * nits * 0.00375 * 2.4 * 2.4, 24400, delta=24400 * 0.02)
 
     def test_candle_and_chandelier_flames_are_vanillas_candle_flame(self):
         self.check("block/candle", [(11, 9), (12, 9), (11, 10), (12, 10)], 0.5, 1900)

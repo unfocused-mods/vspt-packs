@@ -464,20 +464,17 @@ The vanilla figures, from the vs-rtx pack (2026-10-13):
 
 | Lamp | Vanilla | Light | Conquest's sheet |
 | --- | --- | --- | --- |
-| Lantern, large and small | `block/candle` texel (1,1), `e0.73 k3400` at 674,000: 359,000 nits on the flame box enlarged 2.4 times by the renderer (0.0216 m2) | 24,400 lm | `block/metal/lantern/<metal>_1`: the box is not enlarged (0.00375 m2), so 2,071,000 nits (`e0.73 k3400` at 3,886,000) |
+| Lantern, large and small | `block/candle` texel (1,1), `e0.73 k3400` at 674,000: 359,000 nits on the flame box enlarged 2.4 times by the renderer (0.0216 m2) | 24,400 lm | `block/metal/lantern/<metal>_1`: the same values, `e0.73 k3400` at 674,000. VS Path Tracing finds a lantern's flame wherever it is drawn and enlarges it as vanilla's (decision 0023, round 6), so the same luminance gives the same light, placed and held |
 | Candle, chandelier | `block/candle` texels (0,0) and (0,1), 8,450 nits at 1,900 K (`k`) on the 0.4 x 0.5 x 0.4 sixteenths box | about 100 lm a flame | `block/candle`, `block/metal/chandelier/chandelier`: `e0.5 k1900` at 33,800 |
 | Torch, placed and in a holder | `block/wood/torch/flammable-lit`, art-coloured, 21,300 nits, flicker 0.15 8 | 19,400 lm from 0.64 m2 of glowing faces | `block/metal/torchholder/aged` 108,000 and `brass` 114,600: 0.23 m2 of glowing faces, much of it dark crust |
 | Oil lamp | `block/fire` on the clay lamp's flame, art-coloured, 8,000 nits, flicker 0.1 6 | 121 lm | the bowl lamps (`block/clay/bowl/*`, `*-raw`): art-coloured, 25,200 on a 0.4 sixteenths cube |
 | Paper lantern | `block/metal/paperlantern_on`, art-coloured, 1,500 nits | 550 nits over a cube face | 925: Conquest's art marks more of the face as paper, and paler |
 
-Costs to know. A small flame at a lantern's light is millions of nits: vs-rtx's decision 0023
-found, at the same lumens, far larger outliers over the lantern (relative RMS 0.78 against
-0.24 for the enlarged flame), every reflection of it a firefly, and 10 to 20 % less light in
-the room. And a lamp in a hand is sized by the renderer from the glow flag on its glowing
+Costs to know. A lamp in a hand is sized by the renderer from the glow flag on its glowing
 area, not from these figures: a Conquest torch held asks vanilla's 10,000 lm and gives about
-68,000, against vanilla's 24,000, because its glowing area is smaller; a held Conquest lantern
-is no light at all until the renderer recognises a flame drawn from the lantern's own texture
-(vs-rtx branch `claude/conquest-lanterns`).
+68,000, against vanilla's 24,000, because its glowing area is smaller. A lantern is the
+exception: the renderer recognises its flame and sizes the hand's ask by it, so a held Conquest
+lantern gives vanilla's 31,300 lm.
 
 ## Showing your work
 
