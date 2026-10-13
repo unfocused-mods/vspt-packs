@@ -606,7 +606,7 @@ def parse_legend(entries, sp, refs=None, rock=None):
             sys.exit(f"{sp}: legend key '{k}' must be one character, not '.'")
         if k in legend:  # a second definition would silently win; frost shipped a scaffold placeholder this way
             sys.exit(f"{sp}: legend key '{k}' is defined twice; delete the one you do not mean")
-        vals = {"r": None, "m": 0.0, "e": 0.0, "t": 0.0, "g": 1.0, "f": 0.0, "s": 1.0, "a": 0.0, "o": None}
+        vals = {"r": None, "m": 0.0, "e": 0.0, "t": 0.0, "g": 1.0, "f": 0.0, "s": 1.0, "a": 0.0, "o": None, "k": None}
         toks = []
         for tok in v.split():  # @category.name expands to the library's tokens; later tokens override
             if tok.startswith("@rock."):  # the finish this rock type got in stone/rock, by role
@@ -633,6 +633,8 @@ def parse_legend(entries, sp, refs=None, rock=None):
             sys.exit(f"{sp}: legend '{k}': r m e t f must be within 0..1, g within 0.25..8, s within 0..2")
         if vals["o"] is not None and not 0 <= vals["o"] <= 1:
             sys.exit(f"{sp}: legend '{k}': o (the shipped alpha) must be within 0..1")
+        if vals["k"] is not None and not 500 <= vals["k"] <= 40000:
+            sys.exit(f"{sp}: legend '{k}': k (the entry's colour temperature) must be within 500..40000 K")
         legend[k] = vals
     return legend
 
@@ -702,6 +704,36 @@ def parse_round(value, size, key, sp, warns=None, wrap=True):
         warns.append(f"{key}: a period of {period:g} texels does not divide the tile's {size}, so the cylinders "
                      f"do not line up across the tile edge")
     return deg, period, float(offset or 0)
+
+
+def blackbody_rec709(kelvin):
+    """A blackbody's colour as linear Rec.709 RGB, brightest channel 1: Planck against the Wyman-Sloan-Shirley fit of the
+    CIE 1931 observer, as src/VsRtx.Capture/Blackbody.cs does for emissiveKelvin, then XYZ to Rec.709 and clamped at 0
+    (below about 1,900 K the locus leaves sRGB, and a texel cannot follow it there)."""
+    def lobe(nm, mean, below, above):
+        t = (nm - mean) / (below if nm < mean else above)
+        return math.exp(-0.5 * t * t)
+    X = Y = Z = 0.0
+    for nm in range(360, 831):
+        m = nm * 1e-9
+        b = 1.0 / (m ** 5 * (math.exp(1.438776877e-2 / (m * kelvin)) - 1.0))
+        X += b * (1.056 * lobe(nm, 599.8, 37.9, 31.0) + 0.362 * lobe(nm, 442.0, 16.0, 26.7) - 0.065 * lobe(nm, 501.1, 20.4, 26.2))
+        Y += b * (0.821 * lobe(nm, 568.8, 46.9, 40.5) + 0.286 * lobe(nm, 530.9, 16.3, 31.1))
+        Z += b * (1.217 * lobe(nm, 437.0, 11.8, 36.0) + 0.681 * lobe(nm, 459.0, 26.0, 13.8))
+    rgb = [max(0.0, 3.2404542 * X - 1.5371385 * Y - 0.4985314 * Z),
+           max(0.0, -0.9692660 * X + 1.8760108 * Y + 0.0415560 * Z),
+           max(0.0, 0.0556434 * X - 0.2040259 * Y + 1.0572252 * Z)]
+    top = max(rgb)
+    return [c / top for c in rgb]
+
+
+# A `k` entry's base colour: its blackbody colour with the brightest channel here, the dielectric ceiling.
+KELVIN_PEAK = 0.9
+
+# Art-coloured emitters: each texture's emitters' mean base luminance, from its build, for its pack emissiveNits
+# (sheet_scalars). Floored, so that near-black art is not lifted without limit.
+ART_LUMINANCE = {}
+ART_LUMINANCE_FLOOR = 0.02
 
 
 def build_one(tex, quiet=False):
@@ -928,6 +960,58 @@ def build_one(tex, quiet=False):
                     else:  # a pure black texel has no hue to scale: neutral grey at the target
                         lin[y][x] = [min(1.0, L1)] * 3
 
+    # Per-entry colour temperature (`k`): the renderer emits a texture's own base colour wherever the texture has no
+    # emissive_kelvin or emissive_color of its own (contract, "Emission"), so a `k` entry ships its blackbody colour as
+    # its base colour, and its mask is raised by 1/sqrt(luminance of that colour) so that `e` keeps meaning
+    # e^2 x emissive_nits of emitted luminance. One sheet can then hold flames at different temperatures.
+    kelvin_lum = {}
+    for key in {surf[y][x] for y in range(h) for x in range(w) if covered[y][x]}:
+        kv = legend[key]["k"]
+        if kv is None:
+            continue
+        if "emissive_kelvin" in head or "emissive_color" in head:
+            errors.append(f"legend '{key}' has its own k, but the header's emissive_kelvin or emissive_color colours "
+                          f"the whole texture and would override it: take it out of the header")
+            continue
+        if legend[key]["e"] <= 0:
+            warns.append(f"legend '{key}': k on an entry that does not emit does nothing but recolour its base")
+        colour = [c * KELVIN_PEAK for c in blackbody_rec709(kv)]
+        kelvin_lum[key] = lum_of(colour)
+        for y in range(h):
+            for x in range(w):
+                if covered[y][x] and surf[y][x] == key:
+                    lin[y][x] = list(colour)
+        relit = True
+
+    def mask_of(key):
+        v = legend[key]
+        if key not in kelvin_lum or v["e"] <= 0:
+            return v["e"]
+        return v["e"] / math.sqrt(kelvin_lum[key])
+
+    for key in kelvin_lum:
+        if mask_of(key) > 1 + 1e-6:
+            errors.append(f"legend '{key}': e{legend[key]['e']:g} at k{legend[key]['k']:g} needs a mask of "
+                          f"{mask_of(key):.2f}, over 1 (its colour's luminance is {kelvin_lum[key]:.2f}): lower e to "
+                          f"{math.sqrt(kelvin_lum[key]):.2f} or less and raise emissive_nits")
+
+    # An art-coloured emitter's nits as luminance (decision 0024). Where a texture has no emissive_kelvin or
+    # emissive_color and no `k` entry, the renderer emits each texel's own base colour times mask^2 x emissiveNits, so a
+    # dark red flame emits a small share of its nits (a torch's 8.5 %). The pack's emissiveNits is therefore the sheet's
+    # emissive_nits over the emitters' mean base luminance, weighted as they emit (mask squared): the sheet's figure is
+    # then the luminance the flame emits on average, and the art's own light and dark inside it stay.
+    art = [(legend[surf[y][x]]["e"] ** 2, lum_of([min(c, 0.9) for c in lin[y][x]]))
+           for y in range(h) for x in range(w) if covered[y][x] and legend[surf[y][x]]["e"] > 0]
+    if art and not kelvin_lum and "emissive_kelvin" not in head and "emissive_color" not in head:
+        weight = sum(wt for wt, _ in art)
+        mean = sum(wt * y for wt, y in art) / weight if weight > 0 else 1.0
+        if mean < ART_LUMINANCE_FLOOR:
+            warns.append(f"the emitters' art is very dark (mean luminance {mean:.3f}): emissive_nits is reached only "
+                         f"down to {ART_LUMINANCE_FLOOR}; give the sheet an emissive_kelvin or a `k` instead")
+        ART_LUMINANCE[tex] = max(mean, ART_LUMINANCE_FLOOR)
+    else:
+        ART_LUMINANCE.pop(tex, None)
+
     n_img = Image.new("RGBA", (w, h))
     m_img = Image.new("RGBA", (w, h))
     N = [[(0.0, 0.0, 1.0)] * w for _ in range(h)]
@@ -983,7 +1067,7 @@ def build_one(tex, quiet=False):
             halfmetal += 0.1 < v["m"] < 0.9
             emissive += v["e"] > 0
             transl += v["t"] > 0
-            m_img.putpixel((x, y), (round(v["r"] * 255), round(v["m"] * 255), round(v["e"] * 255),
+            m_img.putpixel((x, y), (round(v["r"] * 255), round(v["m"] * 255), round(min(1.0, mask_of(surf[y][x])) * 255),
                                     round((1 - v["t"]) * 255)))
             if v["m"] < 0.1 and max(lin[y][x]) > 0.9:
                 warns.append(("bright", None))
@@ -1057,7 +1141,7 @@ def build_one(tex, quiet=False):
         # a kit project takes a texture's scalars (glow and the like) from a .material.json beside its images; this
         # repo's pack collects them in generated.json at `build --all`
         rules = out / (tex + ".material.json")
-        scalars = sheet_scalars(head)
+        scalars = sheet_scalars(head, ART_LUMINANCE.get(tex))
         if scalars:
             rules.write_text(json.dumps(scalars, indent=2) + "\n", encoding="utf-8")
         elif rules.exists():
@@ -1175,7 +1259,7 @@ def cmd_build(a):
             n += 1
             ok += build_one(tex, quiet=True)
             head, _ = parse_sheet(sp)
-            s = sheet_scalars(head)
+            s = sheet_scalars(head, ART_LUMINANCE.get(tex))
             if s:
                 scalars.setdefault(domain, {})[tex] = s
         for domain, mats in scalars.items():
@@ -1191,12 +1275,16 @@ def cmd_build(a):
     sys.exit(0 if build_one(a.texture) else 1)
 
 
-def sheet_scalars(head):
+def sheet_scalars(head, art=None):
+    """The pack's scalars for a sheet. `art`: its art-coloured emitters' mean base luminance (ART_LUMINANCE), by which
+    the pack's emissiveNits is the sheet's emissive_nits divided, so the sheet's figure is the luminance emitted."""
     s = {k: head[k] for k in ("class",) if k in head}
     for k1, k2 in (("emissive_nits", "emissiveNits"), ("emissive_kelvin", "emissiveKelvin"),
                    ("emissive_ref_level", "emissiveRefLevel"), ("ior", "ior")):
         if k1 in head:
             s[k2] = float(head[k1])
+    if art and "emissiveNits" in s:
+        s["emissiveNits"] = round(s["emissiveNits"] / art, 1)
     if "emissive_color" in head:
         s["emissiveColor"] = [float(v) for v in head["emissive_color"].split()]
     if "emissive_flicker" in head:

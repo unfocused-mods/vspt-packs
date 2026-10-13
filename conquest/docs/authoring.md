@@ -429,6 +429,13 @@ shows most, so they deserve care.
   saturated than sRGB allows, and the `e` mask alone shapes the emitter. Leave it out
   when the pixel art's own colours matter (stained lantern glass, glowworms, magical
   runes), or give `emissive_color` for a specific wide-gamut colour.
+- Where the emitters keep the art's colours (no `emissive_kelvin`, `emissive_color` or `k`),
+  `emissive_nits` is the luminance they give on average: the build divides it by their mean
+  base luminance, so a dark red flame is not dimmed by being painted dark red (vs-rtx
+  decision 0024; `sheet-format.md`). Read the figure as what the flame emits.
+- A texture holding flames of different temperatures (a candle's and a lantern's) gives each
+  legend entry its own `k<kelvin>` instead of a header `emissive_kelvin`; `e` keeps meaning
+  `e^2 x emissive_nits` (`sheet-format.md`).
 - Set `emissive_flicker = <amplitude> <hz>` for live flames (`0.15 8` for a torch,
   gentler for candles and lanterns), none for steady glows.
 - The texel's base colour still matters with `emissive_kelvin`: it is what the surface
