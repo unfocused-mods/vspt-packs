@@ -117,8 +117,9 @@ class LampSheetTests(unittest.TestCase):
         # to 0.0216 m2, 24,400 lm; the renderer enlarges this one the same way, so the same values.
         self.check("block/metal/lantern/copper_1", [(14, 21), (13, 21), (14, 20), (13, 22), (14, 22)], 0.73, 3400)
         nits = built("block/metal/lantern/copper_1")[2]["emissiveNits"] * 0.73 ** 2
-        # The renderer enlarges a lantern's flame 2.4 times wherever it is drawn (vs-rtx decision 0023, round 6).
-        self.assertAlmostEqual(3.14159265 * nits * 0.00375 * 2.4 * 2.4, 24400, delta=24400 * 0.02)
+        # The renderer enlarges a lantern's flame 2.4 times wherever it is drawn (vs-rtx decision 0023, round 6); 1.3 times
+        # vanilla's light, for the lattice Conquest hangs in front of the panes (2026-10-13).
+        self.assertAlmostEqual(3.14159265 * nits * 0.00375 * 2.4 * 2.4, 24400 * 1.3, delta=24400 * 1.3 * 0.02)
 
     def test_candle_and_chandelier_flames_are_vanillas_candle_flame(self):
         self.check("block/candle", [(11, 9), (12, 9), (11, 10), (12, 10)], 0.5, 1900)

@@ -68,3 +68,4 @@ review image) and build the pack again. New textures need new sheets.
 ## Changes
 
 - 0.1.1 (2026-10-13): lamps give vanilla's light (vspt-issues#14): lanterns at vanilla's lantern flame values for VS Path Tracing's enlarged flame, candles, chandeliers, torches, bowl lamps and the paper lantern sized from Conquest's own shapes; vsmat has vs-rtx's `k` token and art-luminance rule.
+- 0.1.2 (2026-10-13): lanterns 1.3 times vanilla's flame (Conquest's lattice covers a quarter of each pane); torches and torch holders lowered to vanilla's light that leaves the torch (they were about 1.65 times it).
