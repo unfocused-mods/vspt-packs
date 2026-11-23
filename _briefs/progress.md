@@ -151,3 +151,31 @@ Coordinator commits the conquest changes per agent, rebuilds the kit from main, 
 Kit binary in `tools/vspt-pack` (git-ignored) republished from vs-rtx main 563572e7e. Worktrees `kit-with-precedence` and `png-formats` removed. Deploy of main to the test install started (engine, native, mod) so the game's reader takes the new formats.
 
 Final: clean checkout of 25f0c1bc built 8,295 of 8,295 with no errors and no stale committed maps; installed 23:36, "No problems." Viewer regenerated. Report appended to final-report.md.
+
+## conquestpbr 0.1.3 (2026-11-24): vanilla's changes since 0.1.2, and glowing glaciers
+
+Chris: "Update the conquest pack with the ice fix and all of the lamp brightness and colour fixes from the vanilla pack,
+as well as fire pits etc." Players on Conquest report glacier ice glowing at night. Every vs-rtx change since 0.1.2
+(28f68b84, 2026-10-13 23:38) to `materials`, the authoring skill, `docs/decisions`, `docs/lighting.md` and
+`src/VsRtx.Capture` was read. The 1.22 sheets vanilla changed are `block/fire`, `fire-green`, `wood/firepit/fire`, the
+glowworm's five and two cave-art overlays; Conquest repaints none of them, and none of its patches touch the firepit,
+the Jonas lamps or the glowworms, so VSPT: Materials carries those to Conquest players. The rest (some 1,160 added
+sheets) are 1.23 textures or VSPT's own plaque faces.
+
+| Change | Here |
+| --- | --- |
+| Oil lamp, decision 0033 (flame on block/fire's own texels, 110,000 nits, amber `c` colour, 2,360 lm) | bowl lamps (13 sheets) to 2,360 lm in the amber (a1dc7fea); vsmat's `c` token ported (eaf52ca2). Their shapes are named by no blocktype in Conquest 1.0.7. Conquest's own oil lamp draws block/fire, so VSPT moves its flame as vanilla's; its flame is twice as tall, so about twice vanilla's light (code or Chris) |
+| Glacier glow | one rule, `pack/rules/game/glacier-ice.json`, for every `block/liquid/ice/glacier*` (6cad75b5) |
+| Jonas lamps, glowworms, cave art, campfires and firepits, contracts 1.15 to 1.17 | not applicable: not repainted here, or runtime only |
+| Plaques (decision 0039) | not done: Conquest repaints `block/metal/sheet/copper1`, so a copper plaque's copy carries Conquest's art under VSPT: Materials' copper plaque maps and base colour; the kit cannot ship maps for the plaque copy, which is no asset |
+
+Glacier: `glacierice` and the meltable `ice-glacier` have glowLevel 16, and the renderer lights any texel by it whose
+texture authors no emissiveNits. The meltable kind's `block/liquid/ice/{type}*` resolves by prefix to vanilla's
+glacier1-4 and Conquest's 18 tiles. Baked on a synthetic Conquest glacier (VsRtx.MaterialBake, 22 glacier textures):
+VSPT: Materials 122.3.0 alone, 4 of 22 not a light (Conquest's 18 glow); with 0.1.2, 22 of 22; with no material pack
+and 0.1.2, 18 (glacier1-4 glow); with no material pack and 0.1.3, 22. So a player sees the glow without conquestpbr;
+with it, only if their VSPT: Materials lacks glacier1-4 (every release since the fix of 2026-09-28 has them).
+
+Build: clean checkout of 3491c24d, `build --all` 8,295 of 8,295 without errors, no committed map changed; `vspt-pack zip`:
+2 rule files, no problems, `conquest/pack/build/conquestpbr_0.1.3.zip` (24,079 KB). Not installed.
+
