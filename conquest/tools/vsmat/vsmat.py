@@ -606,7 +606,7 @@ def parse_legend(entries, sp, refs=None, rock=None):
             sys.exit(f"{sp}: legend key '{k}' must be one character, not '.'")
         if k in legend:  # a second definition would silently win; frost shipped a scaffold placeholder this way
             sys.exit(f"{sp}: legend key '{k}' is defined twice; delete the one you do not mean")
-        vals = {"r": None, "m": 0.0, "e": 0.0, "t": 0.0, "g": 1.0, "f": 0.0, "s": 1.0, "a": 0.0, "o": None, "k": None}
+        vals = {"r": None, "m": 0.0, "e": 0.0, "t": 0.0, "g": 1.0, "f": 0.0, "s": 1.0, "a": 0.0, "o": None, "k": None, "c": None}
         toks = []
         for tok in v.split():  # @category.name expands to the library's tokens; later tokens override
             if tok.startswith("@rock."):  # the finish this rock type got in stone/rock, by role
@@ -624,6 +624,16 @@ def parse_legend(entries, sp, refs=None, rock=None):
             else:
                 toks.append(tok)
         for tok in toks:
+            if tok[0] == "c":  # this entry's colour, three numbers, linear Rec.709: c0.9,0.514,0.047
+                try:
+                    rgb = [float(n) for n in tok[1:].split(",")]
+                except ValueError:
+                    rgb = []
+                if len(rgb) != 3:
+                    sys.exit(f"{sp}: legend '{k}': c takes three numbers, red, green and blue in linear Rec.709, "
+                             f"as c0.9,0.514,0.047")
+                vals["c"] = rgb
+                continue
             if tok[0] not in vals:
                 sys.exit(f"{sp}: legend '{k}': unknown token '{tok}'")
             vals[tok[0]] = float(tok[1:])
@@ -635,6 +645,9 @@ def parse_legend(entries, sp, refs=None, rock=None):
             sys.exit(f"{sp}: legend '{k}': o (the shipped alpha) must be within 0..1")
         if vals["k"] is not None and not 500 <= vals["k"] <= 40000:
             sys.exit(f"{sp}: legend '{k}': k (the entry's colour temperature) must be within 500..40000 K")
+        if vals["c"] is not None and (vals["k"] is not None or min(vals["c"]) < 0 or not 0 < max(vals["c"]) <= KELVIN_PEAK):
+            sys.exit(f"{sp}: legend '{k}': c (the entry's colour) needs channels from 0 with the brightest over 0 and at most "
+                     f"{KELVIN_PEAK}, the dielectric ceiling, and not with a k")
         legend[k] = vals
     return legend
 
@@ -960,22 +973,24 @@ def build_one(tex, quiet=False):
                     else:  # a pure black texel has no hue to scale: neutral grey at the target
                         lin[y][x] = [min(1.0, L1)] * 3
 
-    # Per-entry colour temperature (`k`): the renderer emits a texture's own base colour wherever the texture has no
-    # emissive_kelvin or emissive_color of its own (contract, "Emission"), so a `k` entry ships its blackbody colour as
-    # its base colour, and its mask is raised by 1/sqrt(luminance of that colour) so that `e` keeps meaning
-    # e^2 x emissive_nits of emitted luminance. One sheet can then hold flames at different temperatures.
+    # Per-entry colour, a temperature (`k`) or a colour given (`c`): the renderer emits a texture's own base colour
+    # wherever the texture has no emissive_kelvin or emissive_color of its own (contract, "Emission"), so such an entry
+    # ships its colour as its base colour, and its mask is raised by 1/sqrt(luminance of that colour) so that `e` keeps
+    # meaning e^2 x emissive_nits of emitted luminance. One sheet can then hold flames of different colours. `c` is for
+    # a colour no blackbody has: the oil lamp's flame, the amber of the fire drawing's own (decision 0033).
     kelvin_lum = {}
     for key in {surf[y][x] for y in range(h) for x in range(w) if covered[y][x]}:
         kv = legend[key]["k"]
-        if kv is None:
+        cv = legend[key]["c"]
+        if kv is None and cv is None:
             continue
         if "emissive_kelvin" in head or "emissive_color" in head:
-            errors.append(f"legend '{key}' has its own k, but the header's emissive_kelvin or emissive_color colours "
+            errors.append(f"legend '{key}' has its own k or c, but the header's emissive_kelvin or emissive_color colours "
                           f"the whole texture and would override it: take it out of the header")
             continue
         if legend[key]["e"] <= 0:
-            warns.append(f"legend '{key}': k on an entry that does not emit does nothing but recolour its base")
-        colour = [c * KELVIN_PEAK for c in blackbody_rec709(kv)]
+            warns.append(f"legend '{key}': k or c on an entry that does not emit does nothing but recolour its base")
+        colour = list(cv) if cv is not None else [c * KELVIN_PEAK for c in blackbody_rec709(kv)]
         kelvin_lum[key] = lum_of(colour)
         for y in range(h):
             for x in range(w):
@@ -991,7 +1006,8 @@ def build_one(tex, quiet=False):
 
     for key in kelvin_lum:
         if mask_of(key) > 1 + 1e-6:
-            errors.append(f"legend '{key}': e{legend[key]['e']:g} at k{legend[key]['k']:g} needs a mask of "
+            at = f"k{legend[key]['k']:g}" if legend[key]["k"] is not None else "its c"
+            errors.append(f"legend '{key}': e{legend[key]['e']:g} at {at} needs a mask of "
                           f"{mask_of(key):.2f}, over 1 (its colour's luminance is {kelvin_lum[key]:.2f}): lower e to "
                           f"{math.sqrt(kelvin_lum[key]):.2f} or less and raise emissive_nits")
 
