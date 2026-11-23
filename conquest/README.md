@@ -17,6 +17,7 @@ the art and would publish the pack.
 | `materials/src/skip.txt` | Textures that are not lit surfaces and get no maps |
 | `materials/preview/` | Review images and the browser viewer (built, not committed) |
 | `pack/` | The `vspt-pack` project: `pack.json` and the built maps under `pack/textures/game/` |
+| `pack/rules/game/` | Hand-written rule files the kit copies as they are: `glacier-ice.json` says every `block/liquid/ice/glacier*` texture is not a light (below, 0.1.3) |
 | `tools/vsmat/` | The authoring tool (`vsmat.py`, Python 3 with Pillow) and the viewer page |
 | `docs/` | The sheet format, the material contract, reference values, and the kit's guide |
 | `vsmat.json` | Tells `vsmat` this folder is a pack workspace: where the assets are and where the maps go |
