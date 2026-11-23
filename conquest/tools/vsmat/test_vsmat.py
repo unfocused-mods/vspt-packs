@@ -125,6 +125,29 @@ class LampSheetTests(unittest.TestCase):
         self.check("block/candle", [(11, 9), (12, 9), (11, 10), (12, 10)], 0.5, 1900)
         self.check("block/metal/chandelier/chandelier", [(15, 20), (16, 20), (15, 21), (16, 21)], 0.5, 1900)
 
+    def test_bowl_lamp_flame_is_vanillas_oil_lamp_flame(self):
+        # vs-rtx decision 0033, round 2: vanilla's oil lamp flame is block/fire's lamp texels, 110,000 nits in the amber
+        # c0.9,0.514,0.047, on Flame3's five faces (1.75 square sixteenths): about 2,360 lm. The bowl lamp's flame is a
+        # 0.4 sixteenths cube, six faces each on one of these texels, so the same light at 6 x 0.16 square sixteenths.
+        for tex in ("block/clay/bowl/brown", "block/clay/bowl/black", "block/clay/fire-raw"):
+            maps = built(tex)
+            if maps is None:
+                self.skipTest(f"{tex} is not built")
+            base, mask, rules = maps
+            nits = rules["emissiveNits"]
+            self.assertNotIn("emissiveKelvin", rules)
+            faces = [(5, 10), (6, 10), (5, 11), (6, 11), (5, 11), (5, 11)]   # north, east, south, west, up, down
+            emitted = 0.0
+            for texel in faces:
+                r, g, b, _ = base.getpixel(texel)
+                got = [srgb_to_lin(c) for c in (r, g, b)]
+                self.assertAlmostEqual(got[1] / got[0], 0.514 / 0.9, delta=0.02, msg=f"{tex} texel {texel} hue")
+                self.assertAlmostEqual(got[2] / got[0], 0.047 / 0.9, delta=0.02, msg=f"{tex} texel {texel} hue")
+                luminance = 0.2126 * got[0] + 0.7152 * got[1] + 0.0722 * got[2]
+                emitted += luminance * (mask.getpixel(texel)[2] / 255) ** 2 * nits
+            vanilla = 3.14159265 * (1.75 / 256) * 0.3317 ** 2 * 1_000_000
+            self.assertAlmostEqual(3.14159265 * (0.16 / 256) * emitted, vanilla, delta=vanilla * 0.02, msg=tex)
+
 
 if __name__ == "__main__":
     unittest.main()

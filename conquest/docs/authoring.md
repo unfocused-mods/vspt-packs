@@ -460,14 +460,14 @@ vanilla's `emissive_nits` is not enough. For each lamp:
    face, give its texels one entry, uniform as vanilla's lantern and candle texels are: tiers
    on a five-face box only raise the peak luminance for the same light.
 
-The vanilla figures, from the vs-rtx pack (2026-10-13):
+The vanilla figures, from the vs-rtx pack (2026-10-13; the oil lamp 2026-11-24):
 
 | Lamp | Vanilla | Light | Conquest's sheet |
 | --- | --- | --- | --- |
 | Lantern, large and small | `block/candle` texel (1,1), `e0.73 k3400` at 674,000: 359,000 nits on the flame box enlarged 2.4 times by the renderer (0.0216 m2) | 24,400 lm placed, 31,300 held | `block/metal/lantern/<metal>_1`: `e0.73 k3400` at 876,000, 1.3 times vanilla (Chris, in game), for the metal lattice Conquest hangs over 26 % of each pane: 31,600 lm placed, 40,600 held. VS Path Tracing finds a lantern's flame wherever it is drawn and enlarges it as vanilla's (decision 0023, round 6) |
 | Candle, chandelier | `block/candle` texels (0,0) and (0,1), 8,450 nits at 1,900 K (`k`) on the 0.4 x 0.5 x 0.4 sixteenths box | about 100 lm a flame | `block/candle`, `block/metal/chandelier/chandelier`: `e0.5 k1900` at 33,800 |
 | Torch, placed and in a holder | `block/wood/torch/flammable-lit`, art-coloured, 21,300 nits, flicker 0.15 8 | 19,400 lm counted over 0.64 m2 of glowing faces, but only 8,600 leave the torch: its strings wrap the bundle and hide 56 % of it | `block/metal/torchholder/aged` 65,500 and `brass` 65,900: Conquest's stacked cells hide only a quarter of themselves, so these give vanilla's 8,600 lm of exposed light (8,300 in the filled holder). Count the light that leaves a shape, not every face, where faces hide one another |
-| Oil lamp | `block/fire` on the clay lamp's flame, art-coloured, 8,000 nits, flicker 0.1 6 | 121 lm | the bowl lamps (`block/clay/bowl/*`, `*-raw`): art-coloured, 25,200 on a 0.4 sixteenths cube |
+| Oil lamp | `block/fire`'s own lamp texels (28..31 x 28..31), onto which VS Path Tracing moves the clay lamp's flame (vs-rtx decision 0033): `e0.3317 c0.9,0.514,0.047` at 1,000,000, 110,000 nits in the amber of vanilla's drawing, flicker 0.1 6, reference level 11, on the 0.5 x 1 x 0.3 sixteenths flame | 2,360 lm (2026-10-15; 121 before) | the bowl lamps (`block/clay/bowl/*`, `*-raw`): the four flame texels one entry, `e0.4478 c0.9,0.514,0.047` at 1,000,000, 200,000 nits on a 0.4 sixteenths cube's six faces. Conquest's own oil lamp (`claylamp-*`) draws its flame from `block/fire` too, so VS Path Tracing moves it onto vanilla's texels; its flame is twice as tall, so it gives about twice vanilla's light (decision 0033), which a pack cannot change without authoring `block/fire` |
 | Paper lantern | `block/metal/paperlantern_on`, art-coloured, 1,500 nits | 550 nits over a cube face | 925: Conquest's art marks more of the face as paper, and paler |
 
 Costs to know. A lamp in a hand is sized by the renderer from the glow flag on its glowing

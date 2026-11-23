@@ -6,19 +6,17 @@ size = 32x32
 tile = clamp
 normal_strength = 0.5
 tilt = 25
-emissive_nits = 25200
+emissive_nits = 1000000
 emissive_flicker = 0.1 6
 status = done
-notes = Conquest red-raw: despite the name this is not a cube face but the UNFIRED-clay version of the bowl-lamp atlas (shapes bowl-ground-glowing and bowl-wall, clamp, nothing repeats; the cube faces of the same clay are blueclay, fireclay and redclay): a dark red-brown raw red clay, floor about #5b3e2f and wall #6e4c39. It is the same atlas as the ten fired bowls (block/clay/bowl/*, whose brown sheet sets the family's legend and reasons): the wick and charred tip, the four-texel flame, the dark olive oil square, the rusted chain strip and the iron bracket arm are pixel-identical to theirs and carry the same reading; the four clay panels are raw clay, not fired, so the body is @clay.raw (r0.88) in place of @clay.fired, one finish, f0, no glaze and no packed-smooth tier (nothing is drawn as a smoothed face). The art differs from the fired bowls in two places that were read afresh: the inner-wall strip (rows 7-8) is one texel wider (x2-12), and the floor (x19-26, y16-23) is a blotchy raw-clay mottle in place of the fired highlight, so its heights follow the blotches texel by texel (lighter patches 5, darker patches 3, between 4) instead of the fired pyramid. Wall, lip, foot and ring forms are as in the fired bowls (lip rows 5 over a foot row at 3, ring 5 inside a 4 edge). normal_strength 0.5 (smoother than the daub's 0.7: a hand-shaped raw bowl, but unfired clay with a visible mottle). Flame e1.0/0.7/0.55 at 8000 nits, 1900 K, flicker 0.08 at 5 Hz as in the fired bowls. Light (2026-10-13, vspt-issues#14): read as vanilla's oil lamp, the clay lamp's flame on block/fire (art-coloured, 8,000 nits of emitted luminance on average, flicker 0.1 6, reference level 11), which gives pi x sum(area x emitted luminance) = 121 lm from its 0.5 x 1 x 0.3 sixteenths flame. This bowl lamp's flame is a 0.4 sixteenths cube (bowl-ground-glowing and bowl-wall, glow 128 to 150), one texel a face, so the flame keeps the art's colour and tiers with no kelvin, as block/fire does, and emissive_nits 25,200 gives the same 121 lm. Until 2026-10-13: 8,000 nits at 1,900 K, flicker 0.08 5, about 42 lm.
+notes = Conquest red-raw: despite the name this is not a cube face but the UNFIRED-clay version of the bowl-lamp atlas (shapes bowl-ground-glowing and bowl-wall, clamp, nothing repeats; the cube faces of the same clay are blueclay, fireclay and redclay): a dark red-brown raw red clay, floor about #5b3e2f and wall #6e4c39. It is the same atlas as the ten fired bowls (block/clay/bowl/*, whose brown sheet sets the family's legend and reasons): the wick and charred tip, the four-texel flame, the dark olive oil square, the rusted chain strip and the iron bracket arm are pixel-identical to theirs and carry the same reading; the four clay panels are raw clay, not fired, so the body is @clay.raw (r0.88) in place of @clay.fired, one finish, f0, no glaze and no packed-smooth tier (nothing is drawn as a smoothed face). The art differs from the fired bowls in two places that were read afresh: the inner-wall strip (rows 7-8) is one texel wider (x2-12), and the floor (x19-26, y16-23) is a blotchy raw-clay mottle in place of the fired highlight, so its heights follow the blotches texel by texel (lighter patches 5, darker patches 3, between 4) instead of the fired pyramid. Wall, lip, foot and ring forms are as in the fired bowls (lip rows 5 over a foot row at 3, ring 5 inside a 4 edge). normal_strength 0.5 (smoother than the daub's 0.7: a hand-shaped raw bowl, but unfired clay with a visible mottle). Flame e1.0/0.7/0.55 at 8000 nits, 1900 K, flicker 0.08 at 5 Hz as in the fired bowls. Light (2026-11-24): vanilla's oil lamp as vs-rtx decision 0033 left it (round 2, 2026-10-15): its flame is moved onto block/fire's own lamp texels, 110,000 nits in the amber its drawing gave (c0.9,0.514,0.047), flicker 0.1 6, reference level 11, which gives pi x 0.0068 m2 x 110,000 = 2,363 lm from its 0.5 x 1 x 0.3 sixteenths flame. This bowl lamp's flame is a 0.4 sixteenths cube (Cube17 in bowl-ground-glowing and bowl-wall, six faces, glow 128 to 150, one texel a face), so its four texels are one uniform entry, as vanilla's are, in vanilla's amber: e0.4478 at 1,000,000 = 200,525 nits over 0.00375 m2 gives the same 2,363 lm. 2026-10-13 to 2026-11-24: art-coloured tiers (core, body, mid) at 25,200 nits, 121 lm, vanilla's oil lamp of then. Until 2026-10-13: 8,000 nits at 1,900 K, flicker 0.08 5, about 42 lm.
 emissive_ref_level = 11
 
 [legend]
 b = @clay.raw            # unfired raw clay bowl body: matte, one finish for all four panels
 w = @misc.cloth          # lamp wick cord (flax or cotton), olive grey
 t = @misc.charcoal       # charred tip of the wick
-F = @emitter.core        # flame core, the brightest texel
-G = @emitter.body        # flame body
-H = @emitter.mid         # flame cooler texels
+F = @emitter.core e0.4478 c0.9,0.514,0.047   # the lamp's flame, all four texels: vanilla's oil lamp, 2,363 lm in its amber
 o = @misc.liquid-surface # lamp oil in the bowl, a glossy dark olive film
 r = @metal.rust          # hanging chain: rust-brown dielectric links
 i = @metal.worked        # iron bracket arm: bare dark iron
@@ -34,8 +32,8 @@ i = @metal.worked        # iron bracket arm: bare dark iron
 ..bbbbbbbbbbb.....bb......bb....
 ..bbbbbbbbbbb.....bb......bb....
 ..................bbb....bbb....
-.....GH...........bbbbbbbbbb....
-.....HF............bbbbbbbb.....
+.....FF...........bbbbbbbbbb....
+.....FF............bbbbbbbb.....
 .....t......................rrr.
 .....w......................rrr.
 .....w......................rrr.

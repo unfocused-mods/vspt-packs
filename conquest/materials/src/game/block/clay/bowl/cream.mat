@@ -6,19 +6,17 @@ size = 32x32
 tile = clamp
 normal_strength = 0.3
 tilt = 25
-emissive_nits = 25200
+emissive_nits = 1000000
 emissive_flicker = 0.1 6
 status = done
-notes = Conquest cream fired-clay bowl-lamp atlas (shapes bowl-ground-glowing and bowl-wall; clamp, nothing repeats): a pale warm cream, khaki-ivory pigment (floor about #938863, wall #a59a73), the lightest of the fired bowls; no gain is applied, the art is already inside the albedo ceiling. It is the same drawing as block/clay/bowl/brown, which sets the legend, strength and every reason for the whole bowl family (see its notes): the cut-outs and all non-clay texels (the wick and charred tip, the four-texel flame, the dark olive oil square, the rusted chain strip and the iron bracket arm) are pixel-identical to brown's, so they carry its reading exactly, and the four clay panels (outer wall, inner wall faces, rim ring, floor) were checked against this colour's own art: the painted highlight sits in the same place (floor peak just left of centre, centre columns of the wall brighter than its ends, lip row above a darker foot row), so the same form heights hold. One finish, @clay.fired (r0.72), f0, no glaze drawn; rims and foot ring in the height; normal_strength 0.3. Flame e1.0/0.7/0.55 at 8000 nits, 1900 K, flicker 0.08 at 5 Hz. Light (2026-10-13, vspt-issues#14): read as vanilla's oil lamp, the clay lamp's flame on block/fire (art-coloured, 8,000 nits of emitted luminance on average, flicker 0.1 6, reference level 11), which gives pi x sum(area x emitted luminance) = 121 lm from its 0.5 x 1 x 0.3 sixteenths flame. This bowl lamp's flame is a 0.4 sixteenths cube (bowl-ground-glowing and bowl-wall, glow 128 to 150), one texel a face, so the flame keeps the art's colour and tiers with no kelvin, as block/fire does, and emissive_nits 25,200 gives the same 121 lm. Until 2026-10-13: 8,000 nits at 1,900 K, flicker 0.08 5, about 42 lm.
+notes = Conquest cream fired-clay bowl-lamp atlas (shapes bowl-ground-glowing and bowl-wall; clamp, nothing repeats): a pale warm cream, khaki-ivory pigment (floor about #938863, wall #a59a73), the lightest of the fired bowls; no gain is applied, the art is already inside the albedo ceiling. It is the same drawing as block/clay/bowl/brown, which sets the legend, strength and every reason for the whole bowl family (see its notes): the cut-outs and all non-clay texels (the wick and charred tip, the four-texel flame, the dark olive oil square, the rusted chain strip and the iron bracket arm) are pixel-identical to brown's, so they carry its reading exactly, and the four clay panels (outer wall, inner wall faces, rim ring, floor) were checked against this colour's own art: the painted highlight sits in the same place (floor peak just left of centre, centre columns of the wall brighter than its ends, lip row above a darker foot row), so the same form heights hold. One finish, @clay.fired (r0.72), f0, no glaze drawn; rims and foot ring in the height; normal_strength 0.3. Flame e1.0/0.7/0.55 at 8000 nits, 1900 K, flicker 0.08 at 5 Hz. Light (2026-11-24): vanilla's oil lamp as vs-rtx decision 0033 left it (round 2, 2026-10-15): its flame is moved onto block/fire's own lamp texels, 110,000 nits in the amber its drawing gave (c0.9,0.514,0.047), flicker 0.1 6, reference level 11, which gives pi x 0.0068 m2 x 110,000 = 2,363 lm from its 0.5 x 1 x 0.3 sixteenths flame. This bowl lamp's flame is a 0.4 sixteenths cube (Cube17 in bowl-ground-glowing and bowl-wall, six faces, glow 128 to 150, one texel a face), so its four texels are one uniform entry, as vanilla's are, in vanilla's amber: e0.4478 at 1,000,000 = 200,525 nits over 0.00375 m2 gives the same 2,363 lm. 2026-10-13 to 2026-11-24: art-coloured tiers (core, body, mid) at 25,200 nits, 121 lm, vanilla's oil lamp of then. Until 2026-10-13: 8,000 nits at 1,900 K, flicker 0.08 5, about 42 lm.
 emissive_ref_level = 11
 
 [legend]
 b = @clay.fired          # fired clay bowl body: thrown, smooth, matte; one finish for all four panels
 w = @misc.cloth          # lamp wick cord (flax or cotton), olive grey
 t = @misc.charcoal       # charred tip of the wick
-F = @emitter.core        # flame core, the brightest texel
-G = @emitter.body        # flame body
-H = @emitter.mid         # flame cooler texels
+F = @emitter.core e0.4478 c0.9,0.514,0.047   # the lamp's flame, all four texels: vanilla's oil lamp, 2,363 lm in its amber
 o = @misc.liquid-surface # lamp oil in the bowl, a glossy dark olive film
 r = @metal.rust          # hanging chain: rust-brown dielectric links
 i = @metal.worked        # iron bracket arm: bare dark iron
@@ -34,8 +32,8 @@ i = @metal.worked        # iron bracket arm: bare dark iron
 ...bbbbbbbbbb.....bb......bb....
 ...bbbbbbbbbb.....bb......bb....
 ..................bbb....bbb....
-.....GH...........bbbbbbbbbb....
-.....HF............bbbbbbbb.....
+.....FF...........bbbbbbbbbb....
+.....FF............bbbbbbbb.....
 .....t......................rrr.
 .....w......................rrr.
 .....w......................rrr.
