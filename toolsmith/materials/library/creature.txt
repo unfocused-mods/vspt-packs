@@ -1,0 +1,51 @@
+# Creature and skeleton parts that are not covered by plant/fungus/etc. @creature.<name>
+bone       = r0.55 m0 a0.05   # old, slightly porous bone: matte, more so where weathered
+bone-cavity = r0.85 m0 a0.05  # a hollow in bone (eye socket, nasal cavity): dark, unlit interior
+shell-barnacle = r0.55 m0 a0.09  # hard calcareous barnacle shell, weathered pale grey, matte-ish
+shell-mussel   = r0.42 m0 a0.05  # hard mussel shell, dark blue-black, a little glossier than a barnacle
+worm-tube      = r0.62 m0 a0.06  # soft fleshy crown of a tube-dwelling marine worm (ampharetid, osedax): matte
+bacterial-mat  = r0.75 m0 a0.05  # soft diffuse microbial/algal film on a wet surface: matte, thin
+# --- entity-animals batch: what animals are made of ---
+fur            = r0.82 m0 a0.06  # matte fibrous coat body; each tuft its own small facet in height
+fur-wet        = r0.55 m0 a0.06  # wet, oiled or sleek fur (otters, seals, a rain-slicked coat)
+hide           = r0.65 m0 a0.10  # bare or short-haired skin: smoother than fur, real relief for folds/scars
+hide-tough     = r0.78 m0 a0.09  # thick tough hide (warthog, rhino-like skin): rougher, deeply creased
+feather        = r0.48 m0 a0.05  # smooth, slightly sheened feather; each one a step above the row behind
+feather-down   = r0.70 m0 a0.05  # soft matte down, no sheen
+scale          = r0.32 m0 a0.06  # fish/reptile scale, each its own small overlapping facet
+scale-wet      = r0.20 m0 a0.06  # a wet fish's scales, smoother still
+chitin         = r0.28 m0 a0.05  # hard glossy chitin/carapace, m0 (an insect shell is not a metal)
+chitin-highlight = r0.28 m0 f0.6 a0.05  # a painted specular sheen on chitin, flattened; real light supplies the gloss
+chitin-hairy   = r0.55 m0 a0.05  # fuzzy-haired insect body (bee, moth thorax): duller than bare chitin
+keratin        = r0.42 m0 a0.06  # horn, hoof, beak, claw, tooth: hard, smoother than bone
+keratin-worn   = r0.34 m0 a0.07  # a worn, polished keratin tip or edge
+eye            = r0.10 m0 a0.04  # the smoothest thing on an animal; usually two or three texels
+orifice        = r0.85 m0 a0.04 f0.5  # dark body cavity/orifice: nostril, mouth interior, pupil; unlit hollow, flattened and pitted
+wing-membrane  = r0.35 m0 t0.5 a0.04  # thin, translucent skin (bat and insect wings): t as leaves
+shell-nacre    = r0.15 m0 a0.6   # the glossy nacre interior of a seashell, the one shiny surface on a shell
+shell          = r0.48 m0 a0.15  # gastropod/bivalve shell exterior: hard calcareous ribs, whorls or growth bands, faint natural sheen
+# --- creature-aquatic batch: coral, sponge and anemone under water ---
+coral-stony    = r0.68 m0 a0.16  # hard calcareous coral skeleton (brain, branched, shelf, block, cobble corals) under a thin living skin; vanilla paints these at a linear mean around 0.07-0.12, so the target stays low to keep the lift under the 0.9 ceiling without desaturating
+coral-soft     = r0.42 m0 a0.14  # fleshy soft coral / gorgonian fan tissue: no skeleton showing, slightly glossy and wet
+coral-polyp    = r0.32 m0 a0.12  # a coral polyp tip or mouth: smoother and wetter than the body it sits on
+sponge         = r0.95 m0 a0.18  # sea sponge: riddled with pores, about as matte as a material gets
+anemone        = r0.30 m0 a0.14  # glossy wet anemone flesh: oral disc and tentacles
+# --- tail-a batch ---
+web            = r0.40 m0 t0.2 a0.45  # spun spider silk strand (cobweb, dense webbing): only the drawn strand texels are covered, faintly translucent
+gore-rotten    = r0.65 m0 a0.05  # putrefying flesh gone grey-green with decay: duller and rougher than @food.flesh-raw, no longer wet
+nest-resin     = r0.35 m0 a0.08  # a locust swarm's chitinous, resin-bound nest fabric: matte-satin, dark, distinct from bare @creature.chitin (this is dried secretion binding debris, not a shell)
+# --- entity-butterflies batch: lepidopteran wings, distinct from bare @creature.wing-membrane ---
+wing-scale     = r0.80 m0 t0.3 a0.18   # matte powdery lepidopteran wing scales (the pattern is colour, not height); faintly translucent like a leaf. Override `a` lower (0.05-0.1) per sheet for genuinely black/dark-brown species so they are not over-lifted
+wing-gloss     = r0.30 m0 a0.15        # a painted iridescent or metallic-looking sheen on wing scales (morpho blue, eyespot highlights): structural colour on chitin, never m1. Usually already bright in the art, so a gain below 1 is more often needed than the floor
+# --- entity-animals round two: birds, fish, dragonflies ---
+scale-dry      = r0.45 m0 a0.06  # a bird's or reptile's dry keratin leg scales: duller and rougher than a wet fish scale, still smoother than skin
+fin            = r0.30 m0 t0.3 a0.05  # a fish's thin translucent fin membrane, seen through to the light
+# --- humanoid-d batch: seraph/villager/trader skin and hair (settled here; reused by any humanoid claim) ---
+skin           = r0.48 m0 a0.35  # bare human skin: smooth with fine pore/mottle grain, faint natural sheen. a0.35 is a mid tone (vanilla paints ~29 skin swatches); override `a` per swatch from its own vanilla lightness, same pattern as a cloth dye
+lip            = r0.40 m0 a0.32  # lips: slightly glossier and a touch darker/redder than the body skin around them
+skin-scar      = r0.55 m0 a0.30  # a healed scar or blemish overlay on skin: matte, slightly paler, low relief
+hair           = r0.55 m0 a0.10  # bare/dry human head hair or brow/lash hair: matte-satin strands, each a fine facet; override `a` per colour from its own vanilla lightness (blonde needs a higher floor than black)
+eye-cornea     = r0.08 m0 a0.04  # the wet glossy cornea over an iris: smoother than @creature.eye, almost a mirror
+eye-sclera     = r0.35 m0 a0.55  # the white of an eye: matte-satin, already bright in the art, rarely needs the floor
+# --- humanoid-c batch: temporal-affliction skin marks ---
+affliction     = r0.58 m0 a0.09  # a temporal-affliction rash, pox or lesion breaking out on skin: matte, reddish-brown, a coating over the skin rather than the skin itself; override `a` per sheet for a more advanced (brighter, more orange) stage

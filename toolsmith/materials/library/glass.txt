@@ -1,0 +1,9 @@
+# Glass interfaces, for texels in the `glass` class (contract 1.2/1.5). @glass.<name>.
+# Roughness here is the roughness of the INTERFACE seen through a whole metre-thick pane, not a
+# surface coating: clear glass is r0 (the 0.045 floor does not apply on a glass texel), and even
+# "vintage" or "smoky" art is usually a tint or gentle unevenness (put in _n, not roughness), not
+# real frosting. Reach for a rougher entry only where the art draws actual frosting, dirt or a
+# sand-blasted face.
+clear   = r0 m0      # perfectly smooth clear glass interface: window panes, coloured glass, most "old" or "smoky" glass once distortion is moved to the normal
+frosted = r0.15 m0   # genuinely frosted, sand-blasted or acid-etched glass, where the art itself draws patchy density/cloudiness rather than a flat tint
+ice     = r0.10 m0   # frozen water seen as a glass interface: glacier and lake ice blocks (class = glass, a solid metre of ice). The internal streaks and bubbles the art paints belong in the normal (gentle distortion), not roughness. Opaque-rendered ice variants (packed glacier ice) reuse this roughness under class = opaque instead
